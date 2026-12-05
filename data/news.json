@@ -1,6 +1,114 @@
 {
   "articles": [
     {
+      "title": "Kurs Cardano traci 11%, na rynku niedźwiedzia",
+      "link": "https://pl.investing.com/news/cryptocurrency-news/kurs-cardano-traci-11-na-rynku-niedzwiedzia-1677800",
+      "description": "",
+      "pubDate": "2026-12-04 22:48:03",
+      "source": "Investing.com PL",
+      "sourceColor": "#e67e22",
+      "category": "gielda",
+      "image": "https://content-media.investing.com/news/LYNXMPED703B3_M.jpg",
+      "dateISO": "2026-12-04T22:48:03.000Z",
+      "dateFormatted": "4 grudnia 2026"
+    },
+    {
+      "title": "Kurs Ethereum traci 11%, na rynku niedźwiedzia",
+      "link": "https://pl.investing.com/news/cryptocurrency-news/kurs-ethereum-traci-11-na-rynku-niedzwiedzia-1677799",
+      "description": "",
+      "pubDate": "2026-12-04 22:47:06",
+      "source": "Investing.com PL",
+      "sourceColor": "#e67e22",
+      "category": "gielda",
+      "image": "https://content-media.investing.com/news/LYNXMPEB3E0UM_M.jpg",
+      "dateISO": "2026-12-04T22:47:06.000Z",
+      "dateFormatted": "4 grudnia 2026"
+    },
+    {
+      "title": "Kurs Litecoina traci 10%, w bessie",
+      "link": "https://pl.investing.com/news/cryptocurrency-news/kurs-litecoina-traci-10-w-bessie-1677793",
+      "description": "",
+      "pubDate": "2026-12-04 22:42:03",
+      "source": "Investing.com PL",
+      "sourceColor": "#e67e22",
+      "category": "gielda",
+      "image": "https://content-media.investing.com/news/LYNXNPEC410B3_M.jpg",
+      "dateISO": "2026-12-04T22:42:03.000Z",
+      "dateFormatted": "4 grudnia 2026"
+    },
+    {
+      "title": "Kurs Bitcoina traci 10%, na rynku niedźwiedzia",
+      "link": "https://pl.investing.com/news/cryptocurrency-news/kurs-bitcoina-traci-10-na-rynku-niedzwiedzia-1677703",
+      "description": "",
+      "pubDate": "2026-12-04 21:12:05",
+      "source": "Investing.com PL",
+      "sourceColor": "#e67e22",
+      "category": "gielda",
+      "image": "https://content-media.investing.com/news/CryptoBitcoindigital_800x533_L_1641975060.jpg",
+      "dateISO": "2026-12-04T21:12:05.000Z",
+      "dateFormatted": "4 grudnia 2026"
+    },
+    {
+      "title": "Załamanie rynku kryptowalut. Bitcoin spadł poniżej 50 tys. dol.",
+      "link": "https://businessinsider.com.pl/gielda/zalamanie-na-kryptowalutach-bitcoin-spadl-ponizej-50-tys-dol/mbj8jtl",
+      "description": "Bitcoin i większość kryptowalut notują kolejne spadki. Powodem są rosnące obawy o bezpieczeństwo systemów kryptograficznych w kontekście dynamicznego rozwoju sztucznej inteligencji i jej możliwości w zakresie łamania zabezpieczeń. Od szczytu w październiku rynek skurczył się o aż 2,5 bln dol.",
+      "pubDate": "Fri, 04 Dec 2026 20:45:35 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": "https://cdn.businessinsider.com.pl/1/UWFk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy83MmM2NTQxNmQ5NjFjMDgwNTYyY2FjOGVlZTM5ZGM4My5qcGeSlQMAAM0HgM0EOJMFzQlgzQZA3gACoTAHoTEE",
+      "dateISO": "2026-12-04T20:45:35.000Z",
+      "dateFormatted": "4 grudnia 2026"
+    },
+    {
+      "title": "Kurs XRP traci 10%, podczas wyprzedaży",
+      "link": "https://pl.investing.com/news/cryptocurrency-news/kurs-xrp-traci-10-podczas-wyprzedazy-1677678",
+      "description": "",
+      "pubDate": "2026-12-04 20:05:07",
+      "source": "Investing.com PL",
+      "sourceColor": "#e67e22",
+      "category": "gielda",
+      "image": "https://content-media.investing.com/news/bitcoin_M_1440050248.jpg",
+      "dateISO": "2026-12-04T20:05:07.000Z",
+      "dateFormatted": "4 grudnia 2026"
+    },
+    {
+      "title": "PSL chce cofnąć uprawnienia Państwowej Inspekcji Pracy. Uderzenie w ustawę rządową",
+      "link": "https://businessinsider.com.pl/prawo/psl-chce-cofniecia-nowych-kompetencji-pip-projekt-zmiany-ustawy-rzadu/72f21qf",
+      "description": "Sejm zajmie się propozycją, która uderza w jedną z najważniejszych nowych kompetencji Państwowej Inspekcji Pracy. Projekt złożyło 32 posłów i posłanek PSL. Chodzi o zablokowanie możliwości zmiany kontraktów cywilnoprawnych na etaty bez czekania na wyrok sądu.",
+      "pubDate": "Fri, 04 Dec 2026 19:46:11 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": "https://cdn.businessinsider.com.pl/1/wpwk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy85ZTY5MTkxM2Q1NTUxZTNjOWNhYTYxYWI1NjlhZmVhNy5qcGeSlQMAAM0HgM0EOJMFzQlgzQZA3gACoTAHoTEE",
+      "dateISO": "2026-12-04T19:46:11.000Z",
+      "dateFormatted": "4 grudnia 2026"
+    },
+    {
+      "title": "Polimex Mostostal zawarł z EthosEnergy Poland dwie umowy o łącznej max wartości 81,6 mln zł",
+      "link": "https://www.bankier.pl/wiadomosc/Polimex-Mostostal-zawarl-z-EthosEnergy-Poland-dwie-umowy-o-lacznej-max-wartosci-81-6-mln-zl-9240503.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
+      "description": ".",
+      "pubDate": "Fri, 4 Dec 2026 20:36:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-04T19:36:00.000Z",
+      "dateFormatted": "4 grudnia 2026"
+    },
+    {
+      "title": "Szef Renault wini unijne regulacje za kryzys przemysłu. \"Europa organizuje upadek\"",
+      "link": "https://businessinsider.com.pl/gospodarka/renault-ostrzega-przed-upadkiem-motoryzacji-w-europie-winne-unijne-regulacje/4yvtwce",
+      "description": "Renault ostrzega, że europejski przemysł motoryzacyjny stoi przed katastrofą z powodu nadmiernych regulacji unijnych — pisze brytyjski \"The Telegraph\". Koncern twierdzi, że przepisy doprowadziły do sytuacji, w której pojazdy stały się niedostępne dla przeciętnych obywateli.",
+      "pubDate": "Fri, 04 Dec 2026 19:07:49 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": "https://cdn.businessinsider.com.pl/1/AFnk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy9kYTRlZjhhNDlhY2EyY2YwMThkMjY4ZjY3YzA4MjY2Yy5qcGeSlQMAzQHkzRywzRAjkwXNCWDNBkDeAAKhMAehMQQ",
+      "dateISO": "2026-12-04T19:07:49.000Z",
+      "dateFormatted": "4 grudnia 2026"
+    },
+    {
       "title": "Udział Putina w szczycie G20. Donald Trump powiedział jedno kluczowe zdanie",
       "link": "https://businessinsider.com.pl/gospodarka/udzial-putina-w-szczycie-g20-donald-trump-powiedzial-jedno-kluczowe-zdanie/5z83hk8",
       "description": "Przed grudniowym szczytem G20 na Florydzie wraca pytanie o udział Władimira Putina, którego Donald Trump wcześniej zaprosił do USA. Sprawa budzi napięcie także dlatego, że wojna w Ukrainie wciąż trwa, a Kreml nie ogłosił oficjalnego stanowiska.",
@@ -313,18 +421,6 @@
       "dateFormatted": "4 grudnia 2026"
     },
     {
-      "title": "Polski eksport do Indii ruszył z kopyta. Skutek umowy z Unią",
-      "link": "https://businessinsider.com.pl/gospodarka/polski-eksport-do-indii-bije-rekordy-operator-uruchamia-stala-trase/kgvhd4k",
-      "description": "Ilościowo eksport do Indii wzrósł rok do roku o aż 30 proc. — podaje operator logistyczny DSV. Trzeba było uruchomić dodatkowe, stałe połączenie w obie strony, żeby obsłużyć zapotrzebowanie. Umowa Indii z Unią wejdzie w życie od stycznia, ale eksporterzy już zaczęli otwierać nowy szlak handlowy.",
-      "pubDate": "Fri, 04 Dec 2026 13:37:47 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": "https://cdn.businessinsider.com.pl/1/XV7k9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy9lNTQ3NzI2ZGI3OWNjOTEyNWNkYmVmZmFmNjA3NDBmZi5qcGeSlQPNBHQAzRPYzQsqkwXNCWDNBkDeAAKhMAehMQQ",
-      "dateISO": "2026-12-04T13:37:47.000Z",
-      "dateFormatted": "4 grudnia 2026"
-    },
-    {
       "title": "Akcjonariusz większościowy Wittchen nie złoży ofert sprzedaży akcji w odpowiedzi na zaproszenie",
       "link": "https://www.bankier.pl/wiadomosc/Akcjonariusz-wiekszosciowy-Wittchen-nie-zlozy-ofert-sprzedazy-akcji-w-odpowiedzi-na-zaproszenie-9240300.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
       "description": "Akcjonariusz większościowy spółki Wittchen, Fundacja Rodziny Wittchen Fundacja Rodzinna, nie złoży ofert sprzedaży akcji spółki w odpowiedzi na zaproszenie - podała spółka w komunikacie.",
@@ -337,30 +433,6 @@
       "dateFormatted": "4 grudnia 2026"
     },
     {
-      "title": "Negatywna niespodzianka z USA. Notowania dolara szybko zareagowały",
-      "link": "https://businessinsider.com.pl/gospodarka/negatywna-niespodzianka-z-usa-notowania-dolara-szybko-zareagowaly/dcn5k23",
-      "description": "Rynek powszechnie oczekuje podwyżek stóp procentowych w USA, na czym zyskiwał ostatnio dolar. Opublikowane w piątek dane z amerykańskiego rynku pracy okazały się jednak słabsze od oczekiwań, co może zasiać ziarno niepewności co do tempa i skali podwyżek stóp. Dolar w pierwszej reakcji się osłabił.",
-      "pubDate": "Fri, 04 Dec 2026 13:35:22 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": "https://cdn.businessinsider.com.pl/1/Irdk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy8wZmJhZmQ4Nzk0ZmIxYTVkZmFkNzc5OGUxMWNhODJhOC5wbmeSlQMAAM0HgM0EOJMFzQlgzQZA3gACoTAHoTEE",
-      "dateISO": "2026-12-04T13:35:22.000Z",
-      "dateFormatted": "4 grudnia 2026"
-    },
-    {
-      "title": "Nie przepłacaj za szczoteczkę soniczną. Tę można brać w ciemno",
-      "link": "https://businessinsider.com.pl/nie-przeplacaj-za-szczoteczke-soniczna-te-mozna-brac-w-ciemno/4lq2r3h",
-      "description": "Dobra szczoteczka soniczna wcale nie musi kosztować kilkuset złotych ani łączyć się z aplikacją w telefonie. Oclean Flow oferuje wszystkie najważniejsze funkcje i do tego w bardzo rozsądnej cenie. Ten model wykonuje aż 76 tys. ruchów sonicznych na minutę, oferuje pięć trybów pracy, wodoszczelność IP",
-      "pubDate": "Fri, 04 Dec 2026 13:31:12 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": "https://cdn.businessinsider.com.pl/1/hM3k9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy83NGQ2ZWU5NGZlNDRmY2ZkNDgyYjVjNTEzOTM0YmNhNi5qcGeSlQMAQc0FAM0C0JMFzQlgzQZA3gACoTAHoTEE",
-      "dateISO": "2026-12-04T13:31:12.000Z",
-      "dateFormatted": "4 grudnia 2026"
-    },
-    {
       "title": "NanoGroup ma list intencyjny ws. potencjalnej inwestycji o wartości do 8 mln USD",
       "link": "https://www.bankier.pl/wiadomosc/NanoGroup-ma-list-intencyjny-ws-potencjalnej-inwestycji-o-wartosci-do-8-mln-USD-9240282.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
       "description": "NanoGroup podpisał z Deborah Marsella, inwestorką z USA, list intencyjny dotyczący potencjalnej inwestycji o wartości do 8 mln USD - podała spółka w komunikacie.",
@@ -370,18 +442,6 @@
       "category": "gielda",
       "image": null,
       "dateISO": "2026-12-04T13:24:00.000Z",
-      "dateFormatted": "4 grudnia 2026"
-    },
-    {
-      "title": "Atende ma umowy o łącznej wartości 154,9 mln zł netto",
-      "link": "https://www.bankier.pl/wiadomosc/Atende-ma-umowy-o-lacznej-wartosci-154-9-mln-zl-netto-9240272.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
-      "description": "Atende zawarło umowy z klientem z sektora publicznego o łącznej wartości 154,9 mln zł netto - podała spółka w komunikacie. (PAP Biznes)",
-      "pubDate": "Fri, 4 Dec 2026 14:14:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "gielda",
-      "image": null,
-      "dateISO": "2026-12-04T13:14:00.000Z",
       "dateFormatted": "4 grudnia 2026"
     },
     {
@@ -406,6 +466,18 @@
       "category": "gielda",
       "image": "https://content-media.investing.com/news/LYNXNPED831IK_M.jpg",
       "dateISO": "2026-12-03T18:23:06.000Z",
+      "dateFormatted": "3 grudnia 2026"
+    },
+    {
+      "title": "Szefowa Komisji Rozwoju i Bezpieczeństwa AI: większość firm nie rozumie przepisów dot. AI i to nie ich wina",
+      "link": "https://www.bankier.pl/wiadomosc/Szefowa-Komisji-Rozwoju-i-Bezpieczenstwa-AI-wiekszosc-firm-nie-rozumie-przepisow-dot-AI-i-to-nie-ich-wina-9239789.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Większość polskich firm nie rozumie przepisów dotyczących AI i w pewnym sensie nie jest to ich wina — powiedziała podczas HumanTech Summit 2026 Pamela Krzypkowska, przewodnicząca Komisji Rozwoju i Bezpieczeństwa Sztucznej Inteligencji. Jak dodała, jednym z zadań komisji jest wyjaśnianie tych regulac",
+      "pubDate": "Thu, 3 Dec 2026 18:34:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-03T17:34:00.000Z",
       "dateFormatted": "3 grudnia 2026"
     },
     {
@@ -454,6 +526,18 @@
       "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-03T16:58:00.000Z",
+      "dateFormatted": "3 grudnia 2026"
+    },
+    {
+      "title": "Ekspert: popyt na kryptowaluty spadał już wcześniej, zagrożenia związane z AI przyspieszyły spadek",
+      "link": "https://www.bankier.pl/wiadomosc/Ekspert-popyt-na-kryptowaluty-spadal-juz-wczesniej-zagrozenia-zwiazane-z-AI-przyspieszyly-spadek-9239760.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Czwartkowy spadek ceny Bitcoina o 12-15 proc. oznacza, że można mówić o panice na rynku kryptowalut - powiedział PAP analityk rynków finansowych Eryk Szmyd. Wskazał jednak, że popyt na Bitcoina spadał już od dłuższego czasu, a informacje o zagrożeniach związanych z AI przyspieszyły te spadki.",
+      "pubDate": "Thu, 3 Dec 2026 17:51:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-03T16:51:00.000Z",
       "dateFormatted": "3 grudnia 2026"
     },
     {
@@ -637,18 +721,6 @@
       "dateFormatted": "3 grudnia 2026"
     },
     {
-      "title": "USA/ Huang w Senacie: Nvidia wypełniała wymogi dotyczące eksportu chipów, ale dochodzi do „przecieków”",
-      "link": "https://www.bankier.pl/wiadomosc/USA-Huang-w-Senacie-Nvidia-wypelniala-wymogi-dotyczace-eksportu-chipow-ale-dochodzi-do-przeciekow-9239707.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Szef Nvidii Jensen Huang oznajmił w czwartek przed komisją bankową Senatu USA, że jego firma spełniała wymogi dotyczące restrykcji eksportu zaawansowanych chipów. Przyznał jednak, że istnieją „źródła przecieków”. Demokratka Elizabeth Warren oskarżyła go o kłamstwa.",
-      "pubDate": "Thu, 3 Dec 2026 17:07:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-03T16:07:00.000Z",
-      "dateFormatted": "3 grudnia 2026"
-    },
-    {
       "title": "Naukowcy zrekonstruowali twarz rycerza, który zginął w bitwie pod Grunwaldem w 1410 roku",
       "link": "https://www.bankier.pl/wiadomosc/Naukowcy-zrekonstruowali-twarz-rycerza-ktory-zginal-w-bitwie-pod-Grunwaldem-w-1410-roku-9239699.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "Naukowcy Pomorskiego Uniwersytetu Medycznego zrekonstruowali twarz rycerza, który zginął w bitwie pod Grunwaldem walcząc po stronie Krzyżaków. Żeby tego dokonać wykorzystano wiedzę historyków, antropologów, biogenetykę, tomografię komputerową i sztuczną inteligencję.",
@@ -733,18 +805,6 @@
       "dateFormatted": "3 grudnia 2026"
     },
     {
-      "title": "Prokurator podczas procesu Collegium Humanum: to była maszynka do drukowania dyplomów (aktl.)",
-      "link": "https://www.bankier.pl/wiadomosc/Prokurator-podczas-procesu-Collegium-Humanum-to-byla-maszynka-do-drukowania-dyplomow-aktl-9239660.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Collegium Humanum to była maszynka do drukowania dyplomów i bardzo dobrze zorganizowany proceder - podkreślił, uzasadniając akt oskarżenia, prok. Piotr Żak. Zacytował też świadków, którzy stwierdzili, że „chodziło o to, żeby była kasa”.",
-      "pubDate": "Thu, 3 Dec 2026 16:09:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-03T15:09:00.000Z",
-      "dateFormatted": "3 grudnia 2026"
-    },
-    {
       "title": "EA i Marvel Games przedstawiają „Marvel's Iron Man\". Gra zadebiutuje w 2027 roku.",
       "link": "https://www.bankier.pl/wiadomosc/EA-i-Marvel-Games-przedstawiaja-Marvel-s-Iron-Man-Gra-zadebiutuje-w-2027-roku-9239721.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "Już 20 stycznia na YouTube i Disney&#43; odbędzie się Marvel’s Iron Man Direct. Podczas specjalnego pokazu gracze poznają nowe szczegóły dotyczące rozgrywki i zobaczą, jak twórcy przenoszą przygody kultowego...",
@@ -817,30 +877,6 @@
       "dateFormatted": "3 grudnia 2026"
     },
     {
-      "title": "Człowiek podmiotem, nie zasobem do optymalizacji. Instytut Humanites ogłasza „Kartę Praw Człowieka w dobie AI” (MediaRoom)",
-      "link": "https://www.bankier.pl/wiadomosc/Czlowiek-podmiotem-nie-zasobem-do-optymalizacji-Instytut-Humanites-oglasza-Karte-Praw-Czlowieka-w-dobie-AI-MediaRoom-9239610.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "„Karta Praw Człowieka w dobie AI” to dokument zawierający 10 fundamentalnych zasad, które przekładają ideę humanocentrycznego rozwoju sztucznej inteligencji na konkretne prawa i granice ochrony człowieka. Kartę podpisali przedstawiciele nauki, technologii, biznesu, kultury, duchowieństwa i życia spo",
-      "pubDate": "Thu, 3 Dec 2026 15:22:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-03T14:22:00.000Z",
-      "dateFormatted": "3 grudnia 2026"
-    },
-    {
-      "title": "DOM DEVELOPMENT SA (21/2026) Informacja o transakcjach na akcjach Emitenta uzyskana w trybie art. 19 MAR",
-      "link": "https://www.bankier.pl/wiadomosc/DOM-DEVELOPMENT-SA-21-2026-Informacja-o-transakcjach-na-akcjach-Emitenta-uzyskana-w-trybie-art-19-MAR-9239605.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Raport bieżący z plikiem 21/2026",
-      "pubDate": "Thu, 3 Dec 2026 15:18:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-03T14:18:00.000Z",
-      "dateFormatted": "3 grudnia 2026"
-    },
-    {
       "title": "Tusk: polityka, jaką prowadzi PSL, jest częścią naszego planu",
       "link": "https://www.bankier.pl/wiadomosc/Tusk-polityka-jaka-prowadzi-PSL-jest-czescia-naszego-planu-9239599.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "Polityka, jaką prowadzi Polskie Stronnictwo Ludowe, jest częścią naszego planu - powiedział premier Donald Tusk, pytany o spotkanie kierownictwa PSL z liderami Konfederacji. - Koalicja KO i PSL nie da się podzielić ani zniszczyć - zapewnił szef rządu.",
@@ -877,18 +913,6 @@
       "dateFormatted": "3 grudnia 2026"
     },
     {
-      "title": "KO: Jeśli zniesienie dwukadencyjności w samorządach przejdzie, prezydent i tak tę ustawę zawetuje",
-      "link": "https://www.bankier.pl/wiadomosc/KO-Jesli-zniesienie-dwukadencyjnosci-w-samorzadach-przejdzie-prezydent-i-tak-te-ustawe-zawetuje-9239588.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Jeżeli uda się uchwalić przepisy przewidujące zniesienie dwukadencyjności w samorządach, prezydent i tak najprawdopodobniej je zawetuje - ocenił poseł Witold Zembaczyński (KO). Podkreślił, że jest rekomendacja klubu, aby głosować \"za\". Sprzeciw wobec ważnego dla PSL projektu podtrzymuje część posłów",
-      "pubDate": "Thu, 3 Dec 2026 15:10:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-03T14:10:00.000Z",
-      "dateFormatted": "3 grudnia 2026"
-    },
-    {
       "title": "Warszawa/ Świąteczny autobus ucierpiał podczas gołoledzi",
       "link": "https://www.bankier.pl/wiadomosc/Warszawa-Swiateczny-autobus-ucierpial-podczas-gololedzi-9239575.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "Warszawa zmaga się ze skutkami gołoledzi. Autobus świąteczny w centrum miasta wpadł w poślizg i uderzył w słupki. Kolizja nie spowodowała większych uszkodzeń i utrudnień w ruchu.",
@@ -899,103 +923,7 @@
       "image": null,
       "dateISO": "2026-12-03T13:59:00.000Z",
       "dateFormatted": "3 grudnia 2026"
-    },
-    {
-      "title": "KBJ SA: Informacje o walnym zgromadzeniu - informacje po odbyciu WZ (w tym ogłoszenie przerwy) - uchwały",
-      "link": "https://www.bankier.pl/wiadomosc/KBJ-SA-Informacje-o-walnym-zgromadzeniu-informacje-po-odbyciu-WZ-w-tym-ogloszenie-przerwy-uchwaly-9239583.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Poniższe streszczenie ma charakter wyłącznie informacyjny i zostało przygotowane przy wykorzystaniu sztucznej inteligencji. Oficjalną wersją komunikatu jest pełna treść zawarta w załącznikach do raportu. Przed podjęciem decyzji inwestycyjnych...",
-      "pubDate": "Thu, 3 Dec 2026 14:59:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-03T13:59:00.000Z",
-      "dateFormatted": "3 grudnia 2026"
-    },
-    {
-      "title": "POLENERGIA SA (37/2026) PODJĘCIE UCHWAŁY ZARZĄDU W SPRAWIE ZAINICJOWANIA PROCESU UDZIELENIA ZARZĄDOWI NOWEGO UPOWAŻNIENIA DO PODWYŻSZANIA KAPITAŁU ZAKŁADOWEGO SPÓŁKI W GRANICACH KAPITAŁU DOCELOWEGO SPÓŁKI",
-      "link": "https://www.bankier.pl/wiadomosc/POLENERGIA-SA-37-2026-PODJECIE-UCHWALY-ZARZADU-W-SPRAWIE-ZAINICJOWANIA-PROCESU-UDZIELENIA-ZARZADOWI-NOWEGO-UPOWAZNIENIA-DO-PODWYZSZANIA-KAPITALU-ZAKLADOWEGO-SPOLKI-W-GRANICACH-KAPITALU-DOCELOWEGO-SPOLKI-9239574.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Raport bieżący 37/2026",
-      "pubDate": "Thu, 3 Dec 2026 14:58:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-03T13:58:00.000Z",
-      "dateFormatted": "3 grudnia 2026"
-    },
-    {
-      "title": "Tusk po polsko-czeskich konsultacjach: omówiliśmy taktykę na posiedzenie Rady Europejskiej ws. budżetu (krótka2)",
-      "link": "https://www.bankier.pl/wiadomosc/Tusk-po-polsko-czeskich-konsultacjach-omowilismy-taktyke-na-posiedzenie-Rady-Europejskiej-ws-budzetu-krotka2-9239562.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Podczas polsko-czeskich konsultacji międzyrządowych omówiona została taktyka obydwu państw na najbliższe posiedzenie Rady Europejskiej ws. budżetu UE - poinformował w czwartek premier Donald Tusk. Chcemy ustalić skuteczną taktykę nie tylko w imieniu naszych państw, ale i całej Grupy Wyszehradzkiej -",
-      "pubDate": "Thu, 3 Dec 2026 14:50:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-03T13:50:00.000Z",
-      "dateFormatted": "3 grudnia 2026"
-    },
-    {
-      "title": "Kurs Cardano traci 11%, podczas wyprzedaży",
-      "link": "https://pl.investing.com/news/cryptocurrency-news/kurs-cardano-traci-11-podczas-wyprzedazy-1675353",
-      "description": "",
-      "pubDate": "2026-12-03 12:11:58",
-      "source": "Investing.com PL",
-      "sourceColor": "#e67e22",
-      "category": "gielda",
-      "image": "https://content-media.investing.com/news/LYNXMPED6U1NX_M.jpg",
-      "dateISO": "2026-12-03T12:11:58.000Z",
-      "dateFormatted": "3 grudnia 2026"
-    },
-    {
-      "title": "Kurs Ethereum traci 10%, na rynku niedźwiedzia",
-      "link": "https://pl.investing.com/news/cryptocurrency-news/kurs-ethereum-traci-10-na-rynku-niedzwiedzia-1675349",
-      "description": "",
-      "pubDate": "2026-12-03 12:10:04",
-      "source": "Investing.com PL",
-      "sourceColor": "#e67e22",
-      "category": "gielda",
-      "image": "https://content-media.investing.com/news/LYNXMPED0415S_M.jpg",
-      "dateISO": "2026-12-03T12:10:04.000Z",
-      "dateFormatted": "3 grudnia 2026"
-    },
-    {
-      "title": "Kurs Bitcoina traci 10%, podczas wyprzedaży",
-      "link": "https://pl.investing.com/news/cryptocurrency-news/kurs-bitcoina-traci-10-podczas-wyprzedazy-1675135",
-      "description": "",
-      "pubDate": "2026-12-03 09:53:03",
-      "source": "Investing.com PL",
-      "sourceColor": "#e67e22",
-      "category": "gielda",
-      "image": "https://content-media.investing.com/news/CryptoBitcoindigital_800x533_L_1641975060.jpg",
-      "dateISO": "2026-12-03T09:53:03.000Z",
-      "dateFormatted": "3 grudnia 2026"
-    },
-    {
-      "title": "Kurs EOS traci 10%, podczas wyprzedaży",
-      "link": "https://pl.investing.com/news/cryptocurrency-news/kurs-eos-traci-10-podczas-wyprzedazy-1675128",
-      "description": "",
-      "pubDate": "2026-12-03 09:41:04",
-      "source": "Investing.com PL",
-      "sourceColor": "#e67e22",
-      "category": "gielda",
-      "image": "https://content-media.investing.com/news/LYNXMPEDAC13D_M.jpg",
-      "dateISO": "2026-12-03T09:41:04.000Z",
-      "dateFormatted": "3 grudnia 2026"
-    },
-    {
-      "title": "Bitcoin spada poniżej 53 000 USD. Obawy przed podwyżką stóp napędzają wyprzedaż",
-      "link": "https://pl.investing.com/news/cryptocurrency-news/bitcoin-spada-do-56-tys-przez-obawy-o-podwyzki-stop-1674847",
-      "description": "",
-      "pubDate": "2026-12-03 06:21:07",
-      "source": "Investing.com PL",
-      "sourceColor": "#e67e22",
-      "category": "gielda",
-      "image": "https://content-media.investing.com/news/LYNXMPED9G1CM_M.jpg",
-      "dateISO": "2026-12-03T06:21:07.000Z",
-      "dateFormatted": "3 grudnia 2026"
     }
   ],
-  "updatedAt": "2026-12-04T18:46:27.292Z"
+  "updatedAt": "2026-12-05T02:17:20.359Z"
 }
