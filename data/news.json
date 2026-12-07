@@ -1,6 +1,30 @@
 {
   "articles": [
     {
+      "title": "Bitcoin rośnie do 46 500 $, odrabiając straty po kryptopanice",
+      "link": "https://pl.investing.com/news/cryptocurrency-news/bitcoin-rosnie-do-46-500--odrabiajac-straty-po-kryptopanice-1678237",
+      "description": "",
+      "pubDate": "2026-12-07 00:26:35",
+      "source": "Investing.com PL",
+      "sourceColor": "#e67e22",
+      "category": "gielda",
+      "image": "https://content-media.investing.com/news/LYNXNPEB701AO_M.jpg",
+      "dateISO": "2026-12-07T00:26:35.000Z",
+      "dateFormatted": "7 grudnia 2026"
+    },
+    {
+      "title": "Budowa i remont coraz droższe. Jak zaplanować zakupy, by ograniczyć koszty?",
+      "link": "https://businessinsider.com.pl/biznes/budowa-i-remont-coraz-drozsze-jak-zaplanowac-zakupy-by-ograniczyc-koszty/n9t3vg6",
+      "description": "Budowa domu i generalny remont wymagają coraz większego budżetu. Według GUS we wrześniu 2026 roku ceny produkcji budowlano-montażowej były o 6,9 proc. wyższe niż rok wcześniej[1]. Z kolei dane Grupy PSB pokazują, że w maju 2026 roku ceny materiałów budowlanych były średnio o 3 proc. wyższe niż rok w",
+      "pubDate": "Sun, 06 Dec 2026 23:00:00 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": "https://cdn.businessinsider.com.pl/1/Tx4k9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy9jOGZhOWRkZDUwOGIwOWI0OGY3YzExMjJhMTkwMzA3Ni5qcGeSlQMAF80D_M0CPZMFzQlgzQZA3gACoTAHoTEE",
+      "dateISO": "2026-12-06T23:00:00.000Z",
+      "dateFormatted": "6 grudnia 2026"
+    },
+    {
       "title": "Przelewy między małżonkami bez podatku? Od 2027 r. będą zmiany",
       "link": "https://businessinsider.com.pl/prawo/podatki/przelew-miedzy-malzonkami-pod-lupa-fiskusa-kiedy-to-darowizna/tmx7s5d",
       "description": "Od 1 stycznia 2027 r. wejdzie w życie nowelizacja PIT, która wprowadzi zmianę w opodatkowaniu świadczeń na zaspokojenie potrzeb rodziny. Nie każdy przelew między małżonkami będzie jednak wyłączony z opodatkowania. Wyjaśniamy, o jakie świadczenia chodzi oraz kiedy fiskus może potraktować przelew jak ",
@@ -313,18 +337,6 @@
       "dateFormatted": "5 grudnia 2026"
     },
     {
-      "title": "Szefowa brytyjskiego wywiadu ostrzega przed Rosją. \"Musimy być przygotowani na eskalację\"",
-      "link": "https://businessinsider.com.pl/wiadomosci/szefowa-mi6-ostrzega-przed-rosja-europa-ma-byc-gotowa-na-eskalacje/9lbe5h3",
-      "description": "Brytyjski wywiad ostrzega — Rosja intensyfikuje działania wymierzone w Europę, wykorzystując przy tym rozwój sztucznej inteligencji. Szefowa MI6 Blaise Metreweli powiedziała w sobotę, że należy przygotować się na zaostrzenie relacji z Moskwą.",
-      "pubDate": "Sat, 05 Dec 2026 12:06:36 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": "https://cdn.businessinsider.com.pl/1/z_sk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy9hNzU2MzExZjA1MmFlNmUzMzMwODZlNjZlMDJmNDM3Ny5qcGeSlQMAYs0dmc0QppMFzQlgzQZA3gACoTAHoTEE",
-      "dateISO": "2026-12-05T12:06:36.000Z",
-      "dateFormatted": "5 grudnia 2026"
-    },
-    {
       "title": "Binance przenosi aktywa z cold walletów i inwestuje 10 mln $ w bezpieczeństwo kwantowe",
       "link": "https://pl.investing.com/news/cryptocurrency-news/binance-przenosi-aktywa-z-cold-walletow-i-inwestuje-10-mln--w-bezpieczenstwo-kwantowe-1678004",
       "description": "",
@@ -359,18 +371,6 @@
       "image": "https://content-media.investing.com/news/moved_LYNXNPEL260TM_L.jpg",
       "dateISO": "2026-12-05T06:47:35.000Z",
       "dateFormatted": "5 grudnia 2026"
-    },
-    {
-      "title": "Kurs Cardano traci 11%, na rynku niedźwiedzia",
-      "link": "https://pl.investing.com/news/cryptocurrency-news/kurs-cardano-traci-11-na-rynku-niedzwiedzia-1677800",
-      "description": "",
-      "pubDate": "2026-12-04 22:48:03",
-      "source": "Investing.com PL",
-      "sourceColor": "#e67e22",
-      "category": "gielda",
-      "image": "https://content-media.investing.com/news/LYNXMPED703B3_M.jpg",
-      "dateISO": "2026-12-04T22:48:03.000Z",
-      "dateFormatted": "4 grudnia 2026"
     },
     {
       "title": "26. Festiwal Watch Docs od piątku w warszawskich kinach",
@@ -889,5 +889,5 @@
       "dateFormatted": "2 grudnia 2026"
     }
   ],
-  "updatedAt": "2026-12-06T21:38:37.904Z"
+  "updatedAt": "2026-12-07T03:01:49.601Z"
 }
