@@ -39,7 +39,7 @@ export default function FearGauge({ value = 62, components, historical, theme })
     );
   }
 
-  const barFillColor = theme.isDark ? "#7DA6D8" : "#1E3A5F";
+  const barFillColor = theme.isDark ? "#9A9AA6" : "#1E3A5F";
 
   return (
     <div

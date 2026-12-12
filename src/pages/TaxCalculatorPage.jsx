@@ -243,7 +243,7 @@ function RangeField({ label, value, min, max, step, suffix, onChange, theme }) {
           padding: "10px 12px",
           borderRadius: 4,
           border: `1px solid ${theme.borderInput}`,
-          background: theme.bgCard,
+          background: theme.bgInput || theme.bgCard,
           color: theme.textBright,
           fontSize: 15,
           fontFamily: "var(--font-mono)",
@@ -258,7 +258,7 @@ function RangeField({ label, value, min, max, step, suffix, onChange, theme }) {
         step={step}
         value={Math.min(max, Math.max(min, value))}
         onChange={(e) => onChange(Number(e.target.value))}
-        style={{ width: "100%", marginTop: 6, accentColor: theme.accent, cursor: "pointer" }}
+        style={{ width: "100%", marginTop: 6, accentColor: theme.accentLine || theme.accent, cursor: "pointer" }}
       />
     </label>
   );
@@ -770,7 +770,7 @@ export default function TaxCalculatorPage({ theme }) {
                             fontFamily: "var(--font-mono)",
                             fontVariantNumeric: "tabular-nums",
                             fontSize: 11,
-                            color: active ? "rgba(255,255,255,0.82)" : theme.textMuted,
+                            color: active ? (theme.isDark ? "rgba(12,12,14,0.72)" : "rgba(255,255,255,0.82)") : theme.textMuted,
                           }}
                         >
                           {fmtPln(item.limit, 2)}
@@ -798,7 +798,7 @@ export default function TaxCalculatorPage({ theme }) {
                   type="checkbox"
                   checked={reinvestIkzeRefund}
                   onChange={(e) => setReinvestIkzeRefund(e.target.checked)}
-                  style={{ marginTop: 3, accentColor: theme.accent, cursor: "pointer" }}
+                  style={{ marginTop: 3, accentColor: theme.accentLine || theme.accent, cursor: "pointer" }}
                 />
                 <span>Reinwestuj roczny zwrot PIT z IKZE (na koncie standardowym)</span>
               </label>

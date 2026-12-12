@@ -120,7 +120,7 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
         style={{
           background: "transparent",
           border: "none",
-          borderBottom: active ? `2px solid ${theme.accent}` : "2px solid transparent",
+          borderBottom: active ? `2px solid ${theme.accentLine || theme.accent}` : "2px solid transparent",
           color: openDropdown === key || active ? theme.textBright : theme.textSecondary,
           fontSize: 14, fontWeight: active ? 600 : 500, cursor: "pointer",
           padding: "8px 14px", borderRadius: 0,
@@ -274,8 +274,8 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
           style={{
             position: "relative",
             background: tab === "watchlist" ? theme.accentBg : undefined,
-            border: `1px solid ${tab === "watchlist" ? theme.accent : "transparent"}`,
-            borderRadius: 4, color: tab === "watchlist" ? theme.accent : theme.text,
+            border: `1px solid ${tab === "watchlist" ? (theme.accentLine || theme.accent) : "transparent"}`,
+            borderRadius: 4, color: tab === "watchlist" ? theme.textBright : theme.text,
             padding: "6px 9px", fontSize: 13, cursor: "pointer",
             fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 4,
           }}

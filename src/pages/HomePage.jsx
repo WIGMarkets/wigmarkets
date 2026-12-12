@@ -167,7 +167,7 @@ export default function HomePage({
 
   const handleSort = (col) => { if (sortBy === col) setSortDir(d => d === "desc" ? "asc" : "desc"); else { setSortBy(col); setSortDir("desc"); } };
   const col = (label, key, right = true) => (
-    <th onClick={() => handleSort(key)} style={{ padding: isMobile ? "10px 8px" : "11px 16px", textAlign: right ? "right" : "left", fontSize: 10, color: sortBy === key ? theme.textBright : theme.textSecondary, cursor: "pointer", whiteSpace: "nowrap", userSelect: "none", borderBottom: sortBy === key ? `2px solid ${theme.accent}` : `1px solid ${theme.border}`, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", transition: "color 0.15s, border-color 0.15s", background: theme.bgCardAlt }}>
+    <th onClick={() => handleSort(key)} style={{ padding: isMobile ? "10px 8px" : "11px 16px", textAlign: right ? "right" : "left", fontSize: 10, color: sortBy === key ? theme.textBright : theme.textSecondary, cursor: "pointer", whiteSpace: "nowrap", userSelect: "none", borderBottom: sortBy === key ? `2px solid ${theme.accentLine || theme.accent}` : `1px solid ${theme.border}`, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", transition: "color 0.15s, border-color 0.15s", background: theme.bgCardAlt }}>
       {label}{" "}
       {sortBy === key
         ? (sortDir === "desc" ? <Icon name="chevron-down" size={12} /> : <Icon name="chevron-up" size={12} />)
@@ -278,7 +278,7 @@ export default function HomePage({
                   style={{
                     padding: "10px 2px",
                     border: "none",
-                    borderBottom: active ? `2px solid ${theme.accent}` : "2px solid transparent",
+                    borderBottom: active ? `2px solid ${theme.accentLine || theme.accent}` : "2px solid transparent",
                     marginBottom: -1,
                     background: "transparent",
                     color: active ? theme.textBright : theme.textSecondary,
@@ -410,7 +410,7 @@ export default function HomePage({
             <input ref={searchRef} value={search} onChange={e => { setSearch(e.target.value); setPage(1); setHoveredRow(0); }} placeholder="Szukaj... (/ aby otworzyć)"
               onFocus={e => { e.target.style.borderColor = theme.accent; }}
               onBlur={e => { e.target.style.borderColor = theme.borderInput; }}
-              style={{ flex: 1, minWidth: 140, height: 38, background: theme.bgCard, border: `1px solid ${theme.borderInput}`, borderRadius: 4, padding: "0 12px", color: theme.text, fontSize: 13, outline: "none", fontFamily: "var(--font-ui)", transition: "border-color 0.15s" }} />
+              style={{ flex: 1, minWidth: 140, height: 38, background: theme.bgInput || theme.bgCard, border: `1px solid ${theme.borderInput}`, borderRadius: 4, padding: "0 12px", color: theme.text, fontSize: 13, outline: "none", fontFamily: "var(--font-ui)", transition: "border-color 0.15s" }} />
             <div style={{ width: isMobile ? 160 : 200, flexShrink: 0 }}>
               <FilterDropdown options={sectorOptions} value={filter} onChange={v => { setFilter(v); setPage(1); }} theme={theme} minWidth={220} />
             </div>

@@ -277,7 +277,7 @@ export default function MobileDrawer({ open, onClose, theme, darkMode, setDarkMo
           >
             <div style={{
               width: 20, height: 20, borderRadius: "50%",
-              background: "#fff",
+              background: darkMode ? theme.accentText : "#fff",
               position: "absolute", top: 3,
               left: darkMode ? 25 : 3,
               transition: "left 0.2s",

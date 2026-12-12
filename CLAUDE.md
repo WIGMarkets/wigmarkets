@@ -62,21 +62,23 @@ Instytucjonalny portal finansowy (klimat: Yahoo Finance / Financial Times / Koyf
 --red: #DC2626;            /* WYLACZNIE wartosci procentowe i linie wykresow */
 --warning: #B45309;
 
-/* Dark Mode ([data-theme="dark"] — neutralny grafit, zero niebieskiego zafarbu) */
---bg-page: #0B0D10;
---bg-card: #12151A;
---bg-card-alt: #181C23;
---bg-elevated: #222730;
---border: #222730;
---border-hover: #323946;
---text-primary: #F8FAFC;
---text-secondary: #9CA3AF;
---text-muted: #737B89;
---accent: #7DA6D8;         /* jasny granat do tekstu/linkow na ciemnym tle */
---accent-solid: #1E3A5F;   /* tlo aktywnych przyciskow i zakladek */
+/* Dark Mode ([data-theme="dark"] — neutralny karbón-grafit, zero niebieskiego zafarbu) */
+--bg-page: #0C0C0E;
+--bg-card: #151518;
+--bg-card-alt: #1E1E22;
+--bg-input: #0F0F12;
+--bg-elevated: #29292F;
+--border: #28282E;
+--border-hover: #3E3E47;
+--text-primary: #F5F5F7;
+--text-secondary: #A8A8B2;
+--text-muted: #858590;
+--accent: #8BAAD0;         /* stonowany stalowy akcent do linkow */
+--accent-solid: #F0F1F4;   /* platynowa biel dla aktywnych kontrolek */
+--accent-text: #0C0C0E;    /* ciemny tekst na aktywnych kontrolkach */
 --green: #22C55E;
 --red: #EF4444;
---warning: #F59E0B;
+--warning: #E5A93B;
 ```
 
 **Dyscyplina kolorow (TWARDA ZASADA):**

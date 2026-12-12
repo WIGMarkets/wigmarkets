@@ -465,7 +465,7 @@ export default function FearGreedPage({ theme }) {
           <div style={{
             background: theme.bgCard,
             border: `1px solid ${theme.border}`,
-            borderRadius: 16,
+            borderRadius: 4,
             padding: isMobile ? "20px 12px" : "24px 28px",
           }}>
             {/* Chart header */}
@@ -484,19 +484,19 @@ export default function FearGreedPage({ theme }) {
                 )}
               </div>
               {/* Period tabs */}
-              <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, borderRadius: 8, padding: 3 }}>
+              <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
                 {RANGES.map(r => (
                   <button
                     key={r.key}
                     onClick={() => setRange(r.key)}
                     style={{
-                      background: range === r.key ? theme.bgElevated : "transparent",
+                      background: range === r.key ? theme.accentSolid : "transparent",
                       border: "none",
-                      borderRadius: 6,
-                      padding: "5px 14px",
+                      borderRadius: 3,
+                      padding: "5px 12px",
                       fontSize: 12,
                       fontWeight: range === r.key ? 700 : 500,
-                      color: range === r.key ? theme.textBright : theme.textMuted,
+                      color: range === r.key ? theme.accentText : theme.textSecondary,
                       cursor: "pointer",
                       fontFamily: "inherit",
                       transition: "all 0.15s",
@@ -523,16 +523,11 @@ export default function FearGreedPage({ theme }) {
                     </linearGradient>
                   </defs>
 
-                  {/* Zone bands */}
-                  {ZONE_BANDS.map(z => (
-                    <rect key={z.from} x={PAD.l} y={toY(z.to)} width={CW - PAD.l - PAD.r} height={toY(z.from) - toY(z.to)} fill={z.color} />
-                  ))}
-
                   {/* Gridlines */}
                   {[25, 50, 75].map(gv => (
                     <g key={gv}>
-                      <line x1={PAD.l} y1={toY(gv)} x2={CW - PAD.r} y2={toY(gv)} stroke={theme.border} strokeWidth="0.8" strokeDasharray="4 4" opacity="0.5" />
-                      <text x={PAD.l - 6} y={toY(gv) + 3.5} fill={theme.textSecondary} fontSize="10" textAnchor="end" fontFamily="inherit" opacity="0.6">{gv}</text>
+                      <line x1={PAD.l} y1={toY(gv)} x2={CW - PAD.r} y2={toY(gv)} stroke={theme.border} strokeWidth="0.8" strokeDasharray="4 4" opacity="0.7" />
+                      <text x={PAD.l - 6} y={toY(gv) + 3.5} fill={theme.textSecondary} fontSize="10" textAnchor="end" fontFamily="var(--font-mono)" opacity="0.9">{gv}</text>
                     </g>
                   ))}
 
@@ -547,7 +542,7 @@ export default function FearGreedPage({ theme }) {
                     const x = toX(idx, chartData.length).toFixed(1);
                     const dStr = chartDates[idx] ? formatDateShort(chartDates[idx]) : "";
                     return (
-                      <text key={idx} x={x} y={CH - 4} fill={theme.textSecondary} fontSize="9" textAnchor="middle" fontFamily="inherit" opacity="0.6">
+                      <text key={idx} x={x} y={CH - 4} fill={theme.textSecondary} fontSize="9" textAnchor="middle" fontFamily="var(--font-mono)" opacity="0.9">
                         {dStr}
                       </text>
                     );

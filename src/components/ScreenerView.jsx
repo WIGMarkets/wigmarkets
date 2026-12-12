@@ -117,7 +117,7 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
   const hasActiveFilters = peMin || peMax || divMin || capSize !== "all" || changeDir !== "all" || sectorFilter !== "all" || rsiFilter !== "all";
 
   const colHead = (label, key, right = true) => (
-    <th onClick={() => handleSort(key)} style={{ padding: isMobile ? "10px 8px" : "12px 16px", textAlign: right ? "right" : "left", fontSize: 10, color: sortBy === key ? theme.accent : theme.textMuted, cursor: "pointer", whiteSpace: "nowrap", userSelect: "none", borderBottom: `2px solid ${sortBy === key ? theme.accent : theme.border}`, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", transition: "color 0.15s, border-color 0.15s" }}>
+    <th onClick={() => handleSort(key)} style={{ padding: isMobile ? "10px 8px" : "12px 16px", textAlign: right ? "right" : "left", fontSize: 10, color: sortBy === key ? theme.textBright : theme.textSecondary, cursor: "pointer", whiteSpace: "nowrap", userSelect: "none", borderBottom: `2px solid ${sortBy === key ? (theme.accentLine || theme.accent) : theme.border}`, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", transition: "color 0.15s, border-color 0.15s" }}>
       {label}{" "}
       {sortBy === key
         ? (sortDir === "desc" ? <Icon name="chevron-down" size={12} /> : <Icon name="chevron-up" size={12} />)
@@ -126,7 +126,7 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
   );
 
   const inputStyle = {
-    background: theme.bgCardAlt,
+    background: theme.bgInput || theme.bgCardAlt,
     border: `1px solid ${theme.borderInput}`,
     borderRadius: 4,
     padding: "8px 12px",
