@@ -20,6 +20,9 @@ import {
   escapeHtml,
   truncateDesc,
   fmtNum,
+  fmtPct,
+  fmtPrice,
+  fmtVol,
   renderBotHtml,
 } from "../src/lib/bot-html.js";
 
@@ -785,6 +788,234 @@ const taxCalcHtml = renderBotHtml({
 });
 writeOut("kalkulator-ike-ikze-oki/index.html", taxCalcHtml);
 
+// ── 5c. Daily GPW session recaps (/podsumowanie-sesji & /podsumowanie-sesji/:date)
+const sessionsIndexPath = path.join(ROOT, "src", "content", "sesje", "index.json");
+const sessionsIndex = fs.existsSync(sessionsIndexPath)
+  ? JSON.parse(fs.readFileSync(sessionsIndexPath, "utf8"))
+  : [];
+const sortedSessions = [...(Array.isArray(sessionsIndex) ? sessionsIndex : [])].sort((a, b) =>
+  String(b.date || "").localeCompare(String(a.date || ""))
+);
+
+function fmtBotTurnover(pln) {
+  if (pln == null || Number.isNaN(Number(pln)) || Number(pln) <= 0) return "b.d.";
+  const n = Number(pln);
+  if (n >= 1e9) return `${fmtNum(n / 1e9, 2)} mld zł`;
+  if (n >= 1e6) return `${fmtNum(n / 1e6, 1)} mln zł`;
+  if (n >= 1e3) return `${fmtNum(n / 1e3, 0)} tys. zł`;
+  return `${fmtNum(n, 0)} zł`;
+}
+
+const sessionsArchiveHtml = renderBotHtml({
+  title: "Podsumowanie sesji GPW — archiwum sesji — WIGmarkets.pl",
+  description:
+    "Codzienne podsumowania sesji Giełdy Papierów Wartościowych w Warszawie: zmiany WIG20, WIG, mWIG40, sWIG80, szerokość rynku, top 5 wzrostów, spadków i liderzy obrotów.",
+  url: `${SITE_URL}/podsumowanie-sesji`,
+  jsonLd: [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Podsumowanie sesji GPW — archiwum sesji",
+      url: `${SITE_URL}/podsumowanie-sesji`,
+      inLanguage: "pl-PL",
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: sortedSessions.map((s, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: s.title,
+          url: `${SITE_URL}/podsumowanie-sesji/${s.date}`,
+        })),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Strona główna", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Podsumowanie sesji GPW", item: `${SITE_URL}/podsumowanie-sesji` },
+      ],
+    },
+  ],
+  bodyHtml: `
+    <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; Podsumowanie sesji GPW</p>
+    <h1>Podsumowanie sesji GPW — archiwum raportów dziennych</h1>
+    <p>Codzienne raporty z zamknięcia Giełdy Papierów Wartościowych w Warszawie: zmiany głównych indeksów (WIG20, WIG, mWIG40, sWIG80), szerokość rynku, najsilniejsze i najsłabsze spółki oraz liderzy obrotów.</p>
+    ${
+      sortedSessions.length > 0
+        ? `<table>
+            <thead>
+              <tr><th>Data</th><th>Raport</th><th>WIG20</th><th>WIG</th><th>mWIG40</th><th>sWIG80</th></tr>
+            </thead>
+            <tbody>
+              ${sortedSessions
+                .map(
+                  (s) => `<tr>
+                    <td>${escapeHtml(s.date)}</td>
+                    <td><a href="${SITE_URL}/podsumowanie-sesji/${escapeHtml(s.date)}">${escapeHtml(s.title)}</a></td>
+                    <td>${fmtPct(s.wig20?.changePct)}</td>
+                    <td>${fmtPct(s.wig?.changePct)}</td>
+                    <td>${fmtPct(s.mwig40?.changePct)}</td>
+                    <td>${fmtPct(s.swig80?.changePct)}</td>
+                  </tr>`
+                )
+                .join("\n")}
+            </tbody>
+          </table>`
+        : `<p>Pierwszy raport pojawi się automatycznie po najbliższym zamknięciu sesji GPW.</p>`
+    }
+  `,
+});
+writeOut("podsumowanie-sesji/index.html", sessionsArchiveHtml);
+
+let sessionCount = 0;
+for (const entry of sortedSessions) {
+  const sessionFilePath = path.join(ROOT, "src", "content", "sesje", `${entry.date}.json`);
+  if (!fs.existsSync(sessionFilePath)) continue;
+  const session = JSON.parse(fs.readFileSync(sessionFilePath, "utf8"));
+  const pageUrl = `${SITE_URL}/podsumowanie-sesji/${session.date}`;
+
+  const sessionJsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      headline: session.title,
+      description: session.metaDescription,
+      url: pageUrl,
+      image: DEFAULT_OG_IMAGE,
+      datePublished: session.generatedAt || `${session.date}T17:20:00+01:00`,
+      dateModified: session.generatedAt || `${session.date}T17:20:00+01:00`,
+      inLanguage: "pl-PL",
+      author: { "@type": "Organization", name: "Redakcja WIGmarkets" },
+      publisher: { "@type": "Organization", name: "WIGmarkets.pl", url: SITE_URL },
+      mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Strona główna", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Podsumowanie sesji", item: `${SITE_URL}/podsumowanie-sesji` },
+        { "@type": "ListItem", position: 3, name: session.title, item: pageUrl },
+      ],
+    },
+  ];
+
+  if (Array.isArray(session.faq) && session.faq.length > 0) {
+    sessionJsonLd.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: session.faq.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    });
+  }
+
+  const renderMoversSection = (heading, rows, includeTurnover = false) => {
+    if (!Array.isArray(rows) || rows.length === 0) return "";
+    return `
+      <section>
+        <h2>${escapeHtml(heading)}</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Spółka</th><th>Sektor</th><th>Kurs</th><th>Zmiana</th>
+              ${includeTurnover ? "<th>Obrót</th><th>Wolumen</th>" : ""}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows
+              .map(
+                (r, idx) => `<tr>
+                  <td>${idx + 1}</td>
+                  <td><a href="${SITE_URL}/spolka/${escapeHtml(r.ticker)}">${escapeHtml(r.name)} (${escapeHtml(r.ticker)})</a></td>
+                  <td>${escapeHtml(r.sector || "GPW")}</td>
+                  <td>${fmtPrice(r.close)}</td>
+                  <td>${fmtPct(r.changePct)}</td>
+                  ${includeTurnover ? `<td>${fmtBotTurnover(r.turnoverPln)}</td><td>${fmtVol(r.volume)}</td>` : ""}
+                </tr>`
+              )
+              .join("\n")}
+          </tbody>
+        </table>
+      </section>`;
+  };
+
+  const idxRows = ["WIG20", "WIG", "mWIG40", "sWIG80"]
+    .map((name) => {
+      const idx = session.indices?.[name];
+      if (!idx) return "";
+      const slug = name.toLowerCase();
+      return `<tr>
+        <td><a href="${SITE_URL}/indeksy/${slug}">${name}</a></td>
+        <td>${idx.value != null ? fmtNum(idx.value, 2) : "b.d."}</td>
+        <td>${fmtPct(idx.changePct)}</td>
+        <td>${idx.changePts != null ? `${idx.changePts > 0 ? "+" : ""}${fmtNum(idx.changePts, 2)} pkt` : "b.d."}</td>
+      </tr>`;
+    })
+    .filter(Boolean)
+    .join("\n");
+
+  const sessionHtml = renderBotHtml({
+    title: session.metaTitle || `${session.title} — WIGmarkets.pl`,
+    description: session.metaDescription,
+    url: pageUrl,
+    type: "article",
+    jsonLd: sessionJsonLd,
+    bodyHtml: `
+      <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; <a href="${SITE_URL}/podsumowanie-sesji">Podsumowanie sesji</a> &rsaquo; ${escapeHtml(session.date)}</p>
+      <article>
+        <h1>${escapeHtml(session.title)}</h1>
+        <p>${escapeHtml(session.metaDescription)}</p>
+
+        <section>
+          <h2>Główne indeksy GPW</h2>
+          <table>
+            <thead><tr><th>Indeks</th><th>Zamknięcie</th><th>Zmiana %</th><th>Zmiana pkt</th></tr></thead>
+            <tbody>${idxRows}</tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>Szerokość rynku i sektory</h2>
+          <p>Spośród ${session.breadth?.total ?? 0} monitorowanych spółek GPW wzrosło <strong>${session.breadth?.advancing ?? 0}</strong> (${fmtNum(session.breadth?.advancingPct, 1)}%), spadło <strong>${session.breadth?.declining ?? 0}</strong> (${fmtNum(session.breadth?.decliningPct, 1)}%), a bez zmian zakończyło <strong>${session.breadth?.unchanged ?? 0}</strong>.</p>
+          ${
+            session.sectors?.strongest || session.sectors?.weakest
+              ? `<p>${session.sectors?.strongest ? `<strong>Najsilniejszy sektor:</strong> ${escapeHtml(session.sectors.strongest.name)} (${fmtPct(session.sectors.strongest.avgChangePct)}). ` : ""}${session.sectors?.weakest ? `<strong>Najsłabszy sektor:</strong> ${escapeHtml(session.sectors.weakest.name)} (${fmtPct(session.sectors.weakest.avgChangePct)}).` : ""}</p>`
+              : ""
+          }
+          ${session.totalTurnoverPln > 0 ? `<p><strong>Łączny obrót monitorowanych spółek:</strong> ${fmtBotTurnover(session.totalTurnoverPln)}.</p>` : ""}
+        </section>
+
+        ${
+          Array.isArray(session.commentary) && session.commentary.length > 0
+            ? `<section><h2>Komentarz dnia</h2>${session.commentary.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n")}</section>`
+            : ""
+        }
+
+        ${renderMoversSection("Top 5 wzrostów", session.topGainers, false)}
+        ${renderMoversSection("Top 5 spadków", session.topLosers, false)}
+        ${renderMoversSection("Liderzy obrotów", session.topTurnover, true)}
+
+        ${
+          Array.isArray(session.faq) && session.faq.length > 0
+            ? `<section><h2>Najczęściej zadawane pytania (FAQ)</h2><dl>${session.faq
+                .map((f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
+                .join("\n")}</dl></section>`
+            : ""
+        }
+
+        <p><a href="${SITE_URL}/podsumowanie-sesji">Zobacz wszystkie podsumowania sesji GPW</a></p>
+      </article>
+    `,
+  });
+
+  writeOut(`podsumowanie-sesji/${session.date}.html`, sessionHtml);
+  sessionCount++;
+}
+
 // ── 6. Lightweight JSON metadata for dynamic middleware routes ───────────────
 writeOut(
   "data/companies.json",
@@ -915,5 +1146,5 @@ for (const f of FOREX) {
 }
 
 console.log(
-  `[generate-bot-pages] Generated SEO assets in dist/_seo/: ${articlesMeta.length} articles, ${glossary.length} glossary terms, ${ANALYSES.length} analyses, ${stockJsonCount} instrument metadata files.`
+  `[generate-bot-pages] Generated SEO assets in dist/_seo/: ${articlesMeta.length} articles, ${glossary.length} glossary terms, ${ANALYSES.length} analyses, ${sessionCount} session recaps, ${stockJsonCount} instrument metadata files.`
 );

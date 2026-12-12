@@ -248,6 +248,7 @@ async function handleHome(reqUrl) {
         <ul>
           <li><a href="${SITE_URL}/heatmapa">Heatmapa GPW</a> — interaktywna mapa rynku 226 spółek według kapitalizacji i sektorów</li>
           <li><a href="${SITE_URL}/indeksy">Indeksy giełdowe</a> — notowania WIG20, WIG, mWIG40, sWIG80 oraz indeksów światowych</li>
+          <li><a href="${SITE_URL}/podsumowanie-sesji">Podsumowanie sesji GPW</a> — codzienne raporty z zamknięcia rynku, liderzy wzrostów, spadków i obrotów</li>
           <li><a href="${SITE_URL}/rankingi">Rankingi GPW</a> — największe wzrosty, spadki, najwyższe dywidendy i najniższe P/E</li>
           <li><a href="${SITE_URL}/dywidendy">Dywidendy GPW</a> — kalendarz wypłat i ranking spółek dywidendowych</li>
           <li><a href="${SITE_URL}/kalkulator-ike-ikze-oki">Kalkulator IKE, IKZE i OKI 2027</a> — porównanie podatku Belki, limitów 2026/2027 i nowego OKI</li>
@@ -988,6 +989,17 @@ export default async function middleware(req) {
     if (html) return botResponse(html);
   }
 
+  if (path === "/podsumowanie-sesji" || path === "/podsumowanie-sesji/") {
+    const html = await fetchSeoHtml(req.url, "/_seo/podsumowanie-sesji/index.html");
+    if (html) return botResponse(html);
+  }
+
+  const sessionMatch = path.match(/^\/podsumowanie-sesji\/(\d{4}-\d{2}-\d{2})\/?$/);
+  if (sessionMatch) {
+    const html = await fetchSeoHtml(req.url, `/_seo/podsumowanie-sesji/${sessionMatch[1]}.html`);
+    if (html) return botResponse(html);
+  }
+
   // 3. Dynamic bot routes (live API + lightweight metadata + fast fallback)
   const stockMatch = path.match(/^\/spolka\/([A-Za-z0-9]+)\/?$/);
   if (stockMatch) {
@@ -1039,6 +1051,8 @@ export const config = {
     "/wiadomosci",
     "/portfolio",
     "/kalkulator-ike-ikze-oki",
+    "/podsumowanie-sesji",
+    "/podsumowanie-sesji/:path*",
     "/indeksy",
     "/indeksy/:path*",
     "/edukacja",

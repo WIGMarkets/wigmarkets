@@ -1,0 +1,46 @@
+name: Daily GPW Session Recap
+
+on:
+  schedule:
+    # 17:20 CET (16:20 UTC in winter; runs Mon-Fri after GPW close)
+    - cron: '20 16 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  recap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate daily GPW session recap
+        run: node scripts/generate-daily-recap.mjs
+
+      - name: Check for generated recap changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain src/content/sesje public/sitemap.xml)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push recap to main
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/sesje public/sitemap.xml
+          LATEST_DATE=$(node -e 'const idx=JSON.parse(require("fs").readFileSync("src/content/sesje/index.json","utf8")); console.log(idx[0]?.date || "update");')
+          git commit -m "content: podsumowanie sesji GPW ${LATEST_DATE}"
+          git push origin HEAD:main

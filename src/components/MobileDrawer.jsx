@@ -25,6 +25,7 @@ const MENU = [
   {
     icon: "newspaper", label: "Informacje",
     children: [
+      { icon: "file-text", label: "Podsumowanie sesji", href: "/podsumowanie-sesji" },
       { icon: "newspaper", label: "Wiadomości", href: "/wiadomosci" },
       { icon: "calendar", label: "Kalendarz dywidend", href: "/dywidendy" },
       { icon: "activity", label: "Indeks Fear & Greed", href: "/fear-greed" },
@@ -193,9 +194,10 @@ export default function MobileDrawer({ open, onClose, theme, darkMode, setDarkMo
             transition: "transform 250ms ease-out",
           }}>
             {MENU.map((cat, i) => {
+              const pathname = window.location.pathname;
               const isActive = cat.children.some(c =>
                 (c.tab && c.tab === tab) ||
-                (c.href && window.location.pathname === c.href)
+                (c.href && (pathname === c.href || pathname.startsWith(c.href + "/")))
               );
               return (
                 <div key={cat.label}>
@@ -234,9 +236,10 @@ export default function MobileDrawer({ open, onClose, theme, darkMode, setDarkMo
 
                 {/* Submenu items */}
                 {activeCategory.children.map(item => {
+                  const pathname = window.location.pathname;
                   const isActive =
                     (item.tab && item.tab === tab) ||
-                    (item.href && window.location.pathname === item.href);
+                    (item.href && (pathname === item.href || pathname.startsWith(item.href + "/")));
                   const label = item.tab === "watchlist" && watchlistSize > 0
                     ? `${item.label} (${watchlistSize})`
                     : item.label;

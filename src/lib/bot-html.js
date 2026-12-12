@@ -67,6 +67,7 @@ const NAV_LINKS = [
   { href: `${SITE_URL}/dywidendy`, label: "Dywidendy" },
   { href: `${SITE_URL}/kalkulator-ike-ikze-oki`, label: "Kalkulator IKE/IKZE/OKI" },
   { href: `${SITE_URL}/analizy`, label: "Analizy" },
+  { href: `${SITE_URL}/podsumowanie-sesji`, label: "Podsumowanie sesji" },
   { href: `${SITE_URL}/fear-greed`, label: "Fear & Greed" },
   { href: `${SITE_URL}/wiadomosci`, label: "Wiadomości" },
   { href: `${SITE_URL}/edukacja`, label: "Edukacja" },

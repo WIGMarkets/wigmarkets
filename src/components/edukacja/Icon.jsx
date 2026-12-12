@@ -431,6 +431,17 @@ const ICONS = {
       <circle cx="4" cy="4" r="2" />
     </>
   ),
+  "copy": (
+    <>
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </>
+  ),
+  "minus": (
+    <>
+      <line x1="5" y1="12" x2="19" y2="12" />
+    </>
+  ),
 };
 
 export default function Icon({ name, size = 20, color, style, className }) {

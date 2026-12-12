@@ -101,6 +101,7 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
 
   const isActivePage = (key) => {
     const path = typeof window !== "undefined" ? window.location.pathname : "";
+    if (key === "rynki") return path.startsWith("/podsumowanie-sesji") || path.startsWith("/indeksy");
     if (key === "dywidendy") return path === "/dywidendy";
     if (key === "narzedzia") return path === "/kalkulator-ike-ikze-oki" || path === "/portfolio";
     if (key === "rankingi") return path.startsWith("/rankingi");
@@ -153,6 +154,7 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
               {dropdownLink("building", "Akcje GPW", () => handleNavClick({ tab: "akcje" }), false, tab === "akcje")}
               {dropdownLink("flame", "Popularne", () => handleNavClick({ tab: "popularne" }), false, tab === "popularne")}
               {dropdownLink("list", "Indeksy", () => handleNavClick({ href: "/indeksy" }))}
+              {dropdownLink("file-text", "Podsumowanie sesji", () => handleNavClick({ href: "/podsumowanie-sesji" }), false, typeof window !== "undefined" && window.location.pathname.startsWith("/podsumowanie-sesji"))}
             </div>
             <div>
               {sectionTitle("Inne rynki")}

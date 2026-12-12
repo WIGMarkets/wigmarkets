@@ -33,7 +33,9 @@
     { "source": "/indeksy", "destination": "/index.html" },
     { "source": "/indeksy/(.*)", "destination": "/index.html" },
     { "source": "/heatmapa", "destination": "/index.html" },
-    { "source": "/kalkulator-ike-ikze-oki", "destination": "/index.html" }
+    { "source": "/kalkulator-ike-ikze-oki", "destination": "/index.html" },
+    { "source": "/podsumowanie-sesji", "destination": "/index.html" },
+    { "source": "/podsumowanie-sesji/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {

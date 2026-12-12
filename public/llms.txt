@@ -16,6 +16,7 @@
 - [Notowania i Screener GPW](https://wigmarkets.pl/): główna tabela notowań, wyszukiwarka, filtry indeksowe i sektorowe, screener akcji, surowców i walut.
 - [Heatmapa GPW](https://wigmarkets.pl/heatmapa): interaktywna mapa treemap 226 spółek GPW grupowana według kapitalizacji, sektora lub indeksu i kolorowana zmianą 24h lub 7d.
 - [Indeksy giełdowe](https://wigmarkets.pl/indeksy): przegląd indeksów GPW i światowych wraz z podstronami szczegółowymi `/indeksy/{slug}` (np. `/indeksy/wig20`, `/indeksy/wig`, `/indeksy/mwig40`, `/indeksy/swig80`).
+- [Podsumowanie sesji GPW](https://wigmarkets.pl/podsumowanie-sesji): automatyczne codzienne raporty z zamknięcia sesji GPW (`/podsumowanie-sesji/{YYYY-MM-DD}`) — zmiany głównych indeksów, szerokość rynku, top 5 wzrostów/spadków, liderzy obrotów i FAQ.
 - [GPW Fear & Greed Index](https://wigmarkets.pl/fear-greed): bieżący odczyt sentymentu GPW, wykres historyczny i rozbicie na 7 składowych.
 - [Rankingi GPW](https://wigmarkets.pl/rankingi): automatyczne zestawienia spółek (największe wzrosty, spadki, najwyższe dywidendy, kapitalizacja, obroty, najniższe P/E, spółki WIG20).
 - [Dywidendy GPW](https://wigmarkets.pl/dywidendy): kalendarz wypłat dywidend, ranking spółek dywidendowych i kalkulator dochodu z dywidend.
