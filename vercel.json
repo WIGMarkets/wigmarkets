@@ -32,7 +32,8 @@
     { "source": "/analizy", "destination": "/index.html" },
     { "source": "/indeksy", "destination": "/index.html" },
     { "source": "/indeksy/(.*)", "destination": "/index.html" },
-    { "source": "/heatmapa", "destination": "/index.html" }
+    { "source": "/heatmapa", "destination": "/index.html" },
+    { "source": "/kalkulator-ike-ikze-oki", "destination": "/index.html" }
   ],
   "headers": [
     {

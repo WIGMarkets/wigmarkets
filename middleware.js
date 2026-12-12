@@ -250,6 +250,7 @@ async function handleHome(reqUrl) {
           <li><a href="${SITE_URL}/indeksy">Indeksy giełdowe</a> — notowania WIG20, WIG, mWIG40, sWIG80 oraz indeksów światowych</li>
           <li><a href="${SITE_URL}/rankingi">Rankingi GPW</a> — największe wzrosty, spadki, najwyższe dywidendy i najniższe P/E</li>
           <li><a href="${SITE_URL}/dywidendy">Dywidendy GPW</a> — kalendarz wypłat i ranking spółek dywidendowych</li>
+          <li><a href="${SITE_URL}/kalkulator-ike-ikze-oki">Kalkulator IKE, IKZE i OKI 2027</a> — porównanie podatku Belki, limitów 2026/2027 i nowego OKI</li>
           <li><a href="${SITE_URL}/analizy">Analizy fundamentalne</a> — raporty i wyceny największych spółek GPW</li>
           <li><a href="${SITE_URL}/fear-greed">GPW Fear &amp; Greed Index</a> — indeks strachu i chciwości dla polskiej giełdy</li>
           <li><a href="${SITE_URL}/wiadomosci">Wiadomości rynkowe</a> — przegląd aktualności ze spółek GPW</li>
@@ -982,6 +983,11 @@ export default async function middleware(req) {
     if (html) return botResponse(html);
   }
 
+  if (path === "/kalkulator-ike-ikze-oki" || path === "/kalkulator-ike-ikze-oki/") {
+    const html = await fetchSeoHtml(req.url, "/_seo/kalkulator-ike-ikze-oki/index.html");
+    if (html) return botResponse(html);
+  }
+
   // 3. Dynamic bot routes (live API + lightweight metadata + fast fallback)
   const stockMatch = path.match(/^\/spolka\/([A-Za-z0-9]+)\/?$/);
   if (stockMatch) {
@@ -1032,6 +1038,7 @@ export const config = {
     "/dywidendy",
     "/wiadomosci",
     "/portfolio",
+    "/kalkulator-ike-ikze-oki",
     "/indeksy",
     "/indeksy/:path*",
     "/edukacja",

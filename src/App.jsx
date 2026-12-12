@@ -32,6 +32,7 @@ const LazyIndeksyPage = lazy(() => import("./pages/IndeksyPage.jsx"));
 const LazyIndexDetailPage = lazy(() => import("./pages/IndexDetailPage.jsx"));
 const LazyStockAnalysisPage = lazy(() => import("./pages/StockAnalysisPage.jsx"));
 const LazyAnalysesListPage = lazy(() => import("./pages/AnalysesListPage.jsx"));
+const LazyTaxCalculatorPage = lazy(() => import("./pages/TaxCalculatorPage.jsx"));
 
 function PageFallback() {
   return (
@@ -290,6 +291,7 @@ export default function App() {
             <Route path="/rankingi" element={<LazyRankingsPage theme={theme} liveStocks={liveStocks} prices={prices} changes={changes} />} />
             <Route path="/rankingi/:slug" element={<LazyRankingDetailPage theme={theme} liveStocks={liveStocks} prices={prices} changes={changes} />} />
             <Route path="/heatmapa" element={<LazyHeatmapPage theme={theme} liveStocks={liveStocks} prices={prices} changes={changes} setPrices={setPrices} setChanges={setChanges} />} />
+            <Route path="/kalkulator-ike-ikze-oki" element={<LazyTaxCalculatorPage theme={theme} />} />
             <Route path="/edukacja" element={<LazyEdukacjaHome theme={theme} />} />
             <Route path="/edukacja/slowniczek" element={<LazyGlossaryList theme={theme} />} />
             <Route path="/edukacja/slowniczek/:slug" element={<LazyGlossaryTerm theme={theme} />} />

@@ -18,6 +18,7 @@ const MENU = [
       { icon: "search", label: "Screener", tab: "screener" },
       { icon: "grid", label: "Heatmapa", action: "heatmap" },
       { icon: "maximize-2", label: "Heatmapa pełny ekran", href: "/heatmapa" },
+      { icon: "calculator", label: "Kalkulator IKE / IKZE / OKI", href: "/kalkulator-ike-ikze-oki" },
       { icon: "calculator", label: "Kalkulator dywidend", href: "/dywidendy" },
     ],
   },

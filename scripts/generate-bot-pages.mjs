@@ -7,6 +7,14 @@ import { DIVIDENDS } from "../src/data/dividends.js";
 import { INDICES_META } from "../src/data/indices-meta.js";
 import { RANKINGS } from "../src/data/rankings.js";
 import {
+  TAX_CONFIG,
+  TAX_CALC_SEO,
+  COMPARISON_ROWS,
+  TAX_FAQ_ITEMS,
+  DEFAULT_CALCULATOR_INPUTS,
+  calculateTaxComparison,
+} from "../src/config/taxAccounts.js";
+import {
   SITE_URL,
   DEFAULT_OG_IMAGE,
   escapeHtml,
@@ -628,6 +636,154 @@ const portfolioHtml = renderBotHtml({
   `,
 });
 writeOut("portfolio/index.html", portfolioHtml);
+
+// ── 5b. Tax calculator page (/kalkulator-ike-ikze-oki) ──────────────────────
+const simPit12 = calculateTaxComparison({ ...DEFAULT_CALCULATOR_INPUTS, pitRateId: "pit12" });
+const simPit32 = calculateTaxComparison({ ...DEFAULT_CALCULATOR_INPUTS, pitRateId: "pit32" });
+const lim2026 = TAX_CONFIG.limits[2026];
+const lim2027 = TAX_CONFIG.limits[2027];
+const taxCalcUrl = `${SITE_URL}${TAX_CALC_SEO.path}`;
+
+const taxCalcHtml = renderBotHtml({
+  title: TAX_CALC_SEO.title,
+  description: TAX_CALC_SEO.description,
+  url: taxCalcUrl,
+  jsonLd: [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: TAX_CALC_SEO.h1,
+      description: TAX_CALC_SEO.description,
+      url: taxCalcUrl,
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "All",
+      inLanguage: "pl-PL",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "PLN" },
+      publisher: { "@type": "Organization", name: "WIGmarkets.pl", url: SITE_URL },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: TAX_FAQ_ITEMS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Strona główna", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: TAX_CALC_SEO.h1, item: taxCalcUrl },
+      ],
+    },
+  ],
+  bodyHtml: `
+    <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; ${escapeHtml(TAX_CALC_SEO.h1)}</p>
+    <article>
+      <h1>${escapeHtml(TAX_CALC_SEO.h1)}</h1>
+      <p>${escapeHtml(TAX_CALC_SEO.description)} Aktualizacja parametrów podatkowych: ${escapeHtml(TAX_CONFIG.lastUpdated)}.</p>
+
+      <section>
+        <h2>Oficjalne limity IKE, IKZE i OKI (2026 i 2027)</h2>
+        <table>
+          <thead>
+            <tr><th>Konto / Parametr</th><th>2026</th><th>2027</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>IKE — roczny limit wpłat</td><td>${fmtNum(lim2026.ike, 0)} zł</td><td>${fmtNum(lim2027.ike, 0)} zł</td></tr>
+            <tr><td>IKZE — limit podstawowy (etat)</td><td>${fmtNum(lim2026.ikzeStandard, 0)} zł</td><td>${fmtNum(lim2027.ikzeStandard, 2)} zł</td></tr>
+            <tr><td>IKZE — limit JDG (działalność gospodarcza)</td><td>${fmtNum(lim2026.ikzeJdg, 0)} zł</td><td>${fmtNum(lim2027.ikzeJdg, 2)} zł</td></tr>
+            <tr><td>OKI — kwota wolna od podatku od aktywów</td><td>Brak (start 01.01.2027)</td><td>${fmtNum(lim2027.okiTaxFree, 0)} zł (w tym ${fmtNum(lim2027.okiSavingsSubLimit, 0)} zł część bezpieczna)</td></tr>
+            <tr><td>OKI — stawka podatku od nadwyżki ponad limit</td><td>—</td><td>0,85% rocznie (w 2027 r.)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Przykładowa symulacja podatkowa (${fmtNum(DEFAULT_CALCULATOR_INPUTS.initialCapital, 0)} zł start, ${fmtNum(DEFAULT_CALCULATOR_INPUTS.monthlyContribution, 0)} zł/mies., ${DEFAULT_CALCULATOR_INPUTS.years} lat, ${DEFAULT_CALCULATOR_INPUTS.annualReturnPct}%/rok)</h2>
+        <p>Łącznie wpłacony kapitał własny: <strong>${fmtNum(simPit12.totalContributed, 0)} zł</strong>.</p>
+        <table>
+          <thead>
+            <tr><th>Konto</th><th>Końcowa kwota netto (PIT 12%)</th><th>Różnica vs zwykłe konto (PIT 12%)</th><th>Końcowa kwota netto (PIT 32%)</th><th>Różnica vs zwykłe konto (PIT 32%)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Zwykłe konto maklerskie (19% Belki)</td>
+              <td>${fmtNum(simPit12.accounts.standard.netFinal, 0)} zł</td>
+              <td>0 zł</td>
+              <td>${fmtNum(simPit32.accounts.standard.netFinal, 0)} zł</td>
+              <td>0 zł</td>
+            </tr>
+            <tr>
+              <td>IKE</td>
+              <td>${fmtNum(simPit12.accounts.ike.netFinal, 0)} zł</td>
+              <td>+${fmtNum(simPit12.accounts.ike.taxSavedVsStandard, 0)} zł</td>
+              <td>${fmtNum(simPit32.accounts.ike.netFinal, 0)} zł</td>
+              <td>+${fmtNum(simPit32.accounts.ike.taxSavedVsStandard, 0)} zł</td>
+            </tr>
+            <tr>
+              <td>IKZE (ze zwrotem PIT i 10% ryczałtem)</td>
+              <td>${fmtNum(simPit12.accounts.ikze.netFinal, 0)} zł</td>
+              <td>${simPit12.accounts.ikze.taxSavedVsStandard >= 0 ? "+" : ""}${fmtNum(simPit12.accounts.ikze.taxSavedVsStandard, 0)} zł</td>
+              <td>${fmtNum(simPit32.accounts.ikze.netFinal, 0)} zł</td>
+              <td>${simPit32.accounts.ikze.taxSavedVsStandard >= 0 ? "+" : ""}${fmtNum(simPit32.accounts.ikze.taxSavedVsStandard, 0)} zł</td>
+            </tr>
+            <tr>
+              <td>OKI 2027</td>
+              <td>${fmtNum(simPit12.accounts.oki.netFinal, 0)} zł</td>
+              <td>${simPit12.accounts.oki.taxSavedVsStandard >= 0 ? "+" : ""}${fmtNum(simPit12.accounts.oki.taxSavedVsStandard, 0)} zł</td>
+              <td>${fmtNum(simPit32.accounts.oki.netFinal, 0)} zł</td>
+              <td>${simPit32.accounts.oki.taxSavedVsStandard >= 0 ? "+" : ""}${fmtNum(simPit32.accounts.oki.taxSavedVsStandard, 0)} zł</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Porównanie 4 kont: Zwykłe konto vs IKE vs IKZE vs OKI 2027</h2>
+        <table>
+          <thead>
+            <tr><th>Parametr</th><th>Zwykłe konto</th><th>IKE</th><th>IKZE</th><th>OKI 2027</th></tr>
+          </thead>
+          <tbody>
+            ${COMPARISON_ROWS.map(
+              (r) => `<tr>
+                <td><strong>${escapeHtml(r.feature)}</strong></td>
+                <td>${escapeHtml(r.standard)}</td>
+                <td>${escapeHtml(r.ike)}</td>
+                <td>${escapeHtml(r.ikze)}</td>
+                <td>${escapeHtml(r.oki)}</td>
+              </tr>`
+            ).join("\n")}
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Najczęściej zadawane pytania (FAQ)</h2>
+        <dl>
+          ${TAX_FAQ_ITEMS.map(
+            (item) => `<dt>${escapeHtml(item.question)}</dt><dd>${escapeHtml(item.answer)}</dd>`
+          ).join("\n")}
+        </dl>
+      </section>
+
+      <section>
+        <h2>Powiązane poradniki i narzędzia GPW</h2>
+        <ul>
+          <li><a href="${SITE_URL}/edukacja/ike-vs-ikze">IKE vs IKZE — co wybrać na GPW?</a></li>
+          <li><a href="${SITE_URL}/edukacja/podatek-belki-pit-38">Podatek Belki i rozliczenie PIT-38</a></li>
+          <li><a href="${SITE_URL}/dywidendy">Kalendarz i kalkulator dywidend GPW</a></li>
+          <li><a href="${SITE_URL}/rankingi/najwyzsze-dywidendy">Ranking spółek o najwyższej stopie dywidendy na GPW</a></li>
+          <li><a href="${SITE_URL}/">Notowania 226 spółek GPW na żywo</a></li>
+        </ul>
+      </section>
+    </article>
+  `,
+});
+writeOut("kalkulator-ike-ikze-oki/index.html", taxCalcHtml);
 
 // ── 6. Lightweight JSON metadata for dynamic middleware routes ───────────────
 writeOut(

@@ -102,6 +102,7 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
   const isActivePage = (key) => {
     const path = typeof window !== "undefined" ? window.location.pathname : "";
     if (key === "dywidendy") return path === "/dywidendy";
+    if (key === "narzedzia") return path === "/kalkulator-ike-ikze-oki" || path === "/portfolio";
     if (key === "rankingi") return path.startsWith("/rankingi");
     if (key === "wiadomosci") return path === "/wiadomosci";
     if (key === "edukacja") return path.startsWith("/edukacja");
@@ -180,8 +181,9 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
             <div>
               {sectionTitle("Analiza")}
               {dropdownLink("search", "Screener", () => handleNavClick({ tab: "screener" }), false, tab === "screener")}
-              {dropdownLink("sliders", "Porównywarka", null, true)}
+              {dropdownLink("calculator", "Kalkulator IKE / IKZE / OKI", () => handleNavClick({ href: "/kalkulator-ike-ikze-oki" }), false, typeof window !== "undefined" && window.location.pathname === "/kalkulator-ike-ikze-oki")}
               {dropdownLink("calculator", "Kalkulator dyw.", () => handleNavClick({ href: "/dywidendy" }))}
+              {dropdownLink("sliders", "Porównywarka", null, true)}
             </div>
             <div>
               {sectionTitle("Portfolio")}
