@@ -73,15 +73,31 @@ export async function fetchStooq(symbol) {
 }
 
 export async function fetchBulk(symbols) {
-  const sorted = [...symbols].sort();
+  const sorted = [...new Set(symbols)].sort();
+  if (!sorted.length) return {};
   const keyHash = hashKey(sorted.join(","));
   const dedupKey = `bulk_${keyHash}`;
   return dedup(dedupKey, () =>
     cachedFetch(`bulk_${keyHash}`, TTL_STOCKS, async () => {
       try {
-        const res = await fetch(`/api/gpw-bulk?symbols=${sorted.join(",")}`);
-        const data = await res.json();
-        return data && Object.keys(data).length > 0 ? data : null;
+        const CHUNK = 150;
+        const chunks = [];
+        for (let i = 0; i < sorted.length; i += CHUNK) {
+          chunks.push(sorted.slice(i, i + CHUNK));
+        }
+        const results = await Promise.all(
+          chunks.map(async (chunk) => {
+            try {
+              const res = await fetch(`/api/gpw-bulk?symbols=${chunk.join(",")}`);
+              if (!res.ok) return {};
+              return await res.json();
+            } catch {
+              return {};
+            }
+          })
+        );
+        const merged = Object.assign({}, ...results);
+        return Object.keys(merged).length > 0 ? merged : null;
       } catch { return null; }
     }).then(d => d || {})
   );
@@ -188,7 +204,7 @@ export async function fetchFearGreed() {
  * Returns { stocks, quotes, lastRefresh } on success, or null if unavailable.
  */
 export async function fetchDynamicList() {
-  return cachedFetch("screener", TTL_STOCKS, async () => {
+  return cachedFetch("screener_v2", TTL_STOCKS, async () => {
     try {
       const res = await fetch("/api/gpw-screener");
       if (!res.ok) return null;

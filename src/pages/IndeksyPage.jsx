@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { fetchIndices, fetchBulk } from "../lib/api.js";
 import { INDICES_BY_NAME } from "../data/indices-meta.js";
 import { useSEO } from "../lib/seo.js";
+import { useIsMobile } from "../hooks/useIsMobile.js";
 
 // ── Formatters ─────────────────────────────────────────────────────
 
@@ -195,12 +196,12 @@ export default function IndeksyPage({ theme, indices: propIndices, worldIndices:
     description: "Notowania indeksów giełdowych w czasie rzeczywistym: WIG20, WIG, mWIG40, sWIG80, S&P 500, DAX, NASDAQ i więcej.",
   });
 
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+  const isMobile = useIsMobile();
 
   const renderCard = (idx, i, accentColor) => {
     const meta = INDICES_BY_NAME[idx.name];
     const ch24 = idx.change24h;
-    const c24 = ch24 == null ? theme.textSecondary : ch24 >= 0 ? "#22c55e" : "#ef4444";
+    const c24 = ch24 == null ? theme.textSecondary : ch24 >= 0 ? theme.green : theme.red;
     const isFlashing = flashCards.has(idx.name);
     const slug = meta?.slug;
 
@@ -211,23 +212,23 @@ export default function IndeksyPage({ theme, indices: propIndices, worldIndices:
         style={{
           background: theme.bgCard,
           border: `1px solid ${isFlashing ? accentColor : theme.border}`,
-          borderTop: `3px solid ${accentColor}`,
-          borderRadius: 12,
-          padding: isMobile ? "14px 14px 12px" : "22px 24px 18px",
+          borderTop: `2px solid ${accentColor}`,
+          borderRadius: 4,
+          padding: isMobile ? "12px 12px 10px" : "20px 22px 16px",
           animation: "idxCardIn 0.35s ease both",
           animationDelay: `${i * 60}ms`,
           minWidth: 0, overflow: "hidden",
           cursor: slug ? "pointer" : "default",
-          transition: "border-color 0.3s, transform 0.2s",
+          transition: "border-color 0.2s",
         }}
-        onMouseEnter={e => { e.currentTarget.style.borderColor = accentColor; e.currentTarget.style.transform = "translateY(-2px)"; }}
-        onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; e.currentTarget.style.transform = "translateY(0)"; }}
+        onMouseEnter={e => { e.currentTarget.style.borderColor = accentColor; }}
+        onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
           {meta?.country && (
-            <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.04em", color: accentColor, background: `${accentColor}18`, borderRadius: 4, padding: "2px 5px", fontFamily: "var(--font-mono)" }}>{meta.country}</span>
+            <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.04em", color: theme.textSecondary, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 3, padding: "1px 5px", fontFamily: "var(--font-mono)" }}>{meta.country}</span>
           )}
-          <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: accentColor, fontFamily: "var(--font-ui)" }}>
+          <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: theme.textBright, fontFamily: "var(--font-ui)" }}>
             {idx.name}
           </span>
         </div>
@@ -235,7 +236,7 @@ export default function IndeksyPage({ theme, indices: propIndices, worldIndices:
         {idx.value != null ? (
           <>
             <div style={{
-              fontSize: isMobile ? 18 : 26, fontWeight: 800,
+              fontSize: isMobile ? 17 : 24, fontWeight: 700,
               color: theme.textBright, fontFamily: "var(--font-mono)",
               fontVariantNumeric: "tabular-nums", lineHeight: 1.15,
               marginTop: 6, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
@@ -243,14 +244,12 @@ export default function IndeksyPage({ theme, indices: propIndices, worldIndices:
               {fmtVal(idx.value)}
             </div>
             {ch24 != null && (
-              <div style={{ marginTop: 8 }}>
+              <div style={{ marginTop: 6 }}>
                 <span style={{
-                  display: "inline-block", padding: "3px 8px", borderRadius: 6,
-                  fontSize: isMobile ? 11 : 13, fontWeight: 700,
-                  background: ch24 >= 0 ? "rgba(34,197,94,0.12)" : "rgba(239,68,68,0.12)",
-                  color: c24, fontFamily: "var(--font-mono)",
+                  fontSize: isMobile ? 12 : 13, fontWeight: 700,
+                  color: c24, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums",
                 }}>
-                  {ch24 >= 0 ? "\u25B2" : "\u25BC"} {fmtChange(ch24)}
+                  {fmtChange(ch24)}
                 </span>
               </div>
             )}

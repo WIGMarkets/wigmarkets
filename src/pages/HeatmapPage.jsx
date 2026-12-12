@@ -41,7 +41,7 @@ export default function HeatmapPage({ theme, liveStocks, prices, changes, setPri
   useSEO({
     path: "/heatmapa",
     title: "Heatmapa GPW — Mapa rynku w czasie rzeczywistym — WIGmarkets.pl",
-    description: "Interaktywna heatmapa Giełdy Papierów Wartościowych w Warszawie. Zobacz które spółki rosną a które spadają. 226 spółek GPW na jednej mapie.",
+    description: `Interaktywna heatmapa Giełdy Papierów Wartościowych w Warszawie. Zobacz które spółki rosną a które spadają. ${liveStocks.length} spółek GPW na jednej mapie.`,
   });
 
   // Fetch fresh data for all GPW stocks

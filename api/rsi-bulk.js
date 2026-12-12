@@ -1,21 +1,22 @@
 /**
  * Bulk RSI(14) calculation for all GPW stocks.
  *
- * Replaces ~226 sequential client-side /api/history calls with a single
- * server-side endpoint. Fetches 60 days of daily history per stock from
- * Stooq (primary) with Yahoo Finance fallback, then computes Wilder RSI.
+ * Replaces sequential client-side /api/history calls with a single
+ * server-side endpoint. Fetches daily history per stock from Yahoo Finance
+ * (primary) with Stooq.pl fallback, then computes Wilder RSI(14).
  *
  * CDN-cached for 1 hour (RSI changes meaningfully only at market close).
  *
- * Returns: { rsi: { "PKN": 54.2, "CDR": 31.8, ... }, computed: 226, ts: "..." }
+ * Returns: { rsi: { "PKN": 54.2, "CDR": 31.8, ... }, computed: 380, ts: "..." }
  */
 
 import { GPW_COMPANIES } from "../src/data/gpw-companies.js";
 import { toYahoo, YF_HEADERS } from "./_yahoo-map.js";
 
-const BATCH_SIZE = 15;
-const BATCH_DELAY_MS = 200;
-const FETCH_TIMEOUT_MS = 5_000;
+const SPARK_BATCH = 20;
+const BATCH_SIZE = 20;
+const BATCH_DELAY_MS = 50;
+const FETCH_TIMEOUT_MS = 4_000;
 const HISTORY_DAYS = 60;
 
 // ── RSI(14) — Wilder smoothing (same as src/lib/formatters.js) ──────
@@ -89,8 +90,22 @@ async function fetchStooqHistory(stooqSymbol) {
 
 // ── Yahoo Finance history fallback ──────────────────────────────────
 
+async function fetchSparkHistoryBatch(yahooSymbols) {
+  const url = `https://query1.finance.yahoo.com/v8/finance/spark?symbols=${encodeURIComponent(yahooSymbols.join(","))}&range=3mo&interval=1d`;
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+    const r = await fetch(url, { signal: ctrl.signal, headers: YF_HEADERS });
+    clearTimeout(t);
+    if (!r.ok) return {};
+    return await r.json();
+  } catch {
+    return {};
+  }
+}
+
 async function fetchYahooHistory(yahooSymbol) {
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=3mo`;
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=6mo`;
   try {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
@@ -117,12 +132,42 @@ export default async function handler(req, res) {
 
   const rsi = {};
 
-  for (let i = 0; i < GPW_COMPANIES.length; i += BATCH_SIZE) {
-    const batch = GPW_COMPANIES.slice(i, i + BATCH_SIZE);
+  // Step 1: Ultra-fast batch spark (~2s for all 391 companies)
+  const sparkBatches = [];
+  for (let i = 0; i < GPW_COMPANIES.length; i += SPARK_BATCH) {
+    sparkBatches.push(GPW_COMPANIES.slice(i, i + SPARK_BATCH));
+  }
+  const sparkResponses = [];
+  for (let i = 0; i < sparkBatches.length; i += 5) {
+    const group = sparkBatches.slice(i, i + 5);
+    const groupRes = await Promise.all(
+      group.map(b => fetchSparkHistoryBatch(b.map(c => toYahoo(c.stooq))))
+    );
+    sparkResponses.push(...groupRes);
+  }
+  const sparkMap = Object.assign({}, ...sparkResponses);
+
+  const fallbackList = [];
+  for (const company of GPW_COMPANIES) {
+    const yahooSym = toYahoo(company.stooq);
+    const closes = (sparkMap[yahooSym]?.close || []).filter(c => c != null && !isNaN(c));
+    if (closes.length >= 15) {
+      const value = calculateRSI(closes.map(c => ({ close: c })));
+      if (value != null) {
+        rsi[company.ticker] = parseFloat(value.toFixed(1));
+        continue;
+      }
+    }
+    fallbackList.push(company);
+  }
+
+  // Step 2: 6mo Yahoo + Stooq fallback only for thin/newly-listed companies (~7 tickers)
+  for (let i = 0; i < fallbackList.length; i += BATCH_SIZE) {
+    const batch = fallbackList.slice(i, i + BATCH_SIZE);
     const results = await Promise.allSettled(
       batch.map(async ({ ticker, stooq }) => {
-        let prices = await fetchStooqHistory(stooq);
-        if (!prices) prices = await fetchYahooHistory(toYahoo(stooq));
+        let prices = await fetchYahooHistory(toYahoo(stooq));
+        if (!prices) prices = await fetchStooqHistory(stooq);
         const value = calculateRSI(prices);
         return { ticker, value };
       })
@@ -132,10 +177,6 @@ export default async function handler(req, res) {
       if (r.status === "fulfilled" && r.value.value != null) {
         rsi[r.value.ticker] = parseFloat(r.value.value.toFixed(1));
       }
-    }
-
-    if (i + BATCH_SIZE < GPW_COMPANIES.length) {
-      await new Promise(resolve => setTimeout(resolve, BATCH_DELAY_MS));
     }
   }
 

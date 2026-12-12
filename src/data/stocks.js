@@ -1,4 +1,4 @@
-// STOCKS is generated from GPW_COMPANIES master list (~300 entries).
+// STOCKS is generated from GPW_COMPANIES master list (~391 active entries).
 // This serves as the fallback when /api/gpw-screener is unavailable.
 import { GPW_COMPANIES } from "./gpw-companies.js";
 
@@ -8,6 +8,7 @@ export const STOCKS = GPW_COMPANIES.map((c, i) => ({
   stooq:  c.stooq,
   name:   c.name,
   sector: c.sector,
+  index:  c.index,
   price:  0,
   cap:    0,
   pe:     null,

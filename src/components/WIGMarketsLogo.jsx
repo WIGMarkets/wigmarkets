@@ -7,7 +7,7 @@
  */
 export default function WIGMarketsLogo({ size = "default", theme = {} }) {
   const cfg = {
-    small:   { icon: 20, wigPx: 15, mktPx: 12, gap: 7  },
+    small:   { icon: 20, wigPx: 15, mktPx: 12, gap: 6  },
     default: { icon: 24, wigPx: 17, mktPx: 13, gap: 9  },
     large:   { icon: 30, wigPx: 22, mktPx: 17, gap: 11 },
   }[size] ?? { icon: 24, wigPx: 17, mktPx: 13, gap: 9 };
@@ -49,15 +49,13 @@ export default function WIGMarketsLogo({ size = "default", theme = {} }) {
           letterSpacing: "-0.02em",
         }}>WIG</span>
 
-        {size !== "small" && (
-          <span style={{
-            fontWeight: 400,
-            fontSize: cfg.mktPx,
-            color: textMuted,
-            fontFamily: "var(--font-ui)",
-            letterSpacing: "0",
-          }}>markets</span>
-        )}
+        <span style={{
+          fontWeight: 400,
+          fontSize: cfg.mktPx,
+          color: textMuted,
+          fontFamily: "var(--font-ui)",
+          letterSpacing: "0",
+        }}>markets</span>
       </div>
     </div>
   );

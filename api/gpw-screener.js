@@ -1,5 +1,5 @@
 /**
- * Returns the full GPW stock list (~300 companies) with price quotes + fundamentals.
+ * Returns the full GPW stock list (~390 companies) with price quotes + fundamentals.
  *
  * Stock list comes from the static GPW_COMPANIES master file.
  *
@@ -9,7 +9,7 @@
  *   2. Fallback: Yahoo v8/finance/chart (no auth) — price/volume/change only.
  *   3. Fallback: Stooq.pl CSV — for stocks missing from both Yahoo sources.
  *
- * CDN-cached for 24 hours (s-maxage=86400).
+ * CDN-cached for 30 minutes (s-maxage=1800).
  *
  * Returns:
  *   { ok: true,  stocks: [...], quotes: {...}, ts: "..." }
@@ -21,9 +21,9 @@ import { toYahoo, YF_HEADERS } from "./_yahoo-map.js";
 import { fetchStooqBatch } from "./_stooq-fallback.js";
 import { getYahooCrumb } from "./_yahoo-crumb.js";
 
-const CHART_BATCH = 15;
-const QUOTE_BATCH = 40;
-const DELAY = 100;
+const CHART_BATCH = 25;
+const QUOTE_BATCH = 50;
+const DELAY = 50;
 const FETCH_TIMEOUT_MS = 8_000;
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36";
@@ -107,7 +107,7 @@ async function fetchChart(yahoo, retries = 2) {
 // ── Handler ─────────────────────────────────────────────────────────
 
 export default async function handler(req, res) {
-  res.setHeader("Cache-Control", "s-maxage=86400, stale-while-revalidate=3600");
+  res.setHeader("Cache-Control", "s-maxage=1800, stale-while-revalidate=3600");
 
   try {
     const quotes = {};
@@ -126,6 +126,7 @@ export default async function handler(req, res) {
         stooq: e.stooq,
         name: e.name,
         sector: e.sector,
+        index: e.index,
         cap: 0,
         pe: null,
         div: null,
@@ -156,15 +157,17 @@ export default async function handler(req, res) {
           const q = bySymbol.get(e.yahoo);
           if (!q) continue;
 
-          const price = q.regularMarketPrice;
+          const price = q.regularMarketPrice || q.regularMarketPreviousClose;
           if (price) {
+            const prevClose = q.regularMarketPreviousClose;
+            const chgPct = q.regularMarketChangePercent != null
+              ? q.regularMarketChangePercent
+              : (prevClose ? ((price - prevClose) / prevClose) * 100 : 0);
             quotes[e.ticker] = {
               close: price,
               volume: q.regularMarketVolume || 0,
-              change24h: q.regularMarketChangePercent
-                ? parseFloat(q.regularMarketChangePercent.toFixed(2))
-                : 0,
-              change7d: 0, // filled by bulk refresh every 60s
+              change24h: parseFloat((chgPct || 0).toFixed(2)),
+              change7d: 0, // filled by bulk refresh
             };
           }
 
@@ -172,10 +175,13 @@ export default async function handler(req, res) {
           const stock = stockMap.get(e.ticker);
           if (stock) {
             if (q.marketCap) stock.cap = Math.round(q.marketCap / 1e6);
-            if (q.trailingPE) stock.pe = parseFloat(q.trailingPE.toFixed(1));
+            if (q.trailingPE > 0) stock.pe = parseFloat(q.trailingPE.toFixed(1));
             if (q.dividendYield != null && q.dividendYield > 0) {
               // Yahoo v7/finance/quote returns yield already as percentage (e.g. 5.1 = 5.1%)
               stock.div = parseFloat(q.dividendYield.toFixed(2));
+            } else if (q.trailingAnnualDividendYield != null && q.trailingAnnualDividendYield > 0) {
+              // trailingAnnualDividendYield is expressed as ratio (0.051 = 5.1%)
+              stock.div = parseFloat((q.trailingAnnualDividendYield * 100).toFixed(2));
             }
           }
         }

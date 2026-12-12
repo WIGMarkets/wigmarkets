@@ -17,17 +17,10 @@ const YAHOO_MAP = {
   "cac40":  "^FCHI",   // CAC 40 (France)
   "nikkei": "^N225",   // Nikkei 225 (Japan)
   "hsi":    "^HSI",    // Hang Seng (Hong Kong)
-  // GPW stocks with non-standard Yahoo Finance tickers
+  // GPW stocks with non-standard Yahoo Finance tickers (numeric prefix or special notes)
   "11b":  "11B.WA",   // 11 bit studios (numeric prefix)
   "1at":  "1AT.WA",   // Atal SA (numeric prefix)
-  "grn":  "GRN.WA",   // Grenevia SA
-  "sfg":  "SFG.WA",   // Synektik SA
-  "zab":  "ZAB.WA",   // Żabka Group
-  "sho":  "SHO.WA",   // Shoper SA
-  "vrc":  "VRC.WA",   // Vercom SA
-  "sts":  "STS.WA",   // STS Holding
-  "dad":  "DAD.WA",   // Dadelo SA
-  "inp":  "INPST.AS", // InPost — listed on Euronext Amsterdam, not GPW
+  "11c":  "11B.WA",   // legacy alias
   // Commodities
   "xau":     "GC=F",
   "xag":     "SI=F",

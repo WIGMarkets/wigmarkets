@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import Icon from "../edukacja/Icon.jsx";
 
-export default function FilterDropdown({ options, value, onChange, theme, minWidth = 180 }) {
+export default function FilterDropdown({ options, value, onChange, theme, minWidth = 180, align = "left" }) {
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef(null);
 
@@ -67,9 +67,11 @@ export default function FilterDropdown({ options, value, onChange, theme, minWid
           style={{
             position: "absolute",
             top: "calc(100% + 4px)",
-            left: 0,
-            minWidth: Math.max(minWidth, ref.current?.offsetWidth || 0),
-            maxHeight: 320,
+            ...(align === "right" ? { right: 0 } : { left: 0 }),
+            minWidth: Math.min(minWidth, typeof window !== "undefined" ? Math.max(150, window.innerWidth - 28) : minWidth),
+            width: "max-content",
+            maxWidth: "calc(100vw - 24px)",
+            maxHeight: "min(320px, 48vh)",
             overflowY: "auto",
             borderRadius: 6,
             border: `1px solid ${theme.borderInput}`,

@@ -443,42 +443,55 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                 </span>
                 <span style={{ fontSize: isMobile ? 14 : 15, color: theme.textMuted, fontWeight: 500 }}>{stock.unit || "zł"}</span>
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 12 : 14, flexWrap: "wrap" }}>
                 {changePill("24h", c24h)}
                 {changePill("7d", c7d)}
-                {!isMobile && changePill("1M", change1M)}
-                {!isMobile && changePill("YTD", changeYTD)}
+                {changePill("1M", change1M)}
+                {changePill("YTD", changeYTD)}
               </div>
             </div>
           </div>
 
           {/* Action buttons */}
-          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", flexShrink: 0 }}>
+          <div style={{
+            display: isMobile ? "grid" : "flex",
+            gridTemplateColumns: isMobile ? "repeat(3, 1fr)" : undefined,
+            alignItems: "center",
+            gap: 8,
+            flexWrap: "wrap",
+            flexShrink: 0,
+          }}>
             {watchlist && toggleWatch && (
               <button onClick={() => toggleWatch(stock.ticker)} style={{
-                display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 12px", borderRadius: 4,
+                display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6,
+                padding: isMobile ? "8px 6px" : "7px 12px", minHeight: isMobile ? 38 : undefined, borderRadius: 4,
                 border: `1px solid ${watchlist.has(stock.ticker) ? theme.warning : theme.borderInput}`,
                 background: watchlist.has(stock.ticker) ? theme.warningBg : theme.bgCard,
                 color: watchlist.has(stock.ticker) ? theme.warning : theme.textSecondary,
                 fontSize: 12, cursor: "pointer", fontFamily: "inherit", fontWeight: 600, transition: "all 0.15s",
+                whiteSpace: "nowrap",
               }}>
                 <WatchStar active={watchlist.has(stock.ticker)} theme={theme} />
                 {watchlist.has(stock.ticker) ? "Obserwujesz" : "Obserwuj"}
               </button>
             )}
             <button onClick={handleNavigatePortfolio} style={{
-              display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 12px", borderRadius: 4,
+              display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6,
+              padding: isMobile ? "8px 6px" : "7px 12px", minHeight: isMobile ? 38 : undefined, borderRadius: 4,
               border: `1px solid ${theme.borderInput}`, background: theme.bgCard,
               color: theme.textSecondary, fontSize: 12, cursor: "pointer", fontFamily: "inherit", fontWeight: 600, transition: "all 0.15s",
+              whiteSpace: "nowrap",
             }}>
               <Icon name="briefcase" size={13} /> Portfolio
             </button>
             <button onClick={() => setShowCalc(true)} style={{
-              display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 12px", borderRadius: 4,
+              display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6,
+              padding: isMobile ? "8px 6px" : "7px 12px", minHeight: isMobile ? 38 : undefined, borderRadius: 4,
               border: `1px solid ${theme.borderInput}`, background: theme.bgCard,
               color: theme.textSecondary, fontSize: 12, cursor: "pointer", fontFamily: "inherit", fontWeight: 600, transition: "all 0.15s",
+              whiteSpace: "nowrap",
             }}>
-              <Icon name="calculator" size={13} /> Kalkulator P/L
+              <Icon name="calculator" size={13} /> {isMobile ? "Kalkulator" : "Kalkulator P/L"}
             </button>
           </div>
         </div>
@@ -493,39 +506,69 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
         }}>
           {card(
             <>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, marginBottom: 12, borderBottom: `1px solid ${theme.border}`, flexWrap: "wrap", gap: 8 }}>
-                <div style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, fontFamily: "var(--font-ui)" }}>
-                  Wykres notowań
-                </div>
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
-                  <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
+              {isMobile ? (
+                <div style={{ paddingBottom: 10, marginBottom: 10, borderBottom: `1px solid ${theme.border}` }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                    <div style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, fontFamily: "var(--font-ui)" }}>
+                      Wykres notowań
+                    </div>
+                    <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
+                      {[{ key: "line", label: "Linia" }, { key: "candle", label: "Świece" }].map(({ key, label }) => (
+                        <button key={key} onClick={() => setChartType(key)} style={{
+                          padding: "4px 9px", borderRadius: 3, border: "none",
+                          background: chartType === key ? theme.accentSolid : "transparent",
+                          color: chartType === key ? theme.accentText : theme.textSecondary,
+                          fontSize: 11, cursor: "pointer", fontFamily: "inherit", fontWeight: chartType === key ? 700 : 500,
+                        }}>{label}</button>
+                      ))}
+                    </div>
+                  </div>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
                     {["1D", "1W", "1M", "3M", "1R", "YTD", "MAX"].map(r => (
                       <button key={r} onClick={() => setRange(r)} style={{
-                        padding: "4px 9px", borderRadius: 3, border: "none",
+                        padding: "5px 2px", borderRadius: 3, border: "none",
                         background: range === r ? theme.accentSolid : "transparent",
                         color: range === r ? theme.accentText : theme.textSecondary,
-                        fontSize: 11, cursor: "pointer", fontFamily: "var(--font-mono)", fontWeight: range === r ? 700 : 500, transition: "all 0.15s",
+                        fontSize: 11, cursor: "pointer", fontFamily: "var(--font-mono)", fontWeight: range === r ? 700 : 500,
                       }}>{r}</button>
                     ))}
                   </div>
-                  <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
-                    {[{ key: "line", label: "Linia" }, { key: "candle", label: "Świece" }].map(({ key, label }) => (
-                      <button key={key} onClick={() => setChartType(key)} style={{
-                        padding: "4px 9px", borderRadius: 3, border: "none",
-                        background: chartType === key ? theme.accentSolid : "transparent",
-                        color: chartType === key ? theme.accentText : theme.textSecondary,
-                        fontSize: 11, cursor: "pointer", fontFamily: "inherit", fontWeight: chartType === key ? 700 : 500, transition: "all 0.15s",
-                      }}>{label}</button>
-                    ))}
-                  </div>
-                  <button onClick={() => setFullscreen(f => !f)} title={fullscreen ? "Zamknij pełny ekran" : "Pełny ekran"} style={{
-                    padding: "5px 9px", borderRadius: 4, border: `1px solid ${theme.borderInput}`, background: "transparent",
-                    color: theme.textSecondary, fontSize: 13, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s",
-                  }}>
-                    <Icon name={fullscreen ? "x" : "grid"} size={14} />
-                  </button>
                 </div>
-              </div>
+              ) : (
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, marginBottom: 12, borderBottom: `1px solid ${theme.border}`, flexWrap: "wrap", gap: 8 }}>
+                  <div style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, fontFamily: "var(--font-ui)" }}>
+                    Wykres notowań
+                  </div>
+                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                    <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
+                      {["1D", "1W", "1M", "3M", "1R", "YTD", "MAX"].map(r => (
+                        <button key={r} onClick={() => setRange(r)} style={{
+                          padding: "4px 9px", borderRadius: 3, border: "none",
+                          background: range === r ? theme.accentSolid : "transparent",
+                          color: range === r ? theme.accentText : theme.textSecondary,
+                          fontSize: 11, cursor: "pointer", fontFamily: "var(--font-mono)", fontWeight: range === r ? 700 : 500, transition: "all 0.15s",
+                        }}>{r}</button>
+                      ))}
+                    </div>
+                    <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
+                      {[{ key: "line", label: "Linia" }, { key: "candle", label: "Świece" }].map(({ key, label }) => (
+                        <button key={key} onClick={() => setChartType(key)} style={{
+                          padding: "4px 9px", borderRadius: 3, border: "none",
+                          background: chartType === key ? theme.accentSolid : "transparent",
+                          color: chartType === key ? theme.accentText : theme.textSecondary,
+                          fontSize: 11, cursor: "pointer", fontFamily: "inherit", fontWeight: chartType === key ? 700 : 500, transition: "all 0.15s",
+                        }}>{label}</button>
+                      ))}
+                    </div>
+                    <button onClick={() => setFullscreen(f => !f)} title={fullscreen ? "Zamknij pełny ekran" : "Pełny ekran"} style={{
+                      padding: "5px 9px", borderRadius: 4, border: `1px solid ${theme.borderInput}`, background: "transparent",
+                      color: theme.textSecondary, fontSize: 13, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s",
+                    }}>
+                      <Icon name={fullscreen ? "x" : "grid"} size={14} />
+                    </button>
+                  </div>
+                </div>
+              )}
               <div style={{ background: theme.bgPage, border: `1px solid ${theme.border}`, borderRadius: 4, padding: "8px 8px 4px" }}>
                 <LargeChart data={chartData} color={color} theme={theme} type={chartType} isIntraday={isIntraday} unit={stock.unit || "zł"} />
               </div>
@@ -761,16 +804,16 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                 <div style={{ fontSize: 11, color: theme.textMuted, marginBottom: 16, marginTop: -8 }}>
                   Porównanie do średniej sektorowej GPW
                 </div>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: isMobile ? 8 : 12 }}>
                   {valuations.map(({ label, value, unit, sectorVal, higherIsBad, desc }) => {
                     const status = valStatus(value, sectorVal, higherIsBad);
                     const pct = (value && sectorVal) ? Math.min(Math.max((value / sectorVal) * 50, 5), 95) : 50;
                     return (
-                      <div key={label} style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: "12px 14px" }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
+                      <div key={label} style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: isMobile ? "10px 10px" : "12px 14px" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 4, marginBottom: 10 }}>
                           <div>
                             <div style={{ fontSize: 10, color: theme.textMuted, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>{label}</div>
-                            <div style={{ fontSize: 20, fontWeight: 700, color: theme.textBright, marginTop: 2, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>
+                            <div style={{ fontSize: isMobile ? 16 : 20, fontWeight: 700, color: theme.textBright, marginTop: 2, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>
                               {value !== null ? `${typeof value === "number" ? (Number.isInteger(value) ? value : value.toFixed(1)) : value}${unit}` : "b.d."}
                             </div>
                           </div>
@@ -874,22 +917,22 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                   </div>
                 ) : (
                   <>
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10, marginBottom: 16 }}>
-                      <div style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: "12px 14px" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: isMobile ? 8 : 10, marginBottom: 16 }}>
+                      <div style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: isMobile ? "10px 10px" : "12px 14px" }}>
                         <div style={{ fontSize: 10, color: theme.textMuted, marginBottom: 4, fontWeight: 600, textTransform: "uppercase" }}>Kwota</div>
-                        <div style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, fontFamily: "var(--font-mono)" }}>
+                        <div style={{ fontSize: isMobile ? 14 : 16, fontWeight: 700, color: theme.textBright, fontFamily: "var(--font-mono)" }}>
                           {latestDiv.divPerShare > 0 ? `${fmt(latestDiv.divPerShare)} zł` : "b.d."}
                         </div>
                       </div>
-                      <div style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: "12px 14px" }}>
+                      <div style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: isMobile ? "10px 10px" : "12px 14px" }}>
                         <div style={{ fontSize: 10, color: theme.textMuted, marginBottom: 4, fontWeight: 600, textTransform: "uppercase" }}>Stopa</div>
-                        <div style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, fontFamily: "var(--font-mono)" }}>
+                        <div style={{ fontSize: isMobile ? 14 : 16, fontWeight: 700, color: theme.textBright, fontFamily: "var(--font-mono)" }}>
                           {latestDiv.divYield > 0 ? `${fmt(latestDiv.divYield)}%` : "b.d."}
                         </div>
                       </div>
-                      <div style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: "12px 14px" }}>
+                      <div style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: isMobile ? "10px 10px" : "12px 14px" }}>
                         <div style={{ fontSize: 10, color: theme.textMuted, marginBottom: 4, fontWeight: 600, textTransform: "uppercase" }}>Streak</div>
-                        <div style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, fontFamily: "var(--font-mono)" }}>
+                        <div style={{ fontSize: isMobile ? 14 : 16, fontWeight: 700, color: theme.textBright, fontFamily: "var(--font-mono)" }}>
                           {latestDiv.streak ? `${latestDiv.streak} lat` : "b.d."}
                         </div>
                       </div>
@@ -1132,21 +1175,6 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
           </>,
           { marginBottom: 32 }
         )}
-      </div>
-
-      {/* ═══ SECTION 12: Footer ═══ */}
-      <div style={{ borderTop: `1px solid ${theme.border}`, padding: "24px 16px", textAlign: "center" }}>
-        <div style={{ maxWidth: 600, margin: "0 auto" }}>
-          <div style={{ fontSize: 14, fontWeight: 800, color: theme.textBright, marginBottom: 6, letterSpacing: "-0.01em" }}>
-            WIG<span style={{ color: theme.accent }}>markets</span>
-          </div>
-          <div style={{ fontSize: 10, color: theme.textMuted, lineHeight: 1.6 }}>
-            Dane z GPW. Opóźnienie do 15 minut. Nie stanowią rekomendacji inwestycyjnej.
-          </div>
-          <div style={{ fontSize: 10, color: theme.textMuted, marginTop: 4 }}>
-            &copy; 2026 WIGmarkets.pl
-          </div>
-        </div>
       </div>
 
       {showCalc && (

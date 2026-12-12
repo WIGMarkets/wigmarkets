@@ -287,7 +287,7 @@ export const DIVIDENDS = [
 
   // ─── Czerwiec 2025 (koniec) ───────────────────────────────────────
   {
-    ticker: "SPL", name: "Santander Bank Polska S.A.", sector: "Banki",
+    ticker: "EBP", name: "Erste Bank Polska S.A. (d. Santander BP)", sector: "Banki",
     divPerShare: 28.80, divYield: 5.3,
     exDate: "2025-06-25", payDate: "2025-07-16", recordDate: "2025-06-27",
     year: 2024, frequency: "roczna", payoutRatio: 50, streak: 3, status: "Wypłacona",
@@ -300,7 +300,7 @@ export const DIVIDENDS = [
     ],
   },
   {
-    ticker: "UNI", name: "Unimot S.A.", sector: "Energetyka",
+    ticker: "UNT", name: "Unimot S.A.", sector: "Energetyka",
     divPerShare: 4.50, divYield: 6.4,
     exDate: "2025-06-25", payDate: "2025-07-16", recordDate: "2025-06-27",
     year: 2024, frequency: "roczna", payoutRatio: 50, streak: 6, status: "Wypłacona",
@@ -501,7 +501,7 @@ export const DIVIDENDS = [
     ],
   },
   {
-    ticker: "FMF", name: "Ferro S.A.", sector: "Przemysł",
+    ticker: "FRO", name: "Ferro S.A.", sector: "Przemysł",
     divPerShare: 3.50, divYield: 5.0,
     exDate: "2025-07-09", payDate: "2025-07-30", recordDate: "2025-07-11",
     year: 2024, frequency: "roczna", payoutRatio: 55, streak: 6, status: "Wypłacona",
@@ -743,7 +743,7 @@ export const DIVIDENDS = [
     ],
   },
   {
-    ticker: "CCC", name: "CCC S.A.", sector: "Handel",
+    ticker: "MDV", name: "Modivo S.A. (d. CCC)", sector: "Handel",
     divPerShare: 3.50, divYield: 1.8,
     exDate: "2025-09-17", payDate: "2025-10-08", recordDate: "2025-09-19",
     year: 2024, frequency: "roczna", payoutRatio: 25, streak: 1, status: "Wypłacona",
@@ -1112,7 +1112,7 @@ export const DIVIDENDS = [
 
   // ─── Prognozy (koniec czerwca – lipiec 2026) ─────────────────────
   {
-    ticker: "SPL", name: "Santander Bank Polska S.A.", sector: "Banki",
+    ticker: "EBP", name: "Erste Bank Polska S.A. (d. Santander BP)", sector: "Banki",
     divPerShare: 36.00, divYield: 6.0,
     exDate: "2026-06-24", payDate: "2026-07-15", recordDate: "2026-06-26",
     year: 2025, frequency: "roczna", payoutRatio: 75, streak: 4, status: "Prognoza",
@@ -1123,7 +1123,7 @@ export const DIVIDENDS = [
     ],
   },
   {
-    ticker: "UNI", name: "Unimot S.A.", sector: "Energetyka",
+    ticker: "UNT", name: "Unimot S.A.", sector: "Energetyka",
     divPerShare: 5.00, divYield: 6.5,
     exDate: "2026-06-24", payDate: "2026-07-15", recordDate: "2026-06-26",
     year: 2025, frequency: "roczna", payoutRatio: 50, streak: 7, status: "Prognoza",
@@ -1255,7 +1255,7 @@ export const DIVIDENDS = [
     ],
   },
   {
-    ticker: "FMF", name: "Ferro S.A.", sector: "Przemysł",
+    ticker: "FRO", name: "Ferro S.A.", sector: "Przemysł",
     divPerShare: 3.80, divYield: 5.0,
     exDate: "2026-07-08", payDate: "2026-07-29", recordDate: "2026-07-10",
     year: 2025, frequency: "roczna", payoutRatio: 55, streak: 7, status: "Prognoza",
@@ -1413,7 +1413,7 @@ export const DIVIDENDS = [
     ],
   },
   {
-    ticker: "CCC", name: "CCC S.A.", sector: "Handel",
+    ticker: "MDV", name: "Modivo S.A. (d. CCC)", sector: "Handel",
     divPerShare: 4.00, divYield: 2.0,
     exDate: "2026-09-16", payDate: "2026-10-07", recordDate: "2026-09-18",
     year: 2025, frequency: "roczna", payoutRatio: 28, streak: 2, status: "Prognoza",

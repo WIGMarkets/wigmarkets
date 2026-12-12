@@ -7,11 +7,17 @@ import MobileDrawer from "../MobileDrawer.jsx";
 import AlertsModal from "../AlertsModal.jsx";
 import Icon from "../edukacja/Icon.jsx";
 
-export default function Navbar({ theme, darkMode, setDarkMode, watchlist, alerts, setAlerts, tab, setTab, setViewMode, prices, allInstruments }) {
+export default function Navbar({
+  theme, darkMode, setDarkMode, watchlist, alerts, setAlerts,
+  tab, setTab, setViewMode, prices, allInstruments,
+  drawerOpen: drawerOpenProp, setDrawerOpen: setDrawerOpenProp, onOpenMobileSearch,
+}) {
   const navigate = useNavigate();
   const location = useLocation();
   const isMobile = useIsMobile();
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [localDrawerOpen, setLocalDrawerOpen] = useState(false);
+  const drawerOpen = drawerOpenProp !== undefined ? drawerOpenProp : localDrawerOpen;
+  const setDrawerOpen = setDrawerOpenProp || setLocalDrawerOpen;
   const [showAlerts, setShowAlerts] = useState(false);
 
   const isHome = location.pathname === "/";
@@ -27,19 +33,35 @@ export default function Navbar({ theme, darkMode, setDarkMode, watchlist, alerts
     if (!isHome) navigate("/");
   }, [setViewMode, isHome, navigate]);
 
+  const mobileIconBtn = {
+    position: "relative",
+    background: theme.bgCardAlt,
+    border: `1px solid ${theme.border}`,
+    borderRadius: 4,
+    color: theme.textSecondary,
+    width: 36,
+    height: 36,
+    padding: 0,
+    cursor: "pointer",
+    fontFamily: "inherit",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+  };
+
   return (
     <>
       <div style={{
         position: "sticky", top: 0, zIndex: 50,
         background: theme.bgCard,
         borderBottom: `1px solid ${theme.border}`,
-        padding: "0 16px",
+        padding: isMobile ? "0 12px" : "0 16px",
       }}>
-        <div style={{ display: "flex", alignItems: "center", minHeight: 56, maxWidth: 1400, margin: "0 auto" }}>
+        <div style={{ display: "flex", alignItems: "center", minHeight: isMobile ? 52 : 56, maxWidth: 1400, margin: "0 auto" }}>
           {/* Mobile: hamburger */}
           {isMobile && (
-            <button onClick={() => setDrawerOpen(true)} style={{ background: "transparent", border: "none", color: theme.textBright, cursor: "pointer", padding: "6px 8px 6px 0", lineHeight: 1, fontFamily: "inherit", display: "inline-flex", alignItems: "center" }}>
-              <Icon name="menu" size={22} />
+            <button onClick={() => setDrawerOpen(true)} aria-label="Menu" style={{ background: "transparent", border: "none", color: theme.textBright, cursor: "pointer", minWidth: 36, minHeight: 36, padding: "6px 8px 6px 0", lineHeight: 1, fontFamily: "inherit", display: "inline-flex", alignItems: "center", justifyContent: "flex-start" }}>
+              <Icon name="menu" size={20} />
             </button>
           )}
           <div onClick={() => { if (setTab) setTab("akcje"); if (setViewMode) setViewMode("table"); navigate("/"); }} style={{ display: "flex", alignItems: "center", cursor: "pointer" }}>
@@ -59,9 +81,22 @@ export default function Navbar({ theme, darkMode, setDarkMode, watchlist, alerts
 
           {/* Mobile: right-side controls */}
           {isMobile && (
-            <div style={{ marginLeft: "auto", display: "flex", gap: 6, flexShrink: 0 }}>
-              <button onClick={() => setShowAlerts(s => !s)} title="Alerty cenowe" style={{ position: "relative", background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, color: theme.textSecondary, padding: "6px 10px", fontSize: 13, cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center" }}>
-                <Icon name="bell" size={16} />{(alerts || []).some(a => a.triggered) && <span style={{ position: "absolute", top: 3, right: 3, width: 6, height: 6, borderRadius: "50%", background: theme.red, display: "block" }} />}
+            <div style={{ marginLeft: "auto", display: "flex", gap: 6, flexShrink: 0, alignItems: "center" }}>
+              {onOpenMobileSearch && (
+                <button onClick={onOpenMobileSearch} aria-label="Szukaj" title="Szukaj" style={mobileIconBtn}>
+                  <Icon name="search" size={16} />
+                </button>
+              )}
+              <button
+                onClick={() => setDarkMode(d => !d)}
+                aria-label={darkMode ? "Tryb jasny" : "Tryb ciemny"}
+                title={darkMode ? "Tryb jasny" : "Tryb ciemny"}
+                style={mobileIconBtn}
+              >
+                <Icon name={darkMode ? "sun" : "moon"} size={16} />
+              </button>
+              <button onClick={() => setShowAlerts(s => !s)} aria-label="Alerty cenowe" title="Alerty cenowe" style={mobileIconBtn}>
+                <Icon name="bell" size={16} />{(alerts || []).some(a => a.triggered) && <span style={{ position: "absolute", top: 4, right: 4, width: 6, height: 6, borderRadius: "50%", background: theme.red, display: "block" }} />}
               </button>
             </div>
           )}

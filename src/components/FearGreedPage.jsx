@@ -165,14 +165,22 @@ export default function FearGreedPage({ theme }) {
   const chartData = chartSlice.map(h => h.value);
   const chartDates = chartSlice.map(h => h.date || "");
 
-  const handleMouseMove = useCallback((e) => {
+  const updateHoverFromClientX = useCallback((clientX) => {
     const svg = svgRef.current;
     if (!svg || chartData.length === 0) return;
     const rect = svg.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
     const idx = Math.round(ratio * (chartData.length - 1));
     setHover({ index: idx, ratioX: ratio, value: chartData[idx], date: chartDates[idx] });
   }, [chartData, chartDates]);
+
+  const handleMouseMove = useCallback((e) => {
+    updateHoverFromClientX(e.clientX);
+  }, [updateHoverFromClientX]);
+
+  const handleTouchMove = useCallback((e) => {
+    if (e.touches?.[0]) updateHoverFromClientX(e.touches[0].clientX);
+  }, [updateHoverFromClientX]);
 
   const handleMouseLeave = useCallback(() => setHover(null), []);
 
@@ -509,10 +517,13 @@ export default function FearGreedPage({ theme }) {
             </div>
 
             {/* Chart SVG */}
-            <div style={{ position: "relative", minHeight: isMobile ? 200 : 260 }}
+            <div style={{ position: "relative", minHeight: isMobile ? 200 : 260, touchAction: "pan-y" }}
               ref={containerRef}
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
+              onTouchStart={handleTouchMove}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleMouseLeave}
             >
               {chartData.length > 1 ? (
                 <svg ref={svgRef} width="100%" height="100%" viewBox={`0 0 ${CW} ${CH}`} preserveAspectRatio="none" style={{ display: "block", cursor: "crosshair" }}>

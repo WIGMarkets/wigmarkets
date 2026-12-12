@@ -43,6 +43,7 @@ export default function HomePage({
   const [sortBy, setSortBy] = useState("cap");
   const [sortDir, setSortDir] = useState("desc");
   const [filter, setFilter] = useState("all");
+  const [indexFilter, setIndexFilter] = useState("all");
   const [page, setPage] = useState(1);
   const [redditData, setRedditData] = useState({ ranked: [], postsScanned: 0, loading: false });
   const [selected, setSelected] = useState(null);
@@ -51,6 +52,7 @@ export default function HomePage({
     setTabProp(t);
     setPage(1);
     setFilter("all");
+    setIndexFilter("all");
     setWatchFilter(t === "watchlist");
   }, [setTabProp]);
   const [hoveredRow, setHoveredRow] = useState(0);
@@ -69,7 +71,7 @@ export default function HomePage({
   useSEO({
     path: "/",
     title: "WIGmarkets - Notowania GPW",
-    description: "Kompleksowy portal giełdowy z notowaniami 226 spółek GPW, screenerem, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.",
+    description: `Kompleksowy portal giełdowy z notowaniami ${liveStocks.length} spółek GPW, screenerem, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.`,
   });
 
   // Fetch Fear & Greed data
@@ -129,23 +131,48 @@ export default function HomePage({
     }));
   }, [sectors, activeData]);
 
+  const indexOptions = useMemo(() => {
+    const counts = { WIG20: 0, mWIG40: 0, sWIG80: 0, WIG: 0 };
+    for (const s of liveStocks) {
+      if (counts[s.index] !== undefined) counts[s.index]++;
+    }
+    return [
+      { id: "all", label: "Wszystkie", count: liveStocks.length },
+      { id: "WIG20", label: "WIG20", count: counts.WIG20 },
+      { id: "mWIG40", label: "mWIG40", count: counts.mWIG40 },
+      { id: "sWIG80", label: "sWIG80", count: counts.sWIG80 },
+      { id: "WIG", label: "Pozostałe WIG", count: counts.WIG },
+    ];
+  }, [liveStocks]);
+
+  const sortOptions = useMemo(() => [
+    { id: "cap:desc", label: "Sortuj: Kapitalizacja" },
+    { id: "change24h:desc", label: "Sortuj: Wzrosty 24h" },
+    { id: "change24h:asc", label: "Sortuj: Spadki 24h" },
+    { id: "price:desc", label: "Sortuj: Kurs (najw.)" },
+    { id: "volume:desc", label: "Sortuj: Obrót" },
+    { id: "pe:asc", label: "Sortuj: C/Z (najniższe)" },
+    { id: "div:desc", label: "Sortuj: Dywidenda %" },
+  ], []);
+
   const filtered = useMemo(() => {
     const q = search.toLowerCase();
     return activeData
       .filter(s => (tab !== "watchlist" && !watchFilter) || watchlist.has(s.ticker))
+      .filter(s => tab !== "akcje" || indexFilter === "all" || s.index === indexFilter)
       .filter(s => filter === "all" || s.sector === filter)
       .filter(s => (s.name || "").toLowerCase().includes(q) || (s.ticker || "").toLowerCase().includes(q))
       .sort((a, b) => {
         let av = a[sortBy] ?? 0, bv = b[sortBy] ?? 0;
-        if (sortBy === "price")    { av = prices[a.ticker] || 0; bv = prices[b.ticker] || 0; }
+        if (sortBy === "price")     { av = prices[a.ticker] || 0; bv = prices[b.ticker] || 0; }
         if (sortBy === "change24h") { av = changes[a.ticker]?.change24h ?? 0; bv = changes[b.ticker]?.change24h ?? 0; }
         if (sortBy === "change7d")  { av = changes[a.ticker]?.change7d  ?? 0; bv = changes[b.ticker]?.change7d  ?? 0; }
-        if (sortBy === "volume")    { av = changes[a.ticker]?.volume    ?? 0; bv = changes[b.ticker]?.volume    ?? 0; }
-        if (sortBy === "pe")        { av = a.pe ?? 0; bv = b.pe ?? 0; }
+        if (sortBy === "volume")    { av = (changes[a.ticker]?.volume ?? 0) * (prices[a.ticker] || 0); bv = (changes[b.ticker]?.volume ?? 0) * (prices[b.ticker] || 0); }
+        if (sortBy === "pe")        { av = a.pe > 0 ? a.pe : (sortDir === "asc" ? 1e9 : -1); bv = b.pe > 0 ? b.pe : (sortDir === "asc" ? 1e9 : -1); }
         if (sortBy === "div")       { av = a.div ?? 0; bv = b.div ?? 0; }
         return sortDir === "desc" ? bv - av : av - bv;
       });
-  }, [activeData, tab, filter, search, sortBy, sortDir, prices, changes, watchFilter, watchlist]);
+  }, [activeData, tab, indexFilter, filter, search, sortBy, sortDir, prices, changes, watchFilter, watchlist]);
 
   const totalPages = Math.ceil(filtered.length / PER_PAGE);
   const visible = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
@@ -175,13 +202,17 @@ export default function HomePage({
     </th>
   );
 
+  const activeMoversPool = useMemo(() =>
+    liveStocks.filter(s => prices[s.ticker] > 0 && changes[s.ticker]?.change24h != null && changes[s.ticker].change24h !== 0),
+    [liveStocks, prices, changes]
+  );
   const topGainers = useMemo(() =>
-    [...liveStocks].sort((a, b) => (changes[b.ticker]?.change24h ?? 0) - (changes[a.ticker]?.change24h ?? 0)).slice(0, 5),
-    [changes, liveStocks]
+    [...activeMoversPool].sort((a, b) => (changes[b.ticker]?.change24h ?? 0) - (changes[a.ticker]?.change24h ?? 0)).slice(0, 5),
+    [changes, activeMoversPool]
   );
   const topLosers = useMemo(() =>
-    [...liveStocks].sort((a, b) => (changes[a.ticker]?.change24h ?? 0) - (changes[b.ticker]?.change24h ?? 0)).slice(0, 5),
-    [changes, liveStocks]
+    [...activeMoversPool].sort((a, b) => (changes[a.ticker]?.change24h ?? 0) - (changes[b.ticker]?.change24h ?? 0)).slice(0, 5),
+    [changes, activeMoversPool]
   );
   const popularStocks = useMemo(() =>
     redditData.ranked
@@ -405,19 +436,103 @@ export default function HomePage({
             </div>
           )}
           {tab !== "popularne" && (tab !== "watchlist" || watchlist.size > 0) && (<>
-          {/* Controls */}
-          <div style={{ display: "flex", gap: 8, marginBottom: 12, flexWrap: "wrap" }}>
-            <input ref={searchRef} value={search} onChange={e => { setSearch(e.target.value); setPage(1); setHoveredRow(0); }} placeholder="Szukaj... (/ aby otworzyć)"
-              onFocus={e => { e.target.style.borderColor = theme.accent; }}
-              onBlur={e => { e.target.style.borderColor = theme.borderInput; }}
-              style={{ flex: 1, minWidth: 140, height: 38, background: theme.bgInput || theme.bgCard, border: `1px solid ${theme.borderInput}`, borderRadius: 4, padding: "0 12px", color: theme.text, fontSize: 13, outline: "none", fontFamily: "var(--font-ui)", transition: "border-color 0.15s" }} />
-            <div style={{ width: isMobile ? 160 : 200, flexShrink: 0 }}>
-              <FilterDropdown options={sectorOptions} value={filter} onChange={v => { setFilter(v); setPage(1); }} theme={theme} minWidth={220} />
+          {/* Index quick-filter bar */}
+          {tab === "akcje" && (
+            <div style={{
+              display: "flex",
+              gap: 6,
+              marginBottom: 10,
+              overflowX: "auto",
+              WebkitOverflowScrolling: "touch",
+              scrollbarWidth: "none",
+              paddingBottom: 2,
+            }}>
+              {indexOptions.map((opt) => {
+                const active = indexFilter === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => { setIndexFilter(opt.id); setPage(1); }}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 5,
+                      padding: isMobile ? "5px 10px" : "5px 11px",
+                      borderRadius: 4,
+                      border: `1px solid ${active ? theme.accentSolid : theme.borderInput}`,
+                      background: active ? theme.accentSolid : theme.bgCard,
+                      color: active ? theme.accentText : theme.textSecondary,
+                      fontSize: 12,
+                      fontWeight: active ? 600 : 500,
+                      cursor: "pointer",
+                      fontFamily: "var(--font-ui)",
+                      whiteSpace: "nowrap",
+                      flexShrink: 0,
+                      transition: "all 0.15s",
+                    }}
+                  >
+                    <span>{opt.label}</span>
+                    <span style={{
+                      fontSize: 10,
+                      opacity: active ? 0.85 : 0.65,
+                      fontFamily: "var(--font-mono)",
+                      fontVariantNumeric: "tabular-nums",
+                    }}>
+                      {opt.count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-            {!isMobile && tab === "akcje" && (
+          )}
+
+          {/* Controls */}
+          <div style={{ display: "flex", flexDirection: isMobile ? "column" : "row", gap: 8, marginBottom: 12 }}>
+            <div style={{ position: "relative", flex: 1, minWidth: 0 }}>
+              <input ref={searchRef} value={search} onChange={e => { setSearch(e.target.value); setPage(1); setHoveredRow(0); }} placeholder={isMobile ? "Szukaj spółki lub tickera..." : "Szukaj... (/ aby otworzyć)"}
+                onFocus={e => { e.target.style.borderColor = theme.accent; }}
+                onBlur={e => { e.target.style.borderColor = theme.borderInput; }}
+                style={{ width: "100%", height: isMobile ? 40 : 38, background: theme.bgInput || theme.bgCard, border: `1px solid ${theme.borderInput}`, borderRadius: 4, padding: search ? "0 34px 0 12px" : "0 12px", color: theme.text, fontSize: isMobile ? 16 : 13, outline: "none", fontFamily: "var(--font-ui)", transition: "border-color 0.15s" }} />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => { setSearch(""); setPage(1); }}
+                  aria-label="Wyczyść wyszukiwanie"
+                  style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", background: "transparent", border: "none", color: theme.textMuted, cursor: "pointer", padding: 4, display: "inline-flex" }}
+                >
+                  <Icon name="x" size={15} />
+                </button>
+              )}
+            </div>
+            {isMobile ? (
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                <FilterDropdown options={sectorOptions} value={filter} onChange={v => { setFilter(v); setPage(1); }} theme={theme} minWidth={180} align="left" />
+                <FilterDropdown
+                  options={sortOptions}
+                  value={`${sortBy}:${sortDir}`}
+                  onChange={v => {
+                    const [k, d] = v.split(":");
+                    setSortBy(k);
+                    setSortDir(d);
+                    setPage(1);
+                  }}
+                  theme={theme}
+                  minWidth={180}
+                  align="right"
+                />
+              </div>
+            ) : (
               <>
-                <button onClick={() => setShowPE(v => !v)} style={{ padding: "8px 14px", borderRadius: 4, border: `1px solid ${showPE ? theme.accentSolid : theme.borderInput}`, background: showPE ? theme.accentSolid : "transparent", color: showPE ? theme.accentText : theme.textSecondary, fontSize: 12, fontWeight: showPE ? 600 : 500, cursor: "pointer", fontFamily: "var(--font-ui)", whiteSpace: "nowrap", transition: "all 0.15s" }}>P/E</button>
-                <button onClick={() => setShowDiv(v => !v)} style={{ padding: "8px 14px", borderRadius: 4, border: `1px solid ${showDiv ? theme.accentSolid : theme.borderInput}`, background: showDiv ? theme.accentSolid : "transparent", color: showDiv ? theme.accentText : theme.textSecondary, fontSize: 12, fontWeight: showDiv ? 600 : 500, cursor: "pointer", fontFamily: "var(--font-ui)", whiteSpace: "nowrap", transition: "all 0.15s" }}>Dyw %</button>
+                <div style={{ width: 200, flexShrink: 0 }}>
+                  <FilterDropdown options={sectorOptions} value={filter} onChange={v => { setFilter(v); setPage(1); }} theme={theme} minWidth={220} />
+                </div>
+                {tab === "akcje" && (
+                  <>
+                    <button onClick={() => setShowPE(v => !v)} style={{ padding: "8px 14px", borderRadius: 4, border: `1px solid ${showPE ? theme.accentSolid : theme.borderInput}`, background: showPE ? theme.accentSolid : "transparent", color: showPE ? theme.accentText : theme.textSecondary, fontSize: 12, fontWeight: showPE ? 600 : 500, cursor: "pointer", fontFamily: "var(--font-ui)", whiteSpace: "nowrap", transition: "all 0.15s" }}>P/E</button>
+                    <button onClick={() => setShowDiv(v => !v)} style={{ padding: "8px 14px", borderRadius: 4, border: `1px solid ${showDiv ? theme.accentSolid : theme.borderInput}`, background: showDiv ? theme.accentSolid : "transparent", color: showDiv ? theme.accentText : theme.textSecondary, fontSize: 12, fontWeight: showDiv ? 600 : 500, cursor: "pointer", fontFamily: "var(--font-ui)", whiteSpace: "nowrap", transition: "all 0.15s" }}>Dyw %</button>
+                  </>
+                )}
               </>
             )}
           </div>
@@ -428,34 +543,47 @@ export default function HomePage({
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: isMobile ? 12 : 13, minWidth: isMobile ? "auto" : 600 }}>
                 <thead style={{ position: "sticky", top: 0, zIndex: 2, background: theme.bgCardAlt }}>
                   <tr>
-                    <th style={{ padding: isMobile ? "10px 4px" : "11px 10px", borderBottom: `1px solid ${theme.border}`, width: 56, background: theme.bgCardAlt }}></th>
-                    <th style={{ padding: isMobile ? "10px 10px" : "11px 16px", textAlign: "left", fontSize: 10, color: theme.textSecondary, borderBottom: `1px solid ${theme.border}`, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", background: theme.bgCardAlt }}>Instrument</th>
-                    {col("Kurs", "price")}
-                    {col("24h %", "change24h")}
-                    {!isMobile && col("7d %", "change7d")}
-                    {!isMobile && (tab === "akcje" || tab === "screener") && col("Kapitalizacja", "cap")}
-                    {!isMobile && tab !== "screener" && col("Obrót", "volume")}
-                    {!isMobile && (tab === "akcje") && showPE && col("P/E", "pe")}
-                    {!isMobile && (tab === "akcje") && showDiv && col("Dyw %", "div")}
-                    {!isMobile && <th style={{ padding: "11px 16px", textAlign: "right", fontSize: 10, color: theme.textSecondary, borderBottom: `1px solid ${theme.border}`, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", background: theme.bgCardAlt }}>7D</th>}
+                    <th style={{ padding: isMobile ? "9px 4px 9px 8px" : "11px 10px", borderBottom: `1px solid ${theme.border}`, width: isMobile ? 32 : 56, background: theme.bgCardAlt }}></th>
+                    <th style={{ padding: isMobile ? "9px 6px" : "11px 16px", textAlign: "left", fontSize: 10, color: theme.textSecondary, borderBottom: `1px solid ${theme.border}`, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", background: theme.bgCardAlt }}>{isMobile ? "Spółka" : "Instrument"}</th>
+                    {isMobile ? (
+                      <th style={{ padding: "9px 10px 9px 6px", textAlign: "right", fontSize: 10, color: theme.textSecondary, borderBottom: `1px solid ${theme.border}`, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", background: theme.bgCardAlt, whiteSpace: "nowrap" }}>Kurs / 24h</th>
+                    ) : (
+                      <>
+                        {col("Kurs", "price")}
+                        {col("24h %", "change24h")}
+                        {col("7d %", "change7d")}
+                        {(tab === "akcje" || tab === "screener") && col("Kapitalizacja", "cap")}
+                        {tab !== "screener" && col("Obrót", "volume")}
+                        {(tab === "akcje") && showPE && col("P/E", "pe")}
+                        {(tab === "akcje") && showDiv && col("Dyw %", "div")}
+                        <th style={{ padding: "11px 16px", textAlign: "right", fontSize: 10, color: theme.textSecondary, borderBottom: `1px solid ${theme.border}`, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", background: theme.bgCardAlt }}>7D</th>
+                      </>
+                    )}
                   </tr>
                 </thead>
                 <tbody>
-                  {Object.keys(prices).length === 0
-                    ? Array.from({ length: Math.min(visible.length || 10, 10) }, (_, i) => (
-                        <SkeletonRow key={i} theme={theme} isMobile={isMobile} tab={tab} showPE={showPE} showDiv={showDiv} />
-                      ))
-                    : visible.map((s, i) => (
-                        <StockTableRow key={s.ticker} s={s} i={i} rank={(page - 1) * PER_PAGE + i + 1}
-                          isMobile={isMobile} tab={tab} theme={theme}
-                          currentPrice={prices[s.ticker]} stockChange={changes[s.ticker]}
-                          isWatched={watchlist.has(s.ticker)} toggleWatch={toggleWatch}
-                          navigateToStock={navigateToStock} setSelected={setSelected}
-                          isKeyboardActive={i === hoveredRow} onHover={setHoveredRow}
-                          showPE={showPE} showDiv={showDiv}
-                        />
-                      ))
-                  }
+                  {Object.keys(prices).length === 0 ? (
+                    Array.from({ length: Math.min(visible.length || 10, 10) }, (_, i) => (
+                      <SkeletonRow key={i} theme={theme} isMobile={isMobile} tab={tab} showPE={showPE} showDiv={showDiv} />
+                    ))
+                  ) : visible.length === 0 ? (
+                    <tr>
+                      <td colSpan={isMobile ? 3 : 10} style={{ textAlign: "center", padding: "36px 16px", color: theme.textSecondary, fontSize: 13 }}>
+                        Brak instrumentów spełniających wybrane kryteria
+                      </td>
+                    </tr>
+                  ) : (
+                    visible.map((s, i) => (
+                      <StockTableRow key={s.ticker} s={s} i={i} rank={(page - 1) * PER_PAGE + i + 1}
+                        isMobile={isMobile} tab={tab} theme={theme}
+                        currentPrice={prices[s.ticker]} stockChange={changes[s.ticker]}
+                        isWatched={watchlist.has(s.ticker)} toggleWatch={toggleWatch}
+                        navigateToStock={navigateToStock} setSelected={setSelected}
+                        isKeyboardActive={i === hoveredRow} onHover={setHoveredRow}
+                        showPE={showPE} showDiv={showDiv}
+                      />
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>
@@ -467,10 +595,16 @@ export default function HomePage({
           </>)}
         </div>
 
-        {/* Desktop sidebar */}
+        {/* Desktop sidebar / Mobile below-table section */}
         {!isMobile && tab !== "forex" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
             <FearGauge value={fgValue} history={fgHistory} components={fgComponents} historical={fgHistorical} isMobile={false} theme={theme} />
+            <SessionStats liveStocks={liveStocks} prices={prices} changes={changes} theme={theme} onSelect={navigateToStock} />
+          </div>
+        )}
+        {isMobile && tab !== "forex" && tab !== "screener" && tab !== "indeksy" && tab !== "swiatowe" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 18 }}>
+            <FearGauge value={fgValue} history={fgHistory} components={fgComponents} historical={fgHistorical} isMobile={true} theme={theme} />
             <SessionStats liveStocks={liveStocks} prices={prices} changes={changes} theme={theme} onSelect={navigateToStock} />
           </div>
         )}

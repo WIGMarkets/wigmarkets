@@ -409,13 +409,12 @@ Wszystkie dane rynkowe pochodza z **Yahoo Finance API**, proxy'owane przez serve
 
 ### Mapowanie symboli
 
-Symbole stooq (lowercase, np. `pkn`) sa mapowane na symbole Yahoo Finance przez `api/yahoo-map.js`:
+Symbole stooq (lowercase, np. `pkn`) sa mapowane na symbole Yahoo Finance przez `api/_yahoo-map.js`:
 
-- Spolki GPW: `pkn` → `PKN.WA` (dodaje `.WA`)
-- Indeksy: `wig20` → `^WIG20` (prefix `^`)
+- Spolki GPW: `pkn` → `PKN.WA` (domyslnie wielkie litery + `.WA`, lacznie ok. 391 aktywnych spolek GPW z `src/data/gpw-companies.js`)
+- Indeksy GPW: `wig20` → `WIG20.WA`, `wig` → `WIG.WA` (indeksy swiatowe z prefixem `^`)
 - Forex: `eurusd` → `EURUSD=X` (suffix `=X`)
 - Surowce: `xau` → `GC=F`, `cl.f` → `CL=F` (jawne mapowanie)
-- Specjalne: `dia` → `DIAG.WA`, `inp` → `INPST.AS` (niestandardowe)
 
 ### Persystencja lokalna (localStorage)
 

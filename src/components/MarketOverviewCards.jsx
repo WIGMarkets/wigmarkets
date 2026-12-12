@@ -1,4 +1,4 @@
-import { memo, useMemo, useRef, useEffect } from "react";
+import { memo, useState, useMemo, useRef, useEffect } from "react";
 import CompanyMonogram from "./CompanyMonogram.jsx";
 
 const fmtIdx = v =>
@@ -128,13 +128,15 @@ export default function MarketOverviewCards({
   navigateToStock, navigateToFearGreed,
   theme, isMobile,
 }) {
+  const [mobileMoverTab, setMobileMoverTab] = useState("gainers");
   const wig20 = indices.find(i => i.name === "WIG20") ?? null;
   const wig   = indices.find(i => i.name === "WIG")   ?? null;
   const top3G = topGainers.slice(0, 3);
   const top3L = topLosers.slice(0, 3);
 
   const changesLoaded = Object.keys(changes).length > 0
-    && top3G.some(s => changes[s.ticker]?.change24h !== 0 || prices[s.ticker] != null);
+    && (top3G.some(s => changes[s.ticker]?.change24h !== 0 || prices[s.ticker] != null)
+        || top3L.some(s => changes[s.ticker]?.change24h !== 0 || prices[s.ticker] != null));
 
   const ACCENT_UP   = theme.green;
   const ACCENT_DOWN = theme.red;
@@ -146,11 +148,11 @@ export default function MarketOverviewCards({
     color: theme.textSecondary,
     fontWeight: 700,
     fontFamily: "var(--font-ui)",
-    marginBottom: 8,
+    marginBottom: isMobile ? 4 : 8,
   };
 
   const idxValueStyle = {
-    fontSize: isMobile ? 18 : 22,
+    fontSize: isMobile ? 17 : 22,
     fontWeight: 700,
     color: theme.textBright,
     fontFamily: "var(--font-mono)",
@@ -161,7 +163,7 @@ export default function MarketOverviewCards({
     whiteSpace: "nowrap",
   };
 
-  const sectionPad = isMobile ? "12px 14px" : "14px 18px";
+  const sectionPad = isMobile ? "10px 12px" : "14px 18px";
 
   const renderSkeletonMovers = () => (
     [0, 1, 2].map(i => (
@@ -228,7 +230,7 @@ export default function MarketOverviewCards({
                   <IndexSparkline
                     prices={wig20.sparkline ?? null}
                     trend={wig20.change24h ?? 0}
-                    height={isMobile ? 26 : 32}
+                    height={isMobile ? 22 : 32}
                     gradId="ovspWIG20"
                     theme={theme}
                   />
@@ -261,7 +263,7 @@ export default function MarketOverviewCards({
                   <IndexSparkline
                     prices={wig.sparkline ?? null}
                     trend={wig.change24h ?? 0}
-                    height={isMobile ? 26 : 32}
+                    height={isMobile ? 22 : 32}
                     gradId="ovspWIG"
                     theme={theme}
                   />
@@ -278,49 +280,110 @@ export default function MarketOverviewCards({
           </div>
         </div>
 
-        {/* Section 2: Top wzrost */}
-        <div
-          onClick={changesLoaded && top3G[0] ? () => navigateToStock(top3G[0]) : undefined}
-          style={{
-            padding: sectionPad,
-            borderRight: isMobile ? "none" : `1px solid ${theme.border}`,
-            borderBottom: isMobile ? `1px solid ${theme.border}` : "none",
-            cursor: changesLoaded && top3G[0] ? "pointer" : "default",
-            minWidth: 0,
-          }}
-        >
-          <div style={labelStyle}>Top wzrost</div>
-          {changesLoaded && top3G.length > 0 ? (
-            top3G.map((s, i) => (
-              <MoverRow
-                key={s.ticker} s={s} i={i} isGainer={true}
-                change24h={changes[s.ticker]?.change24h ?? 0}
-                price={prices[s.ticker]} theme={theme} onSelect={navigateToStock}
-              />
-            ))
-          ) : renderSkeletonMovers()}
-        </div>
+        {/* Mobile: Single compact tabbed Top Wzrost / Top Spadek panel */}
+        {isMobile ? (
+          <div style={{ padding: sectionPad, minWidth: 0 }}>
+            <div style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 8,
+              marginBottom: 8,
+            }}>
+              <div style={{
+                display: "inline-flex",
+                background: theme.bgCardAlt,
+                border: `1px solid ${theme.border}`,
+                borderRadius: 4,
+                padding: 2,
+              }}>
+                {[
+                  ["gainers", "Top wzrost"],
+                  ["losers", "Top spadek"],
+                ].map(([key, label]) => {
+                  const active = mobileMoverTab === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setMobileMoverTab(key)}
+                      style={{
+                        padding: "4px 10px",
+                        border: "none",
+                        borderRadius: 3,
+                        background: active ? theme.accentSolid : "transparent",
+                        color: active ? theme.accentText : theme.textSecondary,
+                        fontSize: 10,
+                        fontWeight: 700,
+                        letterSpacing: "0.05em",
+                        textTransform: "uppercase",
+                        cursor: "pointer",
+                        fontFamily: "var(--font-ui)",
+                      }}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+              <span style={{ fontSize: 10, color: theme.textMuted, fontFamily: "var(--font-ui)" }}>24h</span>
+            </div>
+            {changesLoaded ? (
+              (mobileMoverTab === "gainers" ? top3G : top3L).map((s, i) => (
+                <MoverRow
+                  key={s.ticker} s={s} i={i} isGainer={mobileMoverTab === "gainers"}
+                  change24h={changes[s.ticker]?.change24h ?? 0}
+                  price={prices[s.ticker]} theme={theme} onSelect={navigateToStock}
+                />
+              ))
+            ) : renderSkeletonMovers()}
+          </div>
+        ) : (
+          <>
+            {/* Section 2: Top wzrost */}
+            <div
+              onClick={changesLoaded && top3G[0] ? () => navigateToStock(top3G[0]) : undefined}
+              style={{
+                padding: sectionPad,
+                borderRight: `1px solid ${theme.border}`,
+                cursor: changesLoaded && top3G[0] ? "pointer" : "default",
+                minWidth: 0,
+              }}
+            >
+              <div style={labelStyle}>Top wzrost</div>
+              {changesLoaded && top3G.length > 0 ? (
+                top3G.map((s, i) => (
+                  <MoverRow
+                    key={s.ticker} s={s} i={i} isGainer={true}
+                    change24h={changes[s.ticker]?.change24h ?? 0}
+                    price={prices[s.ticker]} theme={theme} onSelect={navigateToStock}
+                  />
+                ))
+              ) : renderSkeletonMovers()}
+            </div>
 
-        {/* Section 3: Top spadek */}
-        <div
-          onClick={changesLoaded && top3L[0] ? () => navigateToStock(top3L[0]) : undefined}
-          style={{
-            padding: sectionPad,
-            cursor: changesLoaded && top3L[0] ? "pointer" : "default",
-            minWidth: 0,
-          }}
-        >
-          <div style={labelStyle}>Top spadek</div>
-          {changesLoaded && top3L.length > 0 ? (
-            top3L.map((s, i) => (
-              <MoverRow
-                key={s.ticker} s={s} i={i} isGainer={false}
-                change24h={changes[s.ticker]?.change24h ?? 0}
-                price={prices[s.ticker]} theme={theme} onSelect={navigateToStock}
-              />
-            ))
-          ) : renderSkeletonMovers()}
-        </div>
+            {/* Section 3: Top spadek */}
+            <div
+              onClick={changesLoaded && top3L[0] ? () => navigateToStock(top3L[0]) : undefined}
+              style={{
+                padding: sectionPad,
+                cursor: changesLoaded && top3L[0] ? "pointer" : "default",
+                minWidth: 0,
+              }}
+            >
+              <div style={labelStyle}>Top spadek</div>
+              {changesLoaded && top3L.length > 0 ? (
+                top3L.map((s, i) => (
+                  <MoverRow
+                    key={s.ticker} s={s} i={i} isGainer={false}
+                    change24h={changes[s.ticker]?.change24h ?? 0}
+                    price={prices[s.ticker]} theme={theme} onSelect={navigateToStock}
+                  />
+                ))
+              ) : renderSkeletonMovers()}
+            </div>
+          </>
+        )}
 
       </div>
     </>

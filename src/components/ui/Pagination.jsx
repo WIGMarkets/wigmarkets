@@ -1,9 +1,8 @@
+import { useIsMobile } from "../../hooks/useIsMobile.js";
+
 /**
  * Pagination with ellipsis — shows first, last, and ~5 pages around current.
- *
- * Examples (current=9, total=15):  1 ... 7 8 9 10 11 ... 15
- *          (current=14, total=15): 1 ... 12 13 14 15
- *          (current=2, total=15):  1 2 3 4 ... 15
+ * On mobile renders compact thumb-friendly prev/next controls.
  */
 function getPageNumbers(current, total, siblings = 2) {
   if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
@@ -25,7 +24,37 @@ function getPageNumbers(current, total, siblings = 2) {
 }
 
 export default function Pagination({ page, totalPages, onPageChange, theme }) {
+  const isMobile = useIsMobile();
   if (totalPages <= 1) return null;
+
+  if (isMobile) {
+    const btnStyle = (disabled) => ({
+      height: 36,
+      padding: "0 12px",
+      borderRadius: 4,
+      border: `1px solid ${theme.borderInput}`,
+      background: theme.bgCardAlt,
+      color: disabled ? theme.textMuted : theme.textBright,
+      opacity: disabled ? 0.45 : 1,
+      fontSize: 12,
+      fontWeight: 600,
+      cursor: disabled ? "default" : "pointer",
+      fontFamily: "var(--font-ui)",
+    });
+    return (
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <button type="button" disabled={page <= 1} onClick={() => onPageChange(page - 1)} style={btnStyle(page <= 1)}>
+          ← Poprz.
+        </button>
+        <span style={{ fontSize: 12, fontWeight: 600, color: theme.textSecondary, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums", minWidth: 44, textAlign: "center" }}>
+          {page} / {totalPages}
+        </span>
+        <button type="button" disabled={page >= totalPages} onClick={() => onPageChange(page + 1)} style={btnStyle(page >= totalPages)}>
+          Nast. →
+        </button>
+      </div>
+    );
+  }
 
   const items = getPageNumbers(page, totalPages);
 

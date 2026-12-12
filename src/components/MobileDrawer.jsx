@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Icon from "./edukacja/Icon.jsx";
+import WIGMarketsLogo from "./WIGMarketsLogo.jsx";
 
 const MENU = [
   {
@@ -16,8 +17,7 @@ const MENU = [
     icon: "sliders", label: "Narzędzia",
     children: [
       { icon: "search", label: "Screener", tab: "screener" },
-      { icon: "grid", label: "Heatmapa", action: "heatmap" },
-      { icon: "maximize-2", label: "Heatmapa pełny ekran", href: "/heatmapa" },
+      { icon: "grid", label: "Heatmapa rynku", href: "/heatmapa" },
       { icon: "calculator", label: "Kalkulator IKE / IKZE / OKI", href: "/kalkulator-ike-ikze-oki" },
       { icon: "calculator", label: "Kalkulator dywidend", href: "/dywidendy" },
     ],
@@ -166,15 +166,14 @@ export default function MobileDrawer({ open, onClose, theme, darkMode, setDarkMo
         {/* Header */}
         <div style={{
           display: "flex", alignItems: "center", justifyContent: "space-between",
-          padding: "16px 20px",
+          padding: "14px 18px",
           borderBottom: `1px solid ${theme.border}`,
           flexShrink: 0,
         }}>
-          <div style={{ fontWeight: 800, fontSize: 18, color: theme.textBright }}>
-            WIG<span style={{ color: theme.accent }}>markets</span>
-          </div>
+          <WIGMarketsLogo size="small" theme={theme} />
           <button
             onClick={onClose}
+            aria-label="Zamknij menu"
             style={{
               background: "transparent", border: "none",
               color: theme.textSecondary, cursor: "pointer",
@@ -257,7 +256,7 @@ export default function MobileDrawer({ open, onClose, theme, darkMode, setDarkMo
         {/* Footer: theme toggle */}
         <div style={{
           borderTop: `1px solid ${theme.border}`,
-          padding: "16px 20px",
+          padding: "16px 20px calc(16px + env(safe-area-inset-bottom, 0px))",
           display: "flex", alignItems: "center", justifyContent: "space-between",
           flexShrink: 0,
         }}>

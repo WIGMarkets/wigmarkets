@@ -1,4 +1,5 @@
 import { memo, useRef, useState, useCallback, useMemo } from "react";
+import { useIsMobile } from "../hooks/useIsMobile.js";
 
 function fmtY(v) {
   return v >= 1000 ? v.toFixed(0) : v >= 100 ? v.toFixed(1) : v.toFixed(2);
@@ -18,18 +19,27 @@ function fmtLabel(d, isIntraday) {
 }
 
 export default memo(function LargeChart({ data, color, theme, type = "line", isIntraday = false, unit = "zł" }) {
+  const isMobile = useIsMobile();
   const svgRef = useRef(null);
   const [hover, setHover] = useState(null);
 
   const hasVolume = useMemo(() => data?.some(d => d.volume > 0), [data]);
 
-  const handleMouseMove = useCallback((e) => {
+  const updateHoverFromClientX = useCallback((clientX) => {
     if (!svgRef.current || !data?.length) return;
     const rect  = svgRef.current.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
     const idx   = Math.round(ratio * (data.length - 1));
     setHover({ index: idx, ratio });
   }, [data]);
+
+  const handleMouseMove = useCallback((e) => {
+    updateHoverFromClientX(e.clientX);
+  }, [updateHoverFromClientX]);
+
+  const handleTouchMove = useCallback((e) => {
+    if (e.touches?.[0]) updateHoverFromClientX(e.touches[0].clientX);
+  }, [updateHoverFromClientX]);
 
   const handleMouseLeave = useCallback(() => setHover(null), []);
 
@@ -40,13 +50,14 @@ export default memo(function LargeChart({ data, color, theme, type = "line", isI
   );
 
   const gradId = `lg-${color.replace("#", "")}`;
-  const w = 800;
-  const volH = hasVolume ? 80 : 0;
-  const volGap = hasVolume ? 10 : 0;
-  const h = 280 + volH + volGap;
-  const padTop = 20, padBot = 30, padLeft = 60, padRight = 20;
+  const w = isMobile ? 420 : 800;
+  const baseH = isMobile ? 220 : 280;
+  const volH = hasVolume ? (isMobile ? 54 : 80) : 0;
+  const volGap = hasVolume ? (isMobile ? 8 : 10) : 0;
+  const h = baseH + volH + volGap;
+  const padTop = 18, padBot = 28, padLeft = isMobile ? 46 : 60, padRight = isMobile ? 10 : 20;
   const chartW = w - padLeft - padRight;
-  const chartH = 280 - padTop - padBot;
+  const chartH = baseH - padTop - padBot;
 
   const closes = data.map(d => d.close);
   const highs  = data.map(d => (d.high  != null && !isNaN(d.high))  ? d.high  : d.close);
@@ -62,11 +73,11 @@ export default memo(function LargeChart({ data, color, theme, type = "line", isI
   // Volume
   const volumes = hasVolume ? data.map(d => d.volume || 0) : [];
   const maxVol = hasVolume ? Math.max(...volumes, 1) : 1;
-  const volTop = 280 + volGap;
+  const volTop = baseH + volGap;
   const volBottom = volTop + volH - 6;
 
   // Y-axis grid labels
-  const gridLines = 5;
+  const gridLines = isMobile ? 4 : 5;
   const yLabels = Array.from({ length: gridLines + 1 }, (_, i) => {
     const val = min + (priceRange * i) / gridLines;
     const y = padTop + chartH - (i / gridLines) * chartH;
@@ -74,7 +85,7 @@ export default memo(function LargeChart({ data, color, theme, type = "line", isI
   });
 
   // X-axis labels
-  const dateStep = Math.max(1, Math.floor(data.length / 6));
+  const dateStep = Math.max(1, Math.floor(data.length / (isMobile ? 4 : 6)));
   const xLabels = data
     .filter((_, i) => i % dateStep === 0 || i === data.length - 1)
     .map(d => {
@@ -160,16 +171,16 @@ export default memo(function LargeChart({ data, color, theme, type = "line", isI
     const candleW = Math.min(22, Math.max(1.5, rawCW));
 
     return (
-      <div style={{ position: "relative" }} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+      <div style={{ position: "relative", touchAction: "pan-y" }} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} onTouchStart={handleTouchMove} onTouchMove={handleTouchMove} onTouchEnd={handleMouseLeave}>
         <svg ref={svgRef} width="100%" viewBox={`0 0 ${w} ${h}`} style={{ display: "block", cursor: "crosshair" }}>
           {yLabels.map((l, i) => (
             <g key={i}>
               <line x1={padLeft} y1={l.y} x2={w - padRight} y2={l.y} stroke={theme.border} strokeWidth="0.5" strokeDasharray="4,3" />
-              <text x={padLeft - 8} y={l.y + 3} textAnchor="end" fill={theme.textSecondary} fontSize="9" fontFamily="var(--font-mono)">{fmtY(l.val)}</text>
+              <text x={padLeft - 6} y={l.y + 3} textAnchor="end" fill={theme.textSecondary} fontSize={isMobile ? "10" : "9"} fontFamily="var(--font-mono)">{fmtY(l.val)}</text>
             </g>
           ))}
           {xLabels.map((l, i) => (
-            <text key={i} x={l.x} y={280 - 6} textAnchor="middle" fill={theme.textSecondary} fontSize="8" fontFamily="var(--font-mono)">{l.label}</text>
+            <text key={i} x={l.x} y={baseH - 6} textAnchor="middle" fill={theme.textSecondary} fontSize={isMobile ? "9" : "8"} fontFamily="var(--font-mono)">{l.label}</text>
           ))}
           {data.map((d, i) => {
             const open  = d.open  != null && !isNaN(d.open)  ? d.open  : d.close;
@@ -208,7 +219,7 @@ export default memo(function LargeChart({ data, color, theme, type = "line", isI
   const last  = `${toX(data.length - 1)},${padTop + chartH}`;
 
   return (
-    <div style={{ position: "relative" }} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+    <div style={{ position: "relative", touchAction: "pan-y" }} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} onTouchStart={handleTouchMove} onTouchMove={handleTouchMove} onTouchEnd={handleMouseLeave}>
       <svg ref={svgRef} width="100%" viewBox={`0 0 ${w} ${h}`} style={{ display: "block", cursor: "crosshair" }}>
         <defs>
           <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
@@ -219,11 +230,11 @@ export default memo(function LargeChart({ data, color, theme, type = "line", isI
         {yLabels.map((l, i) => (
           <g key={i}>
             <line x1={padLeft} y1={l.y} x2={w - padRight} y2={l.y} stroke={theme.border} strokeWidth="0.5" strokeDasharray="4,3" />
-            <text x={padLeft - 8} y={l.y + 3} textAnchor="end" fill={theme.textSecondary} fontSize="9" fontFamily="var(--font-mono)">{fmtY(l.val)}</text>
+            <text x={padLeft - 6} y={l.y + 3} textAnchor="end" fill={theme.textSecondary} fontSize={isMobile ? "10" : "9"} fontFamily="var(--font-mono)">{fmtY(l.val)}</text>
           </g>
         ))}
         {xLabels.map((l, i) => (
-          <text key={i} x={l.x} y={280 - 6} textAnchor="middle" fill={theme.textSecondary} fontSize="8" fontFamily="var(--font-mono)">{l.label}</text>
+          <text key={i} x={l.x} y={baseH - 6} textAnchor="middle" fill={theme.textSecondary} fontSize={isMobile ? "9" : "8"} fontFamily="var(--font-mono)">{l.label}</text>
         ))}
         <polyline points={`${first} ${pts} ${last}`} fill={`url(#${gradId})`} stroke="none" />
         <polyline points={pts} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />

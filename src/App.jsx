@@ -4,13 +4,19 @@ import { Analytics } from "@vercel/analytics/react";
 import { DARK_THEME, LIGHT_THEME } from "./lib/themes.js";
 import { fetchBulk, fetchIndices, fetchDynamicList } from "./lib/api.js";
 import { STOCKS, COMMODITIES, FOREX } from "./data/stocks.js";
+import { GPW_COMPANIES } from "./data/gpw-companies.js";
 import { loadAlerts, usePriceAlerts } from "./hooks/usePriceAlerts.js";
+import { useIsMobile } from "./hooks/useIsMobile.js";
 import HomePage from "./pages/HomePage.jsx";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
 import Navbar from "./components/layout/Navbar.jsx";
 import Footer from "./components/layout/Footer.jsx";
 import Breadcrumbs from "./components/layout/Breadcrumbs.jsx";
+import MobileBottomNav from "./components/layout/MobileBottomNav.jsx";
+import MobileSearchModal from "./components/MobileSearchModal.jsx";
 import MarqueeTicker from "./components/MarqueeTicker.jsx";
+
+const GPW_BY_TICKER = Object.fromEntries(GPW_COMPANIES.map(c => [c.ticker, c]));
 
 // ── Lazy-loaded pages (code splitting) ──────────────────────────────────────
 
@@ -63,7 +69,7 @@ export default function App() {
   // render already shows data (eliminates "0.00%" flash in top gainers/losers).
   const [prices, setPrices] = useState(() => {
     try {
-      const raw = localStorage.getItem("wm_cache_screener");
+      const raw = localStorage.getItem("wm_cache_screener_v2");
       if (!raw) return {};
       const { data } = JSON.parse(raw);
       if (!data?.quotes) return {};
@@ -76,7 +82,7 @@ export default function App() {
   });
   const [changes, setChanges] = useState(() => {
     try {
-      const raw = localStorage.getItem("wm_cache_screener");
+      const raw = localStorage.getItem("wm_cache_screener_v2");
       if (!raw) return {};
       const { data } = JSON.parse(raw);
       if (!data?.quotes) return {};
@@ -109,7 +115,7 @@ export default function App() {
   const [alerts, setAlerts] = useState(loadAlerts);
   const [liveStocks, setLiveStocks] = useState(() => {
     try {
-      const raw = localStorage.getItem("wm_cache_screener");
+      const raw = localStorage.getItem("wm_cache_screener_v2");
       if (!raw) return STOCKS;
       const { data } = JSON.parse(raw);
       if (!data?.stocks?.length) return STOCKS;
@@ -117,14 +123,19 @@ export default function App() {
       const hasCaps = data.stocks.some(s => s.cap > 0);
       if (!hasCaps) return STOCKS;
       // Sort by cap descending — matches the default table sort so there's no visual jump
-      return [...data.stocks].sort((a, b) => (b.cap || 0) - (a.cap || 0));
+      return data.stocks
+        .map(s => ({ ...s, index: s.index || GPW_BY_TICKER[s.ticker]?.index || "WIG" }))
+        .sort((a, b) => (b.cap || 0) - (a.cap || 0));
     } catch { return STOCKS; }
   });
   const allInstruments = useMemo(() => [...liveStocks, ...COMMODITIES, ...FOREX], [liveStocks]);
 
-  // Lifted from HomePage so Navbar can share them
+  // Lifted from HomePage / Navbar so MobileBottomNav & MobileSearchModal share them
+  const isMobile = useIsMobile();
   const [tab, setTab] = useState("akcje");
   const [viewMode, setViewMode] = useState("table");
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   const theme = darkMode ? DARK_THEME : LIGHT_THEME;
   const bgGradient = theme.bgPage;
@@ -159,8 +170,10 @@ export default function App() {
   // Load dynamic stock list from /api/gpw-screener on mount + auto-refresh every 2 min
   const applyScreenerData = useCallback((data) => {
     if (!data) return;
-    // Sort by cap descending before setting state — prevents visual re-ordering jump
-    const sorted = [...data.stocks].sort((a, b) => (b.cap || 0) - (a.cap || 0));
+    // Ensure index membership is attached and sort by cap descending before setting state
+    const sorted = (data.stocks || [])
+      .map(s => ({ ...s, index: s.index || GPW_BY_TICKER[s.ticker]?.index || "WIG" }))
+      .sort((a, b) => (b.cap || 0) - (a.cap || 0));
     setLiveStocks(sorted);
     const newPrices = {};
     const screenerQuotes = {};
@@ -266,6 +279,8 @@ export default function App() {
         watchlist={watchlist} alerts={alerts} setAlerts={setAlerts}
         tab={tab} setTab={setTab} setViewMode={setViewMode}
         prices={prices} allInstruments={allInstruments}
+        drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen}
+        onOpenMobileSearch={() => setMobileSearchOpen(true)}
       />
       <MarqueeTicker
         stocks={[...liveStocks, ...COMMODITIES, ...FOREX]}
@@ -317,6 +332,30 @@ export default function App() {
         </Suspense>
       </div>
       <Footer theme={theme} />
+      {isMobile && (
+        <MobileBottomNav
+          theme={theme}
+          currentPath={location.pathname}
+          currentTab={tab}
+          drawerOpen={drawerOpen}
+          onSelectTab={(t) => { setTab(t); if (t !== "akcje") setViewMode("table"); }}
+          onNavigate={navigate}
+          onOpenDrawer={() => setDrawerOpen(true)}
+        />
+      )}
+      {isMobile && (
+        <MobileSearchModal
+          open={mobileSearchOpen}
+          onClose={() => setMobileSearchOpen(false)}
+          allInstruments={allInstruments}
+          prices={prices}
+          changes={changes}
+          theme={theme}
+          onSelectStock={navigateToStock}
+          onNavigate={navigate}
+          onSelectTab={setTab}
+        />
+      )}
       <Analytics />
     </div>
   );

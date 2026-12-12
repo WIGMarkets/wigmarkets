@@ -101,8 +101,12 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
   const isPL = meta && PL_INDEX_NAMES.includes(meta.name);
   const composition = useMemo(() => {
     if (!isPL || !meta) return [];
-    return GPW_COMPANIES.filter(c => c.index === meta.name);
-  }, [isPL, meta]);
+    const base = meta.name === "WIG"
+      ? (liveStocks?.length ? liveStocks : GPW_COMPANIES)
+      : GPW_COMPANIES.filter(c => c.index === meta.name);
+    const capMap = new Map((liveStocks || []).map(s => [s.ticker, s.cap || 0]));
+    return [...base].sort((a, b) => (capMap.get(b.ticker) || 0) - (capMap.get(a.ticker) || 0));
+  }, [isPL, meta, liveStocks]);
 
   // Load current index price
   const loadCurrentData = useCallback(async () => {
@@ -225,11 +229,11 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
           {/* Name + value */}
           <div style={{
             background: theme.bgCard, border: `1px solid ${theme.border}`,
-            borderRadius: 12, padding: isMobile ? "20px 16px" : "28px 32px",
-            marginBottom: 24,
+            borderRadius: 4, padding: isMobile ? "16px 14px" : "24px 28px",
+            marginBottom: 18,
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 8 }}>
-              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: meta.color, fontFamily: "var(--font-ui)" }}>
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: theme.accent, fontFamily: "var(--font-ui)" }}>
                 {meta.fullName}
               </span>
               <LiveBadge />
@@ -237,7 +241,7 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
 
             <div style={{ display: "flex", alignItems: "baseline", gap: 16, flexWrap: "wrap" }}>
               <div style={{
-                fontSize: isMobile ? 28 : 36, fontWeight: 800,
+                fontSize: isMobile ? 28 : 36, fontWeight: 700,
                 color: theme.textBright, fontFamily: "var(--font-mono)",
                 fontVariantNumeric: "tabular-nums", lineHeight: 1.1,
               }}>
@@ -245,13 +249,10 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
               </div>
               {ch24 != null && (
                 <div style={{
-                  display: "inline-flex", alignItems: "center", gap: 4,
-                  padding: "4px 12px", borderRadius: 8,
                   fontSize: isMobile ? 14 : 16, fontWeight: 700,
-                  background: ch24 >= 0 ? "rgba(34,197,94,0.12)" : "rgba(239,68,68,0.12)",
-                  color: c24, fontFamily: "var(--font-mono)",
+                  color: c24, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums",
                 }}>
-                  {ch24 >= 0 ? "\u25B2" : "\u25BC"} {fmtChange(ch24)}
+                  {fmtChange(ch24)}
                 </div>
               )}
             </div>
@@ -265,20 +266,20 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
           {/* Chart */}
           <div style={{
             background: theme.bgCard, border: `1px solid ${theme.border}`,
-            borderRadius: 12, padding: isMobile ? "16px 12px" : "24px 28px",
+            borderRadius: 4, padding: isMobile ? "14px 10px" : "22px 24px",
           }}>
             {/* Period buttons */}
-            <div style={{ display: "flex", gap: 6, marginBottom: 16, flexWrap: "wrap" }}>
+            <div style={{ display: "inline-flex", gap: 2, marginBottom: 14, flexWrap: "wrap", background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
               {PERIODS.map(p => (
                 <button
                   key={p.label}
                   onClick={() => setPeriod(p.label)}
                   style={{
-                    background: period === p.label ? `${meta.color}20` : "transparent",
-                    border: `1px solid ${period === p.label ? meta.color : theme.border}`,
-                    color: period === p.label ? meta.color : theme.textSecondary,
-                    borderRadius: 6, padding: "5px 12px",
-                    fontSize: 12, fontWeight: 600, cursor: "pointer",
+                    background: period === p.label ? theme.accentSolid : "transparent",
+                    border: "none",
+                    color: period === p.label ? theme.accentText : theme.textSecondary,
+                    borderRadius: 3, padding: "5px 11px",
+                    fontSize: 12, fontWeight: period === p.label ? 700 : 500, cursor: "pointer",
                     fontFamily: "var(--font-mono)", transition: "all 0.15s",
                   }}
                 >
@@ -361,8 +362,8 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
       {isPL && composition.length > 0 && (
         <div style={{
           background: theme.bgCard, border: `1px solid ${theme.border}`,
-          borderRadius: 12, padding: isMobile ? "16px 12px" : "24px 28px",
-          marginBottom: 32,
+          borderRadius: 4, padding: isMobile ? "14px 12px" : "22px 26px",
+          marginBottom: 24,
         }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
             <div style={{
@@ -391,7 +392,7 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
                 {composition.map((comp, i) => {
                   const price = prices?.[comp.ticker];
                   const ch = changes?.[comp.ticker]?.change24h;
-                  const chColor = ch == null ? theme.textMuted : ch >= 0 ? "#22c55e" : "#ef4444";
+                  const chColor = ch == null ? theme.textMuted : ch >= 0 ? theme.green : theme.red;
 
                   return (
                     <tr
