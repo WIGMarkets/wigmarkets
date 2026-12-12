@@ -33,5 +33,14 @@
     { "source": "/indeksy", "destination": "/index.html" },
     { "source": "/indeksy/(.*)", "destination": "/index.html" },
     { "source": "/heatmapa", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/_seo/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=3600" }
+      ]
+    }
   ]
 }

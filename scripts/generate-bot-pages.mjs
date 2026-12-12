@@ -1,0 +1,763 @@
+import fs from "fs";
+import path from "path";
+import { GPW_COMPANIES } from "../src/data/gpw-companies.js";
+import { COMMODITIES, FOREX } from "../src/data/stocks.js";
+import { ANALYSES } from "../src/data/analyses.js";
+import { DIVIDENDS } from "../src/data/dividends.js";
+import { INDICES_META } from "../src/data/indices-meta.js";
+import { RANKINGS } from "../src/data/rankings.js";
+import {
+  SITE_URL,
+  DEFAULT_OG_IMAGE,
+  escapeHtml,
+  truncateDesc,
+  fmtNum,
+  renderBotHtml,
+} from "../src/lib/bot-html.js";
+
+const ROOT = process.cwd();
+const OUT_DIR = path.join(ROOT, "dist", "_seo");
+
+const CATEGORY_INFO = {
+  podstawy: {
+    label: "Podstawy",
+    description:
+      "Wszystko co musisz wiedzieć na start — jak działa giełda, jak otworzyć konto maklerskie, pierwsze kroki inwestora i podstawowe pojęcia rynku kapitałowego.",
+  },
+  analiza: {
+    label: "Analiza",
+    description:
+      "Poznaj narzędzia analizy fundamentalnej i technicznej. Dowiedz się jak czytać sprawozdania finansowe, wskaźniki P/E, RSI, MACD i oceniać wartość spółek.",
+  },
+  strategia: {
+    label: "Strategia",
+    description:
+      "Sprawdzone strategie inwestycyjne dla GPW: inwestowanie dywidendowe, value investing, growth investing, DCA i budowanie długoterminowego portfela.",
+  },
+};
+
+function writeOut(relPath, content) {
+  const fullPath = path.join(OUT_DIR, relPath);
+  fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+  fs.writeFileSync(fullPath, content, "utf8");
+}
+
+function readJson(relPath) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, relPath), "utf8"));
+}
+
+function formatInlineMd(text) {
+  const escaped = escapeHtml(text);
+  return escaped
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>");
+}
+
+function markdownToHtml(md) {
+  if (!md) return "";
+  const lines = String(md).split("\n");
+  const out = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    if (!line) {
+      i++;
+      continue;
+    }
+
+    // Markdown table
+    if (line.startsWith("|") && i + 1 < lines.length && lines[i + 1].trim().startsWith("|")) {
+      const tableLines = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        tableLines.push(lines[i].trim());
+        i++;
+      }
+      const parseRow = (r) =>
+        r
+          .replace(/^\|/, "")
+          .replace(/\|$/, "")
+          .split("|")
+          .map((c) => c.trim());
+
+      const headers = parseRow(tableLines[0]);
+      const dataRows = tableLines.slice(2).map(parseRow);
+      out.push(
+        `<table><thead><tr>${headers.map((h) => `<th>${formatInlineMd(h)}</th>`).join("")}</tr></thead><tbody>${dataRows
+          .map((row) => `<tr>${row.map((c) => `<td>${formatInlineMd(c)}</td>`).join("")}</tr>`)
+          .join("")}</tbody></table>`
+      );
+      continue;
+    }
+
+    // Unordered list
+    if (line.startsWith("- ")) {
+      const items = [];
+      while (i < lines.length && lines[i].trim().startsWith("- ")) {
+        items.push(`<li>${formatInlineMd(lines[i].trim().slice(2))}</li>`);
+        i++;
+      }
+      out.push(`<ul>${items.join("")}</ul>`);
+      continue;
+    }
+
+    // Paragraph (collect consecutive non-empty, non-list, non-table lines)
+    const paraLines = [];
+    while (
+      i < lines.length &&
+      lines[i].trim() !== "" &&
+      !lines[i].trim().startsWith("- ") &&
+      !lines[i].trim().startsWith("|")
+    ) {
+      paraLines.push(formatInlineMd(lines[i].trim()));
+      i++;
+    }
+    if (paraLines.length) {
+      out.push(`<p>${paraLines.join("<br />")}</p>`);
+    }
+  }
+
+  return out.join("\n");
+}
+
+function renderArticleSections(sections) {
+  if (!Array.isArray(sections)) return "";
+  return sections
+    .map((sec) => {
+      switch (sec.type) {
+        case "heading": {
+          const tag = sec.level === 2 ? "h2" : "h3";
+          return `<${tag}>${escapeHtml(sec.text)}</${tag}>`;
+        }
+        case "paragraph":
+          return `<p>${escapeHtml(sec.text)}</p>`;
+        case "list": {
+          const tag = sec.ordered ? "ol" : "ul";
+          const items = (sec.items || []).map((it) => `<li>${escapeHtml(it)}</li>`).join("");
+          return `<${tag}>${items}</${tag}>`;
+        }
+        case "tip":
+        case "warning":
+        case "info": {
+          const label =
+            sec.type === "tip" ? "Wskazówka" : sec.type === "warning" ? "Uwaga" : "Informacja";
+          return `<aside><p><strong>${label}:</strong> ${escapeHtml(sec.text)}</p></aside>`;
+        }
+        case "code":
+          return `<pre><code>${escapeHtml(sec.text)}</code></pre>`;
+        case "image":
+          if (!sec.caption && !sec.alt) return "";
+          return `<figure><figcaption>${escapeHtml(sec.caption || sec.alt)}</figcaption></figure>`;
+        case "interactive": {
+          if (
+            sec.component === "ComparisonTable" &&
+            Array.isArray(sec.props?.headers) &&
+            Array.isArray(sec.props?.rows)
+          ) {
+            const thead = `<thead><tr>${sec.props.headers
+              .map((h) => `<th>${escapeHtml(h)}</th>`)
+              .join("")}</tr></thead>`;
+            const tbody = `<tbody>${sec.props.rows
+              .map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`)
+              .join("")}</tbody>`;
+            const heading = sec.props.title ? `<h3>${escapeHtml(sec.props.title)}</h3>` : "";
+            return `${heading}<table>${thead}${tbody}</table>`;
+          }
+          return "";
+        }
+        default:
+          return "";
+      }
+    })
+    .filter(Boolean)
+    .join("\n");
+}
+
+// ── Load source JSONs ────────────────────────────────────────────────────────
+const companyDescriptions = readJson("src/data/company-descriptions.json");
+const glossary = readJson("src/data/glossary.json");
+const articlesMeta = readJson("src/content/edukacja/articles-meta.json");
+
+const glossaryBySlug = Object.fromEntries(glossary.map((g) => [g.slug, g]));
+const articleMetaBySlug = Object.fromEntries(articlesMeta.map((a) => [a.slug, a]));
+
+// Clean output dir
+fs.rmSync(OUT_DIR, { recursive: true, force: true });
+fs.mkdirSync(OUT_DIR, { recursive: true });
+
+// ── 1. Education home, categories, and 50 full articles ──────────────────────
+const eduHomeHtml = renderBotHtml({
+  title: "Edukacja inwestycyjna GPW — WIGmarkets.pl",
+  description:
+    "Naucz się inwestować na Giełdzie Papierów Wartościowych. Artykuły, poradniki i narzędzia dla inwestorów indywidualnych na GPW.",
+  url: `${SITE_URL}/edukacja`,
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Edukacja inwestycyjna GPW — WIGmarkets.pl",
+    url: `${SITE_URL}/edukacja`,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: articlesMeta.map((a, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: a.title,
+        url: `${SITE_URL}/edukacja/${a.slug}`,
+      })),
+    },
+  },
+  bodyHtml: `
+    <h1>Edukacja inwestycyjna GPW</h1>
+    <p>Kompendium wiedzy o inwestowaniu na Giełdzie Papierów Wartościowych w Warszawie: ${articlesMeta.length} poradników oraz <a href="${SITE_URL}/edukacja/slowniczek">słowniczek ${glossary.length} pojęć giełdowych</a>.</p>
+    <section>
+      <h2>Kategorie poradników</h2>
+      <ul>
+        ${Object.entries(CATEGORY_INFO)
+          .map(
+            ([key, info]) =>
+              `<li><a href="${SITE_URL}/edukacja/${key}">${escapeHtml(info.label)}</a> — ${escapeHtml(info.description)}</li>`
+          )
+          .join("\n")}
+      </ul>
+    </section>
+    <section>
+      <h2>Wszystkie artykuły edukacyjne (${articlesMeta.length})</h2>
+      <ul>
+        ${articlesMeta
+          .map(
+            (a) =>
+              `<li><a href="${SITE_URL}/edukacja/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a> (${escapeHtml(CATEGORY_INFO[a.category]?.label || a.category)}, ${a.readingTime || 5} min) — ${escapeHtml(a.metaDescription)}</li>`
+          )
+          .join("\n")}
+      </ul>
+    </section>
+  `,
+});
+writeOut("edukacja/index.html", eduHomeHtml);
+
+for (const [catKey, info] of Object.entries(CATEGORY_INFO)) {
+  const catArticles = articlesMeta.filter((a) => a.category === catKey);
+  const catHtml = renderBotHtml({
+    title: `${info.label} — Edukacja inwestycyjna | WIGmarkets.pl`,
+    description: info.description,
+    url: `${SITE_URL}/edukacja/${catKey}`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `${info.label} — Edukacja inwestycyjna GPW`,
+      url: `${SITE_URL}/edukacja/${catKey}`,
+      itemListElement: catArticles.map((a, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: a.title,
+        url: `${SITE_URL}/edukacja/${a.slug}`,
+      })),
+    },
+    bodyHtml: `
+      <p><a href="${SITE_URL}/edukacja">Edukacja</a> &rsaquo; ${escapeHtml(info.label)}</p>
+      <h1>${escapeHtml(info.label)} — Edukacja inwestycyjna GPW</h1>
+      <p>${escapeHtml(info.description)}</p>
+      <ul>
+        ${catArticles
+          .map(
+            (a) =>
+              `<li><a href="${SITE_URL}/edukacja/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a> — ${escapeHtml(a.metaDescription)}</li>`
+          )
+          .join("\n")}
+      </ul>
+    `,
+  });
+  writeOut(`edukacja/${catKey}.html`, catHtml);
+}
+
+for (const meta of articlesMeta) {
+  const article = readJson(`src/content/edukacja/${meta.slug}.json`);
+  const rawTitle = article.metaTitle || article.title;
+  const pageTitle = /WIGmarkets/i.test(rawTitle) ? rawTitle : `${rawTitle} | WIGmarkets.pl`;
+  const pageUrl = `${SITE_URL}/edukacja/${article.slug}`;
+  const catLabel = CATEGORY_INFO[article.category]?.label || article.category;
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: article.title,
+      description: article.metaDescription,
+      image: article.featuredImage ? `${SITE_URL}${article.featuredImage}` : DEFAULT_OG_IMAGE,
+      url: pageUrl,
+      datePublished: article.publishDate,
+      dateModified: article.updatedDate || article.publishDate,
+      author: { "@type": "Organization", name: article.author || "Redakcja WIGmarkets" },
+      publisher: { "@type": "Organization", name: "WIGmarkets.pl", url: SITE_URL },
+      mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Strona główna", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Edukacja", item: `${SITE_URL}/edukacja` },
+        { "@type": "ListItem", position: 3, name: catLabel, item: `${SITE_URL}/edukacja/${article.category}` },
+        { "@type": "ListItem", position: 4, name: article.title, item: pageUrl },
+      ],
+    },
+  ];
+
+  if (Array.isArray(article.faq) && article.faq.length > 0) {
+    jsonLd.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: article.faq.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    });
+  }
+
+  const faqHtml =
+    Array.isArray(article.faq) && article.faq.length > 0
+      ? `<section><h2>Najczęściej zadawane pytania (FAQ)</h2><dl>${article.faq
+          .map((f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
+          .join("\n")}</dl></section>`
+      : "";
+
+  const related = (article.relatedSlugs || [])
+    .map((s) => articleMetaBySlug[s])
+    .filter(Boolean);
+  const relatedHtml =
+    related.length > 0
+      ? `<section><h2>Powiązane poradniki</h2><ul>${related
+          .map((r) => `<li><a href="${SITE_URL}/edukacja/${escapeHtml(r.slug)}">${escapeHtml(r.title)}</a></li>`)
+          .join("")}</ul></section>`
+      : "";
+
+  const html = renderBotHtml({
+    title: pageTitle,
+    description: article.metaDescription,
+    url: pageUrl,
+    image: article.featuredImage ? `${SITE_URL}${article.featuredImage}` : DEFAULT_OG_IMAGE,
+    type: "article",
+    jsonLd,
+    bodyHtml: `
+      <p><a href="${SITE_URL}/edukacja">Edukacja</a> &rsaquo; <a href="${SITE_URL}/edukacja/${escapeHtml(article.category)}">${escapeHtml(catLabel)}</a> &rsaquo; ${escapeHtml(article.title)}</p>
+      <article>
+        <h1>${escapeHtml(article.title)}</h1>
+        <p><strong>Autor:</strong> ${escapeHtml(article.author || "Redakcja WIGmarkets")} · <strong>Aktualizacja:</strong> ${escapeHtml(article.updatedDate || article.publishDate)} · <strong>Czas czytania:</strong> ${escapeHtml(article.readingTime || 5)} min</p>
+        <p>${escapeHtml(article.metaDescription)}</p>
+        ${renderArticleSections(article.sections)}
+        ${faqHtml}
+      </article>
+      ${relatedHtml}
+    `,
+  });
+  writeOut(`edukacja/${article.slug}.html`, html);
+}
+
+// ── 2. Glossary index & 70 full term definitions ────────────────────────────
+const sortedGlossary = [...glossary].sort((a, b) => a.term.localeCompare(b.term, "pl"));
+const glossaryListHtml = renderBotHtml({
+  title: "Słowniczek giełdowy — WIGmarkets.pl",
+  description: `${glossary.length} najważniejszych pojęć giełdowych wyjaśnionych prostym językiem. Akcje, wskaźniki, analiza techniczna i fundamentalna — kompendium wiedzy o GPW.`,
+  url: `${SITE_URL}/edukacja/slowniczek`,
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    name: "Słowniczek giełdowy WIGmarkets.pl",
+    url: `${SITE_URL}/edukacja/slowniczek`,
+    hasDefinedTerm: sortedGlossary.map((g) => ({
+      "@type": "DefinedTerm",
+      name: g.term,
+      description: g.shortDef,
+      url: `${SITE_URL}/edukacja/slowniczek/${g.slug}`,
+    })),
+  },
+  bodyHtml: `
+    <p><a href="${SITE_URL}/edukacja">Edukacja</a> &rsaquo; Słowniczek giełdowy</p>
+    <h1>Słowniczek giełdowy GPW (${glossary.length} pojęć)</h1>
+    <p>Najważniejsze pojęcia giełdowe wyjaśnione prostym językiem — wskaźniki wyceny, analiza techniczna i fundamentalna GPW.</p>
+    <ul>
+      ${sortedGlossary
+        .map(
+          (g) =>
+            `<li><a href="${SITE_URL}/edukacja/slowniczek/${escapeHtml(g.slug)}"><strong>${escapeHtml(g.term)}</strong></a> — ${escapeHtml(g.shortDef)}</li>`
+        )
+        .join("\n")}
+    </ul>
+  `,
+});
+writeOut("edukacja/slowniczek/index.html", glossaryListHtml);
+
+for (const entry of glossary) {
+  const pageUrl = `${SITE_URL}/edukacja/slowniczek/${entry.slug}`;
+  const paragraphs = String(entry.fullDef || "")
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p>${escapeHtml(p).replace(/\n/g, "<br />")}</p>`)
+    .join("\n");
+
+  const relatedTerms = (entry.related || []).map((s) => glossaryBySlug[s]).filter(Boolean);
+  const relatedHtml =
+    relatedTerms.length > 0
+      ? `<section><h2>Powiązane pojęcia</h2><ul>${relatedTerms
+          .map(
+            (r) =>
+              `<li><a href="${SITE_URL}/edukacja/slowniczek/${escapeHtml(r.slug)}">${escapeHtml(r.term)}</a> — ${escapeHtml(r.shortDef)}</li>`
+          )
+          .join("")}</ul></section>`
+      : "";
+
+  const html = renderBotHtml({
+    title: `${entry.term} — Słowniczek giełdowy — WIGmarkets.pl`,
+    description: `${entry.shortDef} Definicja, wzór, przykład.`,
+    url: pageUrl,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "DefinedTerm",
+      name: entry.term,
+      description: entry.shortDef,
+      url: pageUrl,
+      inDefinedTermSet: {
+        "@type": "DefinedTermSet",
+        name: "Słowniczek giełdowy WIGmarkets.pl",
+        url: `${SITE_URL}/edukacja/slowniczek`,
+      },
+    },
+    bodyHtml: `
+      <p><a href="${SITE_URL}/edukacja">Edukacja</a> &rsaquo; <a href="${SITE_URL}/edukacja/slowniczek">Słowniczek</a> &rsaquo; ${escapeHtml(entry.term)}</p>
+      <article>
+        <h1>${escapeHtml(entry.term)} — definicja giełdowa</h1>
+        <p><strong>Kategoria:</strong> ${escapeHtml(entry.category)}</p>
+        <p><strong>W skrócie:</strong> ${escapeHtml(entry.shortDef)}</p>
+        <section>
+          <h2>Pełne wyjaśnienie</h2>
+          ${paragraphs}
+        </section>
+        ${entry.example ? `<section><h2>Przykład praktyczny</h2><p>${escapeHtml(entry.example)}</p></section>` : ""}
+        ${entry.didYouKnow ? `<aside><p><strong>Czy wiesz, że…</strong> ${escapeHtml(entry.didYouKnow)}</p></aside>` : ""}
+      </article>
+      ${relatedHtml}
+    `,
+  });
+  writeOut(`edukacja/slowniczek/${entry.slug}.html`, html);
+}
+
+// ── 3. Fundamental analyses list & 10 full analysis pages ────────────────────
+const analysesListHtml = renderBotHtml({
+  title: "Analizy fundamentalne spółek GPW — WIGmarkets.pl",
+  description:
+    "Kompleksowe analizy fundamentalne największych spółek GPW: wyniki finansowe, wycena, dywidendy, ryzyka i rekomendacje inwestycyjne.",
+  url: `${SITE_URL}/analizy`,
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Analizy fundamentalne spółek GPW — WIGmarkets.pl",
+    url: `${SITE_URL}/analizy`,
+    itemListElement: ANALYSES.map((a, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: a.title,
+      url: `${SITE_URL}/spolka/${a.ticker}/analiza`,
+    })),
+  },
+  bodyHtml: `
+    <h1>Analizy fundamentalne spółek GPW</h1>
+    <p>Szczegółowe analizy fundamentalne ${ANALYSES.length} największych spółek z Giełdy Papierów Wartościowych w Warszawie: profil biznesowy, wyniki finansowe, wycena, polityka dywidendowa oraz czynniki ryzyka.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Spółka</th>
+          <th>Ticker</th>
+          <th>Rekomendacja</th>
+          <th>Cena docelowa</th>
+          <th>P/E</th>
+          <th>P/B</th>
+          <th>ROE</th>
+          <th>Dywidenda</th>
+          <th>Aktualizacja</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${ANALYSES.map(
+          (a) => `<tr>
+            <td><a href="${SITE_URL}/spolka/${escapeHtml(a.ticker)}/analiza">${escapeHtml(a.name)}</a></td>
+            <td><a href="${SITE_URL}/spolka/${escapeHtml(a.ticker)}">${escapeHtml(a.ticker)}</a></td>
+            <td>${escapeHtml(a.recommendation)}</td>
+            <td>${a.targetPrice != null ? `${fmtNum(a.targetPrice, 0)} zł` : "b.d."}</td>
+            <td>${a.currentMetrics?.pe != null ? `${fmtNum(a.currentMetrics.pe, 1)}x` : "b.d."}</td>
+            <td>${a.currentMetrics?.pb != null ? `${fmtNum(a.currentMetrics.pb, 2)}x` : "b.d."}</td>
+            <td>${a.currentMetrics?.roe != null ? `${fmtNum(a.currentMetrics.roe, 1)}%` : "b.d."}</td>
+            <td>${a.currentMetrics?.divYield != null ? `${fmtNum(a.currentMetrics.divYield, 1)}%` : "b.d."}</td>
+            <td>${escapeHtml(a.updatedAt || a.publishedAt)}</td>
+          </tr>`
+        ).join("\n")}
+      </tbody>
+    </table>
+  `,
+});
+writeOut("analizy/index.html", analysesListHtml);
+
+for (const a of ANALYSES) {
+  const pageUrl = `${SITE_URL}/spolka/${a.ticker}/analiza`;
+  const rawTitle = a.seo?.title || `${a.name} — analiza fundamentalna | WIGmarkets.pl`;
+  const pageTitle = /WIGmarkets/i.test(rawTitle) ? rawTitle : `${rawTitle} | WIGmarkets.pl`;
+  const m = a.currentMetrics || {};
+
+  const html = renderBotHtml({
+    title: pageTitle,
+    description: a.seo?.description || a.summary,
+    url: pageUrl,
+    image: `${SITE_URL}/api/og?type=stock&ticker=${a.ticker}`,
+    type: "article",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: a.title,
+      description: a.summary,
+      url: pageUrl,
+      mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+      datePublished: a.publishedAt,
+      dateModified: a.updatedAt || a.publishedAt,
+      author: { "@type": "Organization", name: a.author || "WIGmarkets Research" },
+      publisher: { "@type": "Organization", name: "WIGmarkets.pl", url: SITE_URL },
+    },
+    bodyHtml: `
+      <p><a href="${SITE_URL}/analizy">Analizy</a> &rsaquo; <a href="${SITE_URL}/spolka/${escapeHtml(a.ticker)}">${escapeHtml(a.name)} (${escapeHtml(a.ticker)})</a> &rsaquo; Analiza fundamentalna</p>
+      <article>
+        <h1>${escapeHtml(a.title)}</h1>
+        <p><strong>Autor:</strong> ${escapeHtml(a.author)} · <strong>Opublikowano:</strong> ${escapeHtml(a.publishedAt)} · <strong>Aktualizacja:</strong> ${escapeHtml(a.updatedAt || a.publishedAt)}</p>
+        <p>${escapeHtml(a.summary)}</p>
+        <p><strong>Rekomendacja:</strong> ${escapeHtml(a.recommendation)} · <strong>Cena docelowa:</strong> ${a.targetPrice != null ? `${fmtNum(a.targetPrice, 0)} zł` : "b.d."}</p>
+        <table>
+          <thead><tr><th>Wskaźnik</th><th>Wartość</th></tr></thead>
+          <tbody>
+            <tr><td>Kapitalizacja</td><td>${escapeHtml(m.marketCap || "b.d.")}</td></tr>
+            <tr><td>P/E</td><td>${m.pe != null ? `${fmtNum(m.pe, 1)}x` : "b.d."}</td></tr>
+            <tr><td>P/B</td><td>${m.pb != null ? `${fmtNum(m.pb, 2)}x` : "b.d."}</td></tr>
+            <tr><td>EV/EBITDA</td><td>${m.evEbitda != null ? `${fmtNum(m.evEbitda, 1)}x` : "b.d."}</td></tr>
+            <tr><td>ROE</td><td>${m.roe != null ? `${fmtNum(m.roe, 1)}%` : "b.d."}</td></tr>
+            <tr><td>Stopa dywidendy</td><td>${m.divYield != null ? `${fmtNum(m.divYield, 1)}%` : "b.d."}</td></tr>
+          </tbody>
+        </table>
+        ${a.sections
+          .map(
+            (sec) => `<section><h2>${escapeHtml(sec.title)}</h2>${markdownToHtml(sec.content)}</section>`
+          )
+          .join("\n")}
+        <p><a href="${SITE_URL}/spolka/${escapeHtml(a.ticker)}">Zobacz aktualny kurs i wykres ${escapeHtml(a.name)} (${escapeHtml(a.ticker)})</a></p>
+      </article>
+    `,
+  });
+  writeOut(`spolka/${a.ticker}/analiza.html`, html);
+}
+
+// ── 4. Dividends page (/dywidendy) ───────────────────────────────────────────
+const activeDividends = DIVIDENDS
+  .filter((d) => d.exDate && d.divPerShare > 0)
+  .sort((a, b) => b.exDate.localeCompare(a.exDate));
+
+const dividendsHtml = renderBotHtml({
+  title: "Dywidendy GPW — kalendarz, ranking i kalkulator — WIGmarkets.pl",
+  description:
+    "Kalendarz dywidend GPW, ranking spółek o najwyższej stopie dywidendy oraz kalkulator dochodu pasywnego z akcji polskich spółek.",
+  url: `${SITE_URL}/dywidendy`,
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Kalendarz i ranking dywidend GPW",
+    url: `${SITE_URL}/dywidendy`,
+    itemListElement: activeDividends.map((d, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: `${d.name} (${d.ticker}) — dywidenda ${fmtNum(d.divPerShare, 2)} zł (${fmtNum(d.divYield, 1)}%)`,
+      url: `${SITE_URL}/spolka/${d.ticker}`,
+    })),
+  },
+  bodyHtml: `
+    <h1>Dywidendy GPW — kalendarz wypłat i ranking spółek</h1>
+    <p>Zestawienie ${activeDividends.length} wypłat dywidend spółek notowanych na Giełdzie Papierów Wartościowych w Warszawie (kwota na akcję, stopa dywidendy, dzień dywidendy i dzień wypłaty).</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Spółka</th>
+          <th>Sektor</th>
+          <th>Dywidenda / akcję</th>
+          <th>Stopa dywidendy</th>
+          <th>Dzień dywidendy</th>
+          <th>Dzień wypłaty</th>
+          <th>Seria (lata)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${activeDividends
+          .map(
+            (d) => `<tr>
+              <td><a href="${SITE_URL}/spolka/${escapeHtml(d.ticker)}">${escapeHtml(d.name)} (${escapeHtml(d.ticker)})</a></td>
+              <td>${escapeHtml(d.sector)}</td>
+              <td>${fmtNum(d.divPerShare, 2)} zł</td>
+              <td>${fmtNum(d.divYield, 1)}%</td>
+              <td>${escapeHtml(d.exDate)}</td>
+              <td>${escapeHtml(d.payDate || "b.d.")}</td>
+              <td>${d.streak || 0}</td>
+              <td>${escapeHtml(d.status || "")}</td>
+            </tr>`
+          )
+          .join("\n")}
+      </tbody>
+    </table>
+  `,
+});
+writeOut("dywidendy/index.html", dividendsHtml);
+
+// ── 5. Portfolio page (/portfolio) ───────────────────────────────────────────
+const portfolioHtml = renderBotHtml({
+  title: "Portfel inwestycyjny GPW — śledzenie zysków — WIGmarkets.pl",
+  description:
+    "Monitoruj swój portfel akcji GPW, surowców i walut w czasie rzeczywistym. Śledź wycenę pozycji, zysk i zmianę dzienną.",
+  url: `${SITE_URL}/portfolio`,
+  bodyHtml: `
+    <h1>Portfel inwestycyjny GPW</h1>
+    <p>Narzędzie do śledzenia własnego portfela akcji GPW, surowców i par walutowych w czasie rzeczywistym — wycena pozycji, zysk/strata oraz udział w portfelu zapisywane lokalnie w przeglądarce.</p>
+    <ul>
+      <li><a href="${SITE_URL}/">Przeglądaj notowania 226 spółek GPW</a></li>
+      <li><a href="${SITE_URL}/dywidendy">Sprawdź kalendarz dywidend GPW</a></li>
+      <li><a href="${SITE_URL}/rankingi">Zobacz rankingi spółek GPW</a></li>
+    </ul>
+  `,
+});
+writeOut("portfolio/index.html", portfolioHtml);
+
+// ── 6. Lightweight JSON metadata for dynamic middleware routes ───────────────
+writeOut(
+  "data/companies.json",
+  JSON.stringify(
+    GPW_COMPANIES.map((c) => ({
+      ticker: c.ticker,
+      stooq: c.stooq,
+      name: c.name,
+      sector: c.sector,
+      index: c.index,
+    }))
+  )
+);
+
+writeOut("data/indices.json", JSON.stringify(INDICES_META));
+
+writeOut(
+  "data/rankings.json",
+  JSON.stringify(
+    RANKINGS.map((r) => ({
+      slug: r.slug,
+      title: r.title,
+      description: r.description,
+      sortBy: r.sortBy,
+      sortOrder: r.sortOrder,
+      valueKey: r.valueKey,
+      valueFormat: r.valueFormat,
+      valueLabel: r.valueLabel,
+      seoTitle: r.seoTitle,
+      seoDescription: r.seoDescription,
+      related: r.related,
+    }))
+  )
+);
+
+const analysisTickers = new Set(ANALYSES.map((a) => a.ticker));
+const latestDividendByTicker = new Map();
+for (const d of activeDividends) {
+  if (!latestDividendByTicker.has(d.ticker)) {
+    latestDividendByTicker.set(d.ticker, {
+      divPerShare: d.divPerShare,
+      divYield: d.divYield,
+      exDate: d.exDate,
+      payDate: d.payDate,
+      status: d.status,
+      streak: d.streak,
+    });
+  }
+}
+
+const bySector = new Map();
+for (const c of GPW_COMPANIES) {
+  if (!bySector.has(c.sector)) bySector.set(c.sector, []);
+  bySector.get(c.sector).push({ ticker: c.ticker, name: c.name });
+}
+
+let stockJsonCount = 0;
+for (const c of GPW_COMPANIES) {
+  const desc = companyDescriptions[c.ticker] || {};
+  const peers = (bySector.get(c.sector) || [])
+    .filter((p) => p.ticker !== c.ticker)
+    .slice(0, 6);
+  writeOut(
+    `data/stocks/${c.ticker}.json`,
+    JSON.stringify({
+      ticker: c.ticker,
+      stooq: c.stooq,
+      name: c.name,
+      sector: desc.sector || c.sector,
+      index: c.index,
+      kind: "stock",
+      description:
+        desc.description ||
+        `Kurs, analiza techniczna i fundamentalna spółki ${c.name} (${c.ticker}) na Giełdzie Papierów Wartościowych w Warszawie.`,
+      founded: desc.founded || null,
+      headquarters: desc.headquarters || null,
+      indices: desc.indices || [c.index],
+      hasAnalysis: analysisTickers.has(c.ticker),
+      dividend: latestDividendByTicker.get(c.ticker) || null,
+      peers,
+    })
+  );
+  stockJsonCount++;
+}
+
+for (const c of COMMODITIES) {
+  writeOut(
+    `data/stocks/${c.ticker}.json`,
+    JSON.stringify({
+      ticker: c.ticker,
+      stooq: c.stooq,
+      name: c.name,
+      sector: c.sector || "Surowce",
+      index: null,
+      kind: "commodity",
+      description: `Notowania surowca ${c.name} (${c.ticker}), wykres historyczny i zmiana dzienna na WIGmarkets.pl.`,
+      founded: null,
+      headquarters: null,
+      indices: [],
+      hasAnalysis: false,
+      dividend: null,
+      peers: [],
+    })
+  );
+  stockJsonCount++;
+}
+
+for (const f of FOREX) {
+  writeOut(
+    `data/stocks/${f.ticker}.json`,
+    JSON.stringify({
+      ticker: f.ticker,
+      stooq: f.stooq,
+      name: f.name,
+      sector: f.sector || "Waluty",
+      index: null,
+      kind: "forex",
+      description: `Aktualny kurs walutowy ${f.name} (${f.ticker}), wykres i analiza zmian na rynku Forex.`,
+      founded: null,
+      headquarters: null,
+      indices: [],
+      hasAnalysis: false,
+      dividend: null,
+      peers: [],
+    })
+  );
+  stockJsonCount++;
+}
+
+console.log(
+  `[generate-bot-pages] Generated SEO assets in dist/_seo/: ${articlesMeta.length} articles, ${glossary.length} glossary terms, ${ANALYSES.length} analyses, ${stockJsonCount} instrument metadata files.`
+);

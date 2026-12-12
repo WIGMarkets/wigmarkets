@@ -1,411 +1,1030 @@
-// Vercel Edge Middleware
-// Intercepts social media crawlers and serves them HTML with proper OG meta tags.
-// Normal users get the standard SPA.
+import {
+  SITE_URL,
+  DEFAULT_OG_IMAGE,
+  escapeHtml,
+  truncateDesc,
+  fmtPrice,
+  fmtPct,
+  fmtNum,
+  fmtCapMln,
+  fmtVol,
+  renderBotHtml,
+} from "./src/lib/bot-html.js";
 
-import glossaryData from "./src/data/glossary.json";
-import { GPW_COMPANIES } from "./src/data/gpw-companies.js";
-import companyDescriptions from "./src/data/company-descriptions.json";
-import { RANKINGS } from "./src/data/rankings.js";
-import { INDICES_BY_SLUG } from "./src/data/indices-meta.js";
-import { getAnalysisByTicker } from "./src/data/analyses.js";
-import articlesMeta from "./src/content/edukacja/articles-meta.json";
+const CRAWLER_RE =
+  /Googlebot|bingbot|GPTBot|OAI-SearchBot|ChatGPT-User|PerplexityBot|ClaudeBot|Applebot|Google-Extended|Twitterbot|facebookexternalhit|LinkedInBot|Slackbot|Discordbot|WhatsApp/i;
 
-const CRAWLER_RE = /Twitterbot|facebookexternalhit|LinkedInBot|Slackbot|Discordbot|WhatsApp|Googlebot|bingbot/i;
-
-const glossaryBySlug = Object.fromEntries(glossaryData.map(e => [e.slug, e]));
-const tickerToName = Object.fromEntries(GPW_COMPANIES.map(c => [c.ticker, c.name]));
-const rankingBySlug = Object.fromEntries(RANKINGS.map(r => [r.slug, r]));
-const articleBySlug = Object.fromEntries(articlesMeta.map(a => [a.slug, a]));
-
-function truncateDesc(str, max = 155) {
-  if (!str || str.length <= max) return str || "";
-  const cut = str.slice(0, max - 1);
-  const lastSpace = cut.lastIndexOf(" ");
-  return (lastSpace > max - 25 ? cut.slice(0, lastSpace) : cut) + "…";
+function botResponse(html) {
+  return new Response(html, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      Vary: "User-Agent",
+      "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+    },
+  });
 }
 
-function escapeHtml(str) {
-  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+async function fetchWithTimeout(reqUrl, relPath, timeoutMs, parseJson = false) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const target = new URL(relPath, reqUrl);
+    const res = await fetch(target.toString(), {
+      signal: ctrl.signal,
+      headers: { "User-Agent": "WIGmarkets-Edge-Internal/1.0" },
+    });
+    if (!res.ok) return null;
+    return parseJson ? await res.json() : await res.text();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
-const CATEGORY_META = {
-  podstawy: {
-    label: "Podstawy",
-    description: "Wszystko co musisz wiedzieć na start — jak działa giełda, jak otworzyć konto maklerskie, pierwsze kroki inwestora i podstawowe pojęcia rynku kapitałowego.",
-  },
-  analiza: {
-    label: "Analiza",
-    description: "Poznaj narzędzia analizy fundamentalnej i technicznej. Dowiedz się jak czytać sprawozdania finansowe, wskaźniki P/E, RSI, MACD i oceniać wartość spółek.",
-  },
-  strategia: {
-    label: "Strategia",
-    description: "Sprawdzone strategie inwestycyjne dla GPW: inwestowanie dywidendowe, value investing, growth investing, DCA i budowanie długoterminowego portfela.",
-  },
-};
+const fetchSeoHtml = (reqUrl, relPath) => fetchWithTimeout(reqUrl, relPath, 2000, false);
+const fetchSeoJson = (reqUrl, relPath) => fetchWithTimeout(reqUrl, relPath, 2000, true);
+const fetchApiJson = (reqUrl, relPath) => fetchWithTimeout(reqUrl, relPath, 2500, true);
 
-function htmlShell({ title, description, image, url, jsonLd, type = "website" }) {
-  const t = escapeHtml(title);
-  const d = escapeHtml(description);
-  const img = image ? escapeHtml(image) : "";
-  const u = escapeHtml(url);
-  const ogType = escapeHtml(type);
-  const imgTags = img
-    ? `  <meta property="og:image" content="${img}" />\n  <meta name="twitter:image" content="${img}" />\n  <meta name="twitter:card" content="summary_large_image" />`
-    : `  <meta name="twitter:card" content="summary" />`;
-  const ldTag = jsonLd
-    ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
-    : "";
-  return `<!DOCTYPE html>
-<html lang="pl">
-<head>
-  <meta charset="UTF-8" />
-  <title>${t}</title>
-  <meta name="description" content="${d}" />
-  <meta property="og:title" content="${t}" />
-  <meta property="og:description" content="${d}" />
-${imgTags}
-  <meta property="og:url" content="${u}" />
-  <meta property="og:type" content="${ogType}" />
-  <meta property="og:site_name" content="WIGmarkets.pl" />
-  <meta name="twitter:title" content="${t}" />
-  <meta name="twitter:description" content="${d}" />
-  <link rel="canonical" href="${u}" />${ldTag}
-</head>
-<body>
-  <p>Redirecting to <a href="${u}">${t}</a>...</p>
-</body>
-</html>`;
+function mergeScreener(companies, screener) {
+  const compList = Array.isArray(companies) ? companies : [];
+  const stockByTicker = new Map();
+  for (const s of screener?.stocks || []) {
+    stockByTicker.set(s.ticker, s);
+  }
+  const quotes = screener?.quotes || {};
+
+  return compList.map((c) => {
+    const s = stockByTicker.get(c.ticker) || {};
+    const q = quotes[c.ticker] || {};
+    const close = q.close ?? null;
+    const volume = q.volume ?? 0;
+    return {
+      ticker: c.ticker,
+      name: s.name || c.name,
+      sector: s.sector || c.sector,
+      index: c.index,
+      cap: s.cap ?? 0,
+      pe: s.pe ?? null,
+      div: s.div ?? null,
+      close,
+      change24h: q.change24h ?? null,
+      change7d: q.change7d ?? null,
+      volume,
+      volumePln: close ? volume * close : 0,
+    };
+  });
 }
 
-export default function middleware(req) {
-  const userAgent = req.headers.get("user-agent") || "";
-
-  // Only intercept crawlers
-  if (!CRAWLER_RE.test(userAgent)) return;
-
-  const url = new URL(req.url);
-  const path = url.pathname;
-  const base = "https://wigmarkets.pl";
-
-  // Fear & Greed page
-  if (path === "/fear-greed" || path === "/indeks") {
-    return new Response(
-      htmlShell({
-        title: "GPW Fear & Greed Index — WIGmarkets.pl",
-        description:
-          "Sprawdź aktualny sentyment rynku GPW. Wskaźnik obliczany z 7 składowych: momentum, szerokość rynku, zmienność, nowe szczyty, wolumen, małe vs duże spółki, popyt na bezpieczne aktywa.",
-        image: `${base}/api/og?type=fear-greed`,
-        url: `${base}/fear-greed`,
-      }),
-      { headers: { "Content-Type": "text/html; charset=utf-8" } }
-    );
+function applyRankingFilterAndSort(slug, rows) {
+  const hasQuotes = rows.some((r) => r.close != null);
+  if (!hasQuotes) {
+    if (slug === "spolki-wig20") return rows.filter((r) => r.index === "WIG20");
+    return rows.slice(0, 30);
   }
 
-  // Stock fundamental analysis page (/spolka/:ticker/analiza)
+  let filtered = rows.filter((r) => r.close > 0);
+  switch (slug) {
+    case "najwieksze-wzrosty-dzis":
+      filtered = filtered.filter((s) => (s.change24h ?? 0) > 0).sort((a, b) => b.change24h - a.change24h);
+      break;
+    case "najwieksze-spadki-dzis":
+      filtered = filtered.filter((s) => (s.change24h ?? 0) < 0).sort((a, b) => a.change24h - b.change24h);
+      break;
+    case "najwieksze-wzrosty-tydzien":
+      filtered = filtered.filter((s) => (s.change7d ?? 0) > 0).sort((a, b) => b.change7d - a.change7d);
+      break;
+    case "najwieksze-spadki-tydzien":
+      filtered = filtered.filter((s) => (s.change7d ?? 0) < 0).sort((a, b) => a.change7d - b.change7d);
+      break;
+    case "najwyzsze-dywidendy":
+      filtered = filtered.filter((s) => (s.div ?? 0) > 0).sort((a, b) => b.div - a.div);
+      break;
+    case "najwieksze-spolki":
+      filtered = filtered.filter((s) => (s.cap ?? 0) > 0).sort((a, b) => b.cap - a.cap);
+      break;
+    case "najaktywniejsze-spolki":
+      filtered = filtered.filter((s) => (s.volumePln ?? 0) > 0).sort((a, b) => b.volumePln - a.volumePln);
+      break;
+    case "najtansze-spolki-pe":
+      filtered = filtered.filter((s) => s.pe > 0 && s.pe < 100).sort((a, b) => a.pe - b.pe);
+      break;
+    case "najdrozsze-spolki-pe":
+      filtered = filtered.filter((s) => s.pe > 0).sort((a, b) => b.pe - a.pe);
+      break;
+    case "spolki-wig20":
+      filtered = filtered.filter((s) => s.index === "WIG20").sort((a, b) => (b.cap || 0) - (a.cap || 0));
+      break;
+    default:
+      filtered = filtered.sort((a, b) => (b.cap || 0) - (a.cap || 0));
+  }
+  return filtered;
+}
+
+function formatRankingMetric(row, ranking) {
+  const val = row[ranking.valueKey];
+  if (val == null) return "b.d.";
+  switch (ranking.valueFormat) {
+    case "percent":
+      return fmtPct(val);
+    case "dividendYield":
+      return `${fmtNum(val, 1)}%`;
+    case "marketcap":
+      return fmtCapMln(val);
+    case "volume":
+      return fmtVol(val);
+    case "price":
+      return fmtPrice(val);
+    case "number":
+      return `${fmtNum(val, 1)}x`;
+    default:
+      return String(val);
+  }
+}
+
+async function handleHome(reqUrl) {
+  const [companiesRes, indicesRes, screenerRes] = await Promise.allSettled([
+    fetchSeoJson(reqUrl, "/_seo/data/companies.json"),
+    fetchApiJson(reqUrl, "/api/indices"),
+    fetchApiJson(reqUrl, "/api/gpw-screener"),
+  ]);
+
+  const companies = companiesRes.status === "fulfilled" ? companiesRes.value : [];
+  const indices = indicesRes.status === "fulfilled" && Array.isArray(indicesRes.value) ? indicesRes.value : null;
+  const screener = screenerRes.status === "fulfilled" ? screenerRes.value : null;
+
+  const fallbackIndices = [
+    { name: "WIG20", value: null, change24h: null },
+    { name: "WIG", value: null, change24h: null },
+    { name: "mWIG40", value: null, change24h: null },
+    { name: "sWIG80", value: null, change24h: null },
+  ];
+  const idxRows = (indices && indices.length > 0 ? indices : fallbackIndices).slice(0, 4);
+  const idxSlugMap = { WIG20: "wig20", WIG: "wig", mWIG40: "mwig40", sWIG80: "swig80" };
+
+  const merged = mergeScreener(companies, screener);
+  const hasCaps = merged.some((s) => s.cap > 0);
+  const topStocks = hasCaps
+    ? [...merged].sort((a, b) => b.cap - a.cap).slice(0, 20)
+    : merged.filter((s) => s.index === "WIG20").slice(0, 20);
+
+  const html = renderBotHtml({
+    title: "WIGmarkets - Notowania GPW",
+    description:
+      "Kompleksowy portal giełdowy z notowaniami 226 spółek GPW, screenerem, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.",
+    url: `${SITE_URL}/`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+          name: "WIGmarkets.pl",
+          url: `${SITE_URL}/`,
+          logo: `${SITE_URL}/icon.svg`,
+          description:
+            "Polski portal giełdowy z notowaniami 226 spółek GPW, screenerem, heatmapą rynku, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.",
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${SITE_URL}/#website`,
+          name: "WIGmarkets.pl",
+          url: `${SITE_URL}/`,
+          inLanguage: "pl-PL",
+          publisher: { "@id": `${SITE_URL}/#organization` },
+        },
+      ],
+    },
+    bodyHtml: `
+      <h1>WIGmarkets.pl — Notowania GPW, analiza spółek i narzędzia inwestora</h1>
+      <p>Kompleksowy portal giełdowy dla inwestorów na Giełdzie Papierów Wartościowych w Warszawie (GPW): bieżące kursy ${companies?.length || 226} spółek, indeksy WIG20, WIG, mWIG40 i sWIG80, wskaźniki fundamentalne, heatmapa rynku, kalendarz dywidend oraz baza edukacyjna.</p>
+
+      <section>
+        <h2>Główne indeksy GPW</h2>
+        <table>
+          <thead><tr><th>Indeks</th><th>Kurs</th><th>Zmiana 24h</th></tr></thead>
+          <tbody>
+            ${idxRows
+              .map((idx) => {
+                const slug = idxSlugMap[idx.name] || idx.name.toLowerCase();
+                return `<tr>
+                  <td><a href="${SITE_URL}/indeksy/${escapeHtml(slug)}">${escapeHtml(idx.name)}</a></td>
+                  <td>${idx.value != null ? fmtNum(idx.value, 2) : "b.d."}</td>
+                  <td>${fmtPct(idx.change24h)}</td>
+                </tr>`;
+              })
+              .join("\n")}
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Największe spółki GPW</h2>
+        <table>
+          <thead>
+            <tr><th>Spółka</th><th>Sektor</th><th>Kurs</th><th>Zmiana 24h</th><th>Kapitalizacja</th><th>P/E</th><th>Dywidenda</th></tr>
+          </thead>
+          <tbody>
+            ${topStocks
+              .map(
+                (s) => `<tr>
+                  <td><a href="${SITE_URL}/spolka/${escapeHtml(s.ticker)}">${escapeHtml(s.name)} (${escapeHtml(s.ticker)})</a></td>
+                  <td>${escapeHtml(s.sector || "GPW")}</td>
+                  <td>${fmtPrice(s.close)}</td>
+                  <td>${fmtPct(s.change24h)}</td>
+                  <td>${fmtCapMln(s.cap)}</td>
+                  <td>${s.pe != null ? `${fmtNum(s.pe, 1)}x` : "b.d."}</td>
+                  <td>${s.div != null ? `${fmtNum(s.div, 2)}%` : "b.d."}</td>
+                </tr>`
+              )
+              .join("\n")}
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Działy i narzędzia WIGmarkets.pl</h2>
+        <ul>
+          <li><a href="${SITE_URL}/heatmapa">Heatmapa GPW</a> — interaktywna mapa rynku 226 spółek według kapitalizacji i sektorów</li>
+          <li><a href="${SITE_URL}/indeksy">Indeksy giełdowe</a> — notowania WIG20, WIG, mWIG40, sWIG80 oraz indeksów światowych</li>
+          <li><a href="${SITE_URL}/rankingi">Rankingi GPW</a> — największe wzrosty, spadki, najwyższe dywidendy i najniższe P/E</li>
+          <li><a href="${SITE_URL}/dywidendy">Dywidendy GPW</a> — kalendarz wypłat i ranking spółek dywidendowych</li>
+          <li><a href="${SITE_URL}/analizy">Analizy fundamentalne</a> — raporty i wyceny największych spółek GPW</li>
+          <li><a href="${SITE_URL}/fear-greed">GPW Fear &amp; Greed Index</a> — indeks strachu i chciwości dla polskiej giełdy</li>
+          <li><a href="${SITE_URL}/wiadomosci">Wiadomości rynkowe</a> — przegląd aktualności ze spółek GPW</li>
+          <li><a href="${SITE_URL}/edukacja">Edukacja inwestycyjna</a> — poradniki inwestowania na GPW od podstaw</li>
+          <li><a href="${SITE_URL}/edukacja/slowniczek">Słowniczek giełdowy</a> — definicje 70 pojęć i wskaźników giełdowych</li>
+        </ul>
+      </section>
+    `,
+  });
+
+  return botResponse(html);
+}
+
+async function handleStockDetail(reqUrl, ticker) {
+  const stockMeta = await fetchSeoJson(reqUrl, `/_seo/data/stocks/${ticker}.json`);
+  if (!stockMeta) return null;
+
+  const sym = stockMeta.stooq || ticker.toLowerCase();
+  const [screenerRes, fundRes] = await Promise.allSettled([
+    fetchApiJson(reqUrl, "/api/gpw-screener"),
+    stockMeta.kind === "stock" ? fetchApiJson(reqUrl, `/api/fundamentals?symbol=${encodeURIComponent(sym)}`) : Promise.resolve(null),
+  ]);
+
+  const screener = screenerRes.status === "fulfilled" ? screenerRes.value : null;
+  const fundamentals = fundRes.status === "fulfilled" ? fundRes.value : null;
+
+  const screenerStock = (screener?.stocks || []).find((s) => s.ticker === ticker) || null;
+  const screenerQuote = screener?.quotes?.[ticker] || null;
+
+  const price = screenerQuote?.close ?? null;
+  const change24h = screenerQuote?.change24h ?? null;
+  const volume = screenerQuote?.volume ?? null;
+  const capMln =
+    screenerStock?.cap && screenerStock.cap > 0
+      ? screenerStock.cap
+      : fundamentals?.quote?.marketCap
+        ? Math.round(fundamentals.quote.marketCap / 1e6)
+        : null;
+  const pe =
+    screenerStock?.pe ??
+    (fundamentals?.quote?.trailingPE != null ? Number(Number(fundamentals.quote.trailingPE).toFixed(1)) : null);
+  const pbv =
+    fundamentals?.quote?.priceToBook != null
+      ? Number(Number(fundamentals.quote.priceToBook).toFixed(2))
+      : price && fundamentals?.current?.bookValue
+        ? Number((price / fundamentals.current.bookValue).toFixed(2))
+        : null;
+  const divYield = screenerStock?.div ?? stockMeta.dividend?.divYield ?? null;
+  const sector = stockMeta.sector || screenerStock?.sector || "GPW";
+
+  const kindLabel =
+    stockMeta.kind === "forex"
+      ? "kurs walutowy"
+      : stockMeta.kind === "commodity"
+        ? "notowania surowca"
+        : "kurs akcji GPW";
+  const pageUrl = `${SITE_URL}/spolka/${ticker}`;
+  const shortDesc = truncateDesc(stockMeta.description);
+
+  const properties = [
+    price != null && { "@type": "PropertyValue", name: "Kurs akcji", value: `${fmtNum(price, 2)} PLN` },
+    change24h != null && { "@type": "PropertyValue", name: "Zmiana 24h", value: fmtPct(change24h) },
+    capMln != null && { "@type": "PropertyValue", name: "Kapitalizacja", value: fmtCapMln(capMln) },
+    pe != null && { "@type": "PropertyValue", name: "P/E", value: `${fmtNum(pe, 1)}x` },
+    pbv != null && { "@type": "PropertyValue", name: "P/BV", value: `${fmtNum(pbv, 2)}x` },
+    divYield != null && { "@type": "PropertyValue", name: "Stopa dywidendy", value: `${fmtNum(divYield, 2)}%` },
+    { "@type": "PropertyValue", name: "Sektor", value: sector },
+    stockMeta.index && { "@type": "PropertyValue", name: "Indeks GPW", value: stockMeta.index },
+  ].filter(Boolean);
+
+  const corpNode = {
+    "@type": "Corporation",
+    name: stockMeta.name,
+    tickerSymbol: `WSE:${ticker}`,
+    description: shortDesc,
+    url: pageUrl,
+  };
+  if (stockMeta.founded) corpNode.foundingDate = stockMeta.founded;
+  if (stockMeta.headquarters) corpNode.location = { "@type": "Place", name: stockMeta.headquarters };
+
+  const productNode = {
+    "@type": "FinancialProduct",
+    name: `Akcje ${stockMeta.name} (${ticker})`,
+    url: pageUrl,
+    category: sector,
+    provider: { "@type": "Organization", name: "WIGmarkets.pl", url: SITE_URL },
+    additionalProperty: properties,
+  };
+  if (price != null) {
+    productNode.offers = {
+      "@type": "Offer",
+      price: Number(price).toFixed(2),
+      priceCurrency: "PLN",
+    };
+  }
+
+  const cur = fundamentals?.current || {};
+  const q52 = fundamentals?.quote || {};
+  const hasFinancials = cur.revenue != null || cur.netIncome != null || cur.ebitda != null || cur.eps != null;
+
+  const html = renderBotHtml({
+    title: `${stockMeta.name} (${ticker}) — ${kindLabel} — WIGmarkets.pl`,
+    description: shortDesc,
+    url: pageUrl,
+    image: `${SITE_URL}/api/og?type=stock&ticker=${ticker}`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [corpNode, productNode],
+    },
+    bodyHtml: `
+      <p><a href="${SITE_URL}/">Notowania GPW</a> &rsaquo; ${escapeHtml(stockMeta.name)} (${escapeHtml(ticker)})</p>
+      <article>
+        <h1>${escapeHtml(stockMeta.name)} (${escapeHtml(ticker)}) — ${escapeHtml(kindLabel)}</h1>
+        <p>${escapeHtml(stockMeta.description)}</p>
+        ${
+          stockMeta.headquarters || stockMeta.founded
+            ? `<p>${stockMeta.headquarters ? `<strong>Siedziba:</strong> ${escapeHtml(stockMeta.headquarters)}` : ""}${stockMeta.headquarters && stockMeta.founded ? " · " : ""}${stockMeta.founded ? `<strong>Rok założenia:</strong> ${escapeHtml(stockMeta.founded)}` : ""}</p>`
+            : ""
+        }
+
+        <section>
+          <h2>Kluczowe dane i wskaźniki</h2>
+          <table>
+            <thead><tr><th>Parametr</th><th>Wartość</th></tr></thead>
+            <tbody>
+              <tr><td>Kurs</td><td>${fmtPrice(price)}</td></tr>
+              <tr><td>Zmiana 24h</td><td>${fmtPct(change24h)}</td></tr>
+              <tr><td>Kapitalizacja</td><td>${fmtCapMln(capMln)}</td></tr>
+              <tr><td>Wskaźnik P/E</td><td>${pe != null ? `${fmtNum(pe, 1)}x` : "b.d."}</td></tr>
+              <tr><td>Wskaźnik P/BV</td><td>${pbv != null ? `${fmtNum(pbv, 2)}x` : "b.d."}</td></tr>
+              <tr><td>Stopa dywidendy</td><td>${divYield != null ? `${fmtNum(divYield, 2)}%` : "b.d."}</td></tr>
+              <tr><td>Sektor</td><td>${escapeHtml(sector)}</td></tr>
+              <tr><td>Indeks GPW</td><td>${escapeHtml(stockMeta.index || "b.d.")}</td></tr>
+              <tr><td>Wolumen</td><td>${fmtVol(volume)}</td></tr>
+              ${
+                q52.fiftyTwoWeekLow != null && q52.fiftyTwoWeekHigh != null
+                  ? `<tr><td>Zakres 52 tygodni</td><td>${fmtPrice(q52.fiftyTwoWeekLow)} – ${fmtPrice(q52.fiftyTwoWeekHigh)}</td></tr>`
+                  : ""
+              }
+            </tbody>
+          </table>
+        </section>
+
+        ${
+          hasFinancials
+            ? `<section>
+                <h2>Wyniki finansowe</h2>
+                <table>
+                  <thead><tr><th>Pozycja</th><th>Wartość</th></tr></thead>
+                  <tbody>
+                    ${cur.revenue != null ? `<tr><td>Przychody</td><td>${fmtCapMln(cur.revenue)}</td></tr>` : ""}
+                    ${cur.netIncome != null ? `<tr><td>Zysk netto</td><td>${fmtCapMln(cur.netIncome)}</td></tr>` : ""}
+                    ${cur.ebitda != null ? `<tr><td>EBITDA</td><td>${fmtCapMln(cur.ebitda)}</td></tr>` : ""}
+                    ${cur.eps != null ? `<tr><td>EPS (zysk na akcję)</td><td>${fmtPrice(cur.eps)}</td></tr>` : ""}
+                  </tbody>
+                </table>
+              </section>`
+            : ""
+        }
+
+        ${
+          stockMeta.dividend
+            ? `<section>
+                <h2>Dywidenda</h2>
+                <p>Ostatnia dywidenda: <strong>${fmtNum(stockMeta.dividend.divPerShare, 2)} zł/akcję</strong> (stopa ${fmtNum(stockMeta.dividend.divYield, 1)}%), dzień dywidendy: ${escapeHtml(stockMeta.dividend.exDate)}, dzień wypłaty: ${escapeHtml(stockMeta.dividend.payDate || "b.d.")}, status: ${escapeHtml(stockMeta.dividend.status)}.</p>
+                <p><a href="${SITE_URL}/dywidendy">Zobacz pełny kalendarz dywidend GPW</a></p>
+              </section>`
+            : ""
+        }
+
+        ${
+          stockMeta.hasAnalysis
+            ? `<section>
+                <h2>Analiza fundamentalna</h2>
+                <p><a href="${SITE_URL}/spolka/${escapeHtml(ticker)}/analiza">Przeczytaj pełną analizę fundamentalną ${escapeHtml(stockMeta.name)} (${escapeHtml(ticker)})</a></p>
+              </section>`
+            : ""
+        }
+
+        ${
+          Array.isArray(stockMeta.peers) && stockMeta.peers.length > 0
+            ? `<section>
+                <h2>Inne spółki z sektora ${escapeHtml(sector)}</h2>
+                <ul>
+                  ${stockMeta.peers
+                    .map(
+                      (p) =>
+                        `<li><a href="${SITE_URL}/spolka/${escapeHtml(p.ticker)}">${escapeHtml(p.name)} (${escapeHtml(p.ticker)})</a></li>`
+                    )
+                    .join("")}
+                </ul>
+              </section>`
+            : ""
+        }
+      </article>
+    `,
+  });
+
+  return botResponse(html);
+}
+
+async function handleRankingsList(reqUrl) {
+  const [rankingsRes, companiesRes, screenerRes] = await Promise.allSettled([
+    fetchSeoJson(reqUrl, "/_seo/data/rankings.json"),
+    fetchSeoJson(reqUrl, "/_seo/data/companies.json"),
+    fetchApiJson(reqUrl, "/api/gpw-screener"),
+  ]);
+
+  const rankings = rankingsRes.status === "fulfilled" && Array.isArray(rankingsRes.value) ? rankingsRes.value : [];
+  const companies = companiesRes.status === "fulfilled" ? companiesRes.value : [];
+  const screener = screenerRes.status === "fulfilled" ? screenerRes.value : null;
+
+  const merged = mergeScreener(companies, screener);
+  const topLeaders = merged.some((r) => r.cap > 0)
+    ? [...merged].sort((a, b) => b.cap - a.cap).slice(0, 15)
+    : merged.filter((r) => r.index === "WIG20").slice(0, 15);
+
+  const html = renderBotHtml({
+    title: "Rankingi GPW — WIGmarkets.pl",
+    description:
+      "Automatycznie aktualizowane rankingi spółek na Giełdzie Papierów Wartościowych. Wzrosty, spadki, dywidendy, kapitalizacja i więcej.",
+    url: `${SITE_URL}/rankingi`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Rankingi GPW — WIGmarkets.pl",
+      url: `${SITE_URL}/rankingi`,
+      itemListElement: rankings.map((r, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: r.title,
+        url: `${SITE_URL}/rankingi/${r.slug}`,
+      })),
+    },
+    bodyHtml: `
+      <h1>Rankingi spółek GPW</h1>
+      <p>Automatyczne zestawienia spółek notowanych na Giełdzie Papierów Wartościowych w Warszawie — największe wzrosty i spadki, najwyższe dywidendy, liderzy kapitalizacji i wyceny P/E.</p>
+      <section>
+        <h2>Dostępne rankingi (${rankings.length})</h2>
+        <ul>
+          ${rankings
+            .map(
+              (r) =>
+                `<li><a href="${SITE_URL}/rankingi/${escapeHtml(r.slug)}"><strong>${escapeHtml(r.title)}</strong></a> — ${escapeHtml(r.description)}</li>`
+            )
+            .join("\n")}
+        </ul>
+      </section>
+      <section>
+        <h2>Czołowe spółki GPW</h2>
+        <table>
+          <thead><tr><th>#</th><th>Spółka</th><th>Sektor</th><th>Kurs</th><th>Zmiana 24h</th><th>Kapitalizacja</th></tr></thead>
+          <tbody>
+            ${topLeaders
+              .map(
+                (s, i) => `<tr>
+                  <td>${i + 1}</td>
+                  <td><a href="${SITE_URL}/spolka/${escapeHtml(s.ticker)}">${escapeHtml(s.name)} (${escapeHtml(s.ticker)})</a></td>
+                  <td>${escapeHtml(s.sector)}</td>
+                  <td>${fmtPrice(s.close)}</td>
+                  <td>${fmtPct(s.change24h)}</td>
+                  <td>${fmtCapMln(s.cap)}</td>
+                </tr>`
+              )
+              .join("\n")}
+          </tbody>
+        </table>
+      </section>
+    `,
+  });
+
+  return botResponse(html);
+}
+
+async function handleRankingDetail(reqUrl, slug) {
+  const [rankingsRes, companiesRes, screenerRes] = await Promise.allSettled([
+    fetchSeoJson(reqUrl, "/_seo/data/rankings.json"),
+    fetchSeoJson(reqUrl, "/_seo/data/companies.json"),
+    fetchApiJson(reqUrl, "/api/gpw-screener"),
+  ]);
+
+  const rankings = rankingsRes.status === "fulfilled" && Array.isArray(rankingsRes.value) ? rankingsRes.value : [];
+  const ranking = rankings.find((r) => r.slug === slug);
+  if (!ranking) return null;
+
+  const companies = companiesRes.status === "fulfilled" ? companiesRes.value : [];
+  const screener = screenerRes.status === "fulfilled" ? screenerRes.value : null;
+  const rows = applyRankingFilterAndSort(slug, mergeScreener(companies, screener)).slice(0, 30);
+  const pageUrl = `${SITE_URL}/rankingi/${slug}`;
+
+  const relatedList = (ranking.related || [])
+    .map((s) => rankings.find((r) => r.slug === s))
+    .filter(Boolean);
+
+  const html = renderBotHtml({
+    title: `${ranking.seoTitle} — WIGmarkets.pl`,
+    description: ranking.seoDescription,
+    url: pageUrl,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: ranking.seoTitle,
+      url: pageUrl,
+      itemListElement: rows.map((row, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: `${row.name} (${row.ticker})`,
+        url: `${SITE_URL}/spolka/${row.ticker}`,
+      })),
+    },
+    bodyHtml: `
+      <p><a href="${SITE_URL}/rankingi">Rankingi GPW</a> &rsaquo; ${escapeHtml(ranking.title)}</p>
+      <h1>${escapeHtml(ranking.seoTitle)}</h1>
+      <p>${escapeHtml(ranking.description)}</p>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Spółka</th><th>Sektor</th><th>Kurs</th><th>${escapeHtml(ranking.valueLabel || "Wartość")}</th></tr>
+        </thead>
+        <tbody>
+          ${rows
+            .map(
+              (row, idx) => `<tr>
+                <td>${idx + 1}</td>
+                <td><a href="${SITE_URL}/spolka/${escapeHtml(row.ticker)}">${escapeHtml(row.name)} (${escapeHtml(row.ticker)})</a></td>
+                <td>${escapeHtml(row.sector || "GPW")}</td>
+                <td>${fmtPrice(row.close)}</td>
+                <td>${escapeHtml(formatRankingMetric(row, ranking))}</td>
+              </tr>`
+            )
+            .join("\n")}
+        </tbody>
+      </table>
+      ${
+        relatedList.length > 0
+          ? `<section><h2>Powiązane rankingi</h2><ul>${relatedList
+              .map((r) => `<li><a href="${SITE_URL}/rankingi/${escapeHtml(r.slug)}">${escapeHtml(r.title)}</a></li>`)
+              .join("")}</ul></section>`
+          : ""
+      }
+    `,
+  });
+
+  return botResponse(html);
+}
+
+async function handleIndicesList(reqUrl) {
+  const [metaRes, liveRes] = await Promise.allSettled([
+    fetchSeoJson(reqUrl, "/_seo/data/indices.json"),
+    fetchApiJson(reqUrl, "/api/indices"),
+  ]);
+  const indicesMeta = metaRes.status === "fulfilled" && Array.isArray(metaRes.value) ? metaRes.value : [];
+  const liveIndices = liveRes.status === "fulfilled" && Array.isArray(liveRes.value) ? liveRes.value : [];
+  const liveByName = new Map(liveIndices.map((x) => [x.name, x]));
+
+  const html = renderBotHtml({
+    title: "Indeksy giełdowe — GPW i światowe — WIGmarkets.pl",
+    description:
+      "Notowania indeksów giełdowych w czasie rzeczywistym: WIG20, WIG, mWIG40, sWIG80, S&P 500, DAX, NASDAQ i więcej.",
+    url: `${SITE_URL}/indeksy`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Indeksy giełdowe GPW i światowe",
+      url: `${SITE_URL}/indeksy`,
+      itemListElement: indicesMeta.map((idx, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: `${idx.name} — ${idx.fullName}`,
+        url: `${SITE_URL}/indeksy/${idx.slug}`,
+      })),
+    },
+    bodyHtml: `
+      <h1>Indeksy giełdowe — GPW i światowe</h1>
+      <p>Przegląd najważniejszych indeksów polskiej giełdy (WIG20, WIG, mWIG40, sWIG80) oraz głównych rynków światowych w USA, Europie i Azji.</p>
+      <table>
+        <thead><tr><th>Indeks</th><th>Pełna nazwa</th><th>Region</th><th>Kurs</th><th>Zmiana 24h</th><th>Spółki</th></tr></thead>
+        <tbody>
+          ${indicesMeta
+            .map((m) => {
+              const live = liveByName.get(m.name);
+              return `<tr>
+                <td><a href="${SITE_URL}/indeksy/${escapeHtml(m.slug)}">${escapeHtml(m.name)}</a></td>
+                <td>${escapeHtml(m.fullName)}</td>
+                <td>${escapeHtml(m.region)}</td>
+                <td>${live?.value != null ? fmtNum(live.value, 2) : "b.d."}</td>
+                <td>${fmtPct(live?.change24h)}</td>
+                <td>${m.components != null ? m.components : "wszystkie GPW"}</td>
+              </tr>`;
+            })
+            .join("\n")}
+        </tbody>
+      </table>
+    `,
+  });
+
+  return botResponse(html);
+}
+
+async function handleIndexDetail(reqUrl, slug) {
+  const [metaRes, liveRes, compRes, screenerRes] = await Promise.allSettled([
+    fetchSeoJson(reqUrl, "/_seo/data/indices.json"),
+    fetchApiJson(reqUrl, "/api/indices"),
+    fetchSeoJson(reqUrl, "/_seo/data/companies.json"),
+    fetchApiJson(reqUrl, "/api/gpw-screener"),
+  ]);
+
+  const indicesMeta = metaRes.status === "fulfilled" && Array.isArray(metaRes.value) ? metaRes.value : [];
+  const meta = indicesMeta.find((m) => m.slug === slug);
+  if (!meta) return null;
+
+  const liveIndices = liveRes.status === "fulfilled" && Array.isArray(liveRes.value) ? liveRes.value : [];
+  const live = liveIndices.find((x) => x.name === meta.name);
+  const companies = compRes.status === "fulfilled" && Array.isArray(compRes.value) ? compRes.value : [];
+  const screener = screenerRes.status === "fulfilled" ? screenerRes.value : null;
+
+  const isPLIndex = meta.region === "Polska";
+  const pageUrl = `${SITE_URL}/indeksy/${slug}`;
+  const membersRaw = isPLIndex
+    ? meta.name === "WIG"
+      ? companies.slice(0, 40)
+      : companies.filter((c) => c.index === meta.name)
+    : [];
+  const members = mergeScreener(membersRaw, screener);
+
+  const html = renderBotHtml({
+    title: `${meta.name} — kurs, wykres${isPLIndex && meta.name !== "WIG" ? ", skład indeksu" : ""} — WIGmarkets.pl`,
+    description: isPLIndex
+      ? `Aktualny kurs indeksu ${meta.name}, wykres${meta.components ? `, skład ${meta.components} spółek GPW` : ""}. Śledź indeks polskiej giełdy w czasie rzeczywistym.`
+      : `Aktualny kurs indeksu ${meta.name}, wykres i zmiana. Śledź ${meta.fullName} w czasie rzeczywistym.`,
+    url: pageUrl,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `${meta.name} (${meta.fullName})`,
+      url: pageUrl,
+      itemListElement:
+        members.length > 0
+          ? members.map((m, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: `${m.name} (${m.ticker})`,
+              url: `${SITE_URL}/spolka/${m.ticker}`,
+            }))
+          : [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: meta.fullName,
+                url: pageUrl,
+              },
+            ],
+    },
+    bodyHtml: `
+      <p><a href="${SITE_URL}/indeksy">Indeksy giełdowe</a> &rsaquo; ${escapeHtml(meta.name)}</p>
+      <h1>${escapeHtml(meta.name)} — ${escapeHtml(meta.fullName)}</h1>
+      <table>
+        <thead><tr><th>Parametr</th><th>Wartość</th></tr></thead>
+        <tbody>
+          <tr><td>Region</td><td>${escapeHtml(meta.region)}</td></tr>
+          <tr><td>Aktualny kurs</td><td>${live?.value != null ? fmtNum(live.value, 2) : "b.d."}</td></tr>
+          <tr><td>Zmiana 24h</td><td>${fmtPct(live?.change24h)}</td></tr>
+          <tr><td>Data bazowa</td><td>${escapeHtml(meta.baseDate)} (${escapeHtml(meta.baseValue)})</td></tr>
+          <tr><td>Liczba komponentów</td><td>${meta.components != null ? meta.components : "wszystkie spółki GPW"}</td></tr>
+        </tbody>
+      </table>
+      <section>
+        <h2>Charakterystyka indeksu</h2>
+        ${(meta.description || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("\n")}
+      </section>
+      ${
+        members.length > 0
+          ? `<section>
+              <h2>Skład indeksu ${escapeHtml(meta.name)}</h2>
+              <table>
+                <thead><tr><th>Spółka</th><th>Sektor</th><th>Kurs</th><th>Zmiana 24h</th></tr></thead>
+                <tbody>
+                  ${members
+                    .map(
+                      (m) => `<tr>
+                        <td><a href="${SITE_URL}/spolka/${escapeHtml(m.ticker)}">${escapeHtml(m.name)} (${escapeHtml(m.ticker)})</a></td>
+                        <td>${escapeHtml(m.sector)}</td>
+                        <td>${fmtPrice(m.close)}</td>
+                        <td>${fmtPct(m.change24h)}</td>
+                      </tr>`
+                    )
+                    .join("\n")}
+                </tbody>
+              </table>
+            </section>`
+          : ""
+      }
+    `,
+  });
+
+  return botResponse(html);
+}
+
+async function handleHeatmap(reqUrl) {
+  const [compRes, screenerRes] = await Promise.allSettled([
+    fetchSeoJson(reqUrl, "/_seo/data/companies.json"),
+    fetchApiJson(reqUrl, "/api/gpw-screener"),
+  ]);
+  const companies = compRes.status === "fulfilled" && Array.isArray(compRes.value) ? compRes.value : [];
+  const screener = screenerRes.status === "fulfilled" ? screenerRes.value : null;
+  const rows = mergeScreener(companies, screener);
+
+  const sectorStats = new Map();
+  for (const r of rows) {
+    const sec = r.sector || "Inne";
+    const cur = sectorStats.get(sec) || { count: 0, sumChange: 0, changes: 0 };
+    cur.count += 1;
+    if (r.change24h != null) {
+      cur.sumChange += r.change24h;
+      cur.changes += 1;
+    }
+    sectorStats.set(sec, cur);
+  }
+
+  const top30 = rows.some((r) => r.cap > 0)
+    ? [...rows].sort((a, b) => b.cap - a.cap).slice(0, 30)
+    : rows.slice(0, 30);
+
+  const html = renderBotHtml({
+    title: "Heatmapa GPW — Mapa rynku giełdowego w czasie rzeczywistym — WIGmarkets.pl",
+    description:
+      "Interaktywna heatmapa Giełdy Papierów Wartościowych w Warszawie. Zobacz które spółki rosną a które spadają. 226 spółek GPW na jednej mapie.",
+    url: `${SITE_URL}/heatmapa`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: "Heatmapa GPW",
+      description: "Interaktywna mapa rynku giełdowego GPW",
+      url: `${SITE_URL}/heatmapa`,
+      applicationCategory: "FinanceApplication",
+    },
+    bodyHtml: `
+      <h1>Heatmapa GPW — mapa rynku akcji (${rows.length} spółek)</h1>
+      <p>Wizualizacja Giełdy Papierów Wartościowych w Warszawie według kapitalizacji, sektorów i zmian dziennych.</p>
+      <section>
+        <h2>Podsumowanie sektorów GPW</h2>
+        <table>
+          <thead><tr><th>Sektor</th><th>Liczba spółek</th><th>Średnia zmiana 24h</th></tr></thead>
+          <tbody>
+            ${[...sectorStats.entries()]
+              .sort((a, b) => b[1].count - a[1].count)
+              .map(
+                ([sec, st]) => `<tr>
+                  <td>${escapeHtml(sec)}</td>
+                  <td>${st.count}</td>
+                  <td>${st.changes > 0 ? fmtPct(st.sumChange / st.changes) : "b.d."}</td>
+                </tr>`
+              )
+              .join("\n")}
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>Główne spółki na mapie rynku</h2>
+        <table>
+          <thead><tr><th>Spółka</th><th>Sektor</th><th>Kurs</th><th>Zmiana 24h</th><th>Kapitalizacja</th></tr></thead>
+          <tbody>
+            ${top30
+              .map(
+                (s) => `<tr>
+                  <td><a href="${SITE_URL}/spolka/${escapeHtml(s.ticker)}">${escapeHtml(s.name)} (${escapeHtml(s.ticker)})</a></td>
+                  <td>${escapeHtml(s.sector)}</td>
+                  <td>${fmtPrice(s.close)}</td>
+                  <td>${fmtPct(s.change24h)}</td>
+                  <td>${fmtCapMln(s.cap)}</td>
+                </tr>`
+              )
+              .join("\n")}
+          </tbody>
+        </table>
+      </section>
+    `,
+  });
+
+  return botResponse(html);
+}
+
+async function handleFearGreed(reqUrl) {
+  const data = await fetchApiJson(reqUrl, "/api/fear-greed");
+  const cur = data?.current || null;
+  const indicators = Array.isArray(cur?.indicators) ? cur.indicators : [];
+
+  const html = renderBotHtml({
+    title: "GPW Fear & Greed Index — WIGmarkets.pl",
+    description:
+      "Sprawdź aktualny sentyment rynku GPW. Wskaźnik obliczany z 7 składowych: momentum, szerokość rynku, zmienność, nowe szczyty, wolumen, małe vs duże spółki, popyt na bezpieczne aktywa.",
+    url: `${SITE_URL}/fear-greed`,
+    image: DEFAULT_OG_IMAGE,
+    bodyHtml: `
+      <h1>GPW Fear &amp; Greed Index — indeks strachu i chciwości</h1>
+      <p>Autorski wskaźnik sentymentu polskiego rynku akcji w skali 0–100 (0 = ekstremalny strach, 100 = ekstremalna chciwość), wyliczany z 7 wskaźników rynkowych GPW.</p>
+      ${
+        cur
+          ? `<p><strong>Aktualny odczyt:</strong> ${fmtNum(cur.value, 0)} / 100 (${escapeHtml(cur.label || "")})</p>`
+          : `<p>Aktualny odczyt indeksu dostępny jest w aplikacji WIGmarkets.pl.</p>`
+      }
+      ${
+        indicators.length > 0
+          ? `<table>
+              <thead><tr><th>Składowa</th><th>Wynik</th><th>Interpretacja</th></tr></thead>
+              <tbody>
+                ${indicators
+                  .map(
+                    (ind) => `<tr>
+                      <td>${escapeHtml(ind.name)}</td>
+                      <td>${ind.value != null ? fmtNum(ind.value, 0) : "b.d."}</td>
+                      <td>${escapeHtml(ind.label || "")}</td>
+                    </tr>`
+                  )
+                  .join("\n")}
+              </tbody>
+            </table>`
+          : `<ul>
+              <li>Momentum rynku (WIG20 vs SMA)</li>
+              <li>Szerokość rynku (Advance / Decline)</li>
+              <li>Zmienność rynku</li>
+              <li>Nowe szczyty vs dołki 52-tygodniowe</li>
+              <li>Wolumen wzrostów vs spadków</li>
+              <li>Małe vs duże spółki (sWIG80 vs WIG20)</li>
+              <li>Popyt na bezpieczne aktywa</li>
+            </ul>`
+      }
+    `,
+  });
+
+  return botResponse(html);
+}
+
+async function handleNews(reqUrl) {
+  const data = await fetchApiJson(reqUrl, "/api/news?limit=25");
+  const articles = Array.isArray(data?.articles) ? data.articles : [];
+
+  const html = renderBotHtml({
+    title: "Wiadomości giełdowe GPW — najnowsze newsy rynkowe — WIGmarkets.pl",
+    description:
+      "Najnowsze wiadomości ze spółek GPW i rynków finansowych agregowane z polskich serwisów ekonomicznych.",
+    url: `${SITE_URL}/wiadomosci`,
+    bodyHtml: `
+      <h1>Wiadomości giełdowe GPW</h1>
+      <p>Najnowsze informacje ze spółek GPW i polskiego rynku kapitałowego agregowane z wiodących serwisów finansowych.</p>
+      ${
+        articles.length > 0
+          ? `<ul>
+              ${articles
+                .map(
+                  (a) => `<li>
+                    <strong>${escapeHtml(a.title)}</strong> (${escapeHtml(a.source || "Rynek")} · ${escapeHtml(a.dateFormatted || a.dateISO || "")})
+                    ${a.description ? `<br />${escapeHtml(truncateDesc(a.description, 220))}` : ""}
+                  </li>`
+                )
+                .join("\n")}
+            </ul>`
+          : `<p>Bieżący przegląd wiadomości ze spółek GPW dostępny jest na żywo w aplikacji WIGmarkets.pl.</p>`
+      }
+    `,
+  });
+
+  return botResponse(html);
+}
+
+export default async function middleware(req) {
+  const url = new URL(req.url);
+  const path = url.pathname;
+
+  // Never intercept static SEO assets, API endpoints, or Vite assets
+  if (path.startsWith("/_seo/") || path.startsWith("/api/") || path.startsWith("/assets/")) {
+    return;
+  }
+
+  const userAgent = req.headers.get("user-agent") || "";
+  if (!CRAWLER_RE.test(userAgent)) return;
+
+  // 1. Homepage
+  if (path === "/" || path === "") {
+    return await handleHome(req.url);
+  }
+
+  // 2. Pre-rendered static routes from dist/_seo/
+  if (path === "/edukacja" || path === "/edukacja/") {
+    const html = await fetchSeoHtml(req.url, "/_seo/edukacja/index.html");
+    if (html) return botResponse(html);
+  }
+
+  const catMatch = path.match(/^\/edukacja\/(podstawy|analiza|strategia)\/?$/);
+  if (catMatch) {
+    const html = await fetchSeoHtml(req.url, `/_seo/edukacja/${catMatch[1]}.html`);
+    if (html) return botResponse(html);
+  }
+
+  if (path === "/edukacja/slowniczek" || path === "/edukacja/slowniczek/" || path === "/slowniczek" || path === "/slowniczek/") {
+    const html = await fetchSeoHtml(req.url, "/_seo/edukacja/slowniczek/index.html");
+    if (html) return botResponse(html);
+  }
+
+  const glossaryMatch = path.match(/^\/(?:edukacja\/)?slowniczek\/([a-z0-9-]+)\/?$/);
+  if (glossaryMatch) {
+    const html = await fetchSeoHtml(req.url, `/_seo/edukacja/slowniczek/${glossaryMatch[1]}.html`);
+    if (html) return botResponse(html);
+  }
+
+  const articleMatch = path.match(/^\/edukacja\/([a-z0-9-]+)\/?$/);
+  if (articleMatch) {
+    const html = await fetchSeoHtml(req.url, `/_seo/edukacja/${articleMatch[1]}.html`);
+    if (html) return botResponse(html);
+  }
+
+  if (path === "/analizy" || path === "/analizy/") {
+    const html = await fetchSeoHtml(req.url, "/_seo/analizy/index.html");
+    if (html) return botResponse(html);
+  }
+
   const analysisMatch = path.match(/^\/spolka\/([A-Za-z0-9]+)\/analiza\/?$/);
   if (analysisMatch) {
     const ticker = analysisMatch[1].toUpperCase();
-    const analysis = getAnalysisByTicker(ticker);
-    if (analysis) {
-      const pageUrl = `${base}/spolka/${ticker}/analiza`;
-      const rawTitle = analysis.seo?.title || `${analysis.name} — analiza fundamentalna | WIGmarkets.pl`;
-      const title = /WIGmarkets/i.test(rawTitle) ? rawTitle : `${rawTitle} | WIGmarkets.pl`;
-      const desc = truncateDesc(analysis.seo?.description || analysis.summary);
-      return new Response(
-        htmlShell({
-          title,
-          description: desc,
-          image: `${base}/api/og?type=stock&ticker=${ticker}`,
-          url: pageUrl,
-          type: "article",
-          jsonLd: {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": analysis.title,
-            "description": analysis.summary,
-            "url": pageUrl,
-            "mainEntityOfPage": { "@type": "WebPage", "@id": pageUrl },
-            "datePublished": analysis.publishedAt,
-            "dateModified": analysis.updatedAt || analysis.publishedAt,
-            "author": { "@type": "Organization", "name": analysis.author || "WIGmarkets Research" },
-            "publisher": { "@type": "Organization", "name": "WIGmarkets.pl", "url": base },
-          },
-        }),
-        { headers: { "Content-Type": "text/html; charset=utf-8" } }
-      );
-    }
+    const html = await fetchSeoHtml(req.url, `/_seo/spolka/${ticker}/analiza.html`);
+    if (html) return botResponse(html);
   }
 
-  // Stock detail page (/spolka/PKN)
+  if (path === "/dywidendy" || path === "/dywidendy/") {
+    const html = await fetchSeoHtml(req.url, "/_seo/dywidendy/index.html");
+    if (html) return botResponse(html);
+  }
+
+  if (path === "/portfolio" || path === "/portfolio/") {
+    const html = await fetchSeoHtml(req.url, "/_seo/portfolio/index.html");
+    if (html) return botResponse(html);
+  }
+
+  // 3. Dynamic bot routes (live API + lightweight metadata + fast fallback)
   const stockMatch = path.match(/^\/spolka\/([A-Za-z0-9]+)\/?$/);
   if (stockMatch) {
-    const ticker = stockMatch[1].toUpperCase();
-    const name = tickerToName[ticker] || ticker;
-    const descData = companyDescriptions[ticker];
-    const rawDesc = descData?.description ||
-      `Kurs, analiza techniczna i fundamentalna spółki ${name} (${ticker}) na Giełdzie Papierów Wartościowych w Warszawie.`;
-    const shortDesc = truncateDesc(rawDesc);
-    const pageUrl = `${base}/spolka/${ticker}`;
-    return new Response(
-      htmlShell({
-        title: `${name} (${ticker}) — kurs akcji GPW — WIGmarkets.pl`,
-        description: shortDesc,
-        image: `${base}/api/og?type=stock&ticker=${ticker}`,
-        url: pageUrl,
-        jsonLd: {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "name": name,
-          "description": shortDesc,
-          "url": pageUrl,
-        },
-      }),
-      { headers: { "Content-Type": "text/html; charset=utf-8" } }
-    );
+    const res = await handleStockDetail(req.url, stockMatch[1].toUpperCase());
+    if (res) return res;
   }
 
-  // Analyses list page (/analizy)
-  if (path === "/analizy" || path === "/analizy/") {
-    return new Response(
-      htmlShell({
-        title: "Analizy fundamentalne spółek GPW — WIGmarkets.pl",
-        description: "Kompleksowe analizy fundamentalne największych spółek GPW: wyniki finansowe, wycena, dywidendy, ryzyka i rekomendacje inwestycyjne.",
-        url: `${base}/analizy`,
-      }),
-      { headers: { "Content-Type": "text/html; charset=utf-8" } }
-    );
-  }
-
-  // Dividends page (/dywidendy)
-  if (path === "/dywidendy" || path === "/dywidendy/") {
-    return new Response(
-      htmlShell({
-        title: "Dywidendy GPW — kalendarz, ranking i kalkulator — WIGmarkets.pl",
-        description: "Kalendarz dywidend GPW, ranking spółek o najwyższej stopie dywidendy oraz kalkulator dochodu pasywnego z akcji polskich spółek.",
-        url: `${base}/dywidendy`,
-      }),
-      { headers: { "Content-Type": "text/html; charset=utf-8" } }
-    );
-  }
-
-  // Market news page (/wiadomosci)
-  if (path === "/wiadomosci" || path === "/wiadomosci/") {
-    return new Response(
-      htmlShell({
-        title: "Wiadomości giełdowe GPW — najnowsze newsy rynkowe — WIGmarkets.pl",
-        description: "Najnowsze wiadomości ze spółek GPW i rynków finansowych agregowane z polskich serwisów ekonomicznych.",
-        url: `${base}/wiadomosci`,
-      }),
-      { headers: { "Content-Type": "text/html; charset=utf-8" } }
-    );
-  }
-
-  // Portfolio page (/portfolio)
-  if (path === "/portfolio" || path === "/portfolio/") {
-    return new Response(
-      htmlShell({
-        title: "Portfel inwestycyjny GPW — śledzenie zysków — WIGmarkets.pl",
-        description: "Monitoruj swój portfel akcji GPW, surowców i walut w czasie rzeczywistym. Śledź wycenę pozycji, zysk i zmianę dzienną.",
-        url: `${base}/portfolio`,
-      }),
-      { headers: { "Content-Type": "text/html; charset=utf-8" } }
-    );
-  }
-
-  // Indices list page (/indeksy)
-  if (path === "/indeksy" || path === "/indeksy/") {
-    return new Response(
-      htmlShell({
-        title: "Indeksy giełdowe — GPW i światowe — WIGmarkets.pl",
-        description: "Notowania indeksów giełdowych w czasie rzeczywistym: WIG20, WIG, mWIG40, sWIG80, S&P 500, DAX, NASDAQ i więcej.",
-        url: `${base}/indeksy`,
-      }),
-      { headers: { "Content-Type": "text/html; charset=utf-8" } }
-    );
-  }
-
-  // Index detail page (/indeksy/:slug)
-  const indexMatch = path.match(/^\/indeksy\/([a-z0-9-]+)\/?$/);
-  if (indexMatch) {
-    const slug = indexMatch[1];
-    const meta = INDICES_BY_SLUG[slug];
-    if (meta) {
-      const isPLIndex = meta.region === "Polska";
-      const pageUrl = `${base}/indeksy/${slug}`;
-      return new Response(
-        htmlShell({
-          title: `${meta.name} — kurs, wykres${isPLIndex && meta.name !== "WIG" ? ", skład indeksu" : ""} — WIGmarkets.pl`,
-          description: isPLIndex
-            ? `Aktualny kurs indeksu ${meta.name}, wykres${meta.components ? `, skład ${meta.components} spółek GPW` : ""}. Śledź ${meta.name === "WIG20" ? "główny" : ""} indeks polskiej giełdy w czasie rzeczywistym.`
-            : `Aktualny kurs indeksu ${meta.name}, wykres i zmiana. Śledź ${meta.fullName} w czasie rzeczywistym.`,
-          url: pageUrl,
-        }),
-        { headers: { "Content-Type": "text/html; charset=utf-8" } }
-      );
-    }
-  }
-
-  // Education home page (/edukacja)
-  if (path === "/edukacja" || path === "/edukacja/") {
-    return new Response(
-      htmlShell({
-        title: "Edukacja inwestycyjna GPW — WIGmarkets.pl",
-        description: "Naucz się inwestować na Giełdzie Papierów Wartościowych. Artykuły, poradniki i narzędzia dla inwestorów indywidualnych na GPW.",
-        url: `${base}/edukacja`,
-      }),
-      { headers: { "Content-Type": "text/html; charset=utf-8" } }
-    );
-  }
-
-  // Education category page (/edukacja/(podstawy|analiza|strategia))
-  const eduCatMatch = path.match(/^\/edukacja\/(podstawy|analiza|strategia)\/?$/);
-  if (eduCatMatch) {
-    const category = eduCatMatch[1];
-    const cat = CATEGORY_META[category];
-    return new Response(
-      htmlShell({
-        title: `${cat.label} — Edukacja inwestycyjna | WIGmarkets.pl`,
-        description: truncateDesc(cat.description, 160),
-        url: `${base}/edukacja/${category}`,
-      }),
-      { headers: { "Content-Type": "text/html; charset=utf-8" } }
-    );
-  }
-
-  // Glossary term detail page (/edukacja/slowniczek/:slug)
-  const glossaryTermMatch = path.match(/^\/edukacja\/slowniczek\/([a-z0-9-]+)\/?$/);
-  if (glossaryTermMatch) {
-    const slug = glossaryTermMatch[1];
-    const entry = glossaryBySlug[slug];
-    if (entry) {
-      return new Response(
-        htmlShell({
-          title: `${entry.term} — Słowniczek giełdowy — WIGmarkets.pl`,
-          description: `${entry.shortDef} Definicja, wzór, przykład.`,
-          url: `${base}/edukacja/slowniczek/${slug}`,
-          jsonLd: {
-            "@context": "https://schema.org",
-            "@type": "DefinedTerm",
-            "name": entry.term,
-            "description": entry.shortDef,
-            "url": `${base}/edukacja/slowniczek/${slug}`,
-            "inDefinedTermSet": {
-              "@type": "DefinedTermSet",
-              "name": "Słowniczek giełdowy WIGmarkets.pl",
-              "url": `${base}/edukacja/slowniczek`,
-            },
-          },
-        }),
-        { headers: { "Content-Type": "text/html; charset=utf-8" } }
-      );
-    }
-  }
-
-  // Glossary list page (/edukacja/slowniczek)
-  if (path === "/edukacja/slowniczek" || path === "/edukacja/slowniczek/") {
-    return new Response(
-      htmlShell({
-        title: "Słowniczek giełdowy — WIGmarkets.pl",
-        description: `${glossaryData.length} najważniejszych pojęć giełdowych wyjaśnionych prostym językiem. Akcje, wskaźniki, analiza techniczna i fundamentalna — kompendium wiedzy o GPW.`,
-        url: `${base}/edukacja/slowniczek`,
-      }),
-      { headers: { "Content-Type": "text/html; charset=utf-8" } }
-    );
-  }
-
-  // Rankings list page (/rankingi)
   if (path === "/rankingi" || path === "/rankingi/") {
-    return new Response(
-      htmlShell({
-        title: "Rankingi GPW — WIGmarkets.pl",
-        description: "Automatycznie aktualizowane rankingi spółek na Giełdzie Papierów Wartościowych. Wzrosty, spadki, dywidendy, kapitalizacja i więcej.",
-        url: `${base}/rankingi`,
-      }),
-      { headers: { "Content-Type": "text/html; charset=utf-8" } }
-    );
+    return await handleRankingsList(req.url);
   }
 
-  // Ranking detail page (/rankingi/:slug)
   const rankingMatch = path.match(/^\/rankingi\/([a-z0-9-]+)\/?$/);
   if (rankingMatch) {
-    const slug = rankingMatch[1];
-    const ranking = rankingBySlug[slug];
-    if (ranking) {
-      return new Response(
-        htmlShell({
-          title: `${ranking.seoTitle} — WIGmarkets.pl`,
-          description: ranking.seoDescription,
-          url: `${base}/rankingi/${slug}`,
-          jsonLd: {
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            "name": ranking.seoTitle,
-            "url": `${base}/rankingi/${slug}`,
-          },
-        }),
-        { headers: { "Content-Type": "text/html; charset=utf-8" } }
-      );
-    }
+    const res = await handleRankingDetail(req.url, rankingMatch[1]);
+    if (res) return res;
   }
 
-  // Heatmap page (/heatmapa)
+  if (path === "/indeksy" || path === "/indeksy/") {
+    return await handleIndicesList(req.url);
+  }
+
+  const indexMatch = path.match(/^\/indeksy\/([a-z0-9-]+)\/?$/);
+  if (indexMatch) {
+    const res = await handleIndexDetail(req.url, indexMatch[1]);
+    if (res) return res;
+  }
+
   if (path === "/heatmapa" || path === "/heatmapa/") {
-    return new Response(
-      htmlShell({
-        title: "Heatmapa GPW — Mapa rynku giełdowego w czasie rzeczywistym — WIGmarkets.pl",
-        description: "Interaktywna heatmapa Giełdy Papierów Wartościowych w Warszawie. Zobacz które spółki rosną a które spadają. 226 spółek GPW na jednej mapie.",
-        url: `${base}/heatmapa`,
-        jsonLd: {
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          "name": "Heatmapa GPW",
-          "description": "Interaktywna mapa rynku giełdowego GPW",
-          "url": `${base}/heatmapa`,
-          "applicationCategory": "FinanceApplication",
-        },
-      }),
-      { headers: { "Content-Type": "text/html; charset=utf-8" } }
-    );
+    return await handleHeatmap(req.url);
   }
 
-  // Education article page (/edukacja/:slug)
-  const articleMatch = path.match(/^\/edukacja\/([a-z0-9-]+)\/?$/);
-  if (articleMatch) {
-    const slug = articleMatch[1];
-    const article = articleBySlug[slug];
-    if (article) {
-      const pageUrl = `${base}/edukacja/${slug}`;
-      const rawTitle = article.metaTitle || article.title;
-      const title = /WIGmarkets/i.test(rawTitle) ? rawTitle : `${rawTitle} | WIGmarkets.pl`;
-      return new Response(
-        htmlShell({
-          title,
-          description: truncateDesc(article.metaDescription),
-          image: article.featuredImage ? `${base}${article.featuredImage}` : "",
-          url: pageUrl,
-          type: "article",
-          jsonLd: {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": article.title,
-            "description": article.metaDescription,
-            "url": pageUrl,
-            "datePublished": article.publishDate,
-            "dateModified": article.updatedDate || article.publishDate,
-            "author": { "@type": "Organization", "name": article.author || "Redakcja WIGmarkets" },
-            "publisher": { "@type": "Organization", "name": "WIGmarkets.pl", "url": base },
-          },
-        }),
-        { headers: { "Content-Type": "text/html; charset=utf-8" } }
-      );
-    }
+  if (path === "/fear-greed" || path === "/fear-greed/" || path === "/indeks" || path === "/indeks/") {
+    return await handleFearGreed(req.url);
   }
 
-  // All other pages — let them through (will use index.html default OG tags)
+  if (path === "/wiadomosci" || path === "/wiadomosci/") {
+    return await handleNews(req.url);
+  }
 }
 
 export const config = {
   matcher: [
+    "/",
     "/fear-greed",
     "/indeks",
     "/spolka/:path*",
@@ -416,9 +1035,9 @@ export const config = {
     "/indeksy",
     "/indeksy/:path*",
     "/edukacja",
-    "/edukacja/slowniczek",
-    "/edukacja/slowniczek/:path*",
     "/edukacja/:path*",
+    "/slowniczek",
+    "/slowniczek/:path*",
     "/rankingi",
     "/rankingi/:path*",
     "/heatmapa",
