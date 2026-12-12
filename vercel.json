@@ -10,6 +10,19 @@
       "includeFiles": "data/indices-cache.json"
     }
   },
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wigmarkets.pl"
+        }
+      ],
+      "destination": "https://wigmarkets.pl/$1",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/spolka/(.*)", "destination": "/index.html" },
