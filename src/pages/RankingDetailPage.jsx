@@ -4,6 +4,7 @@ import { useIsMobile } from "../hooks/useIsMobile.js";
 import { RANKINGS, buildRankingData, applyRanking } from "../data/rankings.js";
 import { GPW_COMPANIES } from "../data/gpw-companies.js";
 import { fmt, changeFmt, changeColor, fmtCap, fmtVolume } from "../lib/formatters.js";
+import { setPageSEO } from "../lib/seo.js";
 import StockLogo from "../components/StockLogo.jsx";
 import Icon from "../components/edukacja/Icon.jsx";
 
@@ -85,9 +86,11 @@ export default function RankingDetailPage({ theme, liveStocks, prices, changes }
 
   useEffect(() => {
     if (ranking) {
-      document.title = `${ranking.seoTitle} — WIGmarkets.pl`;
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute("content", ranking.seoDescription);
+      setPageSEO({
+        path: `/rankingi/${ranking.slug}`,
+        title: `${ranking.seoTitle} — WIGmarkets.pl`,
+        description: ranking.seoDescription,
+      });
     }
   }, [ranking]);
 

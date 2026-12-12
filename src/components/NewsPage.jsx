@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { fetchMarketNews } from "../lib/api.js";
+import { useSEO } from "../lib/seo.js";
 
 const SOURCES = [
   { name: "Bankier.pl", color: "#e74c3c" },
@@ -315,6 +316,12 @@ export default function NewsPage({ theme }) {
   const [timeFilter, setTimeFilter] = useState("all");
   const [sourceFilter, setSourceFilter] = useState("all");
   const [error, setError] = useState(false);
+
+  useSEO({
+    path: "/wiadomosci",
+    title: "Wiadomości giełdowe GPW — najnowsze newsy rynkowe — WIGmarkets.pl",
+    description: "Najnowsze wiadomości ze spółek GPW i rynków finansowych agregowane z polskich serwisów ekonomicznych.",
+  });
 
   useEffect(() => {
     fetchMarketNews()

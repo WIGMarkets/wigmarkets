@@ -24,6 +24,7 @@ import Icon from "../components/edukacja/Icon.jsx";
 
 import FilterDropdown from "../components/ui/FilterDropdown.jsx";
 import Pagination from "../components/ui/Pagination.jsx";
+import { useSEO } from "../lib/seo.js";
 
 export default function HomePage({
   theme, darkMode, setDarkMode, bgGradient,
@@ -65,11 +66,11 @@ export default function HomePage({
   }, [navigate]);
 
   // Set home page title/meta
-  useEffect(() => {
-    document.title = "WIGmarkets - Notowania GPW";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Notowania GPW w czasie rzeczywistym");
-  }, []);
+  useSEO({
+    path: "/",
+    title: "WIGmarkets - Notowania GPW",
+    description: "Kompleksowy portal giełdowy z notowaniami 226 spółek GPW, screenerem, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.",
+  });
 
   // Fetch Fear & Greed data
   useEffect(() => {

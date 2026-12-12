@@ -4,6 +4,7 @@ import { useIsMobile } from "../hooks/useIsMobile.js";
 import { fmt, fmtVolume, fmtCap } from "../lib/formatters.js";
 import { GAP, heatColor, textAlpha, squarify } from "../lib/heatmap.js";
 import { fetchBulk } from "../lib/api.js";
+import { useSEO } from "../lib/seo.js";
 import Icon from "../components/edukacja/Icon.jsx";
 import FilterDropdown from "../components/ui/FilterDropdown.jsx";
 
@@ -37,11 +38,11 @@ export default function HeatmapPage({ theme, liveStocks, prices, changes, setPri
   const searchRef = useRef(null);
 
   // Page title & meta
-  useEffect(() => {
-    document.title = "Heatmapa GPW — Mapa rynku w czasie rzeczywistym — WIGmarkets.pl";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Interaktywna heatmapa Giełdy Papierów Wartościowych w Warszawie. Zobacz które spółki rosną a które spadają. Mapa rynku GPW.");
-  }, []);
+  useSEO({
+    path: "/heatmapa",
+    title: "Heatmapa GPW — Mapa rynku w czasie rzeczywistym — WIGmarkets.pl",
+    description: "Interaktywna heatmapa Giełdy Papierów Wartościowych w Warszawie. Zobacz które spółki rosną a które spadają. 226 spółek GPW na jednej mapie.",
+  });
 
   // Fetch fresh data for all GPW stocks
   useEffect(() => {

@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import { getArticleBySlug, getArticlesBySlug, loadFullArticle } from "../../content/edukacja/articles.js";
+import { SITE_URL, setPageSEO } from "../../lib/seo.js";
 import Breadcrumbs from "./Breadcrumbs.jsx";
 import TOC, { buildTOC } from "./TOC.jsx";
 import SectionRenderer from "./SectionRenderer.jsx";
@@ -17,7 +18,7 @@ const CATEGORY_COLORS = { podstawy: "#3b82f6", analiza: "#22c55e", strategia: "#
 
 function injectSchema(article) {
   ["article-schema", "faq-schema", "breadcrumb-schema"].forEach(id => document.getElementById(id)?.remove());
-  const baseUrl = window.location.origin;
+  const baseUrl = SITE_URL;
   const articleUrl = `${baseUrl}/edukacja/${article.slug}`;
 
   const addScript = (id, data) => {
@@ -56,27 +57,6 @@ function injectSchema(article) {
   });
 }
 
-function updateOGTags(article) {
-  const baseUrl = window.location.origin;
-  const url = `${baseUrl}/edukacja/${article.slug}`;
-  const setMeta = (prop, content, attr = "property") => {
-    let el = document.querySelector(`meta[${attr}="${prop}"]`);
-    if (!el) { el = document.createElement("meta"); el.setAttribute(attr, prop); document.head.appendChild(el); }
-    el.setAttribute("content", content);
-  };
-  setMeta("og:title", article.metaTitle);
-  setMeta("og:description", article.metaDescription);
-  setMeta("og:url", url);
-  setMeta("og:type", "article");
-  if (article.featuredImage) setMeta("og:image", `${baseUrl}${article.featuredImage}`);
-  setMeta("twitter:card", "summary_large_image", "name");
-  setMeta("twitter:title", article.metaTitle, "name");
-  setMeta("twitter:description", article.metaDescription, "name");
-  let canonical = document.querySelector("link[rel='canonical']");
-  if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-  canonical.href = url;
-}
-
 export default function ArticlePage({ theme }) {
   const navigate = useNavigate();
   const { slug } = useParams();
@@ -102,10 +82,15 @@ export default function ArticlePage({ theme }) {
   // SEO: set meta tags from lightweight metadata (instant, no waiting for full article)
   useEffect(() => {
     if (!meta) return;
-    document.title = meta.metaTitle;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute("content", meta.metaDescription);
-    updateOGTags(meta);
+    setPageSEO({
+      path: `/edukacja/${meta.slug}`,
+      title: /WIGmarkets/i.test(meta.metaTitle || "")
+        ? meta.metaTitle
+        : `${meta.metaTitle || meta.title} | WIGmarkets.pl`,
+      description: meta.metaDescription,
+      type: "article",
+      image: meta.featuredImage ? `${SITE_URL}${meta.featuredImage}` : undefined,
+    });
     window.scrollTo(0, 0);
   }, [meta]);
 

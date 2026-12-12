@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { DIVIDENDS, MONTHS_PL } from "../data/dividends.js";
 import { fmt } from "../lib/formatters.js";
+import { useSEO } from "../lib/seo.js";
 import Icon from "./edukacja/Icon.jsx";
 import CompanyMonogram from "./CompanyMonogram.jsx";
 
@@ -552,6 +553,12 @@ export default function DividendPage({ theme }) {
     navigate(`/spolka/${stock.ticker}`);
   }, [navigate]);
   const [activeTab, setActiveTab] = useState("kalendarz");
+
+  useSEO({
+    path: "/dywidendy",
+    title: "Dywidendy GPW — kalendarz, ranking i kalkulator — WIGmarkets.pl",
+    description: "Kalendarz dywidend GPW, ranking spółek o najwyższej stopie dywidendy oraz kalkulator dochodu pasywnego z akcji polskich spółek.",
+  });
 
   return (
     <div style={{ color: theme.text, fontFamily: "var(--font-ui)" }}>

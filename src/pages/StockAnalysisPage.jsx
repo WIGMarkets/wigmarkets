@@ -1,6 +1,7 @@
+import { useEffect } from "react";
 import { useParams, Navigate } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { useAnalysis } from "../hooks/useAnalysis.js";
+import { SITE_URL, setPageSEO } from "../lib/seo.js";
 import AnalysisHeader from "../components/analysis/AnalysisHeader.jsx";
 import AnalysisSection from "../components/analysis/AnalysisSection.jsx";
 import AnalysisTOC from "../components/analysis/AnalysisTOC.jsx";
@@ -42,37 +43,56 @@ export default function StockAnalysisPage({ theme }) {
   const { ticker } = useParams();
   const { analysis, loading, error } = useAnalysis(ticker?.toUpperCase());
 
+  useEffect(() => {
+    if (!analysis) return;
+
+    const pageUrl = `${SITE_URL}/spolka/${analysis.ticker}/analiza`;
+    const seoTitle = analysis.seo?.title || `${analysis.name} — analiza fundamentalna | WIGmarkets.pl`;
+    const seoDesc = analysis.seo?.description || analysis.summary;
+
+    setPageSEO({
+      path: `/spolka/${analysis.ticker}/analiza`,
+      title: /WIGmarkets/i.test(seoTitle) ? seoTitle : `${seoTitle} | WIGmarkets.pl`,
+      description: seoDesc,
+      type: "article",
+      image: `${SITE_URL}/api/og?type=stock&ticker=${analysis.ticker}`,
+    });
+
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: analysis.title,
+      description: analysis.summary,
+      url: pageUrl,
+      mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+      author: { "@type": "Organization", name: analysis.author },
+      datePublished: analysis.publishedAt,
+      dateModified: analysis.updatedAt || analysis.publishedAt,
+      publisher: {
+        "@type": "Organization",
+        name: "WIGmarkets.pl",
+        url: SITE_URL,
+      },
+    };
+
+    const prev = document.getElementById("schema-stock-analysis");
+    if (prev) prev.remove();
+    const script = document.createElement("script");
+    script.id = "schema-stock-analysis";
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(jsonLd);
+    document.head.appendChild(script);
+
+    return () => {
+      document.getElementById("schema-stock-analysis")?.remove();
+    };
+  }, [analysis]);
+
   if (loading) return <AnalysisSkeleton theme={theme} />;
   if (error || !analysis) return <Navigate to={`/spolka/${ticker}`} replace />;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: analysis.title,
-    description: analysis.summary,
-    author: { "@type": "Organization", name: analysis.author },
-    datePublished: analysis.publishedAt,
-    dateModified: analysis.updatedAt || analysis.publishedAt,
-    publisher: {
-      "@type": "Organization",
-      name: "WIGmarkets",
-      url: "https://wigmarkets.pl",
-    },
-  };
-
   return (
     <>
-      <Helmet>
-        <title>{analysis.seo?.title || `${analysis.name} — analiza fundamentalna | WIGmarkets`}</title>
-        <meta name="description" content={analysis.seo?.description || analysis.summary} />
-        <meta property="og:title" content={analysis.seo?.title || analysis.title} />
-        <meta property="og:description" content={analysis.seo?.description || analysis.summary} />
-        <meta property="og:type" content="article" />
-        <meta property="article:published_time" content={analysis.publishedAt} />
-        <meta property="article:modified_time" content={analysis.updatedAt || analysis.publishedAt} />
-        <link rel="canonical" href={`https://wigmarkets.pl/spolka/${analysis.ticker}/analiza`} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
 
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px 64px" }}>
         <div style={{

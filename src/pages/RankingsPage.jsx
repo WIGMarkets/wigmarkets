@@ -1,9 +1,10 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { RANKINGS, buildRankingData, applyRanking } from "../data/rankings.js";
 import { GPW_COMPANIES } from "../data/gpw-companies.js";
 import { fmt, changeFmt, changeColor, fmtCap } from "../lib/formatters.js";
+import { useSEO } from "../lib/seo.js";
 import Icon from "../components/edukacja/Icon.jsx";
 
 const INDEX_MAP = Object.fromEntries(GPW_COMPANIES.map(c => [c.ticker, c.index]));
@@ -124,11 +125,11 @@ export default function RankingsPage({ theme, liveStocks, prices, changes }) {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
 
-  useEffect(() => {
-    document.title = "Rankingi GPW — WIGmarkets.pl";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Automatycznie aktualizowane rankingi spółek na Giełdzie Papierów Wartościowych. Wzrosty, spadki, dywidendy, kapitalizacja i więcej.");
-  }, []);
+  useSEO({
+    path: "/rankingi",
+    title: "Rankingi GPW — WIGmarkets.pl",
+    description: "Automatycznie aktualizowane rankingi spółek na Giełdzie Papierów Wartościowych. Wzrosty, spadki, dywidendy, kapitalizacja i więcej.",
+  });
 
   const enrichedStocks = useMemo(
     () => buildRankingData(liveStocks, prices, changes, INDEX_MAP),

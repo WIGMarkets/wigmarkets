@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { fmt } from "../lib/formatters.js";
+import { useSEO } from "../lib/seo.js";
 import StockLogo from "./StockLogo.jsx";
 import Icon from "./edukacja/Icon.jsx";
 
@@ -23,6 +24,12 @@ export default function PortfolioPage({ theme, prices, allInstruments }) {
   const [form, setForm] = useState({ ticker: "", shares: "", buyPrice: "" });
   const [error, setError] = useState("");
   const [editId, setEditId] = useState(null);
+
+  useSEO({
+    path: "/portfolio",
+    title: "Portfel inwestycyjny GPW — śledzenie zysków — WIGmarkets.pl",
+    description: "Monitoruj swój portfel akcji GPW, surowców i walut w czasie rzeczywistym. Śledź wycenę pozycji, zysk i zmianę dzienną.",
+  });
 
   const updatePositions = (next) => { setPositions(next); save(next); };
 

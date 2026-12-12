@@ -1,7 +1,8 @@
-import { useEffect, useCallback } from "react";
+import { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import { ARTICLES, getArticlesByCategory } from "../../content/edukacja/articles.js";
+import { useSEO } from "../../lib/seo.js";
 import ArticleCard from "./ArticleCard.jsx";
 import Breadcrumbs from "./Breadcrumbs.jsx";
 import Icon from "./Icon.jsx";
@@ -63,11 +64,11 @@ export default function EdukacjaHome({ theme }) {
   const onNavigateCategory = useCallback((cat) => navigate(`/edukacja/${cat}`), [navigate]);
   const onNavigateArticle = useCallback((slug) => navigate(`/edukacja/${slug}`), [navigate]);
 
-  useEffect(() => {
-    document.title = "Edukacja inwestycyjna GPW — WIGmarkets.pl";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Naucz się inwestować na Giełdzie Papierów Wartościowych. Artykuły, poradniki i narzędzia dla inwestorów indywidualnych na GPW.");
-  }, []);
+  useSEO({
+    path: "/edukacja",
+    title: "Edukacja inwestycyjna GPW — WIGmarkets.pl",
+    description: "Naucz się inwestować na Giełdzie Papierów Wartościowych. Artykuły, poradniki i narzędzia dla inwestorów indywidualnych na GPW.",
+  });
 
   const recentArticles = [...ARTICLES].sort((a, b) => b.publishDate.localeCompare(a.publishDate));
   const popularArticles = POPULAR_SLUGS.map(slug => ARTICLES.find(a => a.slug === slug)).filter(Boolean);

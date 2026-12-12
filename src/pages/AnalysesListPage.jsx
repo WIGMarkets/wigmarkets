@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { useSEO } from "../lib/seo.js";
 import { useAnalysesList } from "../hooks/useAnalysis.js";
 import AnalysisCard from "../components/analysis/AnalysisCard.jsx";
 
@@ -26,16 +26,17 @@ function ListSkeleton({ theme, count = 6 }) {
 export default function AnalysesListPage({ theme }) {
   const { analyses, loading } = useAnalysesList();
 
+  useSEO({
+    path: "/analizy",
+    title: "Analizy fundamentalne spółek GPW — WIGmarkets.pl",
+    description: "Kompleksowe analizy fundamentalne największych spółek GPW: wyniki finansowe, wycena, dywidendy, ryzyka i rekomendacje inwestycyjne.",
+  });
+
   const buyCount = analyses.filter(a => a.recommendation === "Kupuj").length;
   const holdCount = analyses.filter(a => a.recommendation === "Trzymaj").length;
 
   return (
     <>
-      <Helmet>
-        <title>Analizy fundamentalne spółek GPW | WIGmarkets</title>
-        <meta name="description" content="Kompleksowe analizy fundamentalne największych spółek GPW: wyniki finansowe, wycena, dywidendy, ryzyka i rekomendacje inwestycyjne." />
-        <link rel="canonical" href="https://wigmarkets.pl/analizy" />
-      </Helmet>
 
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px 64px" }}>
         {/* Header */}

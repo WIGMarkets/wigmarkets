@@ -4,6 +4,7 @@ import { fetchHistory, fetchHourly, fetchFundamentals, fetchIntraday } from "../
 import { ANALYSES } from "../data/analyses.js";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { fmt, changeFmt, changeColor, calculateRSI, calculateSMA, calculateMACD, isForex, isCommodity } from "../lib/formatters.js";
+import { SITE_URL, setPageSEO } from "../lib/seo.js";
 import { SECTOR_AVERAGES } from "../data/constants.js";
 import { DIVIDENDS } from "../data/dividends.js";
 import { getByTicker } from "../data/gpw-companies.js";
@@ -152,8 +153,6 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
 
   useEffect(() => {
     const kind = isForex(stock) ? "kurs walutowy" : isCommodity(stock) ? "notowania" : "kurs akcji GPW";
-    document.title = `${stockName} (${stock.ticker}) — ${kind} — WIGmarkets.pl`;
-
     const descData = companyDescs?.[stock.ticker];
     const rawDesc = descData?.description ||
       `Aktualny ${kind} ${stockName} (${stock.ticker}). Wykres, analiza techniczna i fundamentalna. Dane na żywo GPW.`;
@@ -161,8 +160,12 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
       ? rawDesc.slice(0, rawDesc.lastIndexOf(" ", 153) || 152) + "…"
       : rawDesc;
 
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", shortDesc);
+    setPageSEO({
+      path: `/spolka/${stock.ticker}`,
+      title: `${stockName} (${stock.ticker}) — ${kind} — WIGmarkets.pl`,
+      description: shortDesc,
+      image: `${SITE_URL}/api/og?type=stock&ticker=${stock.ticker}`,
+    });
 
     // Schema.org Organization structured data for stock pages
     const prev = document.getElementById("schema-org-stock");
@@ -176,7 +179,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
         "@type": "Organization",
         "name": stockName,
         "description": shortDesc,
-        "url": `https://wigmarkets.pl/spolka/${stock.ticker}`,
+        "url": `${SITE_URL}/spolka/${stock.ticker}`,
       });
       document.head.appendChild(script);
     }
@@ -185,7 +188,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
       const s = document.getElementById("schema-org-stock");
       if (s) s.remove();
     };
-  }, [stock.ticker, stockName, isStock, companyDescs]);
+  }, [stock, stockName, isStock, companyDescs]);
 
   // ─── Chart data ──────────────────────────────────────
   const filteredHistory = useMemo(() => {

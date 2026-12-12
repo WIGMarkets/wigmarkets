@@ -1,7 +1,8 @@
-import { useEffect, useState, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import { getArticlesByCategory } from "../../content/edukacja/articles.js";
+import { useSEO } from "../../lib/seo.js";
 import ArticleCard from "./ArticleCard.jsx";
 import Breadcrumbs from "./Breadcrumbs.jsx";
 import Icon from "./Icon.jsx";
@@ -46,11 +47,11 @@ export default function CategoryPage({ theme }) {
   else if (sortBy === "oldest") articles = [...articles].sort((a, b) => a.publishDate.localeCompare(b.publishDate));
   else if (sortBy === "readingTime") articles = [...articles].sort((a, b) => a.readingTime - b.readingTime);
 
-  useEffect(() => {
-    document.title = `${info.label} — Edukacja inwestycyjna | WIGmarkets.pl`;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", info.description.slice(0, 160));
-  }, [category, info.label, info.description]);
+  useSEO({
+    path: `/edukacja/${category}`,
+    title: `${info.label} — Edukacja inwestycyjna | WIGmarkets.pl`,
+    description: info.description.slice(0, 160),
+  });
 
   return (
     <div style={{ color: theme.text, fontFamily: "var(--font-ui)", overflowX: "hidden" }}>

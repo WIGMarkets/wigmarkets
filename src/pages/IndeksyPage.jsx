@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { fetchIndices, fetchBulk } from "../lib/api.js";
 import { INDICES_BY_NAME } from "../data/indices-meta.js";
+import { useSEO } from "../lib/seo.js";
 
 // ── Formatters ─────────────────────────────────────────────────────
 
@@ -188,11 +189,11 @@ export default function IndeksyPage({ theme, indices: propIndices, worldIndices:
   }, [loadGpw, loadWorld]);
 
   // SEO
-  useEffect(() => {
-    document.title = "Indeksy giełdowe — GPW i światowe — WIGmarkets.pl";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Notowania indeksów giełdowych w czasie rzeczywistym: WIG20, WIG, mWIG40, sWIG80, S&P 500, DAX, NASDAQ i więcej.");
-  }, []);
+  useSEO({
+    path: "/indeksy",
+    title: "Indeksy giełdowe — GPW i światowe — WIGmarkets.pl",
+    description: "Notowania indeksów giełdowych w czasie rzeczywistym: WIG20, WIG, mWIG40, sWIG80, S&P 500, DAX, NASDAQ i więcej.",
+  });
 
   const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 

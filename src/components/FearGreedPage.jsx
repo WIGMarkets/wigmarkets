@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { fetchFearGreed } from "../lib/api.js";
+import { useSEO, DEFAULT_OG_IMAGE } from "../lib/seo.js";
 import { FEAR_COMPONENTS, FEAR_HISTORY_YEAR } from "../data/constants.js";
 import FearGreedGauge, { getLabel, getColor } from "./FearGreedGauge.jsx";
 import Icon from "./edukacja/Icon.jsx";
@@ -135,6 +136,13 @@ export default function FearGreedPage({ theme }) {
   const svgRef = useRef(null);
   const containerRef = useRef(null);
   const shareRef = useRef(null);
+
+  useSEO({
+    path: "/fear-greed",
+    title: "GPW Fear & Greed Index — WIGmarkets.pl",
+    description: "Sprawdź aktualny sentyment rynku GPW. Wskaźnik obliczany z 7 składowych: momentum, szerokość rynku, zmienność, nowe szczyty, wolumen, małe vs duże spółki, popyt na bezpieczne aktywa.",
+    image: DEFAULT_OG_IMAGE,
+  });
 
   useEffect(() => {
     fetchFearGreed()

@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useCallback } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { fetchHistory, fetchIndices, fetchStooq } from "../lib/api.js";
 import { useIsMobile } from "../hooks/useIsMobile.js";
+import { setPageSEO } from "../lib/seo.js";
 import { INDICES_BY_SLUG, INDEX_SLUGS_ORDERED, PL_INDEX_NAMES } from "../data/indices-meta.js";
 import { GPW_COMPANIES } from "../data/gpw-companies.js";
 import LargeChart from "../components/LargeChart.jsx";
@@ -176,15 +177,13 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
   useEffect(() => {
     if (!meta) return;
     const isPLIndex = meta.region === "Polska";
-    document.title = `${meta.name} — kurs, wykres${isPLIndex && meta.name !== "WIG" ? ", skład indeksu" : ""} — WIGmarkets.pl`;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) {
-      desc.setAttribute("content",
-        isPLIndex
-          ? `Aktualny kurs indeksu ${meta.name}, wykres${meta.components ? `, skład ${meta.components} spółek GPW` : ""}. Śledź ${meta.name === "WIG20" ? "główny" : ""} indeks polskiej giełdy w czasie rzeczywistym.`
-          : `Aktualny kurs indeksu ${meta.name}, wykres i zmiana. Śledź ${meta.fullName} w czasie rzeczywistym.`
-      );
-    }
+    setPageSEO({
+      path: `/indeksy/${meta.slug}`,
+      title: `${meta.name} — kurs, wykres${isPLIndex && meta.name !== "WIG" ? ", skład indeksu" : ""} — WIGmarkets.pl`,
+      description: isPLIndex
+        ? `Aktualny kurs indeksu ${meta.name}, wykres${meta.components ? `, skład ${meta.components} spółek GPW` : ""}. Śledź ${meta.name === "WIG20" ? "główny" : ""} indeks polskiej giełdy w czasie rzeczywistym.`
+        : `Aktualny kurs indeksu ${meta.name}, wykres i zmiana. Śledź ${meta.fullName} w czasie rzeczywistym.`,
+    });
   }, [meta]);
 
   if (!meta) {

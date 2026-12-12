@@ -11,9 +11,38 @@
     <meta property="og:title" content="WIGmarkets — Notowania GPW w czasie rzeczywistym" />
     <meta property="og:description" content="Kompleksowy portal giełdowy z notowaniami spółek GPW, analizą fundamentalną i techniczną, Fear & Greed Index." />
     <meta property="og:image" content="https://wigmarkets.pl/api/og?type=fear-greed" />
-    <meta property="og:url" content="https://wigmarkets.pl" />
+    <meta property="og:url" content="https://wigmarkets.pl/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WIGmarkets.pl" />
+    <link rel="canonical" href="https://wigmarkets.pl/" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://wigmarkets.pl/#organization",
+            "name": "WIGmarkets.pl",
+            "url": "https://wigmarkets.pl/",
+            "logo": "https://wigmarkets.pl/icon.svg",
+            "description": "Polski portal giełdowy z notowaniami 226 spółek GPW, screenerem, heatmapą rynku, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://wigmarkets.pl/#website",
+            "name": "WIGmarkets.pl",
+            "url": "https://wigmarkets.pl/",
+            "inLanguage": "pl-PL",
+            "publisher": {
+              "@id": "https://wigmarkets.pl/#organization"
+            },
+            "description": "Kompleksowy portal giełdowy z notowaniami spółek GPW, analizą fundamentalną i techniczną, heatmapą, rankingami i bazą edukacyjną."
+          }
+        ]
+      }
+    </script>
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />

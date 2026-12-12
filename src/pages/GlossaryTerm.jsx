@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { useParams, useNavigate, Navigate } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
+import { SITE_URL, setPageSEO } from "../lib/seo.js";
 import Icon from "../components/edukacja/Icon.jsx";
 import GlossaryCalculator from "../components/edukacja/GlossaryCalculator.jsx";
 import GlossaryLiveData from "../components/edukacja/GlossaryLiveData.jsx";
@@ -42,17 +43,14 @@ export default function GlossaryTerm({ theme }) {
       .filter(Boolean);
   }, [entry, glossaryData]);
 
-  // SEO: document title + meta description
+  // SEO: document title + meta description + canonical
   useEffect(() => {
     if (!entry) return;
-    document.title = `${entry.term} — Słowniczek giełdowy — WIGmarkets.pl`;
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement("meta");
-      metaDesc.setAttribute("name", "description");
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute("content", `${entry.shortDef} Definicja, wzór, przykład.`);
+    setPageSEO({
+      path: `/edukacja/slowniczek/${entry.slug}`,
+      title: `${entry.term} — Słowniczek giełdowy — WIGmarkets.pl`,
+      description: `${entry.shortDef} Definicja, wzór, przykład.`,
+    });
 
     // Schema.org DefinedTerm JSON-LD
     const ldId = "glossary-term-jsonld";
@@ -68,11 +66,11 @@ export default function GlossaryTerm({ theme }) {
       "@type": "DefinedTerm",
       "name": entry.term,
       "description": entry.shortDef,
-      "url": `https://wigmarkets.pl/edukacja/slowniczek/${entry.slug}`,
+      "url": `${SITE_URL}/edukacja/slowniczek/${entry.slug}`,
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Słowniczek giełdowy WIGmarkets.pl",
-        "url": "https://wigmarkets.pl/edukacja/slowniczek",
+        "url": `${SITE_URL}/edukacja/slowniczek`,
       },
     });
 
