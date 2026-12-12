@@ -391,8 +391,8 @@ export default function FearGreedPage({ theme }) {
           <div style={{
             background: theme.bgCard,
             border: `1px solid ${theme.border}`,
-            borderRadius: 16,
-            padding: isMobile ? "28px 16px" : "40px 48px",
+            borderRadius: 4,
+            padding: isMobile ? "28px 16px" : "36px 40px",
             textAlign: "center",
           }}>
             {/* Gauge */}
@@ -427,24 +427,24 @@ export default function FearGreedPage({ theme }) {
                     animationDelay: `${600 + idx * 100}ms`,
                     background: theme.bgCardAlt,
                     border: `1px solid ${theme.border}`,
-                    borderRadius: 12,
-                    padding: isMobile ? "12px 10px" : "16px 20px",
+                    borderRadius: 4,
+                    padding: isMobile ? "12px 10px" : "14px 16px",
                     textAlign: "center",
-                    transition: "border-color 0.2s, transform 0.2s",
+                    transition: "border-color 0.15s",
                     cursor: "default",
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = theme.textMuted; e.currentTarget.style.transform = "translateY(-1px)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; e.currentTarget.style.transform = "translateY(0)"; }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = theme.borderHover || theme.textMuted; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; }}
                 >
                   <div style={{ fontSize: 11, color: theme.textMuted, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 8, fontWeight: 600 }}>
                     {item.label}
                   </div>
                   {item.val != null ? (
                     <>
-                      <div style={{ fontSize: 28, fontWeight: 700, color: getColor(item.val), lineHeight: 1, fontFamily: "var(--font-mono)" }}>
+                      <div style={{ fontSize: 26, fontWeight: 700, color: theme.textBright, lineHeight: 1, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>
                         {item.val}
                       </div>
-                      <div style={{ fontSize: 12, color: getColor(item.val), fontWeight: 500, marginTop: 4 }}>
+                      <div style={{ fontSize: 12, color: getColor(item.val, theme.isDark), fontWeight: 500, marginTop: 4 }}>
                         {getLabel(item.val)}
                       </div>
                       <div style={{ marginTop: 6 }}>

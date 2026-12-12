@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { FEAR_COMPONENTS } from "../data/constants.js";
-import FearGreedGauge, { getColor } from "./FearGreedGauge.jsx";
+import FearGreedGauge from "./FearGreedGauge.jsx";
 
 // Short name mapping
 const SHORT_NAMES = {
@@ -17,82 +17,124 @@ const SHORT_NAMES = {
   "Put/Call ratio": "Put/Call",
 };
 
-export default function FearGauge({ value = 62, history, components, historical, isMobile, theme }) {
+export default function FearGauge({ value = 62, components, historical, theme }) {
   const navigate = useNavigate();
 
-  // Use API data if provided, fall back to hardcoded constants
   const compList = components || FEAR_COMPONENTS.map(f => ({ name: f.label, value: f.val }));
 
-  // Diff arrow helper
   function diffEl(refVal) {
     if (refVal == null) return null;
     const diff = value - refVal;
-    if (diff === 0) return <span style={{ fontSize: 11, color: theme.textMuted }}>—</span>;
+    if (diff === 0) return <span style={{ fontSize: 11, color: theme.textMuted, fontFamily: "var(--font-mono)" }}>0</span>;
     return (
-      <span style={{ fontSize: 11, color: diff > 0 ? "#22c55e" : "#ef4444", fontFamily: "var(--font-mono)" }}>
-        {diff > 0 ? "↑" : "↓"}{Math.abs(diff)}
+      <span style={{
+        fontSize: 11,
+        fontWeight: 600,
+        color: diff > 0 ? theme.green : theme.red,
+        fontFamily: "var(--font-mono)",
+        fontVariantNumeric: "tabular-nums",
+      }}>
+        {diff > 0 ? "+" : ""}{diff}
       </span>
     );
   }
+
+  const barFillColor = theme.isDark ? "#7DA6D8" : "#1E3A5F";
 
   return (
     <div
       onClick={() => navigate("/fear-greed")}
       style={{
-        background: `linear-gradient(135deg, ${theme.bgCardAlt} 0%, ${theme.bgCard} 100%)`,
-        border: `1px solid rgba(255,255,255,0.06)`,
-        borderRadius: 14,
-        padding: 20,
+        background: theme.bgCard,
+        border: `1px solid ${theme.border}`,
+        borderRadius: 4,
+        padding: 18,
         cursor: "pointer",
-        transition: "border-color 0.2s, transform 0.15s",
+        transition: "border-color 0.15s",
       }}
-      onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.14)"; e.currentTarget.style.transform = "translateY(-1px)"; }}
-      onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)"; e.currentTarget.style.transform = "translateY(0)"; }}
+      onMouseEnter={e => { e.currentTarget.style.borderColor = theme.borderHover || theme.accent; }}
+      onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; }}
     >
       {/* Header */}
-      <div style={{ fontSize: 10, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 600, fontFamily: "var(--font-ui)", marginBottom: 8 }}>
-        Fear & Greed Index
+      <div style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        paddingBottom: 10,
+        marginBottom: 14,
+        borderBottom: `1px solid ${theme.border}`,
+      }}>
+        <span style={{
+          fontSize: 11,
+          color: theme.textSecondary,
+          letterSpacing: "0.08em",
+          textTransform: "uppercase",
+          fontWeight: 700,
+          fontFamily: "var(--font-ui)",
+        }}>
+          Fear & Greed GPW
+        </span>
+        <span style={{
+          fontSize: 11,
+          fontWeight: 600,
+          color: theme.accent,
+          fontFamily: "var(--font-ui)",
+        }}>
+          Szczegóły →
+        </span>
       </div>
 
-      {/* Mini gauge */}
-      <div style={{ display: "flex", justifyContent: "center", marginBottom: 4 }}>
-        <FearGreedGauge value={value} size={160} animate={true} theme={theme} />
-      </div>
+      {/* Linear Sentiment Instrument */}
+      <FearGreedGauge value={value} size={160} animate={true} theme={theme} />
 
       {/* Historical comparisons */}
       {historical && (
-        <div style={{ marginTop: 8, marginBottom: 4 }}>
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, 1fr)",
+          gap: 8,
+          borderTop: `1px solid ${theme.border}`,
+          borderBottom: `1px solid ${theme.border}`,
+          padding: "10px 0",
+          margin: "12px 0",
+        }}>
           {[
             { label: "Wczoraj", val: historical.yesterday },
             { label: "Tydzień", val: historical.weekAgo },
             { label: "Miesiąc", val: historical.monthAgo },
-          ].filter(h => h.val != null).map(h => (
-            <div key={h.label} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "4px 0" }}>
-              <span style={{ fontSize: 11, color: theme.textMuted, fontFamily: "var(--font-ui)" }}>{h.label}</span>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ fontSize: 13, fontWeight: 600, color: getColor(h.val), fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{h.val}</span>
-                {diffEl(h.val)}
+          ].map(h => (
+            <div key={h.label}>
+              <div style={{ fontSize: 10, color: theme.textMuted, fontFamily: "var(--font-ui)", marginBottom: 2 }}>{h.label}</div>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 5 }}>
+                <span style={{
+                  fontSize: 13,
+                  fontWeight: 600,
+                  color: theme.textBright,
+                  fontFamily: "var(--font-mono)",
+                  fontVariantNumeric: "tabular-nums",
+                }}>
+                  {h.val != null ? h.val : "—"}
+                </span>
+                {h.val != null && diffEl(h.val)}
               </div>
             </div>
           ))}
         </div>
       )}
 
-      {/* Separator */}
-      <div style={{ borderTop: `1px solid ${theme.border}`, margin: "8px 0" }} />
+      {!historical && <div style={{ borderTop: `1px solid ${theme.border}`, margin: "12px 0" }} />}
 
-      {/* Mini progress bars for sub-indicators */}
+      {/* Uniform monochrome sub-indicators */}
       <div>
         {compList.slice(0, 7).map((f) => {
           const fName = f.name || f.label;
           const fVal = f.value != null ? f.value : f.val;
           const shortName = SHORT_NAMES[fName] || fName;
-          const barColor = getColor(fVal);
           return (
-            <div key={fName} style={{ display: "flex", alignItems: "center", gap: 6, padding: "3px 0" }}>
+            <div key={fName} style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 0" }}>
               <span style={{
-                fontSize: 11,
-                color: theme.textMuted,
+                fontSize: 12,
+                color: theme.textSecondary,
                 fontFamily: "var(--font-ui)",
                 flex: 1,
                 overflow: "hidden",
@@ -102,23 +144,21 @@ export default function FearGauge({ value = 62, history, components, historical,
               }}>
                 {shortName}
               </span>
-              {/* Mini bar */}
-              <div style={{ width: 44, height: 4, background: theme.bgCardAlt, borderRadius: 2, overflow: "hidden", flexShrink: 0 }}>
+              <div style={{ width: 48, height: 3, background: theme.bgElevated, borderRadius: 0, overflow: "hidden", flexShrink: 0 }}>
                 <div style={{
                   width: `${Math.min(100, Math.max(0, fVal))}%`,
                   height: "100%",
-                  background: barColor,
-                  borderRadius: 2,
+                  background: barFillColor,
                   transition: "width 0.4s ease",
                 }} />
               </div>
               <span style={{
                 fontSize: 11,
                 fontWeight: 600,
-                color: barColor,
+                color: theme.textBright,
                 fontFamily: "var(--font-mono)",
                 fontVariantNumeric: "tabular-nums",
-                width: 22,
+                width: 24,
                 textAlign: "right",
                 flexShrink: 0,
               }}>
@@ -127,17 +167,6 @@ export default function FearGauge({ value = 62, history, components, historical,
             </div>
           );
         })}
-      </div>
-
-      {/* See details link */}
-      <div style={{
-        textAlign: "center",
-        marginTop: 10,
-        fontSize: 12,
-        color: theme.textMuted,
-        fontFamily: "var(--font-ui)",
-      }}>
-        Zobacz szczegóły →
       </div>
     </div>
   );

@@ -16,8 +16,8 @@ export default function FAQSection({ items, theme }) {
             key={i}
             style={{
               background: theme.bgCard,
-              border: `1px solid ${open === i ? theme.accent + "60" : theme.border}`,
-              borderRadius: 10,
+              border: `1px solid ${open === i ? theme.accent : theme.border}`,
+              borderRadius: 6,
               overflow: "hidden",
               transition: "border-color 0.2s",
             }}

@@ -56,18 +56,16 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
   const dropdownLink = (iconName, label, onClick, isSoon = false, isActive = false) => (
     <div
       onClick={isSoon ? undefined : onClick}
+      className={isSoon ? undefined : "wm-menu-link"}
       style={{
         display: "flex", alignItems: "center", gap: 10,
-        padding: "10px 12px", borderRadius: 8,
+        padding: "9px 12px", borderRadius: 4,
         fontSize: 14, color: isSoon ? theme.textMuted : (isActive ? theme.accent : theme.textBright),
         cursor: isSoon ? "default" : "pointer",
-        transition: "background 0.15s",
         fontFamily: "var(--font-ui)",
         opacity: isSoon ? 0.5 : 1,
-        background: isActive ? `${theme.accent}10` : "transparent",
+        background: isActive ? theme.accentBg : undefined,
       }}
-      onMouseEnter={e => { if (!isSoon) e.currentTarget.style.background = "rgba(255,255,255,0.06)"; }}
-      onMouseLeave={e => { e.currentTarget.style.background = isActive ? `${theme.accent}10` : "transparent"; }}
     >
       <Icon name={iconName} size={18} />
       <span>{label}</span>
@@ -84,10 +82,10 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
         background: theme.bgCard,
         border: `1px solid ${theme.border}`,
         borderTop: `2px solid ${theme.accent}`,
-        borderRadius: "0 0 12px 12px",
+        borderRadius: "0 0 6px 6px",
         padding: "20px 24px",
         minWidth: 400,
-        boxShadow: "0 20px 40px rgba(0,0,0,0.4)",
+        boxShadow: theme.isDark ? "0 12px 28px rgba(0,0,0,0.45)" : "0 8px 20px rgba(15,23,42,0.08)",
         opacity: openDropdown === key ? 1 : 0,
         transform: openDropdown === key ? "translateY(0)" : "translateY(-8px)",
         transition: "opacity 0.2s ease, transform 0.2s ease",
@@ -120,18 +118,18 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
           else if (key === "wiadomosci") navigate("/wiadomosci");
         }}
         style={{
-          background: active ? `${theme.accent}10` : "transparent",
+          background: "transparent",
           border: "none",
           borderBottom: active ? `2px solid ${theme.accent}` : "2px solid transparent",
-          color: openDropdown === key || active ? theme.accent : theme.textBright,
+          color: openDropdown === key || active ? theme.textBright : theme.textSecondary,
           fontSize: 14, fontWeight: active ? 600 : 500, cursor: "pointer",
-          padding: "8px 14px", borderRadius: "6px 6px 0 0",
+          padding: "8px 14px", borderRadius: 0,
           fontFamily: "var(--font-ui)",
           display: "inline-flex", alignItems: "center", gap: 4,
-          transition: "color 0.15s, background 0.15s, border-color 0.15s",
+          transition: "color 0.15s, border-color 0.15s",
         }}
-        onMouseEnter={e => { if (!hasDropdown && !active) e.currentTarget.style.background = `${theme.accent}10`; }}
-        onMouseLeave={e => { if (!active) e.currentTarget.style.background = "transparent"; }}
+        onMouseEnter={e => { if (!active) e.currentTarget.style.color = theme.textBright; }}
+        onMouseLeave={e => { if (!active && openDropdown !== key) e.currentTarget.style.color = theme.textSecondary; }}
       >
         {label}
         {hasDropdown && <Icon name="chevron-down" size={12} style={{ opacity: 0.5 }} />}
@@ -220,16 +218,15 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
               {POPULAR_ARTICLES.map(a => (
                 <div
                   key={a.slug}
+                  className="wm-menu-link"
                   onClick={() => handleNavClick({ href: `/edukacja/${a.slug}` })}
                   style={{
-                    padding: "8px 12px", borderRadius: 6,
+                    padding: "8px 12px", borderRadius: 4,
                     fontSize: 13, color: theme.textSecondary,
-                    cursor: "pointer", transition: "background 0.15s, color 0.15s",
+                    cursor: "pointer",
                     fontFamily: "var(--font-ui)",
                     display: "flex", alignItems: "center", gap: 6,
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.06)"; e.currentTarget.style.color = theme.textBright; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = theme.textSecondary; }}
                 >
                   <Icon name="arrow-right" size={14} style={{ color: theme.accent }} /> {a.title}
                 </div>
@@ -269,48 +266,51 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
       {navButton("Wiadomości", "wiadomosci", false)}
 
       {/* Right side controls */}
-      <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+      <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
         <button
+          className="wm-icon-btn"
           onClick={() => handleNavClick({ tab: "watchlist" })}
           title="Obserwowane"
           style={{
             position: "relative",
-            background: tab === "watchlist" ? `${theme.accent}18` : theme.bgCardAlt,
-            border: `1px solid ${tab === "watchlist" ? theme.accent : theme.border}`,
-            borderRadius: 6, color: tab === "watchlist" ? theme.accent : theme.textSecondary,
-            padding: "6px 10px", fontSize: 13, cursor: "pointer",
+            background: tab === "watchlist" ? theme.accentBg : undefined,
+            border: `1px solid ${tab === "watchlist" ? theme.accent : "transparent"}`,
+            borderRadius: 4, color: tab === "watchlist" ? theme.accent : theme.text,
+            padding: "6px 9px", fontSize: 13, cursor: "pointer",
             fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 4,
           }}
         >
-          <Icon name="star" size={14} />
+          <Icon name="star" size={15} />
           {watchlistSize > 0 && (
             <span style={{ fontSize: 11, fontWeight: 600, fontFamily: "var(--font-mono)" }}>{watchlistSize}</span>
           )}
         </button>
         <button
+          className="wm-icon-btn"
           onClick={() => setShowAlerts(s => !s)}
           title="Alerty cenowe"
           style={{
             position: "relative",
-            background: theme.bgCardAlt,
-            border: `1px solid ${theme.border}`,
-            borderRadius: 6, color: theme.textSecondary,
-            padding: "6px 10px", fontSize: 13, cursor: "pointer",
+            border: "1px solid transparent",
+            borderRadius: 4, color: theme.text,
+            padding: "6px 9px", fontSize: 13, cursor: "pointer",
             fontFamily: "inherit", display: "inline-flex", alignItems: "center",
           }}
         >
           <Icon name="bell" size={16} />
           {alerts.some(a => a.triggered) && (
-            <span style={{ position: "absolute", top: 3, right: 3, width: 6, height: 6, borderRadius: "50%", background: "#ef4444" }} />
+            <span style={{ position: "absolute", top: 4, right: 4, width: 6, height: 6, borderRadius: "50%", background: theme.red }} />
           )}
         </button>
         <button
+          className="wm-icon-btn"
           onClick={() => setDarkMode(d => !d)}
+          title={darkMode ? "Tryb jasny" : "Tryb ciemny"}
+          aria-label={darkMode ? "Przełącz na tryb jasny" : "Przełącz na tryb ciemny"}
           style={{
-            background: theme.bgCardAlt,
-            border: `1px solid ${theme.border}`,
-            borderRadius: 6, color: theme.textSecondary,
-            padding: "6px 10px", fontSize: 13, cursor: "pointer",
+            border: "1px solid transparent",
+            borderRadius: 4, color: theme.text,
+            padding: "6px 9px", fontSize: 13, cursor: "pointer",
             fontFamily: "inherit", display: "inline-flex", alignItems: "center",
           }}
         >

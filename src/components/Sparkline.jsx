@@ -12,8 +12,10 @@ function generateSparkline(trend) {
   return points.map((p, i) => `${(i / 19) * 100},${40 - ((p - min) / (max - min + 1)) * 36}`).join(" ");
 }
 
-export default memo(function Sparkline({ prices, trend = 0 }) {
-  const color = trend >= 0 ? "#22c55e" : "#ef4444";
+export default memo(function Sparkline({ prices, trend = 0, theme }) {
+  const color = theme
+    ? (trend >= 0 ? theme.green : theme.red)
+    : (trend >= 0 ? "var(--green)" : "var(--red)");
 
   const path = useMemo(() => {
     if (prices && prices.length >= 2) {

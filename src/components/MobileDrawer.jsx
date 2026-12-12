@@ -120,7 +120,7 @@ export default function MobileDrawer({ open, onClose, theme, darkMode, setDarkMo
         borderBottom: `1px solid ${theme.border}`,
         cursor: "pointer",
         transition: "background 0.15s",
-        background: active ? `${theme.accent}10` : "transparent",
+        background: active ? theme.accentBg : "transparent",
         borderLeft: active ? `3px solid ${theme.accent}` : "3px solid transparent",
       }}
     >
@@ -270,7 +270,7 @@ export default function MobileDrawer({ open, onClose, theme, darkMode, setDarkMo
             style={{
               width: 48, height: 26, borderRadius: 13,
               border: "none", cursor: "pointer",
-              background: darkMode ? theme.accent : theme.borderInput,
+              background: darkMode ? theme.accentSolid : theme.borderInput,
               position: "relative",
               transition: "background 0.2s",
             }}

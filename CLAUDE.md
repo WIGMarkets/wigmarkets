@@ -18,7 +18,7 @@ WIGmarkets.pl to premium polski portal gieldowy — kompleksowe zrodlo danych o 
 | Routing | React Router DOM (client-side SPA routing) |
 | Hosting | Vercel (static SPA + Serverless Functions) |
 | Backend/API | Vercel Serverless Functions (`/api` folder w roocie) — proxy do Yahoo Finance, cache, obliczenia |
-| Styling | Tailwind CSS 3+ |
+| Styling | React inline styles + `src/lib/themes.js` (`LIGHT_THEME` / `DARK_THEME`) + zmienne CSS w `index.html` |
 | Wykresy | Recharts (bar, line, pie) + Lightweight Charts by TradingView (wykresy cenowe) |
 | Ikony | Lucide React (SVG, zadnych emoji) |
 | State management | React hooks (useState, useEffect, useContext). Zustand jesli potrzebny global state. |
@@ -39,92 +39,77 @@ npm run preview    # Podglad produkcyjnego buildu
 
 ### Filozofia
 
-Premium fintech dark mode. Inspiracje: Linear (spacing, czytelnosc), Stripe Dashboard (hierarchia informacji), TradingView (data density), Arc Browser (elegancja dark UI).
+Instytucjonalny portal finansowy (klimat: Yahoo Finance / Financial Times / Koyfin). Zero estetyki „strony z AI / projektu krypto” — czyste krawędzie, wysoki kontrast, oszczędny kolor semantyczny i maksymalne zaufanie inwestorów.
 
-**Zasada nadrzedna:** Dane mowia same za siebie — design im nie przeszkadza, a pomaga. Kazdy piksel whitespace jest celowy. Kazdy element ma jasna hierarchie. Uzytkownik w 3 sekundy wie, gdzie patrzec.
+**Zasada nadrzedna:** Dane mowia same za siebie — design im nie przeszkadza, a pomaga. Domyslny motyw dla nowych uzytkownikow to **Light Mode** (`localStorage.theme === "dark"` przelacza na neutralny grafitowy Dark Mode bez niebieskiego zafarbu Tailwind slate).
 
-### Paleta kolorow
+### Paleta kolorow (Light Mode domyslny + neutralny grafit Dark Mode)
 
 ```css
-/* Surface depth system — 4 poziomy glebokosci */
---bg-base: #09090b;        /* najglebsze tlo strony */
---bg-card: #111114;        /* karty, sekcje, kontenery */
---bg-elevated: #1a1a1f;    /* hover states, elementy uniesione */
---bg-surface: #222228;     /* inputy, active states, selected */
+/* Light Mode (:root — domyslny) */
+--bg-page: #F8F9FB;
+--bg-card: #FFFFFF;
+--bg-card-alt: #F1F5F9;
+--bg-elevated: #E2E8F0;
+--border: #E2E8F0;
+--border-hover: #CBD5E1;
+--text-primary: #0F172A;
+--text-secondary: #475569;
+--text-muted: #64748B;
+--accent: #1E3A5F;         /* instytucjonalny granat — aktywne zakladki, przyciski */
+--accent-solid: #1E3A5F;
+--green: #059669;          /* WYLACZNIE wartosci procentowe i linie wykresow */
+--red: #DC2626;            /* WYLACZNIE wartosci procentowe i linie wykresow */
+--warning: #B45309;
 
-/* Borders */
---border-subtle: #1e1e24;  /* delikatne separatory */
---border-default: #2a2a32; /* domyslne obramowania kart */
---border-hover: #3a3a44;   /* hover na kartach */
-
-/* Tekst */
---text-primary: #f4f4f5;   /* glowny tekst, wartosci */
---text-secondary: #a1a1aa; /* labels, opisy, meta */
---text-muted: #63636e;     /* placeholder, disabled, footnotes */
-
-/* Semantyczne — rynek */
---color-up: #10b981;       /* wzrost, bullish, pozytywny */
---color-up-bg: #10b98115;  /* tlo badge wzrostu */
---color-down: #ef4444;     /* spadek, bearish, negatywny */
---color-down-bg: #ef444415;/* tlo badge spadku */
---color-neutral: #3b82f6;  /* neutralny akcent, linki, interactive */
---color-neutral-bg: #3b82f615;
-
-/* Dodatkowe akcenty */
---color-warning: #f59e0b;  /* ostrzezenia, "neutralny" w sygnalach */
---color-warning-bg: #f59e0b15;
+/* Dark Mode ([data-theme="dark"] — neutralny grafit, zero niebieskiego zafarbu) */
+--bg-page: #0B0D10;
+--bg-card: #12151A;
+--bg-card-alt: #181C23;
+--bg-elevated: #222730;
+--border: #222730;
+--border-hover: #323946;
+--text-primary: #F8FAFC;
+--text-secondary: #9CA3AF;
+--text-muted: #737B89;
+--accent: #7DA6D8;         /* jasny granat do tekstu/linkow na ciemnym tle */
+--accent-solid: #1E3A5F;   /* tlo aktywnych przyciskow i zakladek */
+--green: #22C55E;
+--red: #EF4444;
+--warning: #F59E0B;
 ```
 
-**Zasada kolorow rynkowych:** Zielony = wzrost/pozytywny, Czerwony = spadek/negatywny. Zawsze. Nigdy nie odwracaj tej konwencji. Uzytkownik musi moc skanowac kolory wzrokiem bez czytania liczb.
+**Dyscyplina kolorow (TWARDA ZASADA):**
+1. **Cena / kurs akcji** ma ZAWSZE kolor neutralny (`#0F172A` w jasnym / `#F8FAFC` w ciemnym). Nigdy nie kolorujemy kursu akcji na zielono ani czerwono.
+2. **Zielony i czerwony** (`#059669`/`#DC2626` w jasnym, `#22C55E`/`#EF4444` w ciemnym) sa zarezerwowane WYLACZNIE dla wartosci procentowych (zmiana 24h, 7d, 1M, YTD) oraz linii/swiec wykresu — bez ciezkich neonowych pigulek w tle.
+3. **Akcent marki:** Instytucjonalny granat (`#1E3A5F` / `#0F172A` dla aktywnych elementow). Zakaz uzywania jaskrawego `#3b82f6`.
 
 ### Typografia
 
 ```css
 /* Font stack */
---font-display: 'Geist', system-ui, sans-serif;     /* naglowki, UI elements */
---font-mono: 'Geist Mono', 'JetBrains Mono', monospace; /* ceny, wartosci liczbowe */
+--font-ui: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+--font-mono: 'Noto Sans Mono', 'SF Mono', 'Menlo', monospace;
 
-/* Skala typograficzna */
---text-hero: 48px;      /* cena w hero sekcji */
---text-h1: 28-32px;     /* nazwa spolki, glowne naglowki stron */
---text-h2: 20-24px;     /* wartosci w kartach (EPS, przychody) */
---text-h3: 16-18px;     /* wartosci w tabelach */
---text-body: 14-15px;   /* tekst body, opisy */
---text-small: 12-13px;  /* labels, meta, footnotes */
---text-micro: 11px;     /* ALL CAPS section headers */
-
-/* Naglowki sekcji */
-/* ZAWSZE: uppercase, letter-spacing: 0.05-0.1em, font-weight 600, kolor --text-secondary */
-/* Przyklad: "DANE FUNDAMENTALNE", "WSKAZNIKI TECHNICZNE" */
-
-/* Wartosci liczbowe */
-/* ZAWSZE: font-mono, font-variant-numeric: tabular-nums */
-/* Dzieki temu cyfry sa aligned w kolumnach tabel */
+/* Wartosci liczbowe, ceny, tickery */
+/* ZAWSZE: font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "zero" 0; */
+/* Zakaz JetBrains Mono (przekreslone zera wygladaja jak narzedzie dev/crypto) oraz faux-bold (800) */
 ```
 
-**Hierarchia:** Na kazdej stronie musi byc JEDEN element dominujacy (np. cena spolki). Reszta organizuje sie wokol niego w jasnej hierarchii malejacej.
+### Geometria, karty i badge'e
 
-### Spacing & Layout
+- **Ostre zaokraglenia:** Karty i tabele `border-radius: 4px`, przyciski/inputy/badge'e `border-radius: 4px`. Zero duzych zaokraglen (`12–20px`), zero zbednych cieni, poswiat i gradientow.
+- **Brak "card soup" i "icon-itis":** Zakladki na stronie glownej to plaskie zakladki z dolnym podkresleniem (bez pigułek, ramek i dekoracyjnych ikon); paski indeksow i moverow tworza jeden zintegrowany blok rozdzielony liniami `1px`.
+- **Wskazniki sentymentu (Fear & Greed / Analiza techniczna):** Zawsze czysta, liniowa skala strefowa z pionowym znacznikiem i neutralna liczba glowna — NIGDY teczowy predkosciomierz (rainbow arc) ani teczowe paski postepu.
+- **Ramki:** Cienkie, ostre `1px solid var(--border)`.
+- **Kontenery w flex-column:** Kazdy kontener wyrownany `margin: 0 auto` (np. `Breadcrumbs`) musi miec `width: 100%`, zeby nie wycentrowal sie w osi poprzecznej.
+- **Jednolite znaczniki tickerow (`CompanyMonogram`):** Neutralne szare tlo (`--badge-bg`), cienka ramka (`--badge-border`) i wyrazny ticker (`--badge-text`) w `var(--font-mono)` — bez losowo kolorowych/sektorowych kwadratow.
 
-```css
-/* Spacing scale */
---space-xs: 4px;
---space-sm: 8px;
---space-md: 16px;
---space-lg: 24px;
---space-xl: 32px;
---space-2xl: 48px;
---space-3xl: 64px;
+### Standardy layoutu i nawigacji
 
-/* Layout */
---content-max-width: 1200px;  /* centered, z auto margins */
---card-padding: 24px;         /* wewnetrzny padding kart */
---card-radius: 12px;          /* border-radius kart */
---section-gap: 48-64px;       /* gap miedzy sekcjami strony */
---table-row-height: 48px;     /* minimum height wiersza tabeli */
-```
-
-**Zasada whitespace:** Wiecej powietrza = lepiej. Jesli masz watpliwosc czy dodac padding — dodaj. Ciasny interfejs wyglada jak spreadsheet. Premium interfejs oddycha.
+- **Logo:** Czyste `WIGmarkets` bez podtytulow marketingowych.
+- **Strona glowna (`/`):** Domyslna zakladka to tabela `Akcje GPW`. Kafelki w `Popularne` nie wyswietlaja komunikatu o braku wzmianek na Reddit ani zdublowanej etykiety `zmiana 24h:`.
+- **Karta spolki (`/spolka/:ticker`):** Kontener `max-width: 1280px` (`max-w-7xl`), breadcrumb wyrownany do lewej krawedzi kontenera. Nad zagieciem ekranu na desktopie uklad 2-kolumnowy: lewa (~69%) glowny wykres, prawa (~31%) zwarty panel **„Kluczowe wskazniki”**. Ocena techniczna/sentyment znajduje sie w sekcji analizy technicznej wraz z krotkim opisem metodologii, a nie w naglowku ceny.
 
 ### Ikony
 
@@ -434,7 +419,7 @@ Symbole stooq (lowercase, np. `pkn`) sa mapowane na symbole Yahoo Finance przez 
 
 | Klucz | Dane |
 |---|---|
-| `theme` | `"dark"` / `"light"` — tryb ciemny/jasny |
+| `theme` | `"light"` (domyslny) / `"dark"` — tryb jasny / neutralny grafitowy ciemny |
 | `watchlist` | JSON array tickerow obserwowanych |
 | `portfolio_v1` | JSON array pozycji portfela |
 | `price_alerts_v1` | JSON array alertow cenowych |
@@ -449,8 +434,13 @@ Pliki `.env`, `.env.local`, `.env.*.local` sa w `.gitignore` na wypadek przyszle
 
 ### Design
 
-- Kolorowe ikonki-badge'e (fioletowe "P", zielone "ZN" itp.) — nie komunikuja znaczenia, to wizualny szum
-- Generyczne fonty: Inter, Roboto, Arial, system-ui jako primary font
+- Kolorowe ikonki-badge'e (fioletowe "P", zielone "ZN" itp.) oraz losowo/sektorowo kolorowe kwadraty tickerow — to wizualny szum w stylu kryptowalut; uzywamy jednolitych neutralnych badge'y
+- Kolorowanie ceny akcji na zielono/czerwono lub neonowe pigulki za procentami — cena jest ZAWSZE neutralna, a zielony/czerwony dotycza wylacznie wartosci procentowych i wykresu
+- Jaskrawy niebieski `#3b82f6` oraz niebieski zafarb Tailwind slate w Dark Mode — uzywamy instytucjonalnego granatu (`#1E3A5F`) i neutralnego grafitu (`#0B0D10`)
+- Duze zaokraglenia (`12–20px`), poswiaty (`box-shadow` glow) i gradientowe karty — stosujemy ostre `4–6px` i cienkie ramki `1px solid`
+- Generyczne fonty: Roboto, Arial jako primary font oraz `JetBrains Mono` z przekreslonym zerem (uzywamy `IBM Plex Sans` + `Noto Sans Mono` z `tabular-nums` i `zero: 0`)
+- Teczowe predkosciomierze SVG (rainbow speedometer gauges) oraz kolorowe paski postepu dla pod-wskaznikow sentymentu
+- Dekoracyjne ikony przy zakladkach nawigacyjnych i naglowkach kart ("icon-itis") oraz zbedne zagniezdzone ramki w kartach ("card soup")
 - Agresywne CTA: "KUPUJ" / "SPRZEDAJ" w duzych kolorowych przyciskach — jestesmy portalem informacyjnym, nie brokerem. Sygnaly techniczne opisujemy jako "Pozytywny" / "Neutralny" / "Negatywny"
 - Purple gradients na bialym tle — typowy "AI slop"
 - Zbyt ciasne row heights w tabelach (<44px) — dane musza oddychac

@@ -1,6 +1,5 @@
 import { memo, useMemo, useRef, useEffect } from "react";
 import CompanyMonogram from "./CompanyMonogram.jsx";
-import Icon from "./edukacja/Icon.jsx";
 
 const fmtIdx = v =>
   v != null ? v.toLocaleString("pl-PL", { maximumFractionDigits: 2 }) : "—";
@@ -13,9 +12,9 @@ const fmt2 = v =>
     ? v.toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
     : "—";
 
-function IndexSparkline({ prices, trend, height = 32, gradId }) {
+function IndexSparkline({ prices, trend, height = 30, gradId, theme }) {
   const pathRef = useRef(null);
-  const color = (trend ?? 0) >= 0 ? "#22c55e" : "#ef4444";
+  const color = (trend ?? 0) >= 0 ? (theme?.green || "#059669") : (theme?.red || "#DC2626");
 
   const { linePath, areaPath } = useMemo(() => {
     if (!prices || prices.length < 2) return { linePath: "", areaPath: "" };
@@ -52,13 +51,13 @@ function IndexSparkline({ prices, trend, height = 32, gradId }) {
   }, [linePath]);
 
   return (
-    <div style={{ height, marginTop: 4, width: "100%" }}>
+    <div style={{ height, marginTop: 6, width: "100%" }}>
       {linePath ? (
         <svg width="100%" height={height} viewBox="0 0 100 100" preserveAspectRatio="none" style={{ display: "block" }}>
           <defs>
             <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%"   stopColor={color} stopOpacity="0.18" />
-              <stop offset="100%" stopColor={color} stopOpacity="0.01" />
+              <stop offset="0%"   stopColor={color} stopOpacity="0.10" />
+              <stop offset="100%" stopColor={color} stopOpacity="0.00" />
             </linearGradient>
           </defs>
           <path d={areaPath} fill={`url(#${gradId})`} />
@@ -67,7 +66,7 @@ function IndexSparkline({ prices, trend, height = 32, gradId }) {
             d={linePath}
             fill="none"
             stroke={color}
-            strokeWidth="2.5"
+            strokeWidth="2"
             strokeLinejoin="round"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
@@ -80,40 +79,42 @@ function IndexSparkline({ prices, trend, height = 32, gradId }) {
 }
 
 const MoverRow = memo(function MoverRow({ s, i, isGainer, change24h, price, theme, onSelect }) {
-  const color = isGainer ? "#22c55e" : "#ef4444";
+  const color = isGainer ? theme.green : theme.red;
   return (
     <div
       onClick={e => { e.stopPropagation(); onSelect(s); }}
       style={{
-        display: "flex", alignItems: "center", gap: 10,
-        padding: "8px 0",
+        display: "flex", alignItems: "center", gap: 8,
+        padding: "6px 0",
         borderBottom: i < 2 ? `1px solid ${theme.border}` : "none",
         cursor: "pointer",
         transition: "opacity 0.15s",
       }}
+      onMouseEnter={e => { e.currentTarget.style.opacity = "0.78"; }}
+      onMouseLeave={e => { e.currentTarget.style.opacity = "1"; }}
     >
       <span style={{
-        fontSize: 10, fontWeight: 700, color: theme.textMuted,
-        fontFamily: "var(--font-mono)", width: 16, textAlign: "center",
-      }}>{i + 1}</span>
-      <CompanyMonogram ticker={s.ticker} sector={s.sector} size={26} />
+        fontSize: 10, fontWeight: 600, color: theme.textMuted,
+        fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums", width: 14, textAlign: "left",
+      }}>{i + 1}.</span>
+      <CompanyMonogram ticker={s.ticker} size={24} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{
-          fontWeight: 600, fontSize: 13, color: theme.textBright,
-          fontFamily: "var(--font-ui)", lineHeight: 1.2,
+          fontWeight: 700, fontSize: 12, color: theme.textBright,
+          fontFamily: "var(--font-mono)", lineHeight: 1.2,
         }}>{s.ticker}</div>
         <div style={{
-          fontSize: 10, color: theme.textMuted,
+          fontSize: 11, color: theme.textSecondary,
           overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
         }}>{s.name}</div>
       </div>
       <div style={{ textAlign: "right", flexShrink: 0 }}>
         <div style={{
-          fontSize: 13, fontWeight: 700, color,
-          fontFamily: "var(--font-mono)",
+          fontSize: 12, fontWeight: 700, color,
+          fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums",
         }}>{isGainer ? "+" : ""}{change24h.toFixed(2)}%</div>
         <div style={{
-          fontSize: 10, color: theme.textMuted,
+          fontSize: 11, color: theme.textSecondary,
           fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums",
         }}>{fmt2(price)} zł</div>
       </div>
@@ -132,67 +133,24 @@ export default function MarketOverviewCards({
   const top3G = topGainers.slice(0, 3);
   const top3L = topLosers.slice(0, 3);
 
-  // Detect if changes data has actually loaded — when changes is empty,
-  // topGainers/Losers all show change24h=0 and no prices (the "0.00% / — zł" bug).
   const changesLoaded = Object.keys(changes).length > 0
     && top3G.some(s => changes[s.ticker]?.change24h !== 0 || prices[s.ticker] != null);
 
-  const gridStyle = {
-    display: "grid",
-    gridTemplateColumns: isMobile ? "1fr 1fr" : "2fr 1fr 1fr",
-    gap: isMobile ? 8 : 14,
-  };
-
-  const ACCENT_IDX  = "#3b82f6";
-  const ACCENT_UP   = "#22c55e";
-  const ACCENT_DOWN = "#ef4444";
-
-  function card(accentColor, delay) {
-    return {
-      background: theme.bgCard,
-      border: `1px solid ${theme.border}`,
-      borderRadius: 14,
-      padding: isMobile ? "14px 14px" : "18px 22px",
-      cursor: "pointer",
-      transition: "border-color 200ms ease, box-shadow 200ms ease, transform 150ms ease",
-      animation: "ovCardIn 0.35s ease both",
-      animationDelay: `${delay}ms`,
-      overflow: "hidden",
-      minWidth: 0,
-      position: "relative",
-    };
-  }
-
-  function hover(accentColor) {
-    return {
-      onMouseEnter: e => {
-        e.currentTarget.style.borderColor = accentColor + "66";
-        e.currentTarget.style.boxShadow = `0 0 24px ${accentColor}15`;
-        e.currentTarget.style.transform = "translateY(-2px)";
-      },
-      onMouseLeave: e => {
-        e.currentTarget.style.borderColor = theme.border;
-        e.currentTarget.style.boxShadow = "none";
-        e.currentTarget.style.transform = "none";
-      },
-    };
-  }
+  const ACCENT_UP   = theme.green;
+  const ACCENT_DOWN = theme.red;
 
   const labelStyle = {
-    fontSize: 11,
+    fontSize: 10,
     textTransform: "uppercase",
     letterSpacing: "0.08em",
     color: theme.textSecondary,
-    fontWeight: 600,
+    fontWeight: 700,
     fontFamily: "var(--font-ui)",
     marginBottom: 8,
-    display: "flex",
-    alignItems: "center",
-    gap: 5,
   };
 
   const idxValueStyle = {
-    fontSize: isMobile ? 18 : 24,
+    fontSize: isMobile ? 18 : 22,
     fontWeight: 700,
     color: theme.textBright,
     fontFamily: "var(--font-mono)",
@@ -203,118 +161,135 @@ export default function MarketOverviewCards({
     whiteSpace: "nowrap",
   };
 
+  const sectionPad = isMobile ? "12px 14px" : "14px 18px";
+
+  const renderSkeletonMovers = () => (
+    [0, 1, 2].map(i => (
+      <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 0", borderBottom: i < 2 ? `1px solid ${theme.border}` : "none" }}>
+        <div style={{ width: 24, height: 24, borderRadius: 4, background: theme.bgCardAlt, animation: "pulse 1.8s ease-in-out infinite" }} />
+        <div style={{ flex: 1 }}>
+          <div style={{ width: 44, height: 11, borderRadius: 3, background: theme.bgCardAlt, marginBottom: 4, animation: "pulse 1.8s ease-in-out infinite" }} />
+          <div style={{ width: 76, height: 9, borderRadius: 3, background: theme.bgCardAlt, animation: "pulse 1.8s ease-in-out infinite", animationDelay: "0.2s" }} />
+        </div>
+        <div style={{ textAlign: "right" }}>
+          <div style={{ width: 48, height: 11, borderRadius: 3, background: theme.bgCardAlt, marginBottom: 4, marginLeft: "auto", animation: "pulse 1.8s ease-in-out infinite" }} />
+          <div style={{ width: 54, height: 9, borderRadius: 3, background: theme.bgCardAlt, marginLeft: "auto", animation: "pulse 1.8s ease-in-out infinite", animationDelay: "0.2s" }} />
+        </div>
+      </div>
+    ))
+  );
+
   return (
     <>
       <style>{`
-        @keyframes ovCardIn {
-          from { opacity: 0; transform: translateY(6px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
         @keyframes pulse {
-          0%, 100% { opacity: 0.4; }
-          50% { opacity: 0.8; }
+          0%, 100% { opacity: 0.45; }
+          50% { opacity: 0.85; }
         }
       `}</style>
 
-      <div style={gridStyle}>
+      {/* Unified Institutional Market Strip */}
+      <div style={{
+        background: theme.bgCard,
+        border: `1px solid ${theme.border}`,
+        borderRadius: 4,
+        display: "grid",
+        gridTemplateColumns: isMobile ? "1fr" : "1.35fr 1fr 1fr",
+        overflow: "hidden",
+      }}>
 
-        {/* WIG20 + WIG combined card (wider) */}
+        {/* Section 1: WIG20 + WIG */}
         <div
-          style={{
-            ...card(ACCENT_IDX, 0),
-            gridColumn: isMobile ? "1 / -1" : "auto",
-          }}
           onClick={navigateToFearGreed}
-          {...hover(ACCENT_IDX)}
+          style={{
+            padding: sectionPad,
+            borderRight: isMobile ? "none" : `1px solid ${theme.border}`,
+            borderBottom: isMobile ? `1px solid ${theme.border}` : "none",
+            cursor: "pointer",
+            minWidth: 0,
+          }}
         >
-          {/* Subtle glow overlay */}
-          <div style={{
-            position: "absolute", top: 0, left: 0, right: 0, height: 3,
-            background: `linear-gradient(90deg, ${ACCENT_IDX}00, ${ACCENT_IDX}40, ${ACCENT_IDX}00)`,
-            borderRadius: "14px 14px 0 0",
-          }} />
-
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: isMobile ? 12 : 20 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: isMobile ? 12 : 16, height: "100%" }}>
             {/* WIG20 */}
-            <div>
+            <div style={{ paddingRight: isMobile ? 10 : 14, borderRight: `1px solid ${theme.border}`, minWidth: 0 }}>
               <div style={labelStyle}>WIG20</div>
               {wig20?.value != null ? (
                 <>
                   <div style={idxValueStyle}>{fmtIdx(wig20.value)}</div>
                   {wig20.change24h != null && (
                     <div style={{
-                      fontSize: 13, fontWeight: 600, marginTop: 4,
+                      fontSize: 12, fontWeight: 600, marginTop: 4,
                       color: wig20.change24h >= 0 ? ACCENT_UP : ACCENT_DOWN,
-                      fontFamily: "var(--font-mono)",
-                      display: "flex", alignItems: "center", gap: 4,
+                      fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums",
                     }}>
-                      <Icon name={wig20.change24h >= 0 ? "trending-up" : "trending-down"} size={14} />
                       {fmtIdxChange(wig20.change24h)}
                     </div>
                   )}
                   <IndexSparkline
                     prices={wig20.sparkline ?? null}
                     trend={wig20.change24h ?? 0}
-                    height={isMobile ? 28 : 36}
+                    height={isMobile ? 26 : 32}
                     gradId="ovspWIG20"
+                    theme={theme}
                   />
                 </>
               ) : wig20 !== null ? (
                 <div style={{ fontSize: 12, color: theme.textMuted, marginTop: 8 }}>Dane chwilowo niedostępne</div>
               ) : (
                 <>
-                  <div style={{ height: isMobile ? 22 : 28, borderRadius: 6, background: theme.bgCardAlt, marginBottom: 4, animation: "pulse 1.8s ease-in-out infinite" }} />
-                  <div style={{ fontSize: 10, color: theme.textMuted, marginTop: 6 }}>Ładowanie danych...</div>
+                  <div style={{ height: isMobile ? 20 : 24, borderRadius: 4, background: theme.bgCardAlt, marginBottom: 6, animation: "pulse 1.8s ease-in-out infinite" }} />
+                  <div style={{ fontSize: 11, color: theme.textMuted }}>Ładowanie danych...</div>
                 </>
               )}
             </div>
 
             {/* WIG */}
-            <div>
+            <div style={{ minWidth: 0 }}>
               <div style={labelStyle}>WIG</div>
               {wig?.value != null ? (
                 <>
                   <div style={idxValueStyle}>{fmtIdx(wig.value)}</div>
                   {wig.change24h != null && (
                     <div style={{
-                      fontSize: 13, fontWeight: 600, marginTop: 4,
+                      fontSize: 12, fontWeight: 600, marginTop: 4,
                       color: wig.change24h >= 0 ? ACCENT_UP : ACCENT_DOWN,
-                      fontFamily: "var(--font-mono)",
-                      display: "flex", alignItems: "center", gap: 4,
+                      fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums",
                     }}>
-                      <Icon name={wig.change24h >= 0 ? "trending-up" : "trending-down"} size={14} />
                       {fmtIdxChange(wig.change24h)}
                     </div>
                   )}
                   <IndexSparkline
                     prices={wig.sparkline ?? null}
                     trend={wig.change24h ?? 0}
-                    height={isMobile ? 28 : 36}
+                    height={isMobile ? 26 : 32}
                     gradId="ovspWIG"
+                    theme={theme}
                   />
                 </>
               ) : wig !== null ? (
                 <div style={{ fontSize: 12, color: theme.textMuted, marginTop: 8 }}>Dane chwilowo niedostępne</div>
               ) : (
                 <>
-                  <div style={{ height: isMobile ? 22 : 28, borderRadius: 6, background: theme.bgCardAlt, marginBottom: 4, animation: "pulse 1.8s ease-in-out infinite" }} />
-                  <div style={{ fontSize: 10, color: theme.textMuted, marginTop: 6 }}>Ładowanie danych...</div>
+                  <div style={{ height: isMobile ? 20 : 24, borderRadius: 4, background: theme.bgCardAlt, marginBottom: 6, animation: "pulse 1.8s ease-in-out infinite" }} />
+                  <div style={{ fontSize: 11, color: theme.textMuted }}>Ładowanie danych...</div>
                 </>
               )}
             </div>
           </div>
         </div>
 
-        {/* Top Wzrost — top 3 */}
-        <div style={card(ACCENT_UP, 80)} onClick={changesLoaded && top3G[0] ? () => navigateToStock(top3G[0]) : undefined} {...hover(ACCENT_UP)}>
-          <div style={{
-            position: "absolute", top: 0, left: 0, right: 0, height: 3,
-            background: `linear-gradient(90deg, ${ACCENT_UP}00, ${ACCENT_UP}40, ${ACCENT_UP}00)`,
-            borderRadius: "14px 14px 0 0",
-          }} />
-          <div style={labelStyle}>
-            <Icon name="trending-up" size={13} /> Top wzrost
-          </div>
+        {/* Section 2: Top wzrost */}
+        <div
+          onClick={changesLoaded && top3G[0] ? () => navigateToStock(top3G[0]) : undefined}
+          style={{
+            padding: sectionPad,
+            borderRight: isMobile ? "none" : `1px solid ${theme.border}`,
+            borderBottom: isMobile ? `1px solid ${theme.border}` : "none",
+            cursor: changesLoaded && top3G[0] ? "pointer" : "default",
+            minWidth: 0,
+          }}
+        >
+          <div style={labelStyle}>Top wzrost</div>
           {changesLoaded && top3G.length > 0 ? (
             top3G.map((s, i) => (
               <MoverRow
@@ -323,33 +298,19 @@ export default function MarketOverviewCards({
                 price={prices[s.ticker]} theme={theme} onSelect={navigateToStock}
               />
             ))
-          ) : (
-            [0, 1, 2].map(i => (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderBottom: i < 2 ? `1px solid ${theme.border}` : "none" }}>
-                <div style={{ width: 26, height: 26, borderRadius: 6, background: theme.bgCardAlt, animation: "pulse 1.8s ease-in-out infinite" }} />
-                <div style={{ flex: 1 }}>
-                  <div style={{ width: 48, height: 12, borderRadius: 4, background: theme.bgCardAlt, marginBottom: 4, animation: "pulse 1.8s ease-in-out infinite" }} />
-                  <div style={{ width: 80, height: 10, borderRadius: 4, background: theme.bgCardAlt, animation: "pulse 1.8s ease-in-out infinite", animationDelay: "0.2s" }} />
-                </div>
-                <div style={{ textAlign: "right" }}>
-                  <div style={{ width: 52, height: 12, borderRadius: 4, background: theme.bgCardAlt, marginBottom: 4, marginLeft: "auto", animation: "pulse 1.8s ease-in-out infinite" }} />
-                  <div style={{ width: 60, height: 10, borderRadius: 4, background: theme.bgCardAlt, marginLeft: "auto", animation: "pulse 1.8s ease-in-out infinite", animationDelay: "0.2s" }} />
-                </div>
-              </div>
-            ))
-          )}
+          ) : renderSkeletonMovers()}
         </div>
 
-        {/* Top Spadek — top 3 */}
-        <div style={card(ACCENT_DOWN, 140)} onClick={changesLoaded && top3L[0] ? () => navigateToStock(top3L[0]) : undefined} {...hover(ACCENT_DOWN)}>
-          <div style={{
-            position: "absolute", top: 0, left: 0, right: 0, height: 3,
-            background: `linear-gradient(90deg, ${ACCENT_DOWN}00, ${ACCENT_DOWN}40, ${ACCENT_DOWN}00)`,
-            borderRadius: "14px 14px 0 0",
-          }} />
-          <div style={labelStyle}>
-            <Icon name="trending-down" size={13} /> Top spadek
-          </div>
+        {/* Section 3: Top spadek */}
+        <div
+          onClick={changesLoaded && top3L[0] ? () => navigateToStock(top3L[0]) : undefined}
+          style={{
+            padding: sectionPad,
+            cursor: changesLoaded && top3L[0] ? "pointer" : "default",
+            minWidth: 0,
+          }}
+        >
+          <div style={labelStyle}>Top spadek</div>
           {changesLoaded && top3L.length > 0 ? (
             top3L.map((s, i) => (
               <MoverRow
@@ -358,21 +319,7 @@ export default function MarketOverviewCards({
                 price={prices[s.ticker]} theme={theme} onSelect={navigateToStock}
               />
             ))
-          ) : (
-            [0, 1, 2].map(i => (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderBottom: i < 2 ? `1px solid ${theme.border}` : "none" }}>
-                <div style={{ width: 26, height: 26, borderRadius: 6, background: theme.bgCardAlt, animation: "pulse 1.8s ease-in-out infinite" }} />
-                <div style={{ flex: 1 }}>
-                  <div style={{ width: 48, height: 12, borderRadius: 4, background: theme.bgCardAlt, marginBottom: 4, animation: "pulse 1.8s ease-in-out infinite" }} />
-                  <div style={{ width: 80, height: 10, borderRadius: 4, background: theme.bgCardAlt, animation: "pulse 1.8s ease-in-out infinite", animationDelay: "0.2s" }} />
-                </div>
-                <div style={{ textAlign: "right" }}>
-                  <div style={{ width: 52, height: 12, borderRadius: 4, background: theme.bgCardAlt, marginBottom: 4, marginLeft: "auto", animation: "pulse 1.8s ease-in-out infinite" }} />
-                  <div style={{ width: 60, height: 10, borderRadius: 4, background: theme.bgCardAlt, marginLeft: "auto", animation: "pulse 1.8s ease-in-out infinite", animationDelay: "0.2s" }} />
-                </div>
-              </div>
-            ))
-          )}
+          ) : renderSkeletonMovers()}
         </div>
 
       </div>

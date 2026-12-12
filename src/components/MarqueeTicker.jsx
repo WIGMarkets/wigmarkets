@@ -21,18 +21,16 @@ export default memo(function MarqueeTicker({ stocks, prices, changes, theme, onS
           }}
         >
           <span style={{
-            fontWeight: 700, fontSize: 13, color: theme.textBright,
-            fontFamily: "var(--font-ui)", letterSpacing: "0.02em",
+            fontWeight: 700, fontSize: 12, color: theme.textBright,
+            fontFamily: "var(--font-mono)", letterSpacing: "0.02em",
           }}>{s.ticker}</span>
           <span style={{
-            fontSize: 13, color: theme.text,
+            fontSize: 12, color: theme.textBright,
             fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums",
           }}>{fmt(prices[s.ticker])}</span>
           <span style={{
-            fontSize: 12, fontWeight: 600, color: changeColor(c),
-            fontFamily: "var(--font-mono)",
-            padding: "1px 6px", borderRadius: 4,
-            background: c > 0 ? "rgba(34,197,94,0.1)" : c < 0 ? "rgba(239,68,68,0.1)" : "transparent",
+            fontSize: 12, fontWeight: 600, color: changeColor(c, theme),
+            fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums",
           }}>{changeFmt(c)}</span>
         </span>
         <span style={{ width: 1, height: 16, background: theme.border, flexShrink: 0 }} />

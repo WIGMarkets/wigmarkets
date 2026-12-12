@@ -1,5 +1,8 @@
 export const fmt = (n, d = 2) => n?.toLocaleString("pl-PL", { minimumFractionDigits: d, maximumFractionDigits: d }) ?? "—";
-export const changeColor = (v) => v > 0 ? "#22c55e" : v < 0 ? "#ef4444" : "#94a3b8";
+export const changeColor = (v, theme) =>
+  v > 0 ? (theme?.green || "var(--green)")
+  : v < 0 ? (theme?.red || "var(--red)")
+  : (theme?.textMuted || "var(--text-muted)");
 export const changeFmt = (v) => `${v > 0 ? "▲ +" : v < 0 ? "▼ " : ""}${fmt(v)}%`;
 
 export function fmtVolume(v, price) {

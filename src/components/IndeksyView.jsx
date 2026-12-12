@@ -122,8 +122,8 @@ export default function IndeksyView({ indices, theme, isMobile }) {
             const ch7d  = idx.change7d;
             const meta  = INDEX_META[idx.name] ?? {};
             const idxMeta = INDICES_BY_NAME[idx.name];
-            const c24   = ch24 == null ? theme.textSecondary : ch24 >= 0 ? "#22c55e" : "#ef4444";
-            const c7d   = ch7d == null ? theme.textSecondary : ch7d >= 0 ? "#22c55e" : "#ef4444";
+            const c24   = ch24 == null ? theme.textSecondary : ch24 >= 0 ? theme.green : theme.red;
+            const c7d   = ch7d == null ? theme.textSecondary : ch7d >= 0 ? theme.green : theme.red;
 
             return (
               <div
@@ -132,23 +132,23 @@ export default function IndeksyView({ indices, theme, isMobile }) {
                 style={{
                   background: theme.bgCard,
                   border: `1px solid ${theme.border}`,
-                  borderTop: "3px solid #3b82f6",
-                  borderRadius: 12,
+                  borderTop: `3px solid ${theme.accent}`,
+                  borderRadius: 6,
                   padding: isMobile ? "14px 14px 12px" : "22px 24px 18px",
                   animation: "idxCardIn 0.35s ease both",
                   animationDelay: `${i * 70}ms`,
                   minWidth: 0,
                   overflow: "hidden",
                   cursor: idxMeta ? "pointer" : "default",
-                  transition: "border-color 0.2s, transform 0.2s",
+                  transition: "border-color 0.2s",
                 }}
-                onMouseEnter={e => { if (idxMeta) { e.currentTarget.style.borderColor = "#3b82f6"; e.currentTarget.style.transform = "translateY(-1px)"; } }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; e.currentTarget.style.transform = "translateY(0)"; }}
+                onMouseEnter={e => { if (idxMeta) { e.currentTarget.style.borderColor = theme.accent; } }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; }}
               >
                 {/* Header */}
                 <div style={{
                   fontSize: 11, fontWeight: 700, letterSpacing: "0.06em",
-                  textTransform: "uppercase", color: "#3b82f6",
+                  textTransform: "uppercase", color: theme.accent,
                   fontFamily: "var(--font-ui)",
                 }}>
                   {idx.name}

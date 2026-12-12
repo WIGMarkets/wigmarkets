@@ -128,7 +128,7 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
   const inputStyle = {
     background: theme.bgCardAlt,
     border: `1px solid ${theme.borderInput}`,
-    borderRadius: 8,
+    borderRadius: 4,
     padding: "8px 12px",
     color: theme.text,
     fontSize: 13,
@@ -144,7 +144,7 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
   return (
     <div>
       {/* Filter panel */}
-      <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 12, padding: isMobile ? 14 : 20, marginBottom: 16 }}>
+      <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 6, padding: isMobile ? 14 : 20, marginBottom: 16 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
           <div style={{ fontSize: 10, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 600, fontFamily: "var(--font-ui)" }}>Filtry screenera</div>
           {hasActiveFilters && (
@@ -237,7 +237,7 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
       </div>
 
       {/* Table */}
-      <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 12, overflow: "hidden" }}>
+      <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 6, overflow: "hidden" }}>
         <div style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: isMobile ? 12 : 13, minWidth: isMobile ? "auto" : 700 }}>
             <thead style={{ position: "sticky", top: 0, zIndex: 2, background: theme.bgCard }}>
@@ -263,10 +263,9 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
                 const c24h = changes[s.ticker]?.change24h ?? 0;
                 const c7d = changes[s.ticker]?.change7d ?? 0;
                 const rsi = rsiData[s.ticker];
-                const rsiColor = rsi > 70 ? "#ef4444" : rsi < 30 ? "#22c55e" : theme.textSecondary;
-                const rsiBg = rsi > 70 ? "rgba(239,68,68,0.12)" : rsi < 30 ? "rgba(34,197,94,0.12)" : "transparent";
-                const priceColor = hasData ? (c24h > 0 ? "#22c55e" : c24h < 0 ? "#ef4444" : theme.textBright) : theme.textMuted;
-                const rowOpacity = hasData ? 1 : 0.35;
+                const rsiColor = rsi > 70 ? theme.red : rsi < 30 ? theme.green : theme.textSecondary;
+                const priceColor = hasData ? theme.textBright : theme.textSecondary;
+                const rowOpacity = hasData ? 1 : 0.72;
                 return (
                   <tr key={s.id} onClick={() => onSelect(s)}
                     style={{ borderBottom: `1px solid ${theme.border}`, cursor: "pointer", transition: "background 0.15s, opacity 0.2s", opacity: rowOpacity }}
@@ -276,38 +275,33 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
                     {!isMobile && <td style={{ padding: `${PAD} 16px`, color: theme.textMuted, fontSize: 10, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{(page - 1) * PER_PAGE + i + 1}</td>}
                     <td style={{ padding: `${PAD} ${isMobile ? "10px" : "16px"}` }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                        <StockLogo ticker={s.ticker} size={isMobile ? 28 : 32} borderRadius={6} sector={s.sector} />
+                        <StockLogo ticker={s.ticker} size={isMobile ? 28 : 32} sector={s.sector} />
                         <div>
-                          <div style={{ fontWeight: 600, color: hasData ? theme.textBright : theme.textMuted, fontSize: isMobile ? 12 : 14, fontFamily: "var(--font-ui)", letterSpacing: "0.01em" }}>{s.ticker}</div>
-                          <div style={{ fontSize: 11, color: theme.textMuted, maxWidth: isMobile ? 100 : 180, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.name}</div>
+                          <div style={{ fontWeight: 700, color: hasData ? theme.textBright : theme.text, fontSize: isMobile ? 12 : 14, fontFamily: "var(--font-mono)", letterSpacing: "0.01em" }}>{s.ticker}</div>
+                          <div style={{ fontSize: 11, color: theme.textSecondary, maxWidth: isMobile ? 100 : 180, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.name}</div>
                         </div>
                       </div>
                     </td>
                     <td style={{ padding: `${PAD} ${isMobile ? "8px" : "16px"}`, textAlign: "right", fontWeight: 600, color: priceColor, fontSize: hasData ? (isMobile ? 12 : 13) : 12, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", fontFamily: "var(--font-mono)" }}>
                       {hasData ? <>{fmt(currentPrice)} zł</> : <span style={{ color: theme.textMuted, fontWeight: 400 }}>Brak danych</span>}
                     </td>
-                    <td style={{ padding: `${PAD} ${isMobile ? "8px" : "16px"}`, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
-                      {hasData ? (
-                        <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: 6, fontSize: isMobile ? 11 : 12, fontWeight: 600, background: c24h > 0 ? "rgba(34,197,94,0.12)" : c24h < 0 ? "rgba(239,68,68,0.12)" : "rgba(148,163,184,0.08)", color: changeColor(c24h), whiteSpace: "nowrap", fontFamily: "var(--font-mono)" }}>{changeFmt(c24h)}</span>
-                      ) : (
-                        <span style={{ color: theme.textMuted, fontSize: 12 }}>—</span>
-                      )}
+                    <td style={{ padding: `${PAD} ${isMobile ? "8px" : "16px"}`, textAlign: "right", fontWeight: 600, fontSize: isMobile ? 12 : 13, color: hasData ? changeColor(c24h, theme) : theme.textMuted, fontVariantNumeric: "tabular-nums", fontFamily: "var(--font-mono)", whiteSpace: "nowrap" }}>
+                      {hasData ? changeFmt(c24h) : "—"}
                     </td>
-                    {!isMobile && <td style={{ padding: `${PAD} 16px`, textAlign: "right", color: hasData ? changeColor(c7d) : theme.textMuted, fontSize: 12, fontVariantNumeric: "tabular-nums", fontFamily: "var(--font-mono)" }}>{hasData ? changeFmt(c7d) : "—"}</td>}
+                    {!isMobile && <td style={{ padding: `${PAD} 16px`, textAlign: "right", color: hasData ? changeColor(c7d, theme) : theme.textMuted, fontSize: 12, fontVariantNumeric: "tabular-nums", fontFamily: "var(--font-mono)" }}>{hasData ? changeFmt(c7d) : "—"}</td>}
                     <td style={{ padding: `${PAD} ${isMobile ? "8px" : "16px"}`, textAlign: "right", color: theme.textSecondary, fontSize: 12, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", fontFamily: "var(--font-mono)" }}>{fmtCap(s.cap)}</td>
                     {!isMobile && <td style={{ padding: `${PAD} 16px`, textAlign: "right", color: theme.textSecondary, fontSize: 12, fontVariantNumeric: "tabular-nums", fontFamily: "var(--font-mono)" }}>{s.pe > 0 ? fmt(s.pe) : <span style={{ color: theme.textMuted }}>—</span>}</td>}
-                    {!isMobile && <td style={{ padding: `${PAD} 16px`, textAlign: "right", fontSize: 12, fontVariantNumeric: "tabular-nums", fontFamily: "var(--font-mono)", color: s.div > 0 ? "#22c55e" : theme.textMuted, fontWeight: s.div > 0 ? 600 : 400 }}>{s.div > 0 ? `${fmt(s.div)}%` : "—"}</td>}
+                    {!isMobile && <td style={{ padding: `${PAD} 16px`, textAlign: "right", fontSize: 12, fontVariantNumeric: "tabular-nums", fontFamily: "var(--font-mono)", color: s.div > 0 ? theme.textBright : theme.textMuted, fontWeight: s.div > 0 ? 600 : 400 }}>{s.div > 0 ? `${fmt(s.div)}%` : "—"}</td>}
                     <td style={{ padding: `${PAD} ${isMobile ? "8px" : "16px"}`, textAlign: "right" }}>
                       {rsi != null ? (
                         <span style={{
                           display: "inline-block",
-                          padding: rsi > 70 || rsi < 30 ? "3px 10px" : "3px 8px",
-                          borderRadius: 6,
+                          padding: "3px 8px",
+                          borderRadius: 4,
                           fontSize: 11,
                           fontWeight: 700,
                           fontFamily: "var(--font-mono)",
                           fontVariantNumeric: "tabular-nums",
-                          background: rsiBg,
                           color: rsiColor,
                         }}>{rsi.toFixed(0)}</span>
                       ) : (

@@ -271,7 +271,7 @@ export default function IndeksyPage({ theme, indices: propIndices, worldIndices:
   };
 
   const REGIONS = [
-    { key: "gpw", title: "Indeksy GPW", subtitle: "Główne indeksy Giełdy Papierów Wartościowych w Warszawie", data: gpwIndices, color: "#3b82f6" },
+    { key: "gpw", title: "Indeksy GPW", subtitle: "Główne indeksy Giełdy Papierów Wartościowych w Warszawie", data: gpwIndices, color: theme.accent },
     { key: "usa", title: "Indeksy amerykańskie", subtitle: "Wall Street — najważniejsze indeksy giełdowe USA", data: worldIndices.filter(i => ["S&P 500", "NASDAQ", "Dow Jones"].includes(i.name)), color: "#8b5cf6" },
     { key: "eu", title: "Indeksy europejskie", subtitle: "Główne giełdy Europy — Frankfurt, Londyn, Paryż", data: worldIndices.filter(i => ["DAX", "FTSE 100", "CAC 40"].includes(i.name)), color: "#f59e0b" },
     { key: "asia", title: "Indeksy azjatyckie", subtitle: "Rynki Azji-Pacyfiku — Tokio, Hongkong", data: worldIndices.filter(i => ["Nikkei 225", "Hang Seng"].includes(i.name)), color: "#ec4899" },

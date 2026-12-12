@@ -54,7 +54,7 @@ function ComparisonChart({ series, theme, isMobile }) {
   const lines = [
     { key: "ikeNet", label: "IKE", color: theme.green, dashed: false },
     { key: "ikzeNet", label: "IKZE", color: theme.accent, dashed: false },
-    { key: "okiNet", label: "OKI 2027", color: "#f59e0b", dashed: false },
+    { key: "okiNet", label: "OKI 2027", color: theme.warning, dashed: false },
     { key: "standardNet", label: "Zwykłe konto", color: theme.textMuted, dashed: true },
   ];
 
@@ -66,7 +66,7 @@ function ComparisonChart({ series, theme, isMobile }) {
       style={{
         background: theme.bgCard,
         border: `1px solid ${theme.border}`,
-        borderRadius: 12,
+        borderRadius: 4,
         padding: isMobile ? 16 : 20,
       }}
     >
@@ -241,9 +241,9 @@ function RangeField({ label, value, min, max, step, suffix, onChange, theme }) {
         style={{
           width: "100%",
           padding: "10px 12px",
-          borderRadius: 8,
+          borderRadius: 4,
           border: `1px solid ${theme.borderInput}`,
-          background: theme.bgCardAlt,
+          background: theme.bgCard,
           color: theme.textBright,
           fontSize: 15,
           fontFamily: "var(--font-mono)",
@@ -421,7 +421,7 @@ export default function TaxCalculatorPage({ theme }) {
     },
     {
       ...simulation.accounts.oki,
-      accent: "#f59e0b",
+      accent: theme.warning,
       subtitle: `0% do ${fmtPln(limits2027.okiTaxFree)} · 0,85% od nadwyżki`,
       details: [
         {
@@ -488,26 +488,21 @@ export default function TaxCalculatorPage({ theme }) {
         <header style={{ marginBottom: isMobile ? 24 : 32 }}>
           <div
             style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "4px 10px",
-              borderRadius: 6,
-              background: `${theme.accent}15`,
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
               color: theme.accent,
-              fontSize: 12,
-              fontWeight: 600,
-              marginBottom: 12,
+              marginBottom: 8,
             }}
           >
-            <Icon name="calendar" size={14} />
-            <span>Limity 2026 i 2027 · Nowe OKI od 1 stycznia 2027</span>
+            Limity 2026 i 2027 · Nowe OKI od 1 stycznia 2027
           </div>
 
           <h1
             style={{
               fontSize: isMobile ? 26 : 32,
-              fontWeight: 800,
+              fontWeight: 700,
               color: theme.textBright,
               margin: "0 0 10px",
               lineHeight: 1.2,
@@ -572,7 +567,7 @@ export default function TaxCalculatorPage({ theme }) {
                 label: "OKI 2027 (kwota wolna)",
                 val2027: fmtPln(limits2027.okiTaxFree),
                 sub: `w tym ${fmtPln(limits2027.okiSavingsSubLimit)} bezpieczne · 0,85% nadwyżka`,
-                color: "#f59e0b",
+                color: theme.warning,
               },
             ].map((card) => (
               <div
@@ -580,7 +575,7 @@ export default function TaxCalculatorPage({ theme }) {
                 style={{
                   background: theme.bgCard,
                   border: `1px solid ${theme.border}`,
-                  borderRadius: 12,
+                  borderRadius: 4,
                   padding: isMobile ? 14 : 18,
                 }}
               >
@@ -590,8 +585,8 @@ export default function TaxCalculatorPage({ theme }) {
                 <div
                   style={{
                     fontSize: isMobile ? 19 : 22,
-                    fontWeight: 700,
-                    color: card.color,
+                    fontWeight: 600,
+                    color: theme.textBright,
                     fontFamily: "var(--font-mono)",
                     fontVariantNumeric: "tabular-nums",
                   }}
@@ -642,23 +637,23 @@ export default function TaxCalculatorPage({ theme }) {
               style={{
                 background: theme.bgCard,
                 border: `1px solid ${theme.border}`,
-                borderRadius: 12,
-                padding: isMobile ? 18 : 24,
+                borderRadius: 4,
+                padding: isMobile ? 18 : 22,
               }}
             >
               <div
                 style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                  fontSize: 15,
+                  fontSize: 11,
                   fontWeight: 700,
-                  color: theme.textBright,
-                  marginBottom: 18,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.08em",
+                  color: theme.textSecondary,
+                  paddingBottom: 12,
+                  marginBottom: 16,
+                  borderBottom: `1px solid ${theme.border}`,
                 }}
               >
-                <Icon name="sliders" size={18} color={theme.accent} />
-                <span>Parametry inwestycji</span>
+                Parametry inwestycji
               </div>
 
               <RangeField
@@ -720,10 +715,10 @@ export default function TaxCalculatorPage({ theme }) {
                         onClick={() => handleSelectPit(opt.id)}
                         style={{
                           padding: "9px 6px",
-                          borderRadius: 8,
-                          border: `1px solid ${active ? theme.accent : theme.borderInput}`,
-                          background: active ? `${theme.accent}20` : theme.bgCardAlt,
-                          color: active ? theme.accent : theme.textSecondary,
+                          borderRadius: 4,
+                          border: `1px solid ${active ? theme.accentSolid : theme.borderInput}`,
+                          background: active ? theme.accentSolid : theme.bgCardAlt,
+                          color: active ? theme.accentText : theme.textSecondary,
                           fontSize: 13,
                           fontWeight: active ? 700 : 500,
                           cursor: "pointer",
@@ -758,10 +753,10 @@ export default function TaxCalculatorPage({ theme }) {
                         onClick={() => setIkzeEmploymentType(item.id)}
                         style={{
                           padding: "8px 10px",
-                          borderRadius: 8,
-                          border: `1px solid ${active ? theme.accent : theme.borderInput}`,
-                          background: active ? `${theme.accent}20` : theme.bgCardAlt,
-                          color: active ? theme.textBright : theme.textSecondary,
+                          borderRadius: 4,
+                          border: `1px solid ${active ? theme.accentSolid : theme.borderInput}`,
+                          background: active ? theme.accentSolid : theme.bgCardAlt,
+                          color: active ? theme.accentText : theme.textSecondary,
                           fontSize: 12,
                           fontWeight: active ? 600 : 500,
                           cursor: "pointer",
@@ -775,7 +770,7 @@ export default function TaxCalculatorPage({ theme }) {
                             fontFamily: "var(--font-mono)",
                             fontVariantNumeric: "tabular-nums",
                             fontSize: 11,
-                            color: active ? theme.accent : theme.textMuted,
+                            color: active ? "rgba(255,255,255,0.82)" : theme.textMuted,
                           }}
                         >
                           {fmtPln(item.limit, 2)}
@@ -812,7 +807,7 @@ export default function TaxCalculatorPage({ theme }) {
               <div
                 style={{
                   padding: "12px 14px",
-                  borderRadius: 8,
+                  borderRadius: 4,
                   background: theme.bgCardAlt,
                   border: `1px solid ${theme.border}`,
                   display: "flex",
@@ -840,9 +835,9 @@ export default function TaxCalculatorPage({ theme }) {
                   style={{
                     marginTop: 12,
                     padding: "10px 12px",
-                    borderRadius: 8,
-                    background: `${theme.accent}12`,
-                    border: `1px solid ${theme.accent}35`,
+                    borderRadius: 4,
+                    background: theme.accentBg,
+                    border: `1px solid ${theme.border}`,
                     fontSize: 12,
                     color: theme.textSecondary,
                     lineHeight: 1.5,
@@ -880,8 +875,9 @@ export default function TaxCalculatorPage({ theme }) {
                       key={acc.id}
                       style={{
                         background: theme.bgCard,
-                        border: `1px solid ${isBest ? `${theme.green}88` : theme.border}`,
-                        borderRadius: 12,
+                        border: `1px solid ${theme.border}`,
+                        borderLeft: isBest ? `3px solid ${theme.green}` : `1px solid ${theme.border}`,
+                        borderRadius: 4,
                         padding: isMobile ? 16 : 20,
                         display: "flex",
                         flexDirection: "column",
@@ -908,20 +904,15 @@ export default function TaxCalculatorPage({ theme }) {
                         {isBest && (
                           <span
                             style={{
-                              display: "inline-flex",
-                              alignItems: "center",
-                              gap: 4,
-                              padding: "3px 8px",
-                              borderRadius: 6,
-                              background: theme.greenBg,
                               color: theme.green,
                               fontSize: 11,
-                              fontWeight: 600,
+                              fontWeight: 700,
+                              letterSpacing: "0.04em",
+                              textTransform: "uppercase",
                               flexShrink: 0,
                             }}
                           >
-                            <Icon name="trophy" size={12} />
-                            <span>Najwyższe netto</span>
+                            Najwyższe netto
                           </span>
                         )}
                       </div>
@@ -933,8 +924,8 @@ export default function TaxCalculatorPage({ theme }) {
                         <div
                           style={{
                             fontSize: isMobile ? 22 : 26,
-                            fontWeight: 800,
-                            color: isBest ? theme.green : theme.textBright,
+                            fontWeight: 700,
+                            color: theme.textBright,
                             fontFamily: "var(--font-mono)",
                             fontVariantNumeric: "tabular-nums",
                             marginTop: 2,
@@ -950,16 +941,8 @@ export default function TaxCalculatorPage({ theme }) {
                           display: "flex",
                           justifyContent: "space-between",
                           alignItems: "center",
-                          padding: "8px 10px",
-                          borderRadius: 8,
-                          background:
-                            acc.id === "standard"
-                              ? theme.bgCardAlt
-                              : isPositiveSave
-                                ? theme.greenBg
-                                : isNegativeSave
-                                  ? theme.redBg
-                                  : theme.bgCardAlt,
+                          paddingTop: 10,
+                          borderTop: `1px solid ${theme.border}`,
                         }}
                       >
                         <span style={{ fontSize: 12, color: theme.textSecondary }}>
@@ -1050,7 +1033,7 @@ export default function TaxCalculatorPage({ theme }) {
           <h2
             style={{
               fontSize: isMobile ? 20 : 24,
-              fontWeight: 800,
+              fontWeight: 700,
               color: theme.textBright,
               margin: "0 0 16px",
             }}
@@ -1061,7 +1044,7 @@ export default function TaxCalculatorPage({ theme }) {
           <div
             style={{
               overflowX: "auto",
-              borderRadius: 12,
+              borderRadius: 4,
               border: `1px solid ${theme.border}`,
               background: theme.bgCard,
             }}
@@ -1145,7 +1128,7 @@ export default function TaxCalculatorPage({ theme }) {
                       fontWeight: 600,
                       textTransform: "uppercase",
                       letterSpacing: "0.05em",
-                      color: "#f59e0b",
+                      color: theme.warning,
                       borderBottom: `1px solid ${theme.border}`,
                       width: "20%",
                     }}
@@ -1245,7 +1228,7 @@ export default function TaxCalculatorPage({ theme }) {
           <h2
             style={{
               fontSize: isMobile ? 20 : 24,
-              fontWeight: 800,
+              fontWeight: 700,
               color: theme.textBright,
               margin: "0 0 16px",
             }}
@@ -1263,17 +1246,14 @@ export default function TaxCalculatorPage({ theme }) {
           >
             {[
               {
-                icon: "clock",
                 title: "1. Wykorzystaj limit 2026 przed 31 grudnia",
                 text: `Niewykorzystany limit IKE (${fmtPln(limits2026.ike)}) i IKZE (${fmtPln(limits2026.ikzeStandard)} / ${fmtPln(limits2026.ikzeJdg)}) przepada wraz z końcem roku. Przelew zrób 1–2 dni robocze wcześniej, aby zaksięgował się w 2026 r.`,
               },
               {
-                icon: "target",
                 title: "2. Nowy limit IKE/IKZE i start OKI w styczniu 2027",
                 text: `Od 1 stycznia 2027 r. zyskujesz nowe limity (${fmtPln(limits2027.ike)} IKE, ${fmtPln(limits2027.ikzeStandard, 2)} IKZE) oraz dostęp do OKI z kwotą wolną ${fmtPln(limits2027.okiTaxFree)} bez limitu wieku przy wypłacie.`,
               },
               {
-                icon: "coins",
                 title: "3. Spółki dywidendowe GPW bez 19% Belki",
                 text: "Na IKE, IKZE i OKI dywidendy polskich spółek z GPW wpływają w kwocie brutto. Pozwala to reinwestować o 19% więcej gotówki każdego roku niż na zwykłym rachunku.",
               },
@@ -1283,16 +1263,13 @@ export default function TaxCalculatorPage({ theme }) {
                 style={{
                   background: theme.bgCard,
                   border: `1px solid ${theme.border}`,
-                  borderRadius: 12,
+                  borderRadius: 4,
                   padding: 20,
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                  <Icon name={step.icon} size={18} color={theme.accent} />
-                  <h3 style={{ fontSize: 15, fontWeight: 700, color: theme.textBright, margin: 0 }}>
-                    {step.title}
-                  </h3>
-                </div>
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: theme.textBright, margin: "0 0 8px" }}>
+                  {step.title}
+                </h3>
                 <p style={{ fontSize: 13, color: theme.textSecondary, lineHeight: 1.6, margin: 0 }}>
                   {step.text}
                 </p>
@@ -1320,27 +1297,13 @@ export default function TaxCalculatorPage({ theme }) {
                   alignItems: "center",
                   gap: 12,
                   padding: "14px 16px",
-                  borderRadius: 12,
+                  borderRadius: 4,
                   background: theme.bgCard,
                   border: `1px solid ${theme.border}`,
                   textDecoration: "none",
                   color: theme.textBright,
                 }}
               >
-                <div
-                  style={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: 8,
-                    background: `${theme.accent}15`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                  }}
-                >
-                  <Icon name={lnk.icon} size={18} color={theme.accent} />
-                </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 14, fontWeight: 600, color: theme.textBright }}>{lnk.title}</div>
                   <div style={{ fontSize: 12, color: theme.textSecondary, marginTop: 2 }}>{lnk.desc}</div>
@@ -1359,7 +1322,7 @@ export default function TaxCalculatorPage({ theme }) {
           style={{
             marginTop: 40,
             padding: "14px 16px",
-            borderRadius: 10,
+            borderRadius: 4,
             background: theme.bgCardAlt,
             border: `1px solid ${theme.border}`,
             display: "flex",
@@ -1370,7 +1333,7 @@ export default function TaxCalculatorPage({ theme }) {
             lineHeight: 1.6,
           }}
         >
-          <Icon name="alert-triangle" size={16} color="#f59e0b" style={{ marginTop: 2 }} />
+          <Icon name="alert-triangle" size={16} color={theme.warning} style={{ marginTop: 2 }} />
           <div>
             <strong>Zastrzeżenie:</strong> Wyliczenia mają charakter wyłącznie poglądowy i edukacyjny (parametry aktualne na dzień{" "}
             <span style={{ fontFamily: "var(--font-mono)" }}>{TAX_CONFIG.lastUpdated}</span>). Symulacja zakłada stałą roczną stopę zwrotu, utrzymanie obecnych stawek podatkowych oraz brak zmian w przepisach w całym horyzoncie inwestycji. Treść nie stanowi porady podatkowej ani rekomendacji inwestycyjnej.

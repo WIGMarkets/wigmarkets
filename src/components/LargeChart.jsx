@@ -116,17 +116,17 @@ export default memo(function LargeChart({ data, color, theme, type = "line", isI
         top: 4,
         background: theme.bgCard,
         border: `1px solid ${theme.border}`,
-        borderRadius: 8,
+        borderRadius: 6,
         padding: "7px 12px",
         pointerEvents: "none",
         zIndex: 10,
         minWidth: 150,
-        boxShadow: "0 4px 16px rgba(0,0,0,0.22)",
+        boxShadow: theme.isDark ? "0 4px 16px rgba(0,0,0,0.4)" : "0 4px 12px rgba(15,23,42,0.08)",
       }}>
         <div style={{ fontSize: 11, color: theme.textSecondary, marginBottom: 3 }}>
           {fmtLabel(d, isIntraday)}
         </div>
-        <div style={{ fontSize: 16, fontWeight: 800, color, lineHeight: 1 }}>
+        <div style={{ fontSize: 15, fontWeight: 700, color: theme.textBright, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>
           {fmtY(d.close)} {unit}
         </div>
         <div style={{ fontSize: 10, color: theme.textSecondary, marginTop: 4, lineHeight: 1.6 }}>
@@ -146,7 +146,9 @@ export default memo(function LargeChart({ data, color, theme, type = "line", isI
     const vol = d.volume || 0;
     const barH = Math.max(1, (vol / maxVol) * (volBottom - volTop));
     const open = d.open != null && !isNaN(d.open) ? d.open : d.close;
-    const barColor = d.close >= open ? "rgba(34,197,94,0.55)" : "rgba(239,68,68,0.55)";
+    const barColor = d.close >= open
+      ? (theme.isDark ? "rgba(34,197,94,0.45)" : "rgba(5,150,105,0.35)")
+      : (theme.isDark ? "rgba(239,68,68,0.45)" : "rgba(220,38,38,0.35)");
     const barW = Math.max(1, (chartW / data.length) * 0.65);
     return (
       <rect key={i} x={toX(i) - barW / 2} y={volBottom - barH} width={barW} height={barH} fill={barColor} rx="0.5" />
@@ -163,11 +165,11 @@ export default memo(function LargeChart({ data, color, theme, type = "line", isI
           {yLabels.map((l, i) => (
             <g key={i}>
               <line x1={padLeft} y1={l.y} x2={w - padRight} y2={l.y} stroke={theme.border} strokeWidth="0.5" strokeDasharray="4,3" />
-              <text x={padLeft - 8} y={l.y + 3} textAnchor="end" fill={theme.textSecondary} fontSize="9" fontFamily="'IBM Plex Mono',monospace">{fmtY(l.val)}</text>
+              <text x={padLeft - 8} y={l.y + 3} textAnchor="end" fill={theme.textSecondary} fontSize="9" fontFamily="var(--font-mono)">{fmtY(l.val)}</text>
             </g>
           ))}
           {xLabels.map((l, i) => (
-            <text key={i} x={l.x} y={280 - 6} textAnchor="middle" fill={theme.textSecondary} fontSize="8" fontFamily="'IBM Plex Mono',monospace">{l.label}</text>
+            <text key={i} x={l.x} y={280 - 6} textAnchor="middle" fill={theme.textSecondary} fontSize="8" fontFamily="var(--font-mono)">{l.label}</text>
           ))}
           {data.map((d, i) => {
             const open  = d.open  != null && !isNaN(d.open)  ? d.open  : d.close;
@@ -175,7 +177,7 @@ export default memo(function LargeChart({ data, color, theme, type = "line", isI
             const low   = d.low   != null && !isNaN(d.low)   ? d.low   : d.close;
             const close = d.close;
             const x = toX(i);
-            const c = close >= open ? "#22c55e" : "#ef4444";
+            const c = close >= open ? theme.green : theme.red;
             const bodyY1 = toY(Math.max(open, close));
             const bodyY2 = toY(Math.min(open, close));
             const bodyH  = Math.max(1, bodyY2 - bodyY1);
@@ -189,7 +191,7 @@ export default memo(function LargeChart({ data, color, theme, type = "line", isI
           {hasVolume && (
             <>
               <line x1={padLeft} y1={volTop - 2} x2={w - padRight} y2={volTop - 2} stroke={theme.border} strokeWidth="0.5" />
-              <text x={padLeft - 8} y={volTop + 10} textAnchor="end" fill={theme.textSecondary} fontSize="7" fontFamily="'IBM Plex Mono',monospace">Vol</text>
+              <text x={padLeft - 8} y={volTop + 10} textAnchor="end" fill={theme.textSecondary} fontSize="7" fontFamily="var(--font-mono)">Vol</text>
               {volumeBars}
             </>
           )}
@@ -210,25 +212,25 @@ export default memo(function LargeChart({ data, color, theme, type = "line", isI
       <svg ref={svgRef} width="100%" viewBox={`0 0 ${w} ${h}`} style={{ display: "block", cursor: "crosshair" }}>
         <defs>
           <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={color} stopOpacity="0.25" />
+            <stop offset="0%" stopColor={color} stopOpacity="0.16" />
             <stop offset="100%" stopColor={color} stopOpacity="0" />
           </linearGradient>
         </defs>
         {yLabels.map((l, i) => (
           <g key={i}>
             <line x1={padLeft} y1={l.y} x2={w - padRight} y2={l.y} stroke={theme.border} strokeWidth="0.5" strokeDasharray="4,3" />
-            <text x={padLeft - 8} y={l.y + 3} textAnchor="end" fill={theme.textSecondary} fontSize="9" fontFamily="'IBM Plex Mono',monospace">{fmtY(l.val)}</text>
+            <text x={padLeft - 8} y={l.y + 3} textAnchor="end" fill={theme.textSecondary} fontSize="9" fontFamily="var(--font-mono)">{fmtY(l.val)}</text>
           </g>
         ))}
         {xLabels.map((l, i) => (
-          <text key={i} x={l.x} y={280 - 6} textAnchor="middle" fill={theme.textSecondary} fontSize="8" fontFamily="'IBM Plex Mono',monospace">{l.label}</text>
+          <text key={i} x={l.x} y={280 - 6} textAnchor="middle" fill={theme.textSecondary} fontSize="8" fontFamily="var(--font-mono)">{l.label}</text>
         ))}
         <polyline points={`${first} ${pts} ${last}`} fill={`url(#${gradId})`} stroke="none" />
         <polyline points={pts} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
         {hasVolume && (
           <>
             <line x1={padLeft} y1={volTop - 2} x2={w - padRight} y2={volTop - 2} stroke={theme.border} strokeWidth="0.5" />
-            <text x={padLeft - 8} y={volTop + 10} textAnchor="end" fill={theme.textSecondary} fontSize="7" fontFamily="'IBM Plex Mono',monospace">Vol</text>
+            <text x={padLeft - 8} y={volTop + 10} textAnchor="end" fill={theme.textSecondary} fontSize="7" fontFamily="var(--font-mono)">Vol</text>
             {volumeBars}
           </>
         )}

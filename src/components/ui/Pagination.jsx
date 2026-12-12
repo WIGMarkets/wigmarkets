@@ -35,7 +35,7 @@ export default function Pagination({ page, totalPages, onPageChange, theme }) {
         item === "..." ? (
           <span key={`dots-${idx}`} style={{ width: 28, height: 28, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: theme.textMuted, fontFamily: "var(--font-mono)", userSelect: "none" }}>...</span>
         ) : (
-          <button key={item} onClick={() => onPageChange(item)} style={{ width: 28, height: 28, borderRadius: 6, border: "1px solid", borderColor: item === page ? theme.accent : theme.borderInput, background: item === page ? `${theme.accent}18` : "transparent", color: item === page ? theme.accent : theme.textMuted, fontSize: 11, cursor: "pointer", fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums", transition: "all 0.15s" }}>{item}</button>
+          <button key={item} onClick={() => onPageChange(item)} style={{ width: 28, height: 28, borderRadius: 4, border: "1px solid", borderColor: item === page ? theme.accentSolid : theme.borderInput, background: item === page ? theme.accentSolid : "transparent", color: item === page ? theme.accentText : theme.textMuted, fontSize: 11, fontWeight: item === page ? 700 : 500, cursor: "pointer", fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums", transition: "all 0.15s" }}>{item}</button>
         )
       )}
     </div>

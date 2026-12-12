@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#0d1117"/>
-  <text x="256" y="380" text-anchor="middle"
-        font-family="Arial Black, sans-serif" font-weight="900"
-        font-size="340" fill="#58a6ff">W</text>
+  <rect x="8" y="8" width="496" height="496" rx="88" fill="#112238" stroke="#2B4C7E" stroke-width="16"/>
+  <polygon points="73.6,131.2 131.2,131.2 179.2,297.6 230.4,140.8 281.6,140.8 332.8,297.6 308.8,377.6 256,224 203.2,377.6 150.4,377.6" fill="#F8FAFC"/>
+  <polygon points="332.8,297.6 380.8,131.2 438.4,131.2 361.6,377.6 308.8,377.6" fill="#10B981"/>
 </svg>

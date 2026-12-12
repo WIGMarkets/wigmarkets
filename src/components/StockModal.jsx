@@ -16,8 +16,8 @@ export default function StockModal({ stock, price, change24h, change7d, onClose,
   const [chartType, setChartType] = useState("line");
   const isMobile = useIsMobile();
   const [news, setNews] = useState(null);
-  const color = changeColor(change24h);
-  const color7d = changeColor(change7d);
+  const color = changeColor(change24h, theme);
+  const color7d = changeColor(change7d, theme);
 
   const sym = stock.stooq || stock.ticker.toLowerCase();
 
@@ -58,7 +58,7 @@ export default function StockModal({ stock, price, change24h, change7d, onClose,
 
   return (
     <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.85)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: isMobile ? 8 : 24 }} onClick={onClose}>
-      <div style={{ background: theme.bgCard, border: `1px solid ${theme.borderInput}`, borderRadius: 20, padding: isMobile ? 20 : 32, width: "100%", maxWidth: 720, maxHeight: "95vh", overflowY: "auto" }} onClick={e => e.stopPropagation()}>
+      <div style={{ background: theme.bgCard, border: `1px solid ${theme.borderInput}`, borderRadius: 6, padding: isMobile ? 20 : 28, width: "100%", maxWidth: 720, maxHeight: "95vh", overflowY: "auto" }} onClick={e => e.stopPropagation()}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
           <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
             <CompanyMonogram ticker={stock.ticker} sector={stock.sector} size={44} />
@@ -70,25 +70,25 @@ export default function StockModal({ stock, price, change24h, change7d, onClose,
           <button onClick={onClose} style={{ background: theme.bgCardAlt, border: "none", borderRadius: 8, color: theme.textSecondary, width: 32, height: 32, fontSize: 18, cursor: "pointer" }}>×</button>
         </div>
         <div style={{ marginBottom: 20 }}>
-          <div style={{ fontSize: isMobile ? 28 : 36, fontWeight: 800, color: theme.textBright }}>{fmt(price)} {stock.unit || "zł"}</div>
+          <div style={{ fontSize: isMobile ? 28 : 36, fontWeight: 800, color: theme.textBright, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(price)} {stock.unit || "zł"}</div>
           <div style={{ display: "flex", gap: 10, marginTop: 8, flexWrap: "wrap" }}>
-            <span style={{ padding: "4px 12px", borderRadius: 6, background: `${color}20`, color, fontWeight: 700, fontSize: 13 }}>24h: {changeFmt(change24h)}</span>
-            <span style={{ padding: "4px 12px", borderRadius: 6, background: `${color7d}20`, color: color7d, fontWeight: 700, fontSize: 13 }}>7d: {changeFmt(change7d)}</span>
+            <span style={{ padding: "4px 10px", borderRadius: 4, border: `1px solid ${theme.border}`, background: theme.bgCardAlt, color, fontWeight: 700, fontSize: 13, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>24h: {changeFmt(change24h)}</span>
+            <span style={{ padding: "4px 10px", borderRadius: 4, border: `1px solid ${theme.border}`, background: theme.bgCardAlt, color: color7d, fontWeight: 700, fontSize: 13, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>7d: {changeFmt(change7d)}</span>
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
           <div style={{ display: "flex", gap: 6 }}>
             {["1D", "1W", "1M", "3M", "1R"].map(r => (
-              <button key={r} onClick={() => setRange(r)} style={{ padding: "4px 12px", borderRadius: 6, border: "1px solid", borderColor: range === r ? theme.accent : theme.borderInput, background: range === r ? "#3b82f622" : "transparent", color: range === r ? theme.accent : theme.textSecondary, fontSize: 12, cursor: "pointer", fontFamily: "inherit" }}>{r}</button>
+              <button key={r} onClick={() => setRange(r)} style={{ padding: "4px 12px", borderRadius: 4, border: "1px solid", borderColor: range === r ? theme.accentSolid : theme.borderInput, background: range === r ? theme.accentSolid : "transparent", color: range === r ? theme.accentText : theme.textSecondary, fontSize: 12, fontWeight: range === r ? 600 : 500, cursor: "pointer", fontFamily: "inherit" }}>{r}</button>
             ))}
           </div>
           <div style={{ display: "flex", gap: 4 }}>
             {[{ key: "line", label: "Linia" }, { key: "candle", label: "Świece" }].map(({ key, label }) => (
-              <button key={key} onClick={() => setChartType(key)} style={{ padding: "4px 10px", borderRadius: 6, border: "1px solid", borderColor: chartType === key ? theme.accent : theme.borderInput, background: chartType === key ? "#3b82f622" : "transparent", color: chartType === key ? theme.accent : theme.textSecondary, fontSize: 11, cursor: "pointer", fontFamily: "inherit" }}>{label}</button>
+              <button key={key} onClick={() => setChartType(key)} style={{ padding: "4px 10px", borderRadius: 4, border: "1px solid", borderColor: chartType === key ? theme.accentSolid : theme.borderInput, background: chartType === key ? theme.accentSolid : "transparent", color: chartType === key ? theme.accentText : theme.textSecondary, fontSize: 11, fontWeight: chartType === key ? 600 : 500, cursor: "pointer", fontFamily: "inherit" }}>{label}</button>
             ))}
           </div>
         </div>
-        <div style={{ background: theme.bgPage, borderRadius: 12, padding: "12px 8px", marginBottom: 20 }}>
+        <div style={{ background: theme.bgPage, borderRadius: 6, border: `1px solid ${theme.border}`, padding: "12px 8px", marginBottom: 20 }}>
           <MiniChart data={chartData} color={color} type={chartType} isIntraday={isIntraday} theme={theme} />
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 16 }}>
@@ -100,7 +100,7 @@ export default function StockModal({ stock, price, change24h, change7d, onClose,
             ] : []),
             ["Sektor", stock.sector],
           ].map(([label, val]) => (
-            <div key={label} style={{ background: theme.bgCardAlt, borderRadius: 10, padding: "12px 14px" }}>
+            <div key={label} style={{ background: theme.bgCardAlt, borderRadius: 6, padding: "12px 14px" }}>
               <div style={{ fontSize: 11, color: theme.textSecondary, marginBottom: 4 }}>{label}</div>
               <div style={{ fontSize: 14, fontWeight: 700, color: theme.textBright }}>{val}</div>
             </div>

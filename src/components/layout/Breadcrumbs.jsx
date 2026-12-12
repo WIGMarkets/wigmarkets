@@ -11,11 +11,11 @@ export default function Breadcrumbs({ theme, allInstruments }) {
 
   const ticker = location.pathname.split("/")[2]?.toUpperCase();
   const stock = (allInstruments || []).find(s => s.ticker === ticker);
-  const label = stock ? `${stock.ticker} ${stock.name}` : ticker || "Spółka";
+  const label = stock ? `${stock.ticker} — ${stock.name}` : ticker || "Spółka";
 
   return (
-    <nav aria-label="Breadcrumb" style={{ maxWidth: 1400, margin: "0 auto", padding: isMobile ? "10px 12px 0" : "12px 24px 0" }}>
-      <ol style={{ display: "flex", flexWrap: "wrap", gap: 6, listStyle: "none", margin: 0, padding: 0, fontSize: 13, color: theme.textMuted }}>
+    <nav aria-label="Breadcrumb" style={{ width: "100%", maxWidth: 1280, margin: "0 auto", padding: isMobile ? "10px 12px 0" : "14px 24px 0" }}>
+      <ol style={{ display: "flex", flexWrap: "wrap", justifyContent: "flex-start", gap: 6, listStyle: "none", margin: 0, padding: 0, fontSize: 13, color: theme.textMuted }}>
         <li style={{ display: "flex", alignItems: "center" }}>
           <span
             onClick={() => navigate("/")}

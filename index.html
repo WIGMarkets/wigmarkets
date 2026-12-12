@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WIGmarkets - Notowania GPW</title>
     <meta name="description" content="Kompleksowy portal giełdowy z notowaniami spółek GPW, analizą fundamentalną i techniczną, Fear & Greed Index." />
-    <meta name="theme-color" content="#0d1117" />
+    <meta name="theme-color" content="#F8F9FB" />
 
     <!-- Open Graph -->
     <meta property="og:title" content="WIGmarkets — Notowania GPW w czasie rzeczywistym" />
@@ -60,31 +60,101 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Preload critical API data so fetch starts before JS bundle parses -->
     <link rel="preload" href="/api/gpw-screener" as="fetch" crossorigin="anonymous">
     <link rel="preload" href="/api/indices" as="fetch" crossorigin="anonymous">
+    <script>
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
     <style>
       :root {
-        --bg-primary: #0f1117;
-        --bg-secondary: #1a1d27;
-        --bg-tertiary: #252830;
-        --border: rgba(255,255,255,0.08);
-        --border-hover: rgba(255,255,255,0.15);
-        --text-primary: #f1f5f9;
-        --text-secondary: #94a3b8;
-        --text-muted: #64748b;
-        --accent: #3b82f6;
-        --green: #22c55e;
-        --red: #ef4444;
-        --green-bg: rgba(34,197,94,0.1);
-        --red-bg: rgba(239,68,68,0.1);
-        --font-ui: 'IBM Plex Sans', 'DM Sans', -apple-system, sans-serif;
-        --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Menlo', monospace;
+        --bg-page: #F8F9FB;
+        --bg-primary: #F8F9FB;
+        --bg-card: #FFFFFF;
+        --bg-secondary: #FFFFFF;
+        --bg-card-alt: #F1F5F9;
+        --bg-tertiary: #F1F5F9;
+        --bg-elevated: #E2E8F0;
+        --bg-hover: #F1F5F9;
+        --border: #E2E8F0;
+        --border-hover: #CBD5E1;
+        --border-input: #CBD5E1;
+        --text-primary: #0F172A;
+        --text-secondary: #475569;
+        --text-muted: #64748B;
+        --accent: #1E3A5F;
+        --accent-solid: #1E3A5F;
+        --accent-bg: rgba(30,58,95,0.08);
+        --green: #059669;
+        --red: #DC2626;
+        --warning: #B45309;
+        --green-bg: rgba(5,150,105,0.08);
+        --red-bg: rgba(220,38,38,0.08);
+        --badge-bg: #F1F5F9;
+        --badge-border: #CBD5E1;
+        --badge-text: #0F172A;
+        --font-ui: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'Noto Sans Mono', 'SF Mono', 'Menlo', monospace;
+      }
+
+      [data-theme="dark"] {
+        --bg-page: #0B0D10;
+        --bg-primary: #0B0D10;
+        --bg-card: #12151A;
+        --bg-secondary: #12151A;
+        --bg-card-alt: #181C23;
+        --bg-tertiary: #181C23;
+        --bg-elevated: #222730;
+        --bg-hover: #1A1F27;
+        --border: #222730;
+        --border-hover: #323946;
+        --border-input: #2D3440;
+        --text-primary: #F8FAFC;
+        --text-secondary: #9CA3AF;
+        --text-muted: #737B89;
+        --accent: #7DA6D8;
+        --accent-solid: #1E3A5F;
+        --accent-bg: rgba(125,166,216,0.12);
+        --green: #22C55E;
+        --red: #EF4444;
+        --warning: #F59E0B;
+        --green-bg: rgba(34,197,94,0.10);
+        --red-bg: rgba(239,68,68,0.10);
+        --badge-bg: #181C23;
+        --badge-border: #2D3440;
+        --badge-text: #F8FAFC;
       }
 
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { background: #010409; width: 100%; overflow-x: hidden; }
+      html, body {
+        background: var(--bg-page);
+        color: var(--text-primary);
+        font-family: var(--font-ui);
+        font-feature-settings: "cv01" 0;
+        width: 100%;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      .num, [style*="font-mono"] {
+        font-feature-settings: "tnum" 1, "zero" 0;
+      }
+      .wm-icon-btn {
+        background: transparent;
+        transition: background 0.15s ease;
+      }
+      .wm-icon-btn:hover {
+        background: var(--bg-hover);
+      }
+      .wm-menu-link {
+        background: transparent;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      .wm-menu-link:hover {
+        background: var(--bg-hover);
+      }
 
       @keyframes flash-up {
         0%   { background-color: rgba(34,197,94,0.25); }
@@ -116,9 +186,8 @@
       @keyframes gaugeNeedle {
         from { transform: rotate(-90deg); }
       }
-      @keyframes pulseGlow {
-        0%, 100% { filter: drop-shadow(0 0 6px currentColor); }
-        50%      { filter: drop-shadow(0 0 12px currentColor); }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
       }
       .fade-in-up { animation: fadeInUp 0.35s ease-out both; }
       .fade-in    { animation: fadeIn 0.3s ease-out both; }

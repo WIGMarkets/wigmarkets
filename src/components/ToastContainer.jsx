@@ -20,10 +20,10 @@ export default function ToastContainer({ theme }) {
   if (!toasts.length) return null;
 
   const colors = {
-    info:    { bg: "#3b82f622", border: "#3b82f6", text: "#3b82f6" },
-    success: { bg: "rgba(34,197,94,0.12)", border: "#22c55e", text: "#22c55e" },
-    warning: { bg: "#ffd70022", border: "#ffd700", text: "#ffd700" },
-    error:   { bg: "rgba(239,68,68,0.12)", border: "#ef4444", text: "#ef4444" },
+    info:    { bg: theme.accentBg || "rgba(30,58,95,0.08)", border: theme.accent || "#1E3A5F", text: theme.accent || "#1E3A5F" },
+    success: { bg: theme.greenBg || "rgba(5,150,105,0.08)", border: theme.green || "#059669", text: theme.green || "#059669" },
+    warning: { bg: theme.warningBg || "rgba(180,83,9,0.08)", border: theme.warning || "#B45309", text: theme.warning || "#B45309" },
+    error:   { bg: theme.redBg || "rgba(220,38,38,0.08)", border: theme.red || "#DC2626", text: theme.red || "#DC2626" },
   };
 
   return (
@@ -35,11 +35,11 @@ export default function ToastContainer({ theme }) {
             background: theme.bgCard,
             border: `1px solid ${c.border}`,
             borderLeft: `4px solid ${c.border}`,
-            borderRadius: 10,
+            borderRadius: 6,
             padding: "12px 16px",
             fontSize: 13,
             color: theme.text,
-            boxShadow: "0 4px 20px rgba(0,0,0,0.4)",
+            boxShadow: theme.isDark ? "0 4px 16px rgba(0,0,0,0.4)" : "0 4px 12px rgba(15,23,42,0.08)",
             animation: "toast-in 0.25s ease",
           }}>
             <span style={{ color: c.text, marginRight: 6, display: "inline-flex", alignItems: "center" }}>

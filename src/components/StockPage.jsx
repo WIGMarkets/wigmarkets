@@ -32,36 +32,42 @@ function fmtVol(v) {
   return `${Math.round(v)}`;
 }
 
-/* ─── Semi-circular Signal Gauge (SVG) ────────────────── */
+/* ─── Linear Technical Consensus Bar (FT / Koyfin style) ─ */
 function SignalGauge({ score, label, color, theme }) {
   const s = Math.max(0, Math.min(1, score));
-  const cx = 100, cy = 88, r = 68;
-  const needleAngle = Math.PI * (1 - s);
-  const nl = r - 14;
-  const nx = cx + nl * Math.cos(needleAngle);
-  const ny = cy - nl * Math.sin(needleAngle);
-  const ax1 = cx + r * Math.cos(Math.PI);
-  const ay1 = cy - r * Math.sin(Math.PI);
-  const ax2 = cx + r * Math.cos(0);
-  const ay2 = cy - r * Math.sin(0);
+  const pct = Math.round(s * 100);
+  const zones = [
+    { min: 0, max: 35, width: "35%", color: theme.red },
+    { min: 35, max: 65, width: "30%", color: theme.warning },
+    { min: 65, max: 100, width: "35%", color: theme.green },
+  ];
   return (
-    <div style={{ textAlign: "center", padding: "4px 0" }}>
-      <svg width="200" height="112" viewBox="0 0 200 112">
-        <defs>
-          <linearGradient id="sGaugeGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#ef4444" stopOpacity="0.2" />
-            <stop offset="50%" stopColor="#eab308" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="#22c55e" stopOpacity="0.2" />
-          </linearGradient>
-        </defs>
-        <path d={`M ${ax1} ${ay1} A ${r} ${r} 0 0 1 ${ax2} ${ay2}`} fill="none" stroke="url(#sGaugeGrad)" strokeWidth="14" strokeLinecap="round" />
-        <line x1={cx} y1={cy} x2={nx} y2={ny} stroke={theme.textBright} strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx={cx} cy={cy} r="5" fill={color} stroke={theme.bgCard} strokeWidth="2.5" />
-        <text x="16" y="106" fill={theme.textMuted} fontSize="9" fontFamily="var(--font-ui)">Negatywny</text>
-        <text x="100" y="20" fill={theme.textMuted} fontSize="9" fontFamily="var(--font-ui)" textAnchor="middle">Neutralny</text>
-        <text x="184" y="106" fill={theme.textMuted} fontSize="9" fontFamily="var(--font-ui)" textAnchor="end">Pozytywny</text>
-      </svg>
-      <div style={{ marginTop: -2, fontSize: 16, fontWeight: 800, color, letterSpacing: "0.02em", fontFamily: "var(--font-ui)" }}>{label}</div>
+    <div style={{ padding: "6px 0 12px" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 10 }}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 15, fontWeight: 700, color: theme.textBright, fontFamily: "var(--font-ui)" }}>
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: color, flexShrink: 0 }} />
+          {label}
+        </div>
+        <span style={{ fontSize: 12, fontWeight: 600, color: theme.textMuted, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>
+          {pct}/100
+        </span>
+      </div>
+      <div style={{ position: "relative", width: "100%", marginBottom: 6 }}>
+        <div style={{ display: "flex", gap: 2, width: "100%", height: 6 }}>
+          {zones.map((z, idx) => {
+            const active = idx === zones.length - 1 ? pct >= z.min && pct <= z.max : pct >= z.min && pct < z.max;
+            return (
+              <div key={z.min} style={{ width: z.width, height: "100%", borderRadius: 1, background: active ? z.color : theme.bgElevated, opacity: active ? 0.85 : 1 }} />
+            );
+          })}
+        </div>
+        <div style={{ position: "absolute", left: `calc(${pct}% - 1px)`, top: -4, width: 2, height: 14, background: theme.textBright }} />
+      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: theme.textMuted, fontFamily: "var(--font-ui)" }}>
+        <span>Negatywny</span>
+        <span>Neutralny</span>
+        <span>Pozytywny</span>
+      </div>
     </div>
   );
 }
@@ -103,7 +109,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
   const c24h = changes[stock.ticker]?.change24h ?? 0;
   const c7d = changes[stock.ticker]?.change7d ?? 0;
   const volume = changes[stock.ticker]?.volume ?? 0;
-  const color = c24h >= 0 ? "#22c55e" : "#ef4444";
+  const color = c24h >= 0 ? theme.green : theme.red;
 
   const sym = stock.stooq || stock.ticker.toLowerCase();
   const isStock = !isForex(stock) && !isCommodity(stock);
@@ -261,10 +267,10 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
     const total = buy + sell;
     if (total === 0) return null;
     const score = buy / total;
-    if (score > 0.6) return { label: "Pozytywny", color: "#22c55e", score, buy: Math.round(buy), sell: Math.round(sell) };
-    if (score < 0.4) return { label: "Negatywny", color: "#ef4444", score, buy: Math.round(buy), sell: Math.round(sell) };
-    return { label: "Neutralny", color: "#eab308", score, buy: Math.round(buy), sell: Math.round(sell) };
-  }, [rsi, sma50, sma200, macd, currentPrice]);
+    if (score > 0.6) return { label: "Pozytywny", color: theme.green, score, buy: Math.round(buy), sell: Math.round(sell) };
+    if (score < 0.4) return { label: "Negatywny", color: theme.red, score, buy: Math.round(buy), sell: Math.round(sell) };
+    return { label: "Neutralny", color: theme.warning, score, buy: Math.round(buy), sell: Math.round(sell) };
+  }, [rsi, sma50, sma200, macd, currentPrice, theme.green, theme.red, theme.warning]);
 
   // ─── Dividends ───────────────────────────────────────
   const stockDividends = useMemo(() => {
@@ -320,13 +326,13 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
     if (!value || !sectorVal) return null;
     const r = value / sectorVal;
     if (higherIsBad) {
-      if (r < 0.8) return { label: "Tania", color: "#22c55e" };
-      if (r > 1.2) return { label: "Droga", color: "#ef4444" };
-      return { label: "Neutralna", color: "#eab308" };
+      if (r < 0.8) return { label: "Tania", color: theme.green };
+      if (r > 1.2) return { label: "Droga", color: theme.red };
+      return { label: "Neutralna", color: theme.warning };
     }
-    if (r > 1.2) return { label: "Wysoka", color: "#22c55e" };
-    if (r < 0.8) return { label: "Niska", color: "#ef4444" };
-    return { label: "Średnia", color: "#eab308" };
+    if (r > 1.2) return { label: "Wysoka", color: theme.green };
+    if (r < 0.8) return { label: "Niska", color: theme.red };
+    return { label: "Średnia", color: theme.warning };
   };
 
   const valuations = [
@@ -341,20 +347,20 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
   // ─── HELPER RENDER FUNCTIONS ─────────────────────────
 
   const card = (children, extraStyle = {}) => (
-    <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 14, padding: isMobile ? 18 : 24, transition: "border-color 0.2s", ...extraStyle }}>
+    <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: isMobile ? 16 : 20, transition: "border-color 0.15s", ...extraStyle }}>
       {children}
     </div>
   );
 
   const sectionTitle = (text, rightElement = null) => (
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
-      <div style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 600, fontFamily: "var(--font-ui)" }}>{text}</div>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, marginBottom: 14, borderBottom: `1px solid ${theme.border}` }}>
+      <div style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, fontFamily: "var(--font-ui)" }}>{text}</div>
       {rightElement}
     </div>
   );
 
   const dataRow = (label, value, valueColor = theme.textBright) => (
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "9px 0", borderBottom: `1px solid ${theme.bgCardAlt}`, fontSize: 13 }}>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "9px 0", borderBottom: `1px solid ${theme.border}`, fontSize: 13 }}>
       <span style={{ color: theme.textSecondary, fontFamily: "var(--font-ui)" }}>{label}</span>
       <span style={{ fontWeight: 600, color: valueColor, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{value}</span>
     </div>
@@ -363,64 +369,97 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
   const changePill = (label, value) => {
     if (value == null) return null;
     return (
-      <span style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "3px 10px", borderRadius: 6, fontSize: 12, fontWeight: 600, background: `${changeColor(value)}14`, color: changeColor(value), fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
-        <span style={{ fontSize: 10, color: theme.textMuted, fontFamily: "var(--font-ui)", fontWeight: 500 }}>{label}</span> {changeFmt(value)}
+      <span style={{ display: "inline-flex", alignItems: "baseline", gap: 5, fontSize: 13, fontWeight: 600, color: changeColor(value, theme), fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
+        <span style={{ fontSize: 11, color: theme.textMuted, fontFamily: "var(--font-ui)", fontWeight: 500 }}>{label}</span>
+        {changeFmt(value)}
       </span>
     );
   };
+
+  const w52Pct = (w52Low != null && w52High != null && currentPrice != null && w52High > w52Low)
+    ? Math.min(100, Math.max(0, ((currentPrice - w52Low) / (w52High - w52Low)) * 100))
+    : null;
+
+  const keyMetricRows = isStock
+    ? [
+        { label: "Kapitalizacja", value: effectiveCap ? (effectiveCap >= 1000 ? `${fmt(effectiveCap / 1000, 1)} mld zł` : `${fmt(effectiveCap, 0)} mln zł`) : "b.d." },
+        { label: "C/Z (P/E)", value: apiPE != null ? `${fmt(apiPE)}x` : "b.d." },
+        { label: "C/WK (P/B)", value: apiPB != null ? `${fmt(apiPB)}x` : "b.d." },
+        { label: "Stopa dywidendy", value: divYield != null ? `${fmt(divYield)}%` : "b.d." },
+        { label: "Obrót (dziś)", value: turnoverToday ? `${fmtVol(turnoverToday)} zł` : "b.d." },
+        { label: "Zakres 52 tyg.", value: (w52Low != null && w52High != null) ? `${fmt(w52Low)} – ${fmt(w52High)}` : "b.d.", rangePct: w52Pct },
+        { label: "Otwarcie", value: todayOpen ? `${fmt(todayOpen)} ${stock.unit || "zł"}` : "b.d." },
+        { label: "Wolumen", value: fmtVol(volume) },
+        { label: "Sektor / Indeks", value: [stockSector, gpwInfo?.index].filter(Boolean).join(" · ") || "b.d.", isText: true },
+      ]
+    : [
+        { label: "Otwarcie", value: todayOpen ? `${fmt(todayOpen)} ${stock.unit || ""}` : "b.d." },
+        { label: "Min / Max dziś", value: (todayHighLow.low != null && todayHighLow.high != null) ? `${fmt(todayHighLow.low)} – ${fmt(todayHighLow.high)}` : "b.d." },
+        { label: "Zakres 52 tyg.", value: (w52Low != null && w52High != null) ? `${fmt(w52Low)} – ${fmt(w52High)}` : "b.d.", rangePct: w52Pct },
+        { label: "Wolumen", value: fmtVol(volume) },
+        { label: "Śr. wolumen (30d)", value: effectiveAvgVol ? fmtVol(effectiveAvgVol) : "b.d." },
+        { label: "Kategoria", value: stockSector, isText: true },
+      ];
 
   // ─── RENDER ──────────────────────────────────────────
 
   return (
     <div style={{ color: theme.text, fontFamily: "var(--font-ui)" }}>
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: isMobile ? "24px 12px 16px" : "36px 24px 24px" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: isMobile ? "14px 12px 16px" : "18px 24px 24px" }}>
 
-        {/* ═══ SECTION 2: Hero ═══ */}
-        <div style={{ marginBottom: isMobile ? 24 : 32 }}>
-          {/* Row 1: Logo + Ticker + Name */}
-          <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 12 : 16, marginBottom: 12 }}>
-            <StockLogo ticker={stock.ticker} size={isMobile ? 40 : 48} sector={stockSector} />
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                <span style={{ fontSize: isMobile ? 22 : 28, fontWeight: 800, color: theme.textBright, letterSpacing: "-0.02em" }}>{stock.ticker}</span>
-                <span style={{ padding: "3px 10px", borderRadius: 6, fontSize: 11, fontWeight: 600, background: `${theme.accent}14`, color: theme.accent, whiteSpace: "nowrap" }}>{stockSector}</span>
-                {gpwInfo?.index && (
-                  <span style={{ padding: "3px 10px", borderRadius: 6, fontSize: 11, fontWeight: 500, background: theme.bgCardAlt, color: theme.textSecondary, whiteSpace: "nowrap" }}>{gpwInfo.index}</span>
-                )}
+        {/* ═══ SECTION 2: Compact Institutional Hero ═══ */}
+        <div style={{
+          display: "flex",
+          flexDirection: isMobile ? "column" : "row",
+          justifyContent: "space-between",
+          alignItems: isMobile ? "stretch" : "flex-end",
+          gap: isMobile ? 14 : 20,
+          marginBottom: isMobile ? 18 : 22,
+          paddingBottom: isMobile ? 14 : 18,
+          borderBottom: `1px solid ${theme.border}`,
+        }}>
+          <div>
+            {/* Row 1: Logo + Company Name + Clean Meta Line */}
+            <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 10 : 12, marginBottom: 12 }}>
+              <StockLogo ticker={stock.ticker} size={isMobile ? 36 : 40} sector={stockSector} />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <h1 style={{ fontSize: isMobile ? 20 : 24, fontWeight: 700, color: theme.textBright, margin: 0, lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  {stockName}
+                </h1>
+                <div style={{ fontSize: 12, color: theme.textSecondary, marginTop: 3 }}>
+                  <span style={{ fontFamily: "var(--font-mono)", fontWeight: 600, color: theme.textBright }}>{stock.ticker}</span>
+                  {" · GPW · "}
+                  {stockSector}
+                  {gpwInfo?.index ? ` · ${gpwInfo.index}` : ""}
+                </div>
               </div>
-              <div style={{ fontSize: 14, color: theme.textSecondary, marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{stockName}</div>
+            </div>
+
+            {/* Row 2: Neutral Price + Clean Inline Change Readouts */}
+            <div style={{ display: "flex", alignItems: isMobile ? "flex-start" : "baseline", gap: isMobile ? 10 : 20, flexWrap: "wrap" }}>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
+                <span style={{ fontSize: isMobile ? 32 : 38, fontWeight: 700, color: theme.textBright, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em", lineHeight: 1 }}>
+                  {currentPrice ? fmt(currentPrice) : "b.d."}
+                </span>
+                <span style={{ fontSize: isMobile ? 14 : 15, color: theme.textMuted, fontWeight: 500 }}>{stock.unit || "zł"}</span>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+                {changePill("24h", c24h)}
+                {changePill("7d", c7d)}
+                {!isMobile && changePill("1M", change1M)}
+                {!isMobile && changePill("YTD", changeYTD)}
+              </div>
             </div>
           </div>
 
-          {/* Row 2: Price + Change badges + Signal */}
-          <div style={{ display: "flex", alignItems: isMobile ? "flex-start" : "baseline", gap: isMobile ? 12 : 20, flexWrap: "wrap" }}>
-            <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-              <span style={{ fontSize: isMobile ? 36 : 48, fontWeight: 800, color: theme.textBright, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em", lineHeight: 1 }}>
-                {currentPrice ? fmt(currentPrice) : "b.d."}
-              </span>
-              <span style={{ fontSize: isMobile ? 14 : 16, color: theme.textMuted, fontWeight: 500 }}>{stock.unit || "zł"}</span>
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-              {changePill("24h", c24h)}
-              {changePill("7d", c7d)}
-              {!isMobile && changePill("1M", change1M)}
-              {!isMobile && changePill("YTD", changeYTD)}
-            </div>
-            {signal && !isMobile && (
-              <span style={{ marginLeft: "auto", padding: "5px 14px", borderRadius: 8, fontSize: 12, fontWeight: 700, background: `${signal.color}18`, color: signal.color, letterSpacing: "0.03em", whiteSpace: "nowrap" }}>
-                {signal.label} ({signal.buy}/{signal.buy + signal.sell})
-              </span>
-            )}
-          </div>
-
-          {/* Row 3: Action buttons */}
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 14, flexWrap: "wrap" }}>
+          {/* Action buttons */}
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", flexShrink: 0 }}>
             {watchlist && toggleWatch && (
               <button onClick={() => toggleWatch(stock.ticker)} style={{
-                display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 14px", borderRadius: 8,
-                border: `1px solid ${watchlist.has(stock.ticker) ? "#eab308" : theme.border}`,
-                background: watchlist.has(stock.ticker) ? "#eab30812" : "transparent",
-                color: watchlist.has(stock.ticker) ? "#eab308" : theme.textSecondary,
+                display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 12px", borderRadius: 4,
+                border: `1px solid ${watchlist.has(stock.ticker) ? theme.warning : theme.borderInput}`,
+                background: watchlist.has(stock.ticker) ? theme.warningBg : theme.bgCard,
+                color: watchlist.has(stock.ticker) ? theme.warning : theme.textSecondary,
                 fontSize: 12, cursor: "pointer", fontFamily: "inherit", fontWeight: 600, transition: "all 0.15s",
               }}>
                 <WatchStar active={watchlist.has(stock.ticker)} theme={theme} />
@@ -428,15 +467,15 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
               </button>
             )}
             <button onClick={handleNavigatePortfolio} style={{
-              display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 14px", borderRadius: 8,
-              border: `1px solid ${theme.border}`, background: "transparent",
+              display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 12px", borderRadius: 4,
+              border: `1px solid ${theme.borderInput}`, background: theme.bgCard,
               color: theme.textSecondary, fontSize: 12, cursor: "pointer", fontFamily: "inherit", fontWeight: 600, transition: "all 0.15s",
             }}>
               <Icon name="briefcase" size={13} /> Portfolio
             </button>
             <button onClick={() => setShowCalc(true)} style={{
-              display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 14px", borderRadius: 8,
-              border: `1px solid ${theme.border}`, background: "transparent",
+              display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 12px", borderRadius: 4,
+              border: `1px solid ${theme.borderInput}`, background: theme.bgCard,
               color: theme.textSecondary, fontSize: 12, cursor: "pointer", fontFamily: "inherit", fontWeight: 600, transition: "all 0.15s",
             }}>
               <Icon name="calculator" size={13} /> Kalkulator P/L
@@ -444,74 +483,101 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
           </div>
         </div>
 
-        {/* ═══ SECTION 3: Chart ═══ */}
-        {card(
-          <>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, flexWrap: "wrap", gap: 8 }}>
-              {sectionTitle("Wykres", null)}
-              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", marginBottom: 18 }}>
-                <div style={{ display: "flex", gap: 3, background: theme.bgCardAlt, borderRadius: 8, padding: 3 }}>
-                  {["1D", "1W", "1M", "3M", "1R", "YTD", "MAX"].map(r => (
-                    <button key={r} onClick={() => setRange(r)} style={{
-                      padding: "5px 10px", borderRadius: 6, border: "none",
-                      background: range === r ? theme.accent : "transparent",
-                      color: range === r ? "#fff" : theme.textSecondary,
-                      fontSize: 11, cursor: "pointer", fontFamily: "inherit", fontWeight: range === r ? 700 : 500, transition: "all 0.15s",
-                    }}>{r}</button>
-                  ))}
+        {/* ═══ SECTION 3: Above-the-fold 2-column Chart (69%) + Kluczowe wskaźniki (31%) ═══ */}
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 69fr) minmax(0, 31fr)",
+          gap: 20,
+          alignItems: "stretch",
+          marginBottom: isMobile ? 20 : 24,
+        }}>
+          {card(
+            <>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, marginBottom: 12, borderBottom: `1px solid ${theme.border}`, flexWrap: "wrap", gap: 8 }}>
+                <div style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, fontFamily: "var(--font-ui)" }}>
+                  Wykres notowań
                 </div>
-                <div style={{ display: "flex", gap: 3, background: theme.bgCardAlt, borderRadius: 8, padding: 3 }}>
-                  {[{ key: "line", label: "Linia" }, { key: "candle", label: "Świece" }].map(({ key, label }) => (
-                    <button key={key} onClick={() => setChartType(key)} style={{
-                      padding: "5px 10px", borderRadius: 6, border: "none",
-                      background: chartType === key ? theme.accent : "transparent",
-                      color: chartType === key ? "#fff" : theme.textSecondary,
-                      fontSize: 11, cursor: "pointer", fontFamily: "inherit", fontWeight: chartType === key ? 700 : 500, transition: "all 0.15s",
-                    }}>{label}</button>
-                  ))}
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                  <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
+                    {["1D", "1W", "1M", "3M", "1R", "YTD", "MAX"].map(r => (
+                      <button key={r} onClick={() => setRange(r)} style={{
+                        padding: "4px 9px", borderRadius: 3, border: "none",
+                        background: range === r ? theme.accentSolid : "transparent",
+                        color: range === r ? theme.accentText : theme.textSecondary,
+                        fontSize: 11, cursor: "pointer", fontFamily: "var(--font-mono)", fontWeight: range === r ? 700 : 500, transition: "all 0.15s",
+                      }}>{r}</button>
+                    ))}
+                  </div>
+                  <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
+                    {[{ key: "line", label: "Linia" }, { key: "candle", label: "Świece" }].map(({ key, label }) => (
+                      <button key={key} onClick={() => setChartType(key)} style={{
+                        padding: "4px 9px", borderRadius: 3, border: "none",
+                        background: chartType === key ? theme.accentSolid : "transparent",
+                        color: chartType === key ? theme.accentText : theme.textSecondary,
+                        fontSize: 11, cursor: "pointer", fontFamily: "inherit", fontWeight: chartType === key ? 700 : 500, transition: "all 0.15s",
+                      }}>{label}</button>
+                    ))}
+                  </div>
+                  <button onClick={() => setFullscreen(f => !f)} title={fullscreen ? "Zamknij pełny ekran" : "Pełny ekran"} style={{
+                    padding: "5px 9px", borderRadius: 4, border: `1px solid ${theme.borderInput}`, background: "transparent",
+                    color: theme.textSecondary, fontSize: 13, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s",
+                  }}>
+                    <Icon name={fullscreen ? "x" : "grid"} size={14} />
+                  </button>
                 </div>
-                <button onClick={() => setFullscreen(f => !f)} title={fullscreen ? "Zamknij pełny ekran" : "Pełny ekran"} style={{
-                  padding: "5px 10px", borderRadius: 6, border: `1px solid ${theme.border}`, background: "transparent",
-                  color: theme.textSecondary, fontSize: 13, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s",
-                }}>
-                  <Icon name={fullscreen ? "x" : "grid"} size={14} />
-                </button>
+              </div>
+              <div style={{ background: theme.bgPage, border: `1px solid ${theme.border}`, borderRadius: 4, padding: "8px 8px 4px" }}>
+                <LargeChart data={chartData} color={color} theme={theme} type={chartType} isIntraday={isIntraday} unit={stock.unit || "zł"} />
+              </div>
+            </>,
+            fullscreen ? { position: "fixed", inset: 0, zIndex: 5000, borderRadius: 0, overflow: "auto", marginBottom: 0 } : {}
+          )}
+
+          {/* Right column: Compact Key Metrics */}
+          {card(
+            <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
+              <div style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, fontFamily: "var(--font-ui)", paddingBottom: 10, marginBottom: 8, borderBottom: `1px solid ${theme.border}` }}>
+                Kluczowe wskaźniki
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                {keyMetricRows.map((m, idx) => (
+                  <div key={m.label} style={{
+                    padding: "8px 0",
+                    borderBottom: idx < keyMetricRows.length - 1 ? `1px solid ${theme.border}` : "none",
+                  }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, fontSize: 13 }}>
+                      <span style={{ color: theme.textSecondary, fontFamily: "var(--font-ui)", flexShrink: 0 }}>{m.label}</span>
+                      <span style={{
+                        fontWeight: 600,
+                        color: m.value === "b.d." ? theme.textMuted : theme.textBright,
+                        fontFamily: m.isText ? "var(--font-ui)" : "var(--font-mono)",
+                        fontVariantNumeric: "tabular-nums",
+                        textAlign: "right",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}>{m.value}</span>
+                    </div>
+                    {m.rangePct != null && (
+                      <div style={{ marginTop: 6, height: 4, background: theme.bgElevated, borderRadius: 2, position: "relative" }}>
+                        <div style={{
+                          position: "absolute", left: 0, top: 0, bottom: 0,
+                          width: `${m.rangePct}%`, background: theme.accent, borderRadius: 2,
+                        }} />
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
-            <div style={{ background: theme.bgPage, borderRadius: 12, padding: "8px 8px 4px" }}>
-              <LargeChart data={chartData} color={color} theme={theme} type={chartType} isIntraday={isIntraday} unit={stock.unit || "zł"} />
-            </div>
-          </>,
-          fullscreen ? { position: "fixed", inset: 0, zIndex: 5000, borderRadius: 0, overflow: "auto", marginBottom: 0 } : { marginBottom: isMobile ? 20 : 28 }
-        )}
+          )}
+        </div>
+
         {fullscreen && (
-          <button onClick={() => setFullscreen(false)} style={{ position: "fixed", top: 16, right: 16, zIndex: 5001, padding: "8px 16px", borderRadius: 8, border: `1px solid ${theme.border}`, background: theme.bgCard, color: theme.textBright, fontSize: 13, cursor: "pointer", fontFamily: "inherit", fontWeight: 600 }}>
+          <button onClick={() => setFullscreen(false)} style={{ position: "fixed", top: 16, right: 16, zIndex: 5001, padding: "8px 16px", borderRadius: 4, border: `1px solid ${theme.border}`, background: theme.bgCard, color: theme.textBright, fontSize: 13, cursor: "pointer", fontFamily: "inherit", fontWeight: 600 }}>
             Zamknij
           </button>
         )}
-
-        {/* ═══ SECTION 4: Key Metrics Strip ═══ */}
-        <div style={{ display: "flex", gap: isMobile ? 10 : 14, overflowX: "auto", paddingBottom: 4, marginBottom: isMobile ? 20 : 28, WebkitOverflowScrolling: "touch" }}>
-          {[
-            isStock && effectiveCap && { label: "Kapitalizacja", value: effectiveCap >= 1000 ? `${fmt(effectiveCap / 1000, 1)} mld zł` : `${fmt(effectiveCap, 0)} mln zł` },
-            isStock && apiPE != null && { label: "C/Z (P/E)", value: `${fmt(apiPE)}x` },
-            isStock && apiPB != null && { label: "C/WK (P/B)", value: `${fmt(apiPB)}x` },
-            isStock && cur.eps != null && { label: "EPS", value: `${fmt(cur.eps)} PLN` },
-            isStock && divYield != null && { label: "Stopa dyw.", value: `${fmt(divYield)}%`, color: "#22c55e" },
-            { label: "Wolumen", value: fmtVol(volume) },
-            { label: "Obrót", value: turnoverToday ? fmtVol(turnoverToday) : "b.d." },
-            { label: "Otwarcie", value: todayOpen ? `${fmt(todayOpen)}` : "b.d." },
-            w52Low != null && w52High != null && { label: "52 tyg. min/max", value: `${fmt(w52Low)} / ${fmt(w52High)}` },
-          ].filter(Boolean).map(({ label, value, color: metricColor }) => (
-            <div key={label} style={{
-              flexShrink: 0, background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 10,
-              padding: isMobile ? "12px 14px" : "14px 18px", minWidth: isMobile ? 110 : 130,
-            }}>
-              <div style={{ fontSize: 10, color: theme.textMuted, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 4, whiteSpace: "nowrap" }}>{label}</div>
-              <div style={{ fontSize: 14, fontWeight: 700, color: metricColor || theme.textBright, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{value}</div>
-            </div>
-          ))}
-        </div>
 
         {/* ═══ SECTION 4b: O spółce ═══ */}
         {isStock && (() => {
@@ -521,11 +587,11 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
             <div style={{
               background: theme.bgCard,
               border: `1px solid ${theme.border}`,
-              borderRadius: 14,
-              padding: isMobile ? 18 : 24,
-              marginBottom: isMobile ? 20 : 28,
+              borderRadius: 4,
+              padding: isMobile ? 16 : 20,
+              marginBottom: isMobile ? 20 : 24,
             }}>
-              <div style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 600, fontFamily: "var(--font-ui)", marginBottom: 14 }}>
+              <div style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, fontFamily: "var(--font-ui)", paddingBottom: 10, marginBottom: 14, borderBottom: `1px solid ${theme.border}` }}>
                 O spółce
               </div>
               <p style={{ fontSize: 14, color: theme.textSecondary, lineHeight: 1.7, margin: 0, marginBottom: 14, fontFamily: "var(--font-ui)" }}>
@@ -564,7 +630,25 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
             {/* ─── Technical Analysis ─── */}
             {card(
               <>
-                {sectionTitle("Analiza techniczna")}
+                {sectionTitle(
+                  "Analiza techniczna",
+                  signal && (
+                    <span style={{
+                      padding: "3px 10px",
+                      borderRadius: 4,
+                      fontSize: 12,
+                      fontWeight: 700,
+                      border: `1px solid ${signal.color}`,
+                      background: theme.bgCardAlt,
+                      color: signal.color,
+                      letterSpacing: "0.02em",
+                      whiteSpace: "nowrap",
+                      fontFamily: "var(--font-ui)",
+                    }}>
+                      {signal.label} ({signal.buy}/{signal.buy + signal.sell})
+                    </span>
+                  )
+                )}
 
                 {signal ? (
                   <SignalGauge score={signal.score} label={signal.label} color={signal.color} theme={theme} />
@@ -574,8 +658,18 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                   </div>
                 )}
                 {signal && (
-                  <div style={{ textAlign: "center", fontSize: 11, color: theme.textMuted, marginBottom: 16 }}>
-                    {signal.buy} pozytywnych / {signal.sell} negatywnych wskaźników
+                  <div style={{
+                    background: theme.bgCardAlt,
+                    border: `1px solid ${theme.border}`,
+                    borderRadius: 4,
+                    padding: "10px 12px",
+                    marginTop: 8,
+                    marginBottom: 16,
+                    fontSize: 12,
+                    color: theme.textSecondary,
+                    lineHeight: 1.55,
+                  }}>
+                    Ocena techniczna ({signal.buy}/{signal.buy + signal.sell}) jest wyliczana automatycznie na podstawie 4 wskaźników: RSI(14), położenia kursu względem średnich SMA 50 i SMA 200 oraz histogramu MACD ({signal.buy} sygn. popytowe, {signal.sell} sygn. podażowe).
                   </div>
                 )}
 
@@ -583,10 +677,10 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                   <div style={{ marginBottom: 14 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6 }}>
                       <span style={{ fontSize: 12, color: theme.textSecondary, fontWeight: 600 }}>RSI (14)</span>
-                      <span style={{ fontSize: 18, fontWeight: 800, color: rsi > 70 ? "#ef4444" : rsi < 30 ? "#22c55e" : "#eab308", fontFamily: "var(--font-mono)" }}>{rsi.toFixed(1)}</span>
+                      <span style={{ fontSize: 18, fontWeight: 700, color: rsi > 70 ? theme.red : rsi < 30 ? theme.green : theme.warning, fontFamily: "var(--font-mono)" }}>{rsi.toFixed(1)}</span>
                     </div>
                     <div style={{ height: 6, background: theme.bgElevated, borderRadius: 4, position: "relative", overflow: "hidden" }}>
-                      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, borderRadius: 4, width: `${Math.min(Math.max(rsi, 0), 100)}%`, background: "linear-gradient(90deg, #22c55e, #eab308, #ef4444)", transition: "width 0.6s ease" }} />
+                      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, borderRadius: 4, width: `${Math.min(Math.max(rsi, 0), 100)}%`, background: `linear-gradient(90deg, ${theme.green}, ${theme.warning}, ${theme.red})`, transition: "width 0.6s ease" }} />
                     </div>
                     <div style={{ fontSize: 11, color: theme.textMuted, marginTop: 6, fontStyle: "italic" }}>
                       {rsi > 70 ? "Wykupiony — potencjalne ryzyko korekty" : rsi < 30 ? "Wyprzedany — potencjalna okazja" : "Strefa neutralna — brak wyraźnego sygnału"}
@@ -599,10 +693,10 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                     const hasPrice = currentPrice != null;
                     const above = hasPrice && currentPrice > sma50;
                     return (
-                      <div style={{ padding: "10px 0", borderBottom: `1px solid ${theme.bgCardAlt}` }}>
+                      <div style={{ padding: "10px 0", borderBottom: `1px solid ${theme.border}` }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13 }}>
                           <span style={{ color: theme.textSecondary }}>SMA 50</span>
-                          <span style={{ fontWeight: 600, color: !hasPrice ? theme.textBright : above ? "#22c55e" : "#ef4444", fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(sma50)}{hasPrice ? (above ? " ▲" : " ▼") : ""}</span>
+                          <span style={{ fontWeight: 600, color: !hasPrice ? theme.textBright : above ? theme.green : theme.red, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(sma50)}{hasPrice ? (above ? " ▲" : " ▼") : ""}</span>
                         </div>
                         {hasPrice && (
                           <div style={{ fontSize: 11, color: theme.textMuted, marginTop: 3, fontStyle: "italic" }}>
@@ -616,10 +710,10 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                     const hasPrice = currentPrice != null;
                     const above = hasPrice && currentPrice > sma200;
                     return (
-                      <div style={{ padding: "10px 0", borderBottom: `1px solid ${theme.bgCardAlt}` }}>
+                      <div style={{ padding: "10px 0", borderBottom: `1px solid ${theme.border}` }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13 }}>
                           <span style={{ color: theme.textSecondary }}>SMA 200</span>
-                          <span style={{ fontWeight: 600, color: !hasPrice ? theme.textBright : above ? "#22c55e" : "#ef4444", fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(sma200)}{hasPrice ? (above ? " ▲" : " ▼") : ""}</span>
+                          <span style={{ fontWeight: 600, color: !hasPrice ? theme.textBright : above ? theme.green : theme.red, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(sma200)}{hasPrice ? (above ? " ▲" : " ▼") : ""}</span>
                         </div>
                         {hasPrice && (
                           <div style={{ fontSize: 11, color: theme.textMuted, marginTop: 3, fontStyle: "italic" }}>
@@ -630,14 +724,14 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                     );
                   })()}
                   {macd && (
-                    <div style={{ padding: "10px 0", borderBottom: `1px solid ${theme.bgCardAlt}` }}>
+                    <div style={{ padding: "10px 0", borderBottom: `1px solid ${theme.border}` }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13 }}>
                         <span style={{ color: theme.textSecondary }}>MACD</span>
-                        <span style={{ fontWeight: 600, color: macd.histogram > 0 ? "#22c55e" : "#ef4444", fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(macd.macd)}</span>
+                        <span style={{ fontWeight: 600, color: macd.histogram > 0 ? theme.green : theme.red, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(macd.macd)}</span>
                       </div>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, marginTop: 4 }}>
                         <span style={{ color: theme.textMuted }}>Signal: {fmt(macd.signal)}</span>
-                        <span style={{ color: theme.textMuted }}>Histogram: <span style={{ color: macd.histogram > 0 ? "#22c55e" : "#ef4444", fontWeight: 600 }}>{fmt(macd.histogram)}</span></span>
+                        <span style={{ color: theme.textMuted }}>Histogram: <span style={{ color: macd.histogram > 0 ? theme.green : theme.red, fontWeight: 600 }}>{fmt(macd.histogram)}</span></span>
                       </div>
                       <div style={{ fontSize: 11, color: theme.textMuted, marginTop: 3, fontStyle: "italic" }}>
                         {macd.histogram > 0 ? "Momentum wzrostowe — MACD powyżej linii sygnału" : "Momentum spadkowe — MACD poniżej linii sygnału"}
@@ -652,7 +746,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                   </div>
                 )}
 
-                <div style={{ fontSize: 10, color: theme.textMuted, marginTop: 14, paddingTop: 10, borderTop: `1px solid ${theme.bgCardAlt}` }}>
+                <div style={{ fontSize: 10, color: theme.textMuted, marginTop: 14, paddingTop: 10, borderTop: `1px solid ${theme.border}` }}>
                   Analiza techniczna nie stanowi rekomendacji inwestycyjnej.
                 </div>
               </>
@@ -662,9 +756,9 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
             {card(
               <>
                 {sectionTitle("Wycena vs sektor",
-                  <span style={{ fontSize: 11, background: `${theme.accent}14`, color: theme.accent, borderRadius: 6, padding: "3px 10px", fontWeight: 600 }}>{stock.sector}</span>
+                  <span style={{ fontSize: 11, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, color: theme.textSecondary, borderRadius: 4, padding: "2px 8px", fontWeight: 600 }}>{stock.sector}</span>
                 )}
-                <div style={{ fontSize: 11, color: theme.textMuted, marginBottom: 20, marginTop: -10 }}>
+                <div style={{ fontSize: 11, color: theme.textMuted, marginBottom: 16, marginTop: -8 }}>
                   Porównanie do średniej sektorowej GPW
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
@@ -672,16 +766,16 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                     const status = valStatus(value, sectorVal, higherIsBad);
                     const pct = (value && sectorVal) ? Math.min(Math.max((value / sectorVal) * 50, 5), 95) : 50;
                     return (
-                      <div key={label} style={{ background: theme.bgCardAlt, borderRadius: 10, padding: "14px 16px" }}>
+                      <div key={label} style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: "12px 14px" }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
                           <div>
                             <div style={{ fontSize: 10, color: theme.textMuted, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>{label}</div>
-                            <div style={{ fontSize: 20, fontWeight: 800, color: theme.textBright, marginTop: 2, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>
+                            <div style={{ fontSize: 20, fontWeight: 700, color: theme.textBright, marginTop: 2, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>
                               {value !== null ? `${typeof value === "number" ? (Number.isInteger(value) ? value : value.toFixed(1)) : value}${unit}` : "b.d."}
                             </div>
                           </div>
                           {status && (
-                            <div style={{ background: `${status.color}18`, color: status.color, borderRadius: 6, padding: "3px 8px", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>
+                            <div style={{ border: `1px solid ${status.color}`, color: status.color, background: theme.bgCard, borderRadius: 4, padding: "2px 7px", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>
                               {status.label}
                             </div>
                           )}
@@ -689,10 +783,10 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                         <div style={{ position: "relative", height: 5, background: theme.border, borderRadius: 3, marginBottom: 6 }}>
                           <div style={{ position: "absolute", left: "50%", top: -2, width: 1.5, height: 9, background: theme.textMuted, borderRadius: 1, transform: "translateX(-50%)" }} />
                           {value !== null && sectorVal !== null && (
-                            <div style={{ position: "absolute", left: `${pct}%`, top: "50%", width: 9, height: 9, borderRadius: "50%", background: status?.color || theme.accent, border: `2px solid ${theme.bgCard}`, transform: "translate(-50%, -50%)", boxShadow: `0 0 6px ${status?.color || theme.accent}66` }} />
+                            <div style={{ position: "absolute", left: `${pct}%`, top: "50%", width: 9, height: 9, borderRadius: "50%", background: status?.color || theme.accent, border: `2px solid ${theme.bgCard}`, transform: "translate(-50%, -50%)" }} />
                           )}
                         </div>
-                        <div style={{ fontSize: 9, color: theme.textMuted, textAlign: "center" }}>{desc}</div>
+                        <div style={{ fontSize: 10, color: theme.textMuted, textAlign: "center" }}>{desc}</div>
                       </div>
                     );
                   })}
@@ -730,13 +824,13 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                     <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(3, 1fr)", gap: 12 }}>
                       {[
                         { label: "Przychody (TTM)", value: cur.revenue, fmtFn: v => { const abs = Math.abs(v); return abs >= 1000 ? `${(v / 1000).toFixed(1)} mld` : `${v.toFixed(0)} mln`; } },
-                        { label: "Zysk netto (TTM)", value: cur.netIncome, fmtFn: v => { const abs = Math.abs(v); return abs >= 1000 ? `${(v / 1000).toFixed(1)} mld` : `${v.toFixed(0)} mln`; }, colorFn: v => v >= 0 ? "#22c55e" : "#ef4444" },
+                        { label: "Zysk netto (TTM)", value: cur.netIncome, fmtFn: v => { const abs = Math.abs(v); return abs >= 1000 ? `${(v / 1000).toFixed(1)} mld` : `${v.toFixed(0)} mln`; }, colorFn: v => v >= 0 ? theme.green : theme.red },
                         { label: "EBITDA", value: cur.ebitda, fmtFn: v => { const abs = Math.abs(v); return abs >= 1000 ? `${(v / 1000).toFixed(1)} mld` : `${v.toFixed(0)} mln`; } },
                         { label: "EPS", value: cur.eps, fmtFn: v => `${v.toFixed(2)} PLN` },
                         { label: "Wart. księgowa/akcję", value: bvps, fmtFn: v => `${v.toFixed(2)} PLN` },
                         { label: "Zadłużenie netto", value: cur.netDebt, fmtFn: v => { const abs = Math.abs(v); return abs >= 1000 ? `${(v / 1000).toFixed(1)} mld` : `${v.toFixed(0)} mln`; } },
                       ].map(({ label, value, fmtFn, colorFn }) => (
-                        <div key={label} style={{ background: theme.bgCardAlt, borderRadius: 10, padding: "14px 16px" }}>
+                        <div key={label} style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: "12px 14px" }}>
                           <div style={{ fontSize: 10, color: theme.textMuted, marginBottom: 4, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>{label}</div>
                           <div style={{
                             fontSize: 17, fontWeight: 700, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums",
@@ -756,7 +850,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                 <>
                   {sectionTitle("Przychody i zysk netto")}
                   <div style={{ fontSize: 10, color: theme.textMuted, marginBottom: 16, marginTop: -10 }}>Wartości w mln PLN (M) lub mld PLN (B)</div>
-                  <div style={{ background: theme.bgPage, borderRadius: 10, padding: "12px 8px" }}>
+                  <div style={{ background: theme.bgPage, border: `1px solid ${theme.border}`, borderRadius: 4, padding: "12px 8px" }}>
                     <FinancialBarChart annual={fundamentals.annual} theme={theme} />
                   </div>
                 </>,
@@ -781,19 +875,19 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                 ) : (
                   <>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10, marginBottom: 16 }}>
-                      <div style={{ background: theme.bgCardAlt, borderRadius: 10, padding: "12px 14px" }}>
+                      <div style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: "12px 14px" }}>
                         <div style={{ fontSize: 10, color: theme.textMuted, marginBottom: 4, fontWeight: 600, textTransform: "uppercase" }}>Kwota</div>
                         <div style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, fontFamily: "var(--font-mono)" }}>
                           {latestDiv.divPerShare > 0 ? `${fmt(latestDiv.divPerShare)} zł` : "b.d."}
                         </div>
                       </div>
-                      <div style={{ background: theme.bgCardAlt, borderRadius: 10, padding: "12px 14px" }}>
+                      <div style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: "12px 14px" }}>
                         <div style={{ fontSize: 10, color: theme.textMuted, marginBottom: 4, fontWeight: 600, textTransform: "uppercase" }}>Stopa</div>
-                        <div style={{ fontSize: 16, fontWeight: 700, color: latestDiv.divYield > 0 ? "#22c55e" : theme.textBright, fontFamily: "var(--font-mono)" }}>
+                        <div style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, fontFamily: "var(--font-mono)" }}>
                           {latestDiv.divYield > 0 ? `${fmt(latestDiv.divYield)}%` : "b.d."}
                         </div>
                       </div>
-                      <div style={{ background: theme.bgCardAlt, borderRadius: 10, padding: "12px 14px" }}>
+                      <div style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: "12px 14px" }}>
                         <div style={{ fontSize: 10, color: theme.textMuted, marginBottom: 4, fontWeight: 600, textTransform: "uppercase" }}>Streak</div>
                         <div style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, fontFamily: "var(--font-mono)" }}>
                           {latestDiv.streak ? `${latestDiv.streak} lat` : "b.d."}
@@ -810,7 +904,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                             <span style={{ fontFamily: "var(--font-mono)" }}>{h.year}</span>
                             <span style={{ textAlign: "right", fontFamily: "var(--font-mono)" }}>{h.amount > 0 ? `${fmt(h.amount)} zł` : "b.d."}</span>
                             <span style={{ textAlign: "right", fontFamily: "var(--font-mono)" }}>{h.yield > 0 ? `${fmt(h.yield)}%` : "b.d."}</span>
-                            <span style={{ textAlign: "right", color: h.amount > 0 ? "#22c55e" : theme.textMuted, fontSize: 11 }}>{h.amount > 0 ? "Wypłacona" : "Brak"}</span>
+                            <span style={{ textAlign: "right", color: h.amount > 0 ? theme.green : theme.textMuted, fontSize: 11 }}>{h.amount > 0 ? "Wypłacona" : "Brak"}</span>
                           </div>
                         ))}
                       </div>
@@ -835,7 +929,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                   {gpwInfo?.index && dataRow("Indeks", gpwInfo.index)}
                 </div>
 
-                <div style={{ marginTop: 18, padding: "14px 16px", background: theme.bgCardAlt, borderRadius: 10 }}>
+                <div style={{ marginTop: 18, padding: "14px 16px", background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4 }}>
                   <div style={{ fontSize: 10, color: theme.textMuted, fontWeight: 600, textTransform: "uppercase", marginBottom: 8 }}>Podsumowanie sesji</div>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                     <div>
@@ -870,8 +964,8 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
             <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
               {dataRow("Kurs", currentPrice ? `${fmt(currentPrice)} ${stock.unit || ""}` : "b.d.")}
               {dataRow("Otwarcie", todayOpen ? fmt(todayOpen) : "b.d.")}
-              {dataRow("Zmiana 24h", changeFmt(c24h), changeColor(c24h))}
-              {dataRow("Zmiana 7d", changeFmt(c7d), changeColor(c7d))}
+              {dataRow("Zmiana 24h", changeFmt(c24h), changeColor(c24h, theme))}
+              {dataRow("Zmiana 7d", changeFmt(c7d), changeColor(c7d, theme))}
               {dataRow("Min/Max dziś", todayHighLow.low != null && todayHighLow.high != null ? `${fmt(todayHighLow.low)} / ${fmt(todayHighLow.high)}` : "b.d.")}
               {dataRow("Min/Max 52 tyg.", w52Low != null && w52High != null ? `${fmt(w52Low)} / ${fmt(w52High)}` : "b.d.")}
               {dataRow("Wolumen", fmtVol(volume))}
@@ -885,23 +979,41 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
         {/* Non-stock technical indicators */}
         {!isStock && (rsi != null || sma50 != null || macd) && card(
           <>
-            {sectionTitle("Wskaźniki techniczne")}
+            {sectionTitle(
+              "Wskaźniki techniczne",
+              signal && (
+                <span style={{
+                  padding: "3px 10px", borderRadius: 4, fontSize: 12, fontWeight: 700,
+                  border: `1px solid ${signal.color}`, background: theme.bgCardAlt, color: signal.color,
+                }}>
+                  {signal.label} ({signal.buy}/{signal.buy + signal.sell})
+                </span>
+              )
+            )}
             {signal && <SignalGauge score={signal.score} label={signal.label} color={signal.color} theme={theme} />}
+            {signal && (
+              <div style={{
+                background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4,
+                padding: "10px 12px", marginTop: 8, marginBottom: 14, fontSize: 12, color: theme.textSecondary, lineHeight: 1.55,
+              }}>
+                Ocena techniczna ({signal.buy}/{signal.buy + signal.sell}) jest wyliczana automatycznie na podstawie RSI(14), średnich SMA 50 i SMA 200 oraz histogramu MACD.
+              </div>
+            )}
             {rsi != null && (
               <div style={{ marginBottom: 10 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6 }}>
                   <span style={{ fontSize: 12, color: theme.textSecondary, fontWeight: 600 }}>RSI (14)</span>
-                  <span style={{ fontSize: 18, fontWeight: 800, color: rsi > 70 ? "#ef4444" : rsi < 30 ? "#22c55e" : "#eab308", fontFamily: "var(--font-mono)" }}>{rsi.toFixed(1)}</span>
+                  <span style={{ fontSize: 18, fontWeight: 800, color: rsi > 70 ? theme.red : rsi < 30 ? theme.green : theme.warning, fontFamily: "var(--font-mono)" }}>{rsi.toFixed(1)}</span>
                 </div>
                 <div style={{ height: 6, background: theme.bgElevated, borderRadius: 4, position: "relative", overflow: "hidden" }}>
-                  <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, borderRadius: 4, width: `${Math.min(Math.max(rsi, 0), 100)}%`, background: "linear-gradient(90deg, #22c55e, #eab308, #ef4444)", transition: "width 0.6s ease" }} />
+                  <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, borderRadius: 4, width: `${Math.min(Math.max(rsi, 0), 100)}%`, background: `linear-gradient(90deg, ${theme.green}, ${theme.warning}, ${theme.red})`, transition: "width 0.6s ease" }} />
                 </div>
               </div>
             )}
-            {sma50 != null && dataRow("SMA 50", `${fmt(sma50)}${currentPrice != null ? (currentPrice > sma50 ? " ▲" : " ▼") : ""}`, currentPrice == null ? theme.textBright : currentPrice > sma50 ? "#22c55e" : "#ef4444")}
-            {sma200 != null && dataRow("SMA 200", `${fmt(sma200)}${currentPrice != null ? (currentPrice > sma200 ? " ▲" : " ▼") : ""}`, currentPrice == null ? theme.textBright : currentPrice > sma200 ? "#22c55e" : "#ef4444")}
-            {macd && dataRow("MACD", fmt(macd.macd), macd.histogram > 0 ? "#22c55e" : "#ef4444")}
-            <div style={{ fontSize: 10, color: theme.textMuted, marginTop: 12, paddingTop: 10, borderTop: `1px solid ${theme.bgCardAlt}` }}>
+            {sma50 != null && dataRow("SMA 50", `${fmt(sma50)}${currentPrice != null ? (currentPrice > sma50 ? " ▲" : " ▼") : ""}`, currentPrice == null ? theme.textBright : currentPrice > sma50 ? theme.green : theme.red)}
+            {sma200 != null && dataRow("SMA 200", `${fmt(sma200)}${currentPrice != null ? (currentPrice > sma200 ? " ▲" : " ▼") : ""}`, currentPrice == null ? theme.textBright : currentPrice > sma200 ? theme.green : theme.red)}
+            {macd && dataRow("MACD", fmt(macd.macd), macd.histogram > 0 ? theme.green : theme.red)}
+            <div style={{ fontSize: 10, color: theme.textMuted, marginTop: 12, paddingTop: 10, borderTop: `1px solid ${theme.border}` }}>
               Analiza techniczna nie stanowi rekomendacji inwestycyjnej.
             </div>
           </>,
@@ -915,23 +1027,23 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
             style={{ textDecoration: "none", display: "block", marginBottom: isMobile ? 20 : 28 }}
           >
             <div style={{
-              background: `linear-gradient(135deg, ${theme.bgCard} 0%, ${theme.bgCardAlt || theme.bgElevated} 100%)`,
-              border: `1px solid rgba(59,130,246,0.2)`,
-              borderRadius: 14,
-              padding: isMobile ? 18 : 24,
+              background: theme.bgCard,
+              border: `1px solid ${theme.border}`,
+              borderRadius: 4,
+              padding: isMobile ? 16 : 20,
               display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16,
-              transition: "all 0.2s ease", cursor: "pointer",
+              transition: "border-color 0.15s", cursor: "pointer",
             }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(59,130,246,0.4)"; e.currentTarget.style.transform = "translateY(-1px)"; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(59,130,246,0.2)"; e.currentTarget.style.transform = "translateY(0)"; }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = theme.accent; }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; }}
             >
               <div>
-                <div style={{ fontSize: 11, color: "#3b82f6", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--font-ui)", marginBottom: 4 }}>Analiza fundamentalna</div>
+                <div style={{ fontSize: 11, color: theme.accent, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "var(--font-ui)", marginBottom: 4 }}>Analiza fundamentalna</div>
                 <div style={{ fontSize: 14, color: theme.textBright, fontFamily: "var(--font-ui)", fontWeight: 500 }}>
                   Przeczytaj pełną analizę {stock.ticker} — wycena, dywidenda, ryzyka
                 </div>
               </div>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={theme.accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
                 <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
               </svg>
             </div>
@@ -949,22 +1061,22 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                 const spark = changes[s.ticker]?.sparkline ?? null;
                 return (
                   <div key={s.ticker} onClick={() => navigate(`/spolka/${s.ticker}`)}
-                    style={{ background: theme.bgCardAlt, borderRadius: 12, padding: "14px 16px", cursor: "pointer", transition: "border-color 0.2s, transform 0.15s", border: `1px solid ${theme.border}` }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor = theme.accent; e.currentTarget.style.transform = "translateY(-2px)"; }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; e.currentTarget.style.transform = "none"; }}>
+                    style={{ background: theme.bgCardAlt, borderRadius: 4, padding: "14px 16px", cursor: "pointer", transition: "border-color 0.15s", border: `1px solid ${theme.border}` }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor = theme.borderHover || theme.accent; }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-                      <CompanyMonogram ticker={s.ticker} sector={s.sector} size={28} />
+                      <CompanyMonogram ticker={s.ticker} size={28} />
                       <div style={{ minWidth: 0, flex: 1 }}>
-                        <div style={{ fontWeight: 700, fontSize: 13, color: theme.textBright }}>{s.ticker}</div>
+                        <div style={{ fontWeight: 700, fontSize: 13, color: theme.textBright, fontFamily: "var(--font-mono)" }}>{s.ticker}</div>
                         <div style={{ fontSize: 10, color: theme.textMuted, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.name}</div>
                       </div>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <div>
                         <div style={{ fontWeight: 700, fontSize: 13, color: theme.textBright, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{p ? `${fmt(p)} zł` : "b.d."}</div>
-                        <span style={{ fontSize: 11, fontWeight: 600, color: changeColor(ch), fontFamily: "var(--font-mono)" }}>{changeFmt(ch)}</span>
+                        <span style={{ fontSize: 11, fontWeight: 600, color: changeColor(ch, theme), fontFamily: "var(--font-mono)" }}>{changeFmt(ch)}</span>
                       </div>
-                      <MiniSparkline data={spark} color={changeColor(ch)} />
+                      <MiniSparkline data={spark} color={changeColor(ch, theme)} />
                     </div>
                   </div>
                 );
@@ -1009,7 +1121,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                           <td style={{ padding: "10px 10px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: theme.text }}>{d.low != null ? fmt(d.low) : "b.d."}</td>
                           <td style={{ padding: "10px 10px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: theme.textBright, fontWeight: 700 }}>{fmt(d.close)}</td>
                           <td style={{ padding: "10px 10px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: theme.textSecondary }}>{d.volume ? fmtVol(d.volume) : "b.d."}</td>
-                          <td style={{ padding: "10px 10px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: dayChange != null ? changeColor(dayChange) : theme.textMuted, fontWeight: 600 }}>{dayChange != null ? changeFmt(dayChange) : "b.d."}</td>
+                          <td style={{ padding: "10px 10px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: dayChange != null ? changeColor(dayChange, theme) : theme.textMuted, fontWeight: 600 }}>{dayChange != null ? changeFmt(dayChange) : "b.d."}</td>
                         </tr>
                       );
                     })}

@@ -40,8 +40,8 @@ function PageFallback() {
   return (
     <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: 300, opacity: 0.5 }}>
       <div style={{
-        width: 28, height: 28, border: "3px solid rgba(255,255,255,0.1)",
-        borderTopColor: "#3b82f6", borderRadius: "50%",
+        width: 28, height: 28, border: "3px solid var(--border)",
+        borderTopColor: "var(--accent)", borderRadius: "50%",
         animation: "spin 0.7s linear infinite",
       }} />
     </div>
@@ -57,7 +57,7 @@ export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("theme") !== "light");
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("theme") === "dark");
 
   // Hydrate prices & changes from screener localStorage cache so the first
   // render already shows data (eliminates "0.00%" flash in top gainers/losers).
@@ -127,18 +127,19 @@ export default function App() {
   const [viewMode, setViewMode] = useState("table");
 
   const theme = darkMode ? DARK_THEME : LIGHT_THEME;
-  const bgGradient = darkMode
-    ? "linear-gradient(180deg, #080810 0%, #0a0a0f 100%)"
-    : "linear-gradient(180deg, #eef2f7 0%, #f6f8fa 100%)";
+  const bgGradient = theme.bgPage;
 
   usePriceAlerts(prices, setAlerts);
 
   // Theme persistence
   useEffect(() => {
     localStorage.setItem("theme", darkMode ? "dark" : "light");
-    document.body.style.background = bgGradient;
-    document.body.style.backgroundAttachment = "fixed";
-  }, [darkMode, bgGradient]);
+    document.documentElement.dataset.theme = darkMode ? "dark" : "light";
+    document.body.style.background = theme.bgPage;
+    document.body.style.color = theme.text;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", theme.bgPage);
+  }, [darkMode, theme.bgPage, theme.text]);
 
   const toggleWatch = useCallback((ticker) => {
     setWatchlist(prev => {

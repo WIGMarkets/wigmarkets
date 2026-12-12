@@ -167,11 +167,11 @@ export default function HomePage({
 
   const handleSort = (col) => { if (sortBy === col) setSortDir(d => d === "desc" ? "asc" : "desc"); else { setSortBy(col); setSortDir("desc"); } };
   const col = (label, key, right = true) => (
-    <th onClick={() => handleSort(key)} style={{ padding: isMobile ? "10px 8px" : "12px 16px", textAlign: right ? "right" : "left", fontSize: 10, color: sortBy === key ? theme.accent : theme.textMuted, cursor: "pointer", whiteSpace: "nowrap", userSelect: "none", borderBottom: `2px solid ${sortBy === key ? theme.accent : theme.border}`, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", transition: "color 0.15s, border-color 0.15s" }}>
+    <th onClick={() => handleSort(key)} style={{ padding: isMobile ? "10px 8px" : "11px 16px", textAlign: right ? "right" : "left", fontSize: 10, color: sortBy === key ? theme.textBright : theme.textSecondary, cursor: "pointer", whiteSpace: "nowrap", userSelect: "none", borderBottom: sortBy === key ? `2px solid ${theme.accent}` : `1px solid ${theme.border}`, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", transition: "color 0.15s, border-color 0.15s", background: theme.bgCardAlt }}>
       {label}{" "}
       {sortBy === key
         ? (sortDir === "desc" ? <Icon name="chevron-down" size={12} /> : <Icon name="chevron-up" size={12} />)
-        : <Icon name="chevrons-up-down" size={10} style={{ opacity: 0.3 }} />}
+        : <Icon name="chevrons-up-down" size={10} style={{ opacity: 0.35 }} />}
     </th>
   );
 
@@ -214,7 +214,7 @@ export default function HomePage({
       {/* Shortcuts help modal */}
       {showShortcuts && (
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)", zIndex: 3000, display: "flex", alignItems: "center", justifyContent: "center" }} onClick={() => setShowShortcuts(false)}>
-          <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 16, padding: 28, minWidth: 300 }} onClick={e => e.stopPropagation()}>
+          <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 28, minWidth: 300 }} onClick={e => e.stopPropagation()}>
             <div style={{ fontWeight: 800, fontSize: 15, color: theme.textBright, marginBottom: 18 }}>Skróty klawiszowe</div>
             {[
               ["/  lub  f", "Fokus na wyszukiwarkę"],
@@ -234,7 +234,15 @@ export default function HomePage({
       )}
 
       {/* Market Overview Dashboard */}
-      <div style={{ maxWidth: 1400, margin: "0 auto", padding: isMobile ? "12px 12px 0" : "24px 24px 0" }}>
+      <div style={{ maxWidth: 1400, margin: "0 auto", padding: isMobile ? "12px 12px 0" : "18px 24px 0" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
+          <h1 style={{ fontSize: isMobile ? 16 : 18, fontWeight: 700, color: theme.textBright, margin: 0, letterSpacing: "-0.01em", fontFamily: "var(--font-ui)" }}>
+            Przegląd rynku GPW
+          </h1>
+          <span style={{ fontSize: 12, color: theme.textSecondary, fontFamily: "var(--font-ui)", fontVariantNumeric: "tabular-nums" }}>
+            Warszawa · {liveStocks.length} spółek notowanych
+          </span>
+        </div>
         <MarketOverviewCards
           indices={indices}
           topGainers={topGainers}
@@ -248,78 +256,82 @@ export default function HomePage({
         />
       </div>
 
-      <div style={{ padding: isMobile ? "14px 12px 0" : "28px 24px 0", maxWidth: 1400, margin: "0 auto" }}>
-        {/* Quick access pills + view toggles */}
+      <div style={{ padding: isMobile ? "12px 12px 0" : "18px 24px 0", maxWidth: 1400, margin: "0 auto" }}>
+        {/* Editorial underline tabs + view toggles (no floating card, no icon-itis) */}
         <div style={{
-          display: "flex", gap: 6, marginBottom: 18, flexWrap: "nowrap",
-          alignItems: "center", overflowX: "auto", WebkitOverflowScrolling: "touch",
-          msOverflowStyle: "none", scrollbarWidth: "none", paddingBottom: 2,
-          padding: "10px 14px", background: theme.bgCard,
-          border: `1px solid ${theme.border}`, borderRadius: 12,
+          display: "flex", justifyContent: "space-between", alignItems: "center",
+          gap: 12, marginBottom: 16, flexWrap: "nowrap",
+          overflowX: "auto", WebkitOverflowScrolling: "touch",
+          msOverflowStyle: "none", scrollbarWidth: "none",
+          borderBottom: `1px solid ${theme.border}`,
         }}>
-          {/* Pill buttons for quick view switching */}
-          {[
-            ["akcje", "building", "Akcje GPW"],
-            ["popularne", "flame", "Popularne"],
-            ["screener", "search", "Screener"],
-            ["watchlist", "star", `Obserwowane${watchlist.size ? ` (${watchlist.size})` : ""}`],
-          ].map(([key, iconName, label]) => (
-            <button key={key} onClick={() => setTab(key)}
-              style={{
-                padding: "8px 16px", borderRadius: 8,
-                border: "none",
-                background: tab === key ? `${theme.accent}18` : "transparent",
-                color: tab === key ? theme.accent : theme.textSecondary,
-                fontSize: 13, fontWeight: tab === key ? 600 : 400,
-                cursor: "pointer", fontFamily: "var(--font-ui)",
-                flexShrink: 0, transition: "all 0.15s ease",
-                whiteSpace: "nowrap",
-                display: "inline-flex", alignItems: "center", gap: 6,
-              }}
-            ><Icon name={iconName} size={15} /> {label}</button>
-          ))}
+          <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 14 : 22, flexShrink: 0 }}>
+            {[
+              ["akcje", "Akcje GPW"],
+              ["popularne", "Popularne"],
+              ["screener", "Screener"],
+              ["watchlist", `Obserwowane${watchlist.size ? ` (${watchlist.size})` : ""}`],
+            ].map(([key, label]) => {
+              const active = tab === key;
+              return (
+                <button key={key} onClick={() => setTab(key)}
+                  style={{
+                    padding: "10px 2px",
+                    border: "none",
+                    borderBottom: active ? `2px solid ${theme.accent}` : "2px solid transparent",
+                    marginBottom: -1,
+                    background: "transparent",
+                    color: active ? theme.textBright : theme.textSecondary,
+                    fontSize: 13, fontWeight: active ? 600 : 500,
+                    cursor: "pointer", fontFamily: "var(--font-ui)",
+                    flexShrink: 0, transition: "color 0.15s, border-color 0.15s",
+                    whiteSpace: "nowrap",
+                  }}
+                >{label}</button>
+              );
+            })}
+          </div>
 
           {/* View mode toggle (table/heatmap) */}
           {(tab === "akcje" || tab === "watchlist") && !isMobile && (
-            <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 10, paddingBottom: 6, flexShrink: 0 }}>
               <div style={{
-                display: "flex", borderRadius: 8,
-                background: theme.bgCardAlt, overflow: "hidden",
+                display: "flex", borderRadius: 4,
+                background: theme.bgCard, overflow: "hidden",
                 border: `1px solid ${theme.border}`,
               }}>
-                {[["table", "list", "Tabela"], ["heatmap", "grid", "Heatmapa"]].map(([key, iconName, label]) => (
+                {[["table", "Tabela"], ["heatmap", "Heatmapa"]].map(([key, label]) => (
                   <button key={key} onClick={() => setViewMode(key)} style={{
-                    padding: "8px 16px", border: "none",
-                    background: viewMode === key ? `${theme.accent}18` : "transparent",
-                    color: viewMode === key ? theme.accent : theme.textSecondary,
+                    padding: "5px 12px", border: "none",
+                    background: viewMode === key ? theme.accentSolid : "transparent",
+                    color: viewMode === key ? theme.accentText : theme.textSecondary,
                     fontSize: 12, cursor: "pointer", fontFamily: "inherit",
-                    fontWeight: viewMode === key ? 700 : 400, whiteSpace: "nowrap",
-                    display: "inline-flex", alignItems: "center", gap: 5,
-                  }}><Icon name={iconName} size={14} /> {label}</button>
+                    fontWeight: viewMode === key ? 600 : 500, whiteSpace: "nowrap",
+                  }}>{label}</button>
                 ))}
               </div>
               <Link to="/heatmapa" style={{
-                padding: "8px 12px", borderRadius: 8,
+                padding: "5px 10px", borderRadius: 4,
                 border: `1px solid ${theme.border}`,
-                background: "transparent",
+                background: theme.bgCard,
                 color: theme.textSecondary,
                 fontSize: 12, textDecoration: "none",
                 fontFamily: "var(--font-ui)",
-                display: "inline-flex", alignItems: "center", gap: 5,
+                display: "inline-flex", alignItems: "center", gap: 4,
                 transition: "color 0.15s, border-color 0.15s",
                 whiteSpace: "nowrap",
               }}
               onMouseEnter={e => { e.currentTarget.style.color = theme.accent; e.currentTarget.style.borderColor = theme.accent; }}
               onMouseLeave={e => { e.currentTarget.style.color = theme.textSecondary; e.currentTarget.style.borderColor = theme.border; }}
               >
-                <Icon name="maximize-2" size={14} /> Pełny ekran
+                Pełny ekran ↗
               </Link>
             </div>
           )}
         </div>
       </div>
 
-      <div style={{ maxWidth: 1400, margin: "0 auto", display: isMobile ? "block" : "grid", gridTemplateColumns: (tab === "screener" || tab === "forex" || tab === "indeksy" || tab === "swiatowe") ? "1fr" : "1fr 280px", gap: 24, padding: isMobile ? "0 12px" : "0 24px", marginBottom: 32 }}>
+      <div style={{ maxWidth: 1400, margin: "0 auto", display: isMobile ? "block" : "grid", gridTemplateColumns: (tab === "screener" || tab === "forex" || tab === "indeksy" || tab === "swiatowe") ? "1fr" : "minmax(0, 1fr) 300px", gap: 20, padding: isMobile ? "0 12px" : "0 24px", marginBottom: 32 }}>
         {tab === "screener" ? (
           <ScreenerView stocks={liveStocks} prices={prices} changes={changes} theme={theme} onSelect={navigateToStock} />
         ) : tab === "indeksy" ? (
@@ -337,7 +349,7 @@ export default function HomePage({
               <div style={{ marginBottom: 16, fontSize: 12, color: theme.textSecondary }}>
                 {isReddit
                   ? `Trendy z Reddit (r/inwestowanie, r/gielda) · ${redditData.postsScanned} postów`
-                  : "Najbardziej aktywne spółki dziś" + (redditData.loading ? " · sprawdzam Reddit..." : " · brak wzmianek na Reddit")}
+                  : "Najbardziej aktywne spółki dziś"}
               </div>
               {displayStocks.length === 0 && (
                 <div style={{ textAlign: "center", padding: 48, color: theme.textSecondary }}>Ładowanie danych...</div>
@@ -347,31 +359,30 @@ export default function HomePage({
                   {displayStocks.map((s, i) => {
                     const price = prices[s.ticker];
                     const c24h = changes[s.ticker]?.change24h ?? 0;
-                    const borderColor = c24h > 0 ? "rgba(34,197,94,0.2)" : c24h < 0 ? "rgba(239,68,68,0.2)" : theme.border;
                     return (
                       <div key={s.ticker} onClick={() => navigateToStock(s)}
-                        style={{ background: `linear-gradient(135deg, ${theme.bgCardAlt} 0%, ${theme.bgCard} 100%)`, border: `1px solid ${borderColor}`, borderRadius: 14, padding: isMobile ? 12 : 16, cursor: "pointer", position: "relative", transition: "border-color 0.2s, transform 0.15s" }}
-                        onMouseEnter={e => { e.currentTarget.style.borderColor = theme.accent; e.currentTarget.style.transform = "translateY(-1px)"; }}
-                        onMouseLeave={e => { e.currentTarget.style.borderColor = borderColor; e.currentTarget.style.transform = "none"; }}
+                        style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: isMobile ? 12 : 16, cursor: "pointer", position: "relative", transition: "border-color 0.15s" }}
+                        onMouseEnter={e => { e.currentTarget.style.borderColor = theme.borderHover || theme.accent; }}
+                        onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; }}
                       >
-                        <div style={{ position: "absolute", top: 10, right: 10, fontSize: 10, color: theme.textMuted, fontWeight: 600, fontFamily: "var(--font-mono)" }}>#{i + 1}</div>
+                        <div style={{ position: "absolute", top: 10, right: 12, fontSize: 11, color: theme.textMuted, fontWeight: 600, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>#{i + 1}</div>
                         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-                          <StockLogo ticker={s.ticker} size={32} borderRadius={8} sector={s.sector} />
+                          <StockLogo ticker={s.ticker} size={32} sector={s.sector} />
                           <div>
-                            <div style={{ fontWeight: 600, color: theme.textBright, fontSize: 14, fontFamily: "var(--font-ui)" }}>{s.ticker}</div>
-                            <div style={{ fontSize: 10, color: theme.textMuted }}>{s.sector}</div>
+                            <div style={{ fontWeight: 700, color: theme.textBright, fontSize: 14, fontFamily: "var(--font-mono)" }}>{s.ticker}</div>
+                            <div style={{ fontSize: 11, color: theme.textSecondary }}>{s.sector}</div>
                           </div>
                         </div>
-                        <div style={{ fontSize: isMobile ? 11 : 12, color: theme.text, marginBottom: 10, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.name}</div>
+                        <div style={{ fontSize: isMobile ? 11 : 12, color: theme.textSecondary, marginBottom: 10, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.name}</div>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                          <div style={{ fontWeight: 600, color: c24h > 0 ? "#22c55e" : c24h < 0 ? "#ef4444" : theme.text, fontSize: 13, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(price)} zł</div>
-                          <span style={{ padding: "3px 8px", borderRadius: 6, fontSize: 11, fontWeight: 600, background: c24h > 0 ? "rgba(34,197,94,0.12)" : "rgba(239,68,68,0.12)", color: changeColor(c24h), fontFamily: "var(--font-mono)" }}>{changeFmt(c24h)}</span>
+                          <div style={{ fontWeight: 600, color: theme.textBright, fontSize: 13, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(price)} zł</div>
+                          <span style={{ fontSize: 12, fontWeight: 600, color: changeColor(c24h, theme), fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{changeFmt(c24h)}</span>
                         </div>
-                        <div style={{ marginTop: 8, fontSize: 10, fontWeight: 600, color: s.mentions !== null ? "#ff6314" : theme.textSecondary }}>
-                          {s.mentions !== null
-                            ? `${s.mentions} ${s.mentions === 1 ? "wzmianka" : s.mentions < 5 ? "wzmianki" : "wzmianek"} na Reddit`
-                            : `zmiana 24h: ${changeFmt(c24h)}`}
-                        </div>
+                        {s.mentions !== null && (
+                          <div style={{ marginTop: 8, fontSize: 11, fontWeight: 600, color: theme.textSecondary }}>
+                            {`${s.mentions} ${s.mentions === 1 ? "wzmianka" : s.mentions < 5 ? "wzmianki" : "wzmianek"} na Reddit`}
+                          </div>
+                        )}
                       </div>
                     );
                   })}
@@ -397,28 +408,28 @@ export default function HomePage({
           {/* Controls */}
           <div style={{ display: "flex", gap: 8, marginBottom: 12, flexWrap: "wrap" }}>
             <input ref={searchRef} value={search} onChange={e => { setSearch(e.target.value); setPage(1); setHoveredRow(0); }} placeholder="Szukaj... (/ aby otworzyć)"
-              onFocus={e => { e.target.style.borderColor = theme.accent; e.target.style.boxShadow = `0 0 0 3px ${theme.accent}18`; }}
-              onBlur={e => { e.target.style.borderColor = theme.borderInput; e.target.style.boxShadow = "none"; }}
-              style={{ flex: 1, minWidth: 140, height: 40, background: theme.bgCard, border: `1px solid ${theme.borderInput}`, borderRadius: 10, padding: "0 14px", color: theme.text, fontSize: 13, outline: "none", fontFamily: "var(--font-ui)", transition: "border-color 0.2s, box-shadow 0.2s" }} />
+              onFocus={e => { e.target.style.borderColor = theme.accent; }}
+              onBlur={e => { e.target.style.borderColor = theme.borderInput; }}
+              style={{ flex: 1, minWidth: 140, height: 38, background: theme.bgCard, border: `1px solid ${theme.borderInput}`, borderRadius: 4, padding: "0 12px", color: theme.text, fontSize: 13, outline: "none", fontFamily: "var(--font-ui)", transition: "border-color 0.15s" }} />
             <div style={{ width: isMobile ? 160 : 200, flexShrink: 0 }}>
               <FilterDropdown options={sectorOptions} value={filter} onChange={v => { setFilter(v); setPage(1); }} theme={theme} minWidth={220} />
             </div>
             {!isMobile && tab === "akcje" && (
               <>
-                <button onClick={() => setShowPE(v => !v)} style={{ padding: "8px 16px", borderRadius: 8, border: `1px solid ${showPE ? theme.accent : theme.borderInput}`, background: showPE ? `${theme.accent}18` : "transparent", color: showPE ? theme.accent : theme.textSecondary, fontSize: 12, cursor: "pointer", fontFamily: "var(--font-ui)", whiteSpace: "nowrap", transition: "all 0.15s" }}>P/E</button>
-                <button onClick={() => setShowDiv(v => !v)} style={{ padding: "8px 16px", borderRadius: 8, border: `1px solid ${showDiv ? theme.accent : theme.borderInput}`, background: showDiv ? `${theme.accent}18` : "transparent", color: showDiv ? theme.accent : theme.textSecondary, fontSize: 12, cursor: "pointer", fontFamily: "var(--font-ui)", whiteSpace: "nowrap", transition: "all 0.15s" }}>Dyw %</button>
+                <button onClick={() => setShowPE(v => !v)} style={{ padding: "8px 14px", borderRadius: 4, border: `1px solid ${showPE ? theme.accentSolid : theme.borderInput}`, background: showPE ? theme.accentSolid : "transparent", color: showPE ? theme.accentText : theme.textSecondary, fontSize: 12, fontWeight: showPE ? 600 : 500, cursor: "pointer", fontFamily: "var(--font-ui)", whiteSpace: "nowrap", transition: "all 0.15s" }}>P/E</button>
+                <button onClick={() => setShowDiv(v => !v)} style={{ padding: "8px 14px", borderRadius: 4, border: `1px solid ${showDiv ? theme.accentSolid : theme.borderInput}`, background: showDiv ? theme.accentSolid : "transparent", color: showDiv ? theme.accentText : theme.textSecondary, fontSize: 12, fontWeight: showDiv ? 600 : 500, cursor: "pointer", fontFamily: "var(--font-ui)", whiteSpace: "nowrap", transition: "all 0.15s" }}>Dyw %</button>
               </>
             )}
           </div>
 
           {/* Table */}
-          <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 12, overflow: "hidden" }}>
+          <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, overflow: "hidden" }}>
             <div style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: isMobile ? 12 : 13, minWidth: isMobile ? "auto" : 600 }}>
-                <thead style={{ position: "sticky", top: 0, zIndex: 2, background: theme.bgCard }}>
+                <thead style={{ position: "sticky", top: 0, zIndex: 2, background: theme.bgCardAlt }}>
                   <tr>
-                    <th style={{ padding: isMobile ? "12px 4px" : "14px 10px", borderBottom: `2px solid ${theme.border}`, width: 40, background: theme.bgCard }}></th>
-                    <th style={{ padding: isMobile ? "12px 10px" : "14px 16px", textAlign: "left", fontSize: 10, color: theme.textMuted, borderBottom: `2px solid ${theme.border}`, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)" }}>Instrument</th>
+                    <th style={{ padding: isMobile ? "10px 4px" : "11px 10px", borderBottom: `1px solid ${theme.border}`, width: 56, background: theme.bgCardAlt }}></th>
+                    <th style={{ padding: isMobile ? "10px 10px" : "11px 16px", textAlign: "left", fontSize: 10, color: theme.textSecondary, borderBottom: `1px solid ${theme.border}`, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", background: theme.bgCardAlt }}>Instrument</th>
                     {col("Kurs", "price")}
                     {col("24h %", "change24h")}
                     {!isMobile && col("7d %", "change7d")}
@@ -426,13 +437,13 @@ export default function HomePage({
                     {!isMobile && tab !== "screener" && col("Obrót", "volume")}
                     {!isMobile && (tab === "akcje") && showPE && col("P/E", "pe")}
                     {!isMobile && (tab === "akcje") && showDiv && col("Dyw %", "div")}
-                    {!isMobile && <th style={{ padding: "12px 16px", textAlign: "right", fontSize: 10, color: theme.textMuted, borderBottom: `2px solid ${theme.border}`, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)" }}>7D</th>}
+                    {!isMobile && <th style={{ padding: "11px 16px", textAlign: "right", fontSize: 10, color: theme.textSecondary, borderBottom: `1px solid ${theme.border}`, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", background: theme.bgCardAlt }}>7D</th>}
                   </tr>
                 </thead>
                 <tbody>
                   {Object.keys(prices).length === 0
                     ? Array.from({ length: Math.min(visible.length || 10, 10) }, (_, i) => (
-                        <SkeletonRow key={i} theme={theme} isMobile={isMobile} tab={tab} />
+                        <SkeletonRow key={i} theme={theme} isMobile={isMobile} tab={tab} showPE={showPE} showDiv={showDiv} />
                       ))
                     : visible.map((s, i) => (
                         <StockTableRow key={s.ticker} s={s} i={i} rank={(page - 1) * PER_PAGE + i + 1}

@@ -195,8 +195,8 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
   }
 
   const ch24 = indexData?.change24h;
-  const c24 = ch24 == null ? theme.textSecondary : ch24 >= 0 ? "#22c55e" : "#ef4444";
-  const chartColor = ch24 == null ? "#3b82f6" : ch24 >= 0 ? "#22c55e" : "#ef4444";
+  const c24 = ch24 == null ? theme.textSecondary : ch24 >= 0 ? theme.green : theme.red;
+  const chartColor = ch24 == null ? theme.accent : ch24 >= 0 ? theme.green : theme.red;
 
   return (
     <div style={{ maxWidth: 1200, margin: "0 auto", padding: isMobile ? "16px 12px 40px" : "24px 24px 64px" }}>

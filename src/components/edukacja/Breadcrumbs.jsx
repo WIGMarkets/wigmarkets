@@ -14,7 +14,7 @@ export default function Breadcrumbs({ items, theme }) {
       <ol style={{ display: "flex", flexWrap: "wrap", gap: 4, listStyle: "none", margin: 0, padding: 0, fontSize: 13, color: theme.textSecondary }}>
         {displayItems.map((item, i) => (
           <li key={i} style={{ display: "flex", alignItems: "center", gap: 4, minHeight: 44, maxWidth: "100%" }}>
-            {i > 0 && <span style={{ color: theme.border }}>/</span>}
+            {i > 0 && <span style={{ color: theme.textMuted }}>/</span>}
             {item.href ? (
               <a
                 href={item.href}
