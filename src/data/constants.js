@@ -42,13 +42,6 @@ export const FEAR_COMPONENTS = [
   { label: "Popyt na bezpieczne aktywa", val: 38 },
 ];
 
-// 30-day mock history for Fear & Greed sparkline (ends at current value 62)
-export const FEAR_HISTORY = [
-  48, 44, 41, 38, 42, 47, 50, 53, 49, 46,
-  43, 48, 55, 59, 63, 61, 57, 54, 58, 63,
-  67, 71, 68, 65, 60, 57, 59, 63, 61, 62,
-];
-
 // 730-day mock history for Fear & Greed full page chart (ends with FEAR_HISTORY values)
 // Simulates realistic GPW sentiment cycles with dramatic fear/greed swings
 function makeFearHistory() {

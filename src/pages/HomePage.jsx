@@ -3,9 +3,9 @@ import { useNavigate, Link } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { useKeyboardShortcuts } from "../hooks/useKeyboardShortcuts.js";
 import { fmt, changeFmt, changeColor } from "../lib/formatters.js";
-import { fetchBulk, fetchRedditTrends, fetchHistory, fetchFearGreed } from "../lib/api.js";
-import { STOCKS, COMMODITIES, FOREX } from "../data/stocks.js";
-import { FEAR_HISTORY_YEAR, FEAR_COMPONENTS } from "../data/constants.js";
+import { fetchBulk, fetchRedditTrends, fetchFearGreed } from "../lib/api.js";
+import { COMMODITIES, FOREX } from "../data/stocks.js";
+import { FEAR_HISTORY_YEAR } from "../data/constants.js";
 import StockTableRow from "../components/market/StockTableRow.jsx";
 
 import Heatmap from "../components/Heatmap.jsx";
@@ -13,7 +13,6 @@ import SessionStats from "../components/SessionStats.jsx";
 import FearGauge from "../components/FearGauge.jsx";
 import StockModal from "../components/StockModal.jsx";
 import StockLogo from "../components/StockLogo.jsx";
-import CompanyMonogram from "../components/CompanyMonogram.jsx";
 import MarketOverviewCards from "../components/MarketOverviewCards.jsx";
 import IndeksyView from "../components/IndeksyView.jsx";
 import WorldIndicesView from "../components/WorldIndicesView.jsx";
@@ -25,8 +24,6 @@ import Icon from "../components/edukacja/Icon.jsx";
 
 import FilterDropdown from "../components/ui/FilterDropdown.jsx";
 import Pagination from "../components/ui/Pagination.jsx";
-
-const ALL_INSTRUMENTS = [...STOCKS, ...COMMODITIES, ...FOREX];
 
 export default function HomePage({
   theme, darkMode, setDarkMode, bgGradient,
@@ -48,7 +45,6 @@ export default function HomePage({
   const [page, setPage] = useState(1);
   const [redditData, setRedditData] = useState({ ranked: [], postsScanned: 0, loading: false });
   const [selected, setSelected] = useState(null);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [watchFilter, setWatchFilter] = useState(false);
   const setTab = useCallback((t) => {
     setTabProp(t);
@@ -106,11 +102,6 @@ export default function HomePage({
     return () => clearInterval(interval);
   }, [tab, liveStocks]);
 
-  const [wig20History, setWig20History] = useState([]);
-  useEffect(() => {
-    fetchHistory("wig20").then(d => setWig20History((d?.prices || []).slice(-7)));
-  }, []);
-
   // Reddit trends
   useEffect(() => {
     if (tab !== "popularne") return;
@@ -126,10 +117,10 @@ export default function HomePage({
   }, [tab]);
 
   const activeData = tab === "watchlist" ? allInstruments : tab === "forex" ? FOREX : (tab === "akcje" || tab === "screener" || tab === "popularne") ? liveStocks : COMMODITIES;
-  const sectors = useMemo(() => ["all", ...Array.from(new Set(activeData.map(s => s.sector))).sort()], [activeData]);
+  const sectors = useMemo(() => ["all", ...Array.from(new Set(activeData.map(s => s.sector).filter(Boolean))).sort()], [activeData]);
   const sectorOptions = useMemo(() => {
     const counts = {};
-    for (const s of activeData) { counts[s.sector] = (counts[s.sector] || 0) + 1; }
+    for (const s of activeData) { if (s.sector) counts[s.sector] = (counts[s.sector] || 0) + 1; }
     return sectors.map(s => ({
       id: s,
       label: s === "all" ? "Wszystkie sektory" : s,
@@ -142,7 +133,7 @@ export default function HomePage({
     return activeData
       .filter(s => (tab !== "watchlist" && !watchFilter) || watchlist.has(s.ticker))
       .filter(s => filter === "all" || s.sector === filter)
-      .filter(s => s.name.toLowerCase().includes(q) || s.ticker.toLowerCase().includes(q))
+      .filter(s => (s.name || "").toLowerCase().includes(q) || (s.ticker || "").toLowerCase().includes(q))
       .sort((a, b) => {
         let av = a[sortBy] ?? 0, bv = b[sortBy] ?? 0;
         if (sortBy === "price")    { av = prices[a.ticker] || 0; bv = prices[b.ticker] || 0; }
@@ -153,7 +144,7 @@ export default function HomePage({
         if (sortBy === "div")       { av = a.div ?? 0; bv = b.div ?? 0; }
         return sortDir === "desc" ? bv - av : av - bv;
       });
-  }, [activeData, filter, search, sortBy, sortDir, prices, changes, watchFilter, watchlist]);
+  }, [activeData, tab, filter, search, sortBy, sortDir, prices, changes, watchFilter, watchlist]);
 
   const totalPages = Math.ceil(filtered.length / PER_PAGE);
   const visible = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
@@ -213,8 +204,6 @@ export default function HomePage({
   const fgHistory = fgData?.history?.slice(-30).map(h => h.value) ?? null;
   const fgComponents = fgData?.current?.indicators ?? null;
   const fgHistorical = fgData?.historical ?? null;
-  const fgLabel = fgValue < 25 ? "Skrajna panika" : fgValue < 45 ? "Strach" : fgValue < 55 ? "Neutralny" : fgValue < 75 ? "Chciwość" : "Ekstremalna chciwość";
-  const fgColor = fgValue < 25 ? "#dc2626" : fgValue < 45 ? "#ea580c" : fgValue < 55 ? "#ca8a04" : fgValue < 75 ? "#16a34a" : "#15803d";
 
   return (
     <div style={{ color: theme.text, fontFamily: "var(--font-ui)" }}>
@@ -257,13 +246,6 @@ export default function HomePage({
           isMobile={isMobile}
         />
       </div>
-
-      {/* Mobile sidebar overlay */}
-      {isMobile && sidebarOpen && (
-        <div style={{ padding: "16px", background: theme.bgCard, borderBottom: `1px solid ${theme.border}` }}>
-          <FearGauge value={fgValue} history={fgHistory} components={fgComponents} historical={fgHistorical} isMobile={true} theme={theme} />
-        </div>
-      )}
 
       <div style={{ padding: isMobile ? "14px 12px 0" : "28px 24px 0", maxWidth: 1400, margin: "0 auto" }}>
         {/* Quick access pills + view toggles */}
@@ -452,12 +434,12 @@ export default function HomePage({
                         <SkeletonRow key={i} theme={theme} isMobile={isMobile} tab={tab} />
                       ))
                     : visible.map((s, i) => (
-                        <StockTableRow key={s.id} s={s} i={i} rank={(page - 1) * PER_PAGE + i + 1}
+                        <StockTableRow key={s.ticker} s={s} i={i} rank={(page - 1) * PER_PAGE + i + 1}
                           isMobile={isMobile} tab={tab} theme={theme}
-                          prices={prices} changes={changes}
-                          watchlist={watchlist} toggleWatch={toggleWatch}
+                          currentPrice={prices[s.ticker]} stockChange={changes[s.ticker]}
+                          isWatched={watchlist.has(s.ticker)} toggleWatch={toggleWatch}
                           navigateToStock={navigateToStock} setSelected={setSelected}
-                          isKeyboardActive={i === hoveredRow} onHover={() => setHoveredRow(i)}
+                          isKeyboardActive={i === hoveredRow} onHover={setHoveredRow}
                           showPE={showPE} showDiv={showDiv}
                         />
                       ))

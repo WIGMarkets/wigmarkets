@@ -10,13 +10,19 @@
       "includeFiles": "data/indices-cache.json"
     }
   },
+  "redirects": [
+    {
+      "source": "/stock/(.*)",
+      "destination": "/spolka/$1",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/spolka/(.*)", "destination": "/index.html" },
     { "source": "/dywidendy", "destination": "/index.html" },
     { "source": "/fear-greed", "destination": "/index.html" },
     { "source": "/indeks", "destination": "/index.html" },
-    { "source": "/stock/(.*)", "destination": "/index.html" },
     { "source": "/wiadomosci", "destination": "/index.html" },
     { "source": "/portfolio", "destination": "/index.html" },
     { "source": "/edukacja", "destination": "/index.html" },
@@ -25,6 +31,7 @@
     { "source": "/rankingi/(.*)", "destination": "/index.html" },
     { "source": "/analizy", "destination": "/index.html" },
     { "source": "/indeksy", "destination": "/index.html" },
-    { "source": "/indeksy/(.*)", "destination": "/index.html" }
+    { "source": "/indeksy/(.*)", "destination": "/index.html" },
+    { "source": "/heatmapa", "destination": "/index.html" }
   ]
 }

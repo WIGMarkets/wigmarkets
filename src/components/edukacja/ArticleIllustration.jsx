@@ -2558,9 +2558,8 @@ export default function ArticleIllustration({ slug, style }) {
     <svg
       viewBox="0 0 800 400"
       width="100%"
-      height="auto"
       xmlns="http://www.w3.org/2000/svg"
-      style={style}
+      style={{ height: "auto", ...style }}
       role="img"
       aria-label={`Ilustracja artykulu: ${slug}`}
     >

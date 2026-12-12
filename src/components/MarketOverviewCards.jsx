@@ -1,4 +1,4 @@
-import { useMemo, useRef, useEffect } from "react";
+import { memo, useMemo, useRef, useEffect } from "react";
 import CompanyMonogram from "./CompanyMonogram.jsx";
 import Icon from "./edukacja/Icon.jsx";
 
@@ -78,6 +78,48 @@ function IndexSparkline({ prices, trend, height = 32, gradId }) {
     </div>
   );
 }
+
+const MoverRow = memo(function MoverRow({ s, i, isGainer, change24h, price, theme, onSelect }) {
+  const color = isGainer ? "#22c55e" : "#ef4444";
+  return (
+    <div
+      onClick={e => { e.stopPropagation(); onSelect(s); }}
+      style={{
+        display: "flex", alignItems: "center", gap: 10,
+        padding: "8px 0",
+        borderBottom: i < 2 ? `1px solid ${theme.border}` : "none",
+        cursor: "pointer",
+        transition: "opacity 0.15s",
+      }}
+    >
+      <span style={{
+        fontSize: 10, fontWeight: 700, color: theme.textMuted,
+        fontFamily: "var(--font-mono)", width: 16, textAlign: "center",
+      }}>{i + 1}</span>
+      <CompanyMonogram ticker={s.ticker} sector={s.sector} size={26} />
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{
+          fontWeight: 600, fontSize: 13, color: theme.textBright,
+          fontFamily: "var(--font-ui)", lineHeight: 1.2,
+        }}>{s.ticker}</div>
+        <div style={{
+          fontSize: 10, color: theme.textMuted,
+          overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
+        }}>{s.name}</div>
+      </div>
+      <div style={{ textAlign: "right", flexShrink: 0 }}>
+        <div style={{
+          fontSize: 13, fontWeight: 700, color,
+          fontFamily: "var(--font-mono)",
+        }}>{isGainer ? "+" : ""}{change24h.toFixed(2)}%</div>
+        <div style={{
+          fontSize: 10, color: theme.textMuted,
+          fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums",
+        }}>{fmt2(price)} zł</div>
+      </div>
+    </div>
+  );
+});
 
 export default function MarketOverviewCards({
   indices, topGainers, topLosers,
@@ -159,49 +201,6 @@ export default function MarketOverviewCards({
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
-  };
-
-  const MoverRow = ({ s, i, isGainer }) => {
-    const c24h = changes[s.ticker]?.change24h ?? 0;
-    const color = isGainer ? ACCENT_UP : ACCENT_DOWN;
-    return (
-      <div
-        onClick={e => { e.stopPropagation(); navigateToStock(s); }}
-        style={{
-          display: "flex", alignItems: "center", gap: 10,
-          padding: "8px 0",
-          borderBottom: i < 2 ? `1px solid ${theme.border}` : "none",
-          cursor: "pointer",
-          transition: "opacity 0.15s",
-        }}
-      >
-        <span style={{
-          fontSize: 10, fontWeight: 700, color: theme.textMuted,
-          fontFamily: "var(--font-mono)", width: 16, textAlign: "center",
-        }}>{i + 1}</span>
-        <CompanyMonogram ticker={s.ticker} sector={s.sector} size={26} />
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{
-            fontWeight: 600, fontSize: 13, color: theme.textBright,
-            fontFamily: "var(--font-ui)", lineHeight: 1.2,
-          }}>{s.ticker}</div>
-          <div style={{
-            fontSize: 10, color: theme.textMuted,
-            overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
-          }}>{s.name}</div>
-        </div>
-        <div style={{ textAlign: "right", flexShrink: 0 }}>
-          <div style={{
-            fontSize: 13, fontWeight: 700, color,
-            fontFamily: "var(--font-mono)",
-          }}>{isGainer ? "+" : ""}{c24h.toFixed(2)}%</div>
-          <div style={{
-            fontSize: 10, color: theme.textMuted,
-            fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums",
-          }}>{fmt2(prices[s.ticker])} zł</div>
-        </div>
-      </div>
-    );
   };
 
   return (
@@ -317,7 +316,13 @@ export default function MarketOverviewCards({
             <Icon name="trending-up" size={13} /> Top wzrost
           </div>
           {changesLoaded && top3G.length > 0 ? (
-            top3G.map((s, i) => <MoverRow key={s.ticker} s={s} i={i} isGainer={true} />)
+            top3G.map((s, i) => (
+              <MoverRow
+                key={s.ticker} s={s} i={i} isGainer={true}
+                change24h={changes[s.ticker]?.change24h ?? 0}
+                price={prices[s.ticker]} theme={theme} onSelect={navigateToStock}
+              />
+            ))
           ) : (
             [0, 1, 2].map(i => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderBottom: i < 2 ? `1px solid ${theme.border}` : "none" }}>
@@ -346,7 +351,13 @@ export default function MarketOverviewCards({
             <Icon name="trending-down" size={13} /> Top spadek
           </div>
           {changesLoaded && top3L.length > 0 ? (
-            top3L.map((s, i) => <MoverRow key={s.ticker} s={s} i={i} isGainer={false} />)
+            top3L.map((s, i) => (
+              <MoverRow
+                key={s.ticker} s={s} i={i} isGainer={false}
+                change24h={changes[s.ticker]?.change24h ?? 0}
+                price={prices[s.ticker]} theme={theme} onSelect={navigateToStock}
+              />
+            ))
           ) : (
             [0, 1, 2].map(i => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderBottom: i < 2 ? `1px solid ${theme.border}` : "none" }}>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense } from "react";
-import { Routes, Route, useNavigate, useLocation, Navigate } from "react-router-dom";
+import { Routes, Route, useNavigate, useLocation, useParams, Navigate } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { DARK_THEME, LIGHT_THEME } from "./lib/themes.js";
 import { fetchBulk, fetchIndices, fetchDynamicList } from "./lib/api.js";
@@ -43,6 +43,11 @@ function PageFallback() {
       }} />
     </div>
   );
+}
+
+function StockRedirect() {
+  const { ticker } = useParams();
+  return <Navigate to={`/spolka/${ticker}`} replace />;
 }
 
 export default function App() {
@@ -132,14 +137,20 @@ export default function App() {
     document.body.style.backgroundAttachment = "fixed";
   }, [darkMode, bgGradient]);
 
-  const toggleWatch = (ticker) => {
+  const toggleWatch = useCallback((ticker) => {
     setWatchlist(prev => {
       const next = new Set(prev);
       next.has(ticker) ? next.delete(ticker) : next.add(ticker);
       localStorage.setItem("watchlist", JSON.stringify([...next]));
       return next;
     });
-  };
+  }, []);
+
+  useEffect(() => {
+    if (location.state?.tab) {
+      setTab(location.state.tab);
+    }
+  }, [location.state]);
 
   // Load dynamic stock list from /api/gpw-screener on mount + auto-refresh every 2 min
   const applyScreenerData = useCallback((data) => {
@@ -188,15 +199,8 @@ export default function App() {
     const load = async () => {
       const data = await fetchIndices();
       if (data.length > 0) {
-        const hasValues = data.some(d => d.value != null);
-        console.log(
-          "Indeksy WIG — załadowano %d indeksów, ma wartości: %s, dane: %o",
-          data.length, hasValues, data.map(d => `${d.name}=${d.value}`)
-        );
         setIndices(data);
         indicesLoaded.current = true;
-      } else {
-        console.warn("Indeksy WIG — fetchIndices zwrócił pustą tablicę");
       }
     };
     load();
@@ -270,6 +274,7 @@ export default function App() {
           <Routes>
             <Route path="/spolka/:ticker/analiza" element={<LazyStockAnalysisPage theme={theme} />} />
             <Route path="/analizy" element={<LazyAnalysesListPage theme={theme} />} />
+            <Route path="/stock/:ticker" element={<StockRedirect />} />
             <Route path="/spolka/:ticker" element={
               <LazyStockPageRoute prices={prices} changes={changes} theme={theme}
                 watchlist={watchlist} toggleWatch={toggleWatch}

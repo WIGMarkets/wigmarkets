@@ -20,49 +20,12 @@ export function fmtCap(cap) {
   return `${Math.round(cap)} mln`;
 }
 
-const YAHOO_SYMBOL_MAP = {
-  // GPW stocks with non-standard Yahoo Finance tickers
-  "dia": "DIAG.WA",  // Diagnostyka: GPW=DIAG, stooq=dia
-  "11b": "11B.WA",   // 11 bit studios (numeric prefix)
-  "1at": "1AT.WA",   // Atal SA (numeric prefix)
-  "grn": "GRN.WA",   // Grenevia SA
-  "sfg": "SFG.WA",   // Synektik SA
-  "r22": "R22.WA",   // R22 SA (numeric in ticker)
-  "zab": "ZAB.WA",   // Żabka Group
-  "sho": "SHO.WA",   // Shoper SA
-  "vrc": "VRC.WA",   // Vercom SA
-  "sts": "STS.WA",   // STS Holding
-  "dad": "DAD.WA",   // Dadelo SA
-  "inp": "INPST.AS", // InPost — listed on Euronext Amsterdam, not GPW
-  // Commodities
-  "xau": "GC=F", "xag": "SI=F",
-  "cl.f": "CL=F", "ng.f": "NG=F", "hg.f": "HG=F",
-  "weat.us": "WEAT", "corn.us": "CORN", "soy.us": "SOYB",
-  "xpt": "PL=F", "xpd": "PA=F",
-};
-
-const FOREX_RE = /^[a-z]{6}$/;
-
-export function getYahooSymbol(stooq) {
-  const s = (stooq || "").toLowerCase();
-  if (YAHOO_SYMBOL_MAP[s]) return YAHOO_SYMBOL_MAP[s];
-  if (FOREX_RE.test(s)) return s.toUpperCase() + "=X";
-  return s.toUpperCase() + ".WA";
-}
-
 export function isForex(stock) {
   return stock.id >= 301 && stock.id <= 400;
 }
 
 export function isCommodity(stock) {
   return stock.id >= 201 && stock.id <= 300;
-}
-
-export function getUnit(stock) {
-  if (stock.unit) return stock.unit;
-  if (isForex(stock)) return "";
-  if (isCommodity(stock)) return "";
-  return "zł";
 }
 
 export function calculateRSI(prices, period = 14) {

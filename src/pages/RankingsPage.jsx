@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { RANKINGS, buildRankingData, applyRanking } from "../data/rankings.js";
 import { GPW_COMPANIES } from "../data/gpw-companies.js";
-import { fmt, changeFmt, changeColor, fmtCap, fmtVolume } from "../lib/formatters.js";
+import { fmt, changeFmt, changeColor, fmtCap } from "../lib/formatters.js";
 import Icon from "../components/edukacja/Icon.jsx";
 
 const INDEX_MAP = Object.fromEntries(GPW_COMPANIES.map(c => [c.ticker, c.index]));

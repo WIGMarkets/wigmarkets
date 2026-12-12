@@ -16,9 +16,17 @@ export default async function handler(req, res) {
     const articles = Array.isArray(raw) ? raw : (raw.articles || []);
     const updatedAt = raw.updatedAt || (await fsp.stat(newsPath)).mtime.toISOString();
 
-    const { source, days, limit } = req.query;
+    const { source, days, limit, q } = req.query;
 
     let filtered = articles;
+
+    if (q) {
+      const needle = q.toLowerCase();
+      filtered = filtered.filter(a =>
+        (a.title || '').toLowerCase().includes(needle) ||
+        (a.description || '').toLowerCase().includes(needle)
+      );
+    }
 
     if (source) {
       filtered = filtered.filter(a => a.source.toLowerCase().includes(source.toLowerCase()));

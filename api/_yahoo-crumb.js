@@ -21,18 +21,14 @@ export async function getYahooCrumb() {
     return { crumb: _cached.crumb, cookieStr: _cached.cookieStr };
   }
 
-  // Step 1: Get cookies from Yahoo Finance homepage
+  // Step 1: Get cookies from lightweight Yahoo endpoint (avoids UND_ERR_HEADERS_OVERFLOW on finance.yahoo.com)
   const ctrl1 = new AbortController();
   const t1 = setTimeout(() => ctrl1.abort(), FETCH_TIMEOUT_MS);
 
-  const cookieRes = await fetch("https://finance.yahoo.com/", {
+  const cookieRes = await fetch("https://fc.yahoo.com/", {
     signal: ctrl1.signal,
-    headers: {
-      "User-Agent": UA,
-      Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-      "Accept-Language": "en-US,en;q=0.9",
-    },
-    redirect: "follow",
+    headers: { "User-Agent": UA },
+    redirect: "manual",
   });
   clearTimeout(t1);
 
