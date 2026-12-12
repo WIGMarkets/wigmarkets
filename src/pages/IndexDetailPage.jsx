@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { fetchHistory, fetchIndices, fetchBulk, fetchStooq } from "../lib/api.js";
+import { fetchHistory, fetchIndices, fetchStooq } from "../lib/api.js";
+import { useIsMobile } from "../hooks/useIsMobile.js";
 import { INDICES_BY_SLUG, INDEX_SLUGS_ORDERED, PL_INDEX_NAMES } from "../data/indices-meta.js";
 import { GPW_COMPANIES } from "../data/gpw-companies.js";
 import LargeChart from "../components/LargeChart.jsx";
@@ -86,7 +87,7 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
   const [loading, setLoading] = useState(true);
   const [lastUpdate, setLastUpdate] = useState("");
 
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+  const isMobile = useIsMobile();
 
   // Prev / Next navigation
   const currentIdx = INDEX_SLUGS_ORDERED.indexOf(slug);

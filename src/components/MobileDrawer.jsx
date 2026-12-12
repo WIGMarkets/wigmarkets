@@ -26,7 +26,7 @@ const MENU = [
     children: [
       { icon: "newspaper", label: "Wiadomości", href: "/wiadomosci" },
       { icon: "calendar", label: "Kalendarz dywidend", href: "/dywidendy" },
-      { icon: "activity", label: "Indeks Fear & Greed", href: "/indeks" },
+      { icon: "activity", label: "Indeks Fear & Greed", href: "/fear-greed" },
       { icon: "trophy", label: "Rankingi GPW", href: "/rankingi" },
     ],
   },

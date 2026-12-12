@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { fetchHistory, fetchHourly, fetchIntraday } from "../lib/api.js";
 import { useIsMobile } from "../hooks/useIsMobile.js";
-import { fmt, changeFmt, isForex, isCommodity } from "../lib/formatters.js";
+import { fmt, changeFmt, changeColor, isForex, isCommodity } from "../lib/formatters.js";
 import MiniChart from "./MiniChart.jsx";
 import Icon from "./edukacja/Icon.jsx";
 import CompanyMonogram from "./CompanyMonogram.jsx";
@@ -16,17 +16,22 @@ export default function StockModal({ stock, price, change24h, change7d, onClose,
   const [chartType, setChartType] = useState("line");
   const isMobile = useIsMobile();
   const [news, setNews] = useState(null);
-  const color = change24h >= 0 ? "#22c55e" : "#ef4444";
+  const color = changeColor(change24h);
+  const color7d = changeColor(change7d);
 
   const sym = stock.stooq || stock.ticker.toLowerCase();
 
   useEffect(() => {
-    fetchHistory(sym).then(d => setHistory(d?.prices || null));
-    fetch(`/api/news?q=${encodeURIComponent(stock.name)}`)
+    let cancelled = false;
+    setHistory(null);
+    setNews(null);
+    fetchHistory(sym).then(d => { if (!cancelled) setHistory(d?.prices || null); });
+    fetch(`/api/news?q=${encodeURIComponent(stock.name || stock.ticker)}`)
       .then(r => r.json())
-      .then(d => setNews(d?.items || []))
-      .catch(() => setNews([]));
-  }, [stock.ticker, stock.name]);
+      .then(d => { if (!cancelled) setNews((d?.articles || d?.items || []).slice(0, 5)); })
+      .catch(() => { if (!cancelled) setNews([]); });
+    return () => { cancelled = true; };
+  }, [stock.ticker, stock.name, sym]);
 
   useEffect(() => {
     if (range !== "1W") return;
@@ -68,7 +73,7 @@ export default function StockModal({ stock, price, change24h, change7d, onClose,
           <div style={{ fontSize: isMobile ? 28 : 36, fontWeight: 800, color: theme.textBright }}>{fmt(price)} {stock.unit || "zł"}</div>
           <div style={{ display: "flex", gap: 10, marginTop: 8, flexWrap: "wrap" }}>
             <span style={{ padding: "4px 12px", borderRadius: 6, background: `${color}20`, color, fontWeight: 700, fontSize: 13 }}>24h: {changeFmt(change24h)}</span>
-            <span style={{ padding: "4px 12px", borderRadius: 6, background: `${color}20`, color, fontWeight: 700, fontSize: 13 }}>7d: {changeFmt(change7d)}</span>
+            <span style={{ padding: "4px 12px", borderRadius: 6, background: `${color7d}20`, color: color7d, fontWeight: 700, fontSize: 13 }}>7d: {changeFmt(change7d)}</span>
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>

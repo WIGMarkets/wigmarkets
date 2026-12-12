@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import RecommendationBadge from "./RecommendationBadge.jsx";
 import StockLogo from "../StockLogo.jsx";
-import CompanyMonogram from "../CompanyMonogram.jsx";
 
 function formatDate(dateStr) {
   try {

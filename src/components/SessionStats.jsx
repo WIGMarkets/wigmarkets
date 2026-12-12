@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { fmt, fmtVolume } from "../lib/formatters.js";
+import { fmt } from "../lib/formatters.js";
 import CompanyMonogram from "./CompanyMonogram.jsx";
 
 export default function SessionStats({ liveStocks, prices, changes, theme, onSelect }) {

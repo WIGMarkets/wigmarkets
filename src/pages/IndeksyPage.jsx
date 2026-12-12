@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { fetchIndices, fetchBulk } from "../lib/api.js";
-import { INDICES_META, INDICES_BY_NAME } from "../data/indices-meta.js";
+import { INDICES_BY_NAME } from "../data/indices-meta.js";
 
 // ── Formatters ─────────────────────────────────────────────────────
 

@@ -5,27 +5,25 @@ import WatchStar from "../WatchStar.jsx";
 import StockLogo from "../StockLogo.jsx";
 import { fmt, changeFmt, changeColor, fmtVolume, fmtCap } from "../../lib/formatters.js";
 
-export default memo(function StockTableRow({ s, i, rank, isMobile, tab, theme, prices, changes, watchlist, toggleWatch, navigateToStock, setSelected, isKeyboardActive, onHover, showPE, showDiv }) {
-  const currentPrice = prices[s.ticker];
-  const c24h     = changes[s.ticker]?.change24h ?? 0;
-  const c7d      = changes[s.ticker]?.change7d  ?? 0;
-  const volume   = changes[s.ticker]?.volume    ?? 0;
-  const sparkline = changes[s.ticker]?.sparkline ?? null;
+export default memo(function StockTableRow({ s, i, rank, isMobile, tab, theme, currentPrice, stockChange, isWatched, toggleWatch, navigateToStock, setSelected, isKeyboardActive, onHover, showPE, showDiv }) {
+  const c24h      = stockChange?.change24h ?? 0;
+  const c7d       = stockChange?.change7d  ?? 0;
+  const volume    = stockChange?.volume    ?? 0;
+  const sparkline = stockChange?.sparkline ?? null;
   const priceColor = c24h > 0 ? "#22c55e" : c24h < 0 ? "#ef4444" : theme.textBright;
   const flashCls = usePriceFlash(currentPrice);
   const PAD = isMobile ? "16px" : "18px";
   return (
     <tr
-      key={s.id}
       className={flashCls}
       onClick={() => isMobile ? setSelected(s) : navigateToStock(s)}
-      onMouseEnter={e => { e.currentTarget.style.background = theme.bgCardAlt; e.currentTarget.style.borderLeftColor = theme.accent; onHover?.(); }}
+      onMouseEnter={e => { e.currentTarget.style.background = theme.bgCardAlt; e.currentTarget.style.borderLeftColor = theme.accent; onHover?.(i); }}
       onMouseLeave={e => { if (!isKeyboardActive) { e.currentTarget.style.background = ""; e.currentTarget.style.borderLeftColor = "transparent"; } }}
       style={{ borderBottom: `1px solid ${theme.border}`, borderLeft: `3px solid ${isKeyboardActive ? theme.accent : "transparent"}`, cursor: "pointer", transition: "background 0.15s, border-color 0.15s", background: isKeyboardActive ? theme.bgCardAlt : "", animationDelay: `${i * 20}ms` }}
     >
       <td style={{ padding: `${PAD} 10px`, textAlign: "center", width: 40 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          <WatchStar active={watchlist.has(s.ticker)} onClick={() => toggleWatch(s.ticker)} theme={theme} />
+          <WatchStar active={isWatched} onClick={() => toggleWatch(s.ticker)} theme={theme} />
           {!isMobile && <span style={{ fontSize: 10, color: theme.textMuted, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{rank}</span>}
         </div>
       </td>

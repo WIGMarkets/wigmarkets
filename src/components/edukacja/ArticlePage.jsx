@@ -132,13 +132,14 @@ export default function ArticlePage({ theme }) {
   const tocItems = buildTOC(fullArticle?.sections || []);
   const relatedArticles = getArticlesBySlug(meta.relatedSlugs || []);
 
-  function handleNavigate(path) {
-    if (path.startsWith("/edukacja/")) {
-      navigate(`/edukacja/${path.replace("/edukacja/", "")}`);
+  const handleNavigate = useCallback((path) => {
+    if (!path) return;
+    if (path === "/screener") {
+      navigate("/", { state: { tab: "screener" } });
     } else {
-      navigate("/");
+      navigate(path);
     }
-  }
+  }, [navigate]);
 
   return (
     <div style={{ color: theme.text, fontFamily: "var(--font-ui)", overflowX: "hidden" }}>

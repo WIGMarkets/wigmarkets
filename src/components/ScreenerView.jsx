@@ -1,17 +1,11 @@
 import { useState, useEffect, useMemo } from "react";
-import { fmt, changeFmt, changeColor } from "../lib/formatters.js";
+import { fmt, changeFmt, changeColor, fmtCap } from "../lib/formatters.js";
 import { fetchRSIBulk } from "../lib/api.js";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import Icon from "./edukacja/Icon.jsx";
 import StockLogo from "./StockLogo.jsx";
 import FilterDropdown from "./ui/FilterDropdown.jsx";
 import Pagination from "./ui/Pagination.jsx";
-
-function fmtCap(cap) {
-  if (!cap) return "—";
-  if (cap >= 1000) return `${(cap / 1000).toFixed(1)} mld`;
-  return `${Math.round(cap)} mln`;
-}
 
 const CAP_OPTIONS = [
   { id: "all", label: "Wszystkie" },
@@ -58,7 +52,7 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
 
   const sectorOptions = useMemo(() => {
     const counts = {};
-    for (const s of stocks) { counts[s.sector] = (counts[s.sector] || 0) + 1; }
+    for (const s of stocks) { if (s.sector) counts[s.sector] = (counts[s.sector] || 0) + 1; }
     const sorted = Object.keys(counts).sort();
     return [
       { id: "all", label: "Wszystkie sektory", count: null },
@@ -79,7 +73,7 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
       if (!isNaN(peMaxN) && (s.pe <= 0 || s.pe > peMaxN)) return false;
       const divMinN = parseFloat(divMin);
       if (!isNaN(divMinN) && s.div < divMinN) return false;
-      if (capSize === "small" && s.cap >= 1000) return false;
+      if (capSize === "small" && (!s.cap || s.cap >= 1000)) return false;
       if (capSize === "medium" && (s.cap < 1000 || s.cap >= 5000)) return false;
       if (capSize === "large" && s.cap < 5000) return false;
       const c24h = changes[s.ticker]?.change24h ?? 0;
@@ -105,7 +99,7 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
       if (sortBy === "rsi") { av = rsiData[a.ticker] ?? -1; bv = rsiData[b.ticker] ?? -1; }
       return sortDir === "desc" ? bv - av : av - bv;
     });
-  }, [peMin, peMax, divMin, capSize, changeDir, sectorFilter, rsiFilter, sortBy, sortDir, prices, changes, rsiData]);
+  }, [stocks, peMin, peMax, divMin, capSize, changeDir, sectorFilter, rsiFilter, sortBy, sortDir, prices, changes, rsiData]);
 
   const noDataCount = useMemo(() =>
     filtered.filter(s => prices[s.ticker] == null || prices[s.ticker] <= 0).length,

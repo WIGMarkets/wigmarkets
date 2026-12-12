@@ -28,7 +28,7 @@ const CTA_CONFIGS = {
     title: "Sprawdź nastroje rynku",
     description: "Zobacz aktualny indeks Fear & Greed dla GPW i oceń nastroje inwestorów.",
     buttonText: "Indeks Fear & Greed",
-    link: "/indeks",
+    link: "/fear-greed",
   },
   default: {
     iconName: "trending-up",
@@ -64,7 +64,7 @@ export default function CTABox({ ctaType = "default", ctaText, ctaLink, theme, o
       <p style={{ margin: 0, fontSize: 15, color: theme.text, lineHeight: 1.6 }}>{cfg.description}</p>
       <div>
         <a
-          href={link}
+          href={link === "/screener" ? "/" : link}
           onClick={e => { e.preventDefault(); onNavigate?.(link); }}
           style={{
             display: isMobile ? "block" : "inline-block",

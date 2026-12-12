@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { fmt } from "../lib/formatters.js";
-import { loadAlerts, saveAlerts } from "../hooks/usePriceAlerts.js";
+import { saveAlerts } from "../hooks/usePriceAlerts.js";
 import Icon from "./edukacja/Icon.jsx";
 
 export default function AlertsModal({ onClose, theme, prices, allInstruments, alerts, setAlerts }) {

@@ -83,10 +83,10 @@ export default function middleware(req) {
     );
   }
 
-  // Stock detail page (/spolka/PKN or /stock/PKN)
-  const stockMatch = path.match(/^\/(spolka|stock)\/([A-Za-z0-9]+)$/);
+  // Stock detail page (/spolka/PKN)
+  const stockMatch = path.match(/^\/spolka\/([A-Za-z0-9]+)$/);
   if (stockMatch) {
-    const ticker = stockMatch[2].toUpperCase();
+    const ticker = stockMatch[1].toUpperCase();
     const name = tickerToName[ticker] || ticker;
     const descData = companyDescriptions[ticker];
     const rawDesc = descData?.description ||
@@ -241,5 +241,5 @@ export default function middleware(req) {
 }
 
 export const config = {
-  matcher: ["/fear-greed", "/indeks", "/spolka/:path*", "/stock/:path*", "/edukacja/slowniczek", "/edukacja/slowniczek/:path*", "/edukacja/:path*", "/rankingi", "/rankingi/:path*", "/heatmapa"],
+  matcher: ["/fear-greed", "/indeks", "/spolka/:path*", "/edukacja/slowniczek", "/edukacja/slowniczek/:path*", "/edukacja/:path*", "/rankingi", "/rankingi/:path*", "/heatmapa"],
 };

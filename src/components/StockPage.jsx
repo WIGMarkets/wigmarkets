@@ -106,6 +106,8 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
 
   const sym = stock.stooq || stock.ticker.toLowerCase();
   const isStock = !isForex(stock) && !isCommodity(stock);
+  const stockName = stock.name || stock.ticker;
+  const stockSector = stock.sector || "GPW";
   const gpwInfo = isStock ? getByTicker(stock.ticker) : null;
 
   // ─── Lazy-load company descriptions ──────────────────
@@ -115,37 +117,46 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
 
   // ─── Data fetching (parallel) ────────────────────────
   useEffect(() => {
+    let cancelled = false;
+    setHistory(null);
+    setHourly(null);
+    setIntraday(null);
+    setFundamentals(null);
     setFundLoading(true);
-    const historyP = fetchHistory(sym).then(d => setHistory(d?.prices || null));
+    fetchHistory(sym).then(d => { if (!cancelled) setHistory(d?.prices || null); });
     if (isStock) {
-      const fundP = fetchFundamentals(sym)
-        .then(d => { setFundamentals(d); setFundLoading(false); })
-        .catch(() => { setFundamentals(null); setFundLoading(false); });
-      Promise.all([historyP, fundP]);
+      fetchFundamentals(sym)
+        .then(d => { if (!cancelled) { setFundamentals(d); setFundLoading(false); } })
+        .catch(() => { if (!cancelled) { setFundamentals(null); setFundLoading(false); } });
     } else {
       setFundLoading(false);
     }
-  }, [stock.ticker, stock.stooq]);
+    return () => { cancelled = true; };
+  }, [stock.ticker, stock.stooq, sym, isStock]);
 
   useEffect(() => {
     if (range !== "1W") return;
+    let cancelled = false;
     setHourly(null);
-    fetchHourly(sym).then(d => setHourly(d?.prices || []));
+    fetchHourly(sym).then(d => { if (!cancelled) setHourly(d?.prices || []); });
+    return () => { cancelled = true; };
   }, [range, sym]);
 
   useEffect(() => {
     if (range !== "1D") return;
+    let cancelled = false;
     setIntraday(null);
-    fetchIntraday(sym).then(d => setIntraday(d?.prices || []));
+    fetchIntraday(sym).then(d => { if (!cancelled) setIntraday(d?.prices || []); });
+    return () => { cancelled = true; };
   }, [range, sym]);
 
   useEffect(() => {
     const kind = isForex(stock) ? "kurs walutowy" : isCommodity(stock) ? "notowania" : "kurs akcji GPW";
-    document.title = `${stock.name} (${stock.ticker}) — ${kind} — WIGmarkets.pl`;
+    document.title = `${stockName} (${stock.ticker}) — ${kind} — WIGmarkets.pl`;
 
     const descData = companyDescs?.[stock.ticker];
     const rawDesc = descData?.description ||
-      `Aktualny ${kind} ${stock.name} (${stock.ticker}). Wykres, analiza techniczna i fundamentalna. Dane na żywo GPW.`;
+      `Aktualny ${kind} ${stockName} (${stock.ticker}). Wykres, analiza techniczna i fundamentalna. Dane na żywo GPW.`;
     const shortDesc = rawDesc.length > 155
       ? rawDesc.slice(0, rawDesc.lastIndexOf(" ", 153) || 152) + "…"
       : rawDesc;
@@ -163,7 +174,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": stock.name,
+        "name": stockName,
         "description": shortDesc,
         "url": `https://wigmarkets.pl/spolka/${stock.ticker}`,
       });
@@ -174,7 +185,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
       const s = document.getElementById("schema-org-stock");
       if (s) s.remove();
     };
-  }, [stock.ticker, stock.name, isStock]);
+  }, [stock.ticker, stockName, isStock, companyDescs]);
 
   // ─── Chart data ──────────────────────────────────────
   const filteredHistory = useMemo(() => {
@@ -202,6 +213,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
   const stats52w = useMemo(() => {
     if (!history || history.length < 10) return { high: null, low: null };
     const all = history.map(p => p.close).filter(v => v != null);
+    if (all.length === 0) return { high: null, low: null };
     return { high: Math.max(...all), low: Math.min(...all) };
   }, [history]);
 
@@ -364,16 +376,16 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
         <div style={{ marginBottom: isMobile ? 24 : 32 }}>
           {/* Row 1: Logo + Ticker + Name */}
           <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 12 : 16, marginBottom: 12 }}>
-            <StockLogo ticker={stock.ticker} size={isMobile ? 40 : 48} sector={stock.sector} />
+            <StockLogo ticker={stock.ticker} size={isMobile ? 40 : 48} sector={stockSector} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                 <span style={{ fontSize: isMobile ? 22 : 28, fontWeight: 800, color: theme.textBright, letterSpacing: "-0.02em" }}>{stock.ticker}</span>
-                <span style={{ padding: "3px 10px", borderRadius: 6, fontSize: 11, fontWeight: 600, background: `${theme.accent}14`, color: theme.accent, whiteSpace: "nowrap" }}>{stock.sector}</span>
+                <span style={{ padding: "3px 10px", borderRadius: 6, fontSize: 11, fontWeight: 600, background: `${theme.accent}14`, color: theme.accent, whiteSpace: "nowrap" }}>{stockSector}</span>
                 {gpwInfo?.index && (
                   <span style={{ padding: "3px 10px", borderRadius: 6, fontSize: 11, fontWeight: 500, background: theme.bgCardAlt, color: theme.textSecondary, whiteSpace: "nowrap" }}>{gpwInfo.index}</span>
                 )}
               </div>
-              <div style={{ fontSize: 14, color: theme.textSecondary, marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{stock.name}</div>
+              <div style={{ fontSize: 14, color: theme.textSecondary, marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{stockName}</div>
             </div>
           </div>
 
@@ -486,7 +498,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
             { label: "Wolumen", value: fmtVol(volume) },
             { label: "Obrót", value: turnoverToday ? fmtVol(turnoverToday) : "b.d." },
             { label: "Otwarcie", value: todayOpen ? `${fmt(todayOpen)}` : "b.d." },
-            w52Low != null && { label: "52 tyg. min/max", value: `${fmt(w52Low)} / ${fmt(w52High)}` },
+            w52Low != null && w52High != null && { label: "52 tyg. min/max", value: `${fmt(w52Low)} / ${fmt(w52High)}` },
           ].filter(Boolean).map(({ label, value, color: metricColor }) => (
             <div key={label} style={{
               flexShrink: 0, background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 10,
@@ -581,30 +593,36 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
                   {sma50 != null && (() => {
-                    const above = currentPrice > sma50;
+                    const hasPrice = currentPrice != null;
+                    const above = hasPrice && currentPrice > sma50;
                     return (
                       <div style={{ padding: "10px 0", borderBottom: `1px solid ${theme.bgCardAlt}` }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13 }}>
                           <span style={{ color: theme.textSecondary }}>SMA 50</span>
-                          <span style={{ fontWeight: 600, color: above ? "#22c55e" : "#ef4444", fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(sma50)} {above ? "▲" : "▼"}</span>
+                          <span style={{ fontWeight: 600, color: !hasPrice ? theme.textBright : above ? "#22c55e" : "#ef4444", fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(sma50)}{hasPrice ? (above ? " ▲" : " ▼") : ""}</span>
                         </div>
-                        <div style={{ fontSize: 11, color: theme.textMuted, marginTop: 3, fontStyle: "italic" }}>
-                          {above ? "Cena powyżej — krótkoterminowy trend wzrostowy" : "Cena poniżej — krótkoterminowy trend spadkowy"}
-                        </div>
+                        {hasPrice && (
+                          <div style={{ fontSize: 11, color: theme.textMuted, marginTop: 3, fontStyle: "italic" }}>
+                            {above ? "Cena powyżej — krótkoterminowy trend wzrostowy" : "Cena poniżej — krótkoterminowy trend spadkowy"}
+                          </div>
+                        )}
                       </div>
                     );
                   })()}
                   {sma200 != null && (() => {
-                    const above = currentPrice > sma200;
+                    const hasPrice = currentPrice != null;
+                    const above = hasPrice && currentPrice > sma200;
                     return (
                       <div style={{ padding: "10px 0", borderBottom: `1px solid ${theme.bgCardAlt}` }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13 }}>
                           <span style={{ color: theme.textSecondary }}>SMA 200</span>
-                          <span style={{ fontWeight: 600, color: above ? "#22c55e" : "#ef4444", fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(sma200)} {above ? "▲" : "▼"}</span>
+                          <span style={{ fontWeight: 600, color: !hasPrice ? theme.textBright : above ? "#22c55e" : "#ef4444", fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(sma200)}{hasPrice ? (above ? " ▲" : " ▼") : ""}</span>
                         </div>
-                        <div style={{ fontSize: 11, color: theme.textMuted, marginTop: 3, fontStyle: "italic" }}>
-                          {above ? "Cena powyżej — długoterminowy trend wzrostowy" : "Cena poniżej — długoterminowy trend spadkowy"}
-                        </div>
+                        {hasPrice && (
+                          <div style={{ fontSize: 11, color: theme.textMuted, marginTop: 3, fontStyle: "italic" }}>
+                            {above ? "Cena powyżej — długoterminowy trend wzrostowy" : "Cena poniżej — długoterminowy trend spadkowy"}
+                          </div>
+                        )}
                       </div>
                     );
                   })()}
@@ -807,10 +825,10 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
               <>
                 {sectionTitle("Profil spółki")}
                 <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
-                  {dataRow("Nazwa pełna", stock.name)}
+                  {dataRow("Nazwa pełna", stockName)}
                   {dataRow("Ticker", stock.ticker)}
                   {dataRow("Rynek", "GPW Główny")}
-                  {dataRow("Sektor", stock.sector)}
+                  {dataRow("Sektor", stockSector)}
                   {gpwInfo?.index && dataRow("Indeks", gpwInfo.index)}
                 </div>
 
@@ -828,7 +846,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                     <div>
                       <div style={{ fontSize: 10, color: theme.textMuted }}>Min/Max dziś</div>
                       <div style={{ fontSize: 13, fontWeight: 600, color: theme.textBright, fontFamily: "var(--font-mono)" }}>
-                        {todayHighLow.low != null ? `${fmt(todayHighLow.low)} / ${fmt(todayHighLow.high)}` : "b.d."}
+                        {todayHighLow.low != null && todayHighLow.high != null ? `${fmt(todayHighLow.low)} / ${fmt(todayHighLow.high)}` : "b.d."}
                       </div>
                     </div>
                     <div>
@@ -851,11 +869,11 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
               {dataRow("Otwarcie", todayOpen ? fmt(todayOpen) : "b.d.")}
               {dataRow("Zmiana 24h", changeFmt(c24h), changeColor(c24h))}
               {dataRow("Zmiana 7d", changeFmt(c7d), changeColor(c7d))}
-              {dataRow("Min/Max dziś", todayHighLow.low != null ? `${fmt(todayHighLow.low)} / ${fmt(todayHighLow.high)}` : "b.d.")}
-              {dataRow("Min/Max 52 tyg.", w52Low != null ? `${fmt(w52Low)} / ${fmt(w52High)}` : "b.d.")}
+              {dataRow("Min/Max dziś", todayHighLow.low != null && todayHighLow.high != null ? `${fmt(todayHighLow.low)} / ${fmt(todayHighLow.high)}` : "b.d.")}
+              {dataRow("Min/Max 52 tyg.", w52Low != null && w52High != null ? `${fmt(w52Low)} / ${fmt(w52High)}` : "b.d.")}
               {dataRow("Wolumen", fmtVol(volume))}
               {effectiveAvgVol && dataRow("Śr. wolumen (30d)", fmtVol(effectiveAvgVol))}
-              {dataRow("Sektor", stock.sector, theme.textSecondary)}
+              {dataRow("Sektor", stockSector, theme.textSecondary)}
             </div>
           </>,
           { marginBottom: isMobile ? 20 : 28 }
@@ -877,8 +895,8 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                 </div>
               </div>
             )}
-            {sma50 != null && dataRow("SMA 50", `${fmt(sma50)} ${currentPrice > sma50 ? "▲" : "▼"}`, currentPrice > sma50 ? "#22c55e" : "#ef4444")}
-            {sma200 != null && dataRow("SMA 200", `${fmt(sma200)} ${currentPrice > sma200 ? "▲" : "▼"}`, currentPrice > sma200 ? "#22c55e" : "#ef4444")}
+            {sma50 != null && dataRow("SMA 50", `${fmt(sma50)}${currentPrice != null ? (currentPrice > sma50 ? " ▲" : " ▼") : ""}`, currentPrice == null ? theme.textBright : currentPrice > sma50 ? "#22c55e" : "#ef4444")}
+            {sma200 != null && dataRow("SMA 200", `${fmt(sma200)}${currentPrice != null ? (currentPrice > sma200 ? " ▲" : " ▼") : ""}`, currentPrice == null ? theme.textBright : currentPrice > sma200 ? "#22c55e" : "#ef4444")}
             {macd && dataRow("MACD", fmt(macd.macd), macd.histogram > 0 ? "#22c55e" : "#ef4444")}
             <div style={{ fontSize: 10, color: theme.textMuted, marginTop: 12, paddingTop: 10, borderTop: `1px solid ${theme.bgCardAlt}` }}>
               Analiza techniczna nie stanowi rekomendacji inwestycyjnej.

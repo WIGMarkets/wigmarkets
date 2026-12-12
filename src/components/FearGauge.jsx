@@ -1,34 +1,27 @@
-import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { FEAR_COMPONENTS, FEAR_HISTORY } from "../data/constants.js";
-import FearGreedGauge, { getLabel, getColor } from "./FearGreedGauge.jsx";
+import { FEAR_COMPONENTS } from "../data/constants.js";
+import FearGreedGauge, { getColor } from "./FearGreedGauge.jsx";
+
+// Short name mapping
+const SHORT_NAMES = {
+  "Momentum rynku": "Momentum rynku",
+  "Szerokość rynku": "Szerokość rynku",
+  "Zmienność rynku": "Zmienność",
+  "Zmienność (VIX GPW)": "Zmienność",
+  "Nowe szczyty vs dołki": "Nowe szczyty",
+  "Nowe szczyty": "Nowe szczyty",
+  "Siła wolumenu": "Siła wolumenu",
+  "Małe vs duże spółki": "Małe vs duże",
+  "Małe vs duże": "Małe vs duże",
+  "Popyt na bezpieczne aktywa": "Safe haven",
+  "Put/Call ratio": "Put/Call",
+};
 
 export default function FearGauge({ value = 62, history, components, historical, isMobile, theme }) {
   const navigate = useNavigate();
 
   // Use API data if provided, fall back to hardcoded constants
   const compList = components || FEAR_COMPONENTS.map(f => ({ name: f.label, value: f.val }));
-
-  // Canonical indicator names for display
-  const INDICATOR_NAMES = [
-    "Momentum rynku", "Szerokość rynku", "Zmienność rynku",
-    "Nowe szczyty", "Siła wolumenu", "Małe vs duże", "Safe haven",
-  ];
-
-  // Short name mapping
-  const SHORT_NAMES = {
-    "Momentum rynku": "Momentum rynku",
-    "Szerokość rynku": "Szerokość rynku",
-    "Zmienność rynku": "Zmienność",
-    "Zmienność (VIX GPW)": "Zmienność",
-    "Nowe szczyty vs dołki": "Nowe szczyty",
-    "Nowe szczyty": "Nowe szczyty",
-    "Siła wolumenu": "Siła wolumenu",
-    "Małe vs duże spółki": "Małe vs duże",
-    "Małe vs duże": "Małe vs duże",
-    "Popyt na bezpieczne aktywa": "Safe haven",
-    "Put/Call ratio": "Put/Call",
-  };
 
   // Diff arrow helper
   function diffEl(refVal) {

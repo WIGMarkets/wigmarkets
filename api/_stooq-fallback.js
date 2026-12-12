@@ -14,7 +14,7 @@ const STOOQ_UA =
  * Fetch historical daily data from Stooq CSV API.
  * Returns { close, volume, change24h, change7d, sparkline } or null.
  */
-export async function fetchStooqQuote(stooqSymbol, retries = 1) {
+export async function fetchStooqQuote(stooqSymbol, retries = 1, timeoutMs = 8000) {
   const end = new Date();
   const start = new Date(end);
   start.setDate(start.getDate() - 14); // 14 days to ensure >=6 trading days
@@ -26,7 +26,7 @@ export async function fetchStooqQuote(stooqSymbol, retries = 1) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 8000);
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
       const res = await fetch(url, {
         signal: controller.signal,
@@ -62,13 +62,21 @@ export async function fetchStooqQuote(stooqSymbol, retries = 1) {
  * Batch-fetch multiple stocks from Stooq with rate limiting.
  * Returns { [stooqSymbol]: { close, volume, change24h, change7d, sparkline } }
  */
-export async function fetchStooqBatch(stooqSymbols, delayMs = 350) {
+export async function fetchStooqBatch(stooqSymbols, delayMs = 350, maxTotalMs = 4500) {
   const results = {};
+  const startedAt = Date.now();
+  let consecutiveFailures = 0;
   for (let i = 0; i < stooqSymbols.length; i++) {
+    const remaining = maxTotalMs - (Date.now() - startedAt);
+    if (remaining < 500) break;
     const sym = stooqSymbols[i];
-    const data = await fetchStooqQuote(sym);
+    const data = await fetchStooqQuote(sym, 0, Math.min(2500, remaining));
     if (data) {
       results[sym] = data;
+      consecutiveFailures = 0;
+    } else {
+      consecutiveFailures++;
+      if (consecutiveFailures >= 2) break;
     }
     if (i < stooqSymbols.length - 1) {
       await sleep(delayMs);

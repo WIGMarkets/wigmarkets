@@ -2,6 +2,15 @@
 
 const CACHE_PREFIX = "wm_cache_";
 
+function hashKey(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(36);
+}
+
 function cacheGet(key, maxAgeMs) {
   try {
     const raw = localStorage.getItem(CACHE_PREFIX + key);
@@ -65,9 +74,10 @@ export async function fetchStooq(symbol) {
 
 export async function fetchBulk(symbols) {
   const sorted = [...symbols].sort();
-  const dedupKey = `bulk_${sorted.join(",")}`;
+  const keyHash = hashKey(sorted.join(","));
+  const dedupKey = `bulk_${keyHash}`;
   return dedup(dedupKey, () =>
-    cachedFetch("bulk_latest", TTL_STOCKS, async () => {
+    cachedFetch(`bulk_${keyHash}`, TTL_STOCKS, async () => {
       try {
         const res = await fetch(`/api/gpw-bulk?symbols=${sorted.join(",")}`);
         const data = await res.json();
@@ -125,13 +135,8 @@ export async function fetchIndices() {
     const arr = Array.isArray(data) ? data : [];
     if (arr.length > 0) {
       cacheSet("indices", arr);
-      console.log(
-        "Indeksy WIG — źródło: %s, response: %o, timestamp: %s",
-        url, arr, new Date().toISOString()
-      );
       return arr;
     }
-    console.warn("Indeksy WIG — pusta odpowiedź z API, url:", url);
     return [];
   } catch (err) {
     console.error("Indeksy WIG — błąd fetch:", err, "url:", url);
@@ -157,10 +162,11 @@ export async function fetchMarketNews() {
 }
 
 export async function fetchRedditTrends(tickers) {
-  const key = `reddit_${tickers.sort().join(",")}`;
+  const sorted = [...tickers].sort();
+  const key = `reddit_${hashKey(sorted.join(","))}`;
   return cachedFetch(key, TTL_REDDIT, async () => {
     try {
-      const res = await fetch(`/api/reddit?tickers=${tickers.join(",")}`);
+      const res = await fetch(`/api/reddit?tickers=${sorted.join(",")}`);
       return await res.json();
     } catch { return null; }
   }).then(d => d || { ranked: [], postsScanned: 0 });
