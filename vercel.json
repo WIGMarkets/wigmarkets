@@ -12,17 +12,6 @@
   },
   "redirects": [
     {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.wigmarkets.pl"
-        }
-      ],
-      "destination": "https://wigmarkets.pl/$1",
-      "statusCode": 301
-    },
-    {
       "source": "/stock/(.*)",
       "destination": "/spolka/$1",
       "statusCode": 301
