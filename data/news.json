@@ -1,6 +1,90 @@
 {
   "articles": [
     {
+      "title": "Oto IT nowej ery. Czołowy programista AWS: Jeśli chcesz pisać kod, jesteś w złej branży",
+      "link": "https://businessinsider.com.pl/technologie/nowe-technologie/pisanie-kodu-odchodzi-czolowy-programista-aws-szczerze-o-przyszlosci-it/8jzk5cq",
+      "description": "— Przechodzimy na kolejny poziom abstrakcji. Nie zamierzam udawać, że to niewielka zmiana. To zdecydowanie największa transformacja, jaką dotychczas widzieliśmy. Dotyczy też największej liczby programistów w historii — mówi w rozmowie z Business Insider Polska Darko Mesaroš, główny ambasador technol",
+      "pubDate": "Sat, 12 Dec 2026 15:39:43 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": "https://cdn.businessinsider.com.pl/1/POBk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy83ZDQ1ZTkyNzhlMjJjM2UxYzM3NjVlOGNmNjY5YzU2YS5qcGeSlQMAAM0HgM0EOJMFzQlgzQZA3gACoTAHoTEE",
+      "dateISO": "2026-12-12T15:39:43.000Z",
+      "dateFormatted": "12 grudnia 2026"
+    },
+    {
+      "title": "Upadek europejskiego rządu. Wszystko przez dziurę budżetową",
+      "link": "https://businessinsider.com.pl/polityka/szykuje-sie-upadek-europejskiego-rzadu-wszystko-przez-dziure-budzetowa/822zjs9",
+      "description": "Premier Belgii Bart De Wever zamierza podał się do dymisji. Powodem jest przedłużający się impas w negocjacjach budżetowych. Kraj musi znaleźć sposób na załatanie 10 mld euro dziury w finansach publicznych, ale rozmowy koalicyjne nie przynoszą rezultatów.",
+      "pubDate": "Sat, 12 Dec 2026 14:31:40 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": "https://cdn.businessinsider.com.pl/1/V1mk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy8yZDljMjI5Nzg2ZmE5YTk5YTlkOGUzOTM2OWZkY2ZkNS5qcGeSlQMAzKLNFFDNC22TBc0JYM0GQN4AAqEwB6ExBA",
+      "dateISO": "2026-12-12T14:31:40.000Z",
+      "dateFormatted": "12 grudnia 2026"
+    },
+    {
+      "title": "Cyberatak na LOT. Hakerzy wykradli dane narodowego przewoźnika",
+      "link": "https://businessinsider.com.pl/technologie/nowe-technologie/cyberatak-na-lot-hakerzy-wykradli-dane-narodowego-przewoznik/nef7ztm",
+      "description": "Doszło do cyberataku na zewnętrzną firmę obsługującą systemy reklamacyjne PLL LOT. Cyberprzestępcy uzyskali dostęp do części danych przewoźnika i zdążyli je pobrać, zanim dostęp został zablokowany — poinformowała w sobotę Polska Grupa Lotnicza.",
+      "pubDate": "Sat, 12 Dec 2026 14:16:29 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": "https://cdn.businessinsider.com.pl/1/Od9k9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy82YzA0NDkxMWEyMDNmZjMzZjkxYjliOTEzYTRmZjZkZS5qcGeSlQMAPs0H0M0EZZMFzQlgzQZA3gACoTAHoTEE",
+      "dateISO": "2026-12-12T14:16:29.000Z",
+      "dateFormatted": "12 grudnia 2026"
+    },
+    {
+      "title": "\"Gramy w rosyjską ruletkę\". Inwestor Anthropic żąda zatrzymania rozwoju AI",
+      "link": "https://businessinsider.com.pl/technologie/nowe-technologie/inwestor-anthropic-ostrzega-przed-ai-gramy-w-rosyjska-ruletke/64dyb8y",
+      "description": "Jaan Tallinn, współzałożyciel Skype’a i jeden z pierwszych inwestorów Anthropic, ostrzega, że największe firmy sztucznej inteligencji przedkładają zyski i przewagę rynkową nad bezpieczeństwem technologii. Jego zdaniem tempo rozwoju AI wymyka się spod kontroli, a samo spowolnienie prac nie wystarczy.",
+      "pubDate": "Sat, 12 Dec 2026 13:28:16 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": "https://cdn.businessinsider.com.pl/1/kIqk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy85OTY4NWNiNTYyZWIyMjU1OWRkYjM5ZWExZjdmZTFlZC5qcGeSlQMAzLvNF3DNDS-TBc0JYM0GQN4AAqEwB6ExBA",
+      "dateISO": "2026-12-12T13:28:16.000Z",
+      "dateFormatted": "12 grudnia 2026"
+    },
+    {
+      "title": "Portugalia zmienia strategię obronną. Po 13 latach Rosja przestaje być partnerem",
+      "link": "https://businessinsider.com.pl/wiadomosci/portugalia-zmienia-strategie-rosja-to-bezposrednie-zagrozenie/xl61erg",
+      "description": "Portugalia zaostrza stanowisko wobec Rosji. Rząd premiera Luísa Montenegro uznał Moskwę za bezpośrednie zagrożenie dla bezpieczeństwa Europy, a także dla portugalskich sił zbrojnych i sojuszników z NATO. To istotna zmiana w polityce obronnej kraju, której główne założenia pozostawały niezmienione od",
+      "pubDate": "Sat, 12 Dec 2026 12:08:49 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": "https://cdn.businessinsider.com.pl/1/ZsDk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy9hOGMzYWU2ZjliZWViOTYwNzFmNTQ3MDdjOTJhNjgzZS5qcGeSlQMAM80H0M0EZZMFzQlgzQZA3gACoTAHoTEE",
+      "dateISO": "2026-12-12T12:08:49.000Z",
+      "dateFormatted": "12 grudnia 2026"
+    },
+    {
+      "title": "Nowy właściciel TVN likwiduje kanał naziemny. To pierwsza taka decyzja w regionie",
+      "link": "https://businessinsider.com.pl/media/nowy-wlasciciel-tvn-likwiduje-kanal-naziemny-to-pierwsza-taka-decyzja-w-regionie/sm9ffbr",
+      "description": "Zmiany w portfolio Warner Bros. Discovery po przejęciu przez Skydance obejmują kolejny europejski rynek. Koncern zdecydował o zakończeniu nadawania czeskiej wersji Warner TV. Bezpłatny kanał naziemny zniknie z anteny wraz z końcem 2026 r. Na razie nie zapowiedziano uruchomienia stacji, która zajęłab",
+      "pubDate": "Sat, 12 Dec 2026 10:44:33 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": "https://cdn.businessinsider.com.pl/1/jNuk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy81NzQ4Yzk0MzllNzQwY2FmNjMxYzYzYzQzOWU1NzIxNy5qcGeSlQMANs0H0M0EZZMFzQlgzQZA3gACoTAHoTEE",
+      "dateISO": "2026-12-12T10:44:33.000Z",
+      "dateFormatted": "12 grudnia 2026"
+    },
+    {
+      "title": "Sukcesja u Solorza sfinalizowana. Wiadomo, kto przejmie miliardowe imperium",
+      "link": "https://businessinsider.com.pl/media/koniec-wojny-o-imperium-solorza-dzieci-miliardera-przejma-kontrole-nad-majatkiem/3vpe8qw",
+      "description": "Po blisko dwóch latach konfliktu rodzinnego sukcesja w imperium Zygmunta Solorza nabiera ostatecznego kształtu. Zmiany w statutach dwóch fundacji kontrolujących kluczowe aktywa biznesmena potwierdzają, że po jego śmierci prawa do majątku i zysków przejmą jego troje dzieci: Piotr Żak, Tobias Solorz i",
+      "pubDate": "Sat, 12 Dec 2026 09:51:06 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": "https://cdn.businessinsider.com.pl/1/f-2k9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy9lM2I0ZDVhYzFjM2M1ZmZhN2RiYjJjNmU2OWY4Y2Y1Mi5wbmeSlQMBAM0Gys0D0pMFzQlgzQZA3gACoTAHoTEE",
+      "dateISO": "2026-12-12T09:51:06.000Z",
+      "dateFormatted": "12 grudnia 2026"
+    },
+    {
       "title": "To produkuje fabryka, w której doszło do gigantycznego wybuchu. Ważne ogniwo serbskiego przemysłu",
       "link": "https://businessinsider.com.pl/wiadomosci/eksplozja-w-fabryce-pod-belgradem-to-produkuje-serbski-zaklad-zbrojeniowy/vemdm2h",
       "description": "W sobotę nad ranem w fabryce Prva Iskra pod Belgradem doszło do potężnych eksplozji i pożaru. To jeden z ważniejszych zakładów serbskiego przemysłu zbrojeniowego, specjalizujący się w produkcji materiałów wybuchowych wykorzystywanych do wytwarzania amunicji i uzbrojenia.",
@@ -265,54 +349,6 @@
       "dateFormatted": "11 grudnia 2026"
     },
     {
-      "title": "Brak porozumienia w Biedronce. Pracownicy obniżają roszczenia i apelują do ministerstwa",
-      "link": "https://businessinsider.com.pl/finanse/handel/pracownicy-biedronki-walcza-o-podwyzki-zwiazkowcy-groza-strajkiem/v1n97s2",
-      "description": "Pracownicy Biedronki nie doszli do porozumienia z pracodawcą. Nie pomogło nawet obniżenie roszczeń dotyczących podwyżek. Zarząd nie miał propozycji dla załogi. Związkowcy zapowiadają wystąpienie do ministerstwa o wyznaczenie mediatora.",
-      "pubDate": "Fri, 11 Dec 2026 16:34:43 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": "https://cdn.businessinsider.com.pl/1/jwMk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy84OWUxYzc4ZDc2ODQ5ZTg3ZjUyYmZjM2YyMzdmODU3OC5qcGeSlQMAPs0H0M0EZZMFzQlgzQZA3gACoTAHoTEE",
-      "dateISO": "2026-12-11T16:34:43.000Z",
-      "dateFormatted": "11 grudnia 2026"
-    },
-    {
-      "title": "Nie kupuj złotej Lavazzy: ta wysokogórska wersja ma lepsze opinie i jest tańsza",
-      "link": "https://businessinsider.com.pl/nie-kupuj-zlotej-lavazzy-ta-wersja-ma-lepsze-opinie-i-jest-tansza/c2817sj",
-      "description": "Klasyczną złotą Lavazzę zna niemal każdy miłośnik kawy, ale mniej osób sięga po jej wysokogórski wariant. Lavazza Qualità Oro Mountain Grown powstaje w 100 proc. z ziaren Arabiki uprawianych na wysokości do 2000 m n.p.m., a w sieci można ją teraz kupić w bardzo dobrej cenie – taniej niż zwykłą wersj",
-      "pubDate": "Fri, 11 Dec 2026 16:29:09 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": "https://cdn.businessinsider.com.pl/1/rkIk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy8zZWEyZGJkMjNjN2M2Y2IxZTU2MmNkZTViMGMyMjRmOS5wbmeSlQMAHM0EvM0CqZMFzQlgzQZA3gACoTAHoTEE",
-      "dateISO": "2026-12-11T16:29:09.000Z",
-      "dateFormatted": "11 grudnia 2026"
-    },
-    {
-      "title": "Wall Street próbuje odbijać po sporych spadkach. W tle wielka przecena ropy",
-      "link": "https://businessinsider.com.pl/gielda/wall-street-z-nowym-rekordem-handel-na-amerykanskich-gieldach-przez-cala-dobe/pyqmnxp",
-      "description": "Piątkowe otwarcie za oceanem przynosi nieśmiałą próbę odreagowania po jednej z najgorszych sesji ostatnich miesięcy. Główne amerykańskie indeksy świecą na zielono, choć nastroje w Europie pozostają słabe, a na rynku trwa wyprzedaż. Wszystko to pod koniec historycznego tygodnia, w którym Wall Street ",
-      "pubDate": "Fri, 11 Dec 2026 15:59:27 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": "https://cdn.businessinsider.com.pl/1/3Gqk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy9iOTJjYjk1MjlhZmZhYjhmOTllZWRhMmI1NGMyOGMzYy5qcGeSlQMAAM0HgM0EOJMFzQlgzQZA3gACoTAHoTEE",
-      "dateISO": "2026-12-11T15:59:27.000Z",
-      "dateFormatted": "11 grudnia 2026"
-    },
-    {
-      "title": "Zmiany dla pacjentów i przedsiębiorców. Prezydent podpisał ustawę",
-      "link": "https://businessinsider.com.pl/gospodarka/karol-nawrocki-podpisal-ustawe-o-leczeniu-chorob-rzadkich-nowe-zasady-dla-pacjentow/31wbs7y",
-      "description": "Podpis prezydenta Karola Nawrockiego oznacza wejście na dalszy etap prac nad przepisami dotyczącymi leczenia chorób rzadkich. Regulacja porządkuje działanie specjalistycznych placówek, a jednocześnie obejmuje kwestie zwrotu kosztów terapii poza Polską oraz nadpłat składki zdrowotnej u przedsiębiorcó",
-      "pubDate": "Fri, 11 Dec 2026 15:41:56 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": "https://cdn.businessinsider.com.pl/1/mGQk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy9iZmRhY2UwMDBmYTA1Zjk1OWZiYjAwMTVhMmU2MDY2Yi5qcGeSlQMAAM0HgM0EOJMFzQlgzQZA3gACoTAHoTEE",
-      "dateISO": "2026-12-11T15:41:56.000Z",
-      "dateFormatted": "11 grudnia 2026"
-    },
-    {
       "title": "Fitch umieścił rating GTC na liście obserwacyjnej z perspektywą negatywną",
       "link": "https://www.bankier.pl/wiadomosc/Fitch-umiescil-rating-GTC-na-liscie-obserwacyjnej-z-perspektywa-negatywna-9243761.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
       "description": "Agencja Fitch Ratings umieściła długoterminowy rating podmiotu (IDR) spółki Globe Trade Centre na poziomie „B” na liście obserwacyjnej z perspektywą negatywną - poinformowała agencja w komunikacie.",
@@ -322,42 +358,6 @@
       "category": "gielda",
       "image": null,
       "dateISO": "2026-12-11T15:38:00.000Z",
-      "dateFormatted": "11 grudnia 2026"
-    },
-    {
-      "title": "Karol Nawrocki wetuje ustawę o artystach. Rząd i środowisko kultury reagują",
-      "link": "https://businessinsider.com.pl/wiadomosci/prezydent-karol-nawrocki-nie-podpisal-ustawy-dla-artystow-ministra-kultury-reaguje/echdnwh",
-      "description": "W piątek prezydent Karol Nawrocki nie zgodził się na wejście w życie ustawy dotyczącej zabezpieczenia społecznego artystów. Regulacja miała objąć osoby wykonujące zawody artystyczne systemem ubezpieczeń społecznych, jednak głowa państwa uznała, że zaproponowany model pomocy jest niesprawiedliwy, dro",
-      "pubDate": "Fri, 11 Dec 2026 15:28:04 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": "https://cdn.businessinsider.com.pl/1/Iqnk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy9mODU2OTA2MjRjOGM5MzgyZTc2YTJkYzgyMzEwNjNjZi5qcGeSlQMAzL3NF4DNDTiTBc0JYM0GQN4AAqEwB6ExBA",
-      "dateISO": "2026-12-11T15:28:04.000Z",
-      "dateFormatted": "11 grudnia 2026"
-    },
-    {
-      "title": "Pożyczasz pieniądze rodzinie lub znajomym? Zobacz, jak często kończy się to stratą gotówki i relacji",
-      "link": "https://businessinsider.com.pl/finanse/pozyczki-w-rodzinie-moga-drogo-kosztowac-eksperci-ostrzegaja-przed-ryzykiem/t0qkeck",
-      "description": "Zwykle boimy się nieznajomych sprzedawców i podejrzanych firm, ale statystyki pokazują, że finansowy cios często przychodzi z zupełnie innej strony. Wystarczy jedna przysługa przed świętami, by stracić nie tylko gotówkę, ale i popsuć sobie relację. Dane BIK pokazują, że w czasie przedświątecznych wy",
-      "pubDate": "Fri, 11 Dec 2026 15:10:09 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": "https://cdn.businessinsider.com.pl/1/bcTk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy81MWEzNTQyMmE1NTM4MjQ4ZDU5ZDkzOWVkZTYzNGQ5Zi5qcGeSlQMAAM0HgM0EOJMFzQlgzQZA3gACoTAHoTEE",
-      "dateISO": "2026-12-11T15:10:09.000Z",
-      "dateFormatted": "11 grudnia 2026"
-    },
-    {
-      "title": "Karol Nawrocki podpisał ważną ustawę. Chodzi o lotniska, porty i kolej",
-      "link": "https://businessinsider.com.pl/gospodarka/karol-nawrocki-podpisal-ustawe-o-strategicznych-inwestycjach-co-sie-zmieni/ngm2307",
-      "description": "Podpis prezydenta Karola Nawrockiego znalazł się w piątek pod ustawą mającą ułatwić prowadzenie strategicznych przedsięwzięć infrastrukturalnych. Regulacje obejmują między innymi prace przy najważniejszych trasach kolejowych, zewnętrzny port w Świnoujściu oraz inwestycje dotyczące rozbudowy albo prz",
-      "pubDate": "Fri, 11 Dec 2026 15:06:26 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": "https://cdn.businessinsider.com.pl/1/gPCk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy8zY2VjN2Q2OGQ3ZmUwYWU3MmI1MGM3MDYzNTQyMjYxYy5qcGeSlQMAAM0HgM0EOJMFzQlgzQZA3gACoTAHoTEE",
-      "dateISO": "2026-12-11T15:06:26.000Z",
       "dateFormatted": "11 grudnia 2026"
     },
     {
@@ -445,6 +445,54 @@
       "dateFormatted": "8 grudnia 2026"
     },
     {
+      "title": "We wtorek maksymalne ceny paliw na stacjach wyższe niż w poniedziałek",
+      "link": "https://www.bankier.pl/wiadomosc/We-wtorek-maksymalne-ceny-paliw-na-stacjach-wyzsze-niz-w-poniedzialek-9241425.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "We wtorek litr benzyny 95 kosztuje nie więcej niż 5,99 zł, benzyny 98 - 6,60 zł, a oleju napędowego - 7,23 zł – wynika z obwieszczenia Ministra Energii. Oznacza to, że ceny wszystkich trzech paliw są wyższe niż w poniedziałek.",
+      "pubDate": "Tue, 8 Dec 2026 05:03:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-08T04:03:00.000Z",
+      "dateFormatted": "8 grudnia 2026"
+    },
+    {
+      "title": "„Rz”: testamenty z majątkiem cyfrowym",
+      "link": "https://www.bankier.pl/wiadomosc/Rz-testamenty-z-majatkiem-cyfrowym-9241424.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Kryptowaluty, kanał na YouTubie czy nawet bohater gry komputerowej są dzisiaj zapisywane w testamencie spadkobiercom - pisze we wtorek „Rzeczpospolita”.",
+      "pubDate": "Tue, 8 Dec 2026 04:51:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-08T03:51:00.000Z",
+      "dateFormatted": "8 grudnia 2026"
+    },
+    {
+      "title": "„DGP”: ministerstwo sprawiedliwości wprowadza AI do sądów",
+      "link": "https://www.bankier.pl/wiadomosc/DGP-ministerstwo-sprawiedliwosci-wprowadza-AI-do-sadow-9241423.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Resort sprawiedliwości pracuje nad wdrażaniem narzędzi sztucznej inteligencji, które mają wspierać sędziów. Docelowo AI ma m.in. przygotowywać uzasadnienia wyroków i liczyć koszty sądowe - informuje we wtorek „Dziennik Gazeta Prawna” („DGP”).",
+      "pubDate": "Tue, 8 Dec 2026 04:41:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-08T03:41:00.000Z",
+      "dateFormatted": "8 grudnia 2026"
+    },
+    {
+      "title": "USA/ Donald Trump: nie byłbym zadowolony, gdyby Fed podniósł stopy procentowe",
+      "link": "https://www.bankier.pl/wiadomosc/USA-Donald-Trump-nie-bylbym-zadowolony-gdyby-Fed-podniosl-stopy-procentowe-9241422.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Prezydent USA Donald Trump powiedział w poniedziałek, że nie byłby zadowolony, gdyby Rezerwa Federalna podniosła stopy procentowe. Prezes Fed Kevin Warsh ma w środę ogłosić decyzję w tej sprawie.",
+      "pubDate": "Tue, 8 Dec 2026 04:32:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-08T03:32:00.000Z",
+      "dateFormatted": "8 grudnia 2026"
+    },
+    {
       "title": "Bitcoin bez zmian przy 46 tys. $; Fed w centrum uwagi",
       "link": "https://pl.investing.com/news/cryptocurrency-news/odbicie-bitcoina-zatrzymuje-sie-przy-47-tys--fed-w-centrum-uwagi-1679829",
       "description": "",
@@ -457,6 +505,102 @@
       "dateFormatted": "8 grudnia 2026"
     },
     {
+      "title": "„Rz”: Przywileje branżowe kosztują coraz więcej",
+      "link": "https://www.bankier.pl/wiadomosc/Rz-Przywileje-branzowe-kosztuja-coraz-wiecej-9241421.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "W 2027 r. przywileje emerytalne mogą pochłonąć z budżetu państwa ok. 70 mld zł. To równowartość 2,8 tys. zł na każdego podatnika PIT - pisze we wtorek „Rzeczpospolita”.",
+      "pubDate": "Tue, 8 Dec 2026 04:11:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-08T03:11:00.000Z",
+      "dateFormatted": "8 grudnia 2026"
+    },
+    {
+      "title": "Wenezuela/ Rząd rozmawia z Wielką Brytanią o zwrocie wenezuelskiego złota",
+      "link": "https://www.bankier.pl/wiadomosc/Wenezuela-Rzad-rozmawia-z-Wielka-Brytania-o-zwrocie-wenezuelskiego-zlota-9241420.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Przedstawiciele wenezuelskich i brytyjskich władz rozmawiali w poniedziałek w stolicy Wenezueli, Caracas o zwrocie przez Londyn wenezuelskich rezerw złota zamrożonych w Banku Anglii - poinformowała AFP. To pierwsza od 16 lat oficjalna wizyta przedstawiciela brytyjskich władz w Wenezueli.",
+      "pubDate": "Tue, 8 Dec 2026 03:55:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-08T02:55:00.000Z",
+      "dateFormatted": "8 grudnia 2026"
+    },
+    {
+      "title": "USA/ Trump o tym, że nie zaprosił Zełenskiego na G20: nigdy o tym nie pomyślałem (opis)",
+      "link": "https://www.bankier.pl/wiadomosc/USA-Trump-o-tym-ze-nie-zaprosil-Zelenskiego-na-G20-nigdy-o-tym-nie-pomyslalem-opis-9241419.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Prezydent USA Donald Trump, pytany w poniedziałek o to, dlaczego nie zaprosił ukraińskiego lidera Wołodymyra Zełenskiego na szczyt G20 w Miami, odpowiedział, że nigdy o tym nie pomyślał. Komentatorzy przypomnieli, że pod koniec października nie wykluczał takiej możliwości.",
+      "pubDate": "Tue, 8 Dec 2026 03:36:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-08T02:36:00.000Z",
+      "dateFormatted": "8 grudnia 2026"
+    },
+    {
+      "title": "USA/ „WSJ”: Hegseth chce wstrzymać wsparcie dla Ukrainy i wycofać siły z Europy w razie shutdownu (opis)",
+      "link": "https://www.bankier.pl/wiadomosc/USA-WSJ-Hegseth-chce-wstrzymac-wsparcie-dla-Ukrainy-i-wycofac-sily-z-Europy-w-razie-shutdownu-opis-9241418.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Szef Pentagonu Pete Hegseth przygotował dokument przewidujący wstrzymanie wszelkiego wsparcia dla Ukrainy oraz wycofanie amerykańskich żołnierzy z Europy w razie paraliżu finansowania rządu (shutdownu) - napisał w poniedziałek dziennik „Wall Street Journal” („WSJ”).",
+      "pubDate": "Tue, 8 Dec 2026 02:35:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-08T01:35:00.000Z",
+      "dateFormatted": "8 grudnia 2026"
+    },
+    {
+      "title": "USA/ Media: szef Pentagonu rozważa wstrzymanie wsparcia dla Ukrainy i wycofanie sił z Europy (krótka)",
+      "link": "https://www.bankier.pl/wiadomosc/USA-Media-szef-Pentagonu-rozwaza-wstrzymanie-wsparcia-dla-Ukrainy-i-wycofanie-sil-z-Europy-krotka-9241416.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Szef Pentagonu Pete Hegseth rozważa wstrzymanie wszelkiego wsparcia dla Ukrainy oraz wycofanie amerykańskich żołnierzy z Europy w razie paraliżu finansowania rządu (shutdownu) - wynika z projektu dokumentu, który cytuje dziennik „Wall Street Journal” („WSJ”).",
+      "pubDate": "Tue, 8 Dec 2026 01:31:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-08T00:31:00.000Z",
+      "dateFormatted": "8 grudnia 2026"
+    },
+    {
+      "title": "USA/ Media: Demokraci zbadają losy 300 mln dol. z ugody z TikTokiem; w tle projekty budowlane Trumpa",
+      "link": "https://www.bankier.pl/wiadomosc/USA-Media-Demokraci-zbadaja-losy-300-mln-dol-z-ugody-z-TikTokiem-w-tle-projekty-budowlane-Trumpa-9241415.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Demokraci ogłosili w poniedziałek wszczęcie dochodzenia w sprawie decyzji administracji Donalda Trumpa o przeznaczeniu 300 mln dol. z ugody z TikTokiem na projekty budowlane prezydenta, w tym na łuk triumfalny, który ma powstać pod Waszyngtonem.",
+      "pubDate": "Tue, 8 Dec 2026 01:09:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-08T00:09:00.000Z",
+      "dateFormatted": "8 grudnia 2026"
+    },
+    {
+      "title": "Serbia/ Akt oskarżenia wobec podejrzanych o przerzut materiałów wybuchowych z Rosji do UE",
+      "link": "https://www.bankier.pl/wiadomosc/Serbia-Akt-oskarzenia-wobec-podejrzanych-o-przerzut-materialow-wybuchowych-z-Rosji-do-UE-9241414.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Prokuratura w Suboticy na północy Serbii poinformowała w poniedziałek, że wniosła akt oskarżenia przeciwko siedmiu podejrzanym o przerzut materiałów wybuchowych oraz dronów z terytorium Rosji do krajów Unii Europejskiej w okresie od grudnia 2025 r. do października 2026 r.",
+      "pubDate": "Tue, 8 Dec 2026 00:26:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-07T23:26:00.000Z",
+      "dateFormatted": "7 grudnia 2026"
+    },
+    {
+      "title": "Władze Chorwacji i Słowenii z zadowoleniem przyjęły wiadomość o pielgrzymce papieża",
+      "link": "https://www.bankier.pl/wiadomosc/Wladze-Chorwacji-i-Slowenii-z-zadowoleniem-przyjely-wiadomosc-o-pielgrzymce-papieza-9241413.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Przedstawiciele władz oraz przywódcy kościelni w Chorwacji i Słowenii z zadowoleniem przyjęli w poniedziałek informację o planowanej pielgrzymce papieża Leona XIV w maju przyszłego roku.",
+      "pubDate": "Mon, 7 Dec 2026 23:52:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-07T22:52:00.000Z",
+      "dateFormatted": "7 grudnia 2026"
+    },
+    {
       "title": "Konsorcjum Bitcoin popiera plan modernizacji post-kwantowej",
       "link": "https://pl.investing.com/news/cryptocurrency-news/konsorcjum-bitcoin-popiera-plan-modernizacji-postkwantowej-93CH-1679696",
       "description": "",
@@ -466,6 +610,90 @@
       "category": "gielda",
       "image": "https://content-media.investing.com/news/LYNXMPEE0802O_M.jpg",
       "dateISO": "2026-12-07T22:10:57.000Z",
+      "dateFormatted": "7 grudnia 2026"
+    },
+    {
+      "title": "Prezydent Nawrocki przybył do Wielkiej Brytanii z wizytą roboczą",
+      "link": "https://www.bankier.pl/wiadomosc/Prezydent-Nawrocki-przybyl-do-Wielkiej-Brytanii-z-wizyta-robocza-9241411.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "W poniedziałek wieczorem prezydent Karol Nawrocki przybył z wizytą roboczą do Londynu. We wtorek spotka się z przedstawicielami brytyjskiej Polonii, a w środę - z królem Karolem III.",
+      "pubDate": "Mon, 7 Dec 2026 23:05:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-07T22:05:00.000Z",
+      "dateFormatted": "7 grudnia 2026"
+    },
+    {
+      "title": "USA/ Giełdy w poniedziałek ponownie w dół, rynek czeka na decyzję Fed",
+      "link": "https://www.bankier.pl/wiadomosc/USA-Gieldy-w-poniedzialek-ponownie-w-dol-rynek-czeka-na-decyzje-Fed-9241409.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Poniedziałkowa sesja na Wall Street zakończyła się wyraźnymi spadkami głównych indeksów, już drugi dzień z rzędu. Inwestorzy czekają na środową decyzję Fed w sprawie stóp proc.",
+      "pubDate": "Mon, 7 Dec 2026 23:00:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-07T22:00:00.000Z",
+      "dateFormatted": "7 grudnia 2026"
+    },
+    {
+      "title": "GTC ma nową strategię na lata 2027-2029",
+      "link": "https://www.bankier.pl/wiadomosc/GTC-ma-nowa-strategie-na-lata-2027-2029-9241408.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Zarząd Globe Trade Center zdecydował o przyjęciu nowej strategii spółki i jej grupy kapitałowej na lata 2027-2029 pod nazwą \"ONE GTC\", która zastępuje dotychczas ogłoszoną i realizowaną strategię spółki - poinformowało GTC w komunikacie. Ze sprzedaży aktywów grupa chce pozyskać około 700 mln euro.",
+      "pubDate": "Mon, 7 Dec 2026 22:48:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-07T21:48:00.000Z",
+      "dateFormatted": "7 grudnia 2026"
+    },
+    {
+      "title": "Komunikat Totalizatora Sportowego (07-12-2026)",
+      "link": "https://www.bankier.pl/wiadomosc/Komunikat-Totalizatora-Sportowego-07-12-2026-9241406.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Komunikat Totalizatora Sportowego",
+      "pubDate": "Mon, 7 Dec 2026 22:37:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-07T21:37:00.000Z",
+      "dateFormatted": "7 grudnia 2026"
+    },
+    {
+      "title": "Komunikat Totalizatora Sportowego (07-12-2026)",
+      "link": "https://www.bankier.pl/wiadomosc/Komunikat-Totalizatora-Sportowego-07-12-2026-9241407.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Komunikat Totalizatora Sportowego",
+      "pubDate": "Mon, 7 Dec 2026 22:37:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-07T21:37:00.000Z",
+      "dateFormatted": "7 grudnia 2026"
+    },
+    {
+      "title": "Nawrocki o zestrzeliwaniu rakiet nad Ukrainą: tego typu decyzja byłaby bardzo kłopotliwa",
+      "link": "https://www.bankier.pl/wiadomosc/Nawrocki-o-zestrzeliwaniu-rakiet-nad-Ukraina-tego-typu-decyzja-bylaby-bardzo-klopotliwa-9241405.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Tego typu decyzja byłaby bardzo kłopotliwa - powiedział prezydent Karol Nawrocki pytany o kwestię zestrzeliwania rosyjskich rakiet i dronów nad terytorium Ukrainy, zanim znalazłyby się w polskiej przestrzeni powietrznej.",
+      "pubDate": "Mon, 7 Dec 2026 22:36:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-07T21:36:00.000Z",
+      "dateFormatted": "7 grudnia 2026"
+    },
+    {
+      "title": "NATO/ Rutte: obecność sił Sojuszu na wschodniej flance nie będzie przedmiotem rozmów pokojowych w sprawie Ukrainy",
+      "link": "https://www.bankier.pl/wiadomosc/NATO-Rutte-obecnosc-sil-Sojuszu-na-wschodniej-flance-nie-bedzie-przedmiotem-rozmow-pokojowych-w-sprawie-Ukrainy-9241404.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "Obecność wojsk NATO w państwach członkowskich na wschodniej flance Sojuszu nie będzie przedmiotem żadnych rozmów pokojowych dotyczących zakończenia wojny w Ukrainie - oświadczył w poniedziałek sekretarz generalny NATO Mark Rutte, cytowany przez agencję Reutera.",
+      "pubDate": "Mon, 7 Dec 2026 22:25:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-07T21:25:00.000Z",
       "dateFormatted": "7 grudnia 2026"
     },
     {
@@ -517,18 +745,6 @@
       "dateFormatted": "7 grudnia 2026"
     },
     {
-      "title": "UE/ Komisja PE za reformą unijnego systemu handlu uprawnieniami do emisji ETS",
-      "link": "https://www.bankier.pl/wiadomosc/UE-Komisja-PE-za-reforma-unijnego-systemu-handlu-uprawnieniami-do-emisji-ETS-9241397.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Komisja środowiska Parlamentu Europejskiego (ENVI) opowiedziała się w poniedziałkowym głosowaniu w Brukseli za reformą unijnego systemu handlu uprawnieniami do emisji CO2 (ETS) po 2030 roku. Stanowisko ma zostać poddane pod głosowanie podczas grudniowej sesji plenarnej.",
-      "pubDate": "Mon, 7 Dec 2026 21:53:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T20:53:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
       "title": "Brazylia/ Rządowy projekt naprawy finansów przewiduje opodatkowanie banków i big techów",
       "link": "https://www.bankier.pl/wiadomosc/Brazylia-Rzadowy-projekt-naprawy-finansow-przewiduje-opodatkowanie-bankow-i-big-techow-9241396.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "Rząd prezydenta Brazylii Luiza Inacio Luli da Silvy przedstawił w poniedziałek projekt kolejnego pakietu środków, mających na celu naprawę finansów publicznych. Przewiduje on ograniczenie wydatków oraz zwiększenie opodatkowania banków i dużych spółek technologicznych.",
@@ -565,18 +781,6 @@
       "dateFormatted": "7 grudnia 2026"
     },
     {
-      "title": "GPW: w sprawie zawieszenia obrotu na rynku NewConnect akcjami spółki EXCELLENCE S.A.",
-      "link": "https://www.bankier.pl/wiadomosc/GPW-w-sprawie-zawieszenia-obrotu-na-rynku-NewConnect-akcjami-spolki-EXCELLENCE-S-A-9241354.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Uchwała Nr 1681/2026 Zarządu Giełdy Papierów Wartościowych w Warszawie S.A. z dnia 7 grudnia 2026 r. w sprawie zawieszenia obrotu na rynku NewConnect akcjami spółki EXCELLENCE S.A.",
-      "pubDate": "Mon, 7 Dec 2026 19:18:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T18:18:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
       "title": "Nigeria/ Władze: kraj jest wolny od wirusa ebola",
       "link": "https://www.bankier.pl/wiadomosc/Nigeria-Wladze-kraj-jest-wolny-od-wirusa-ebola-9241353.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "Władze Nigerii ogłosiły w poniedziałek zakończenie epidemii eboli po 42-dniowym okresie obserwacji, podczas którego nie odnotowano żadnych nowych zakażeń. Informację potwierdziła Światowa Organizacja Zdrowia (WHO), uznając kraj za wolny od wirusa ebola.",
@@ -598,42 +802,6 @@
       "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-07T18:16:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "GPW: w sprawie dopuszczenia i wprowadzenia do obrotu giełdowego na Głównym Rynku GPW akcji zwykłych na okaziciela serii Z spółki XTPL S.A.",
-      "link": "https://www.bankier.pl/wiadomosc/GPW-w-sprawie-dopuszczenia-i-wprowadzenia-do-obrotu-gieldowego-na-Glownym-Rynku-GPW-akcji-zwyklych-na-okaziciela-serii-Z-spolki-XTPL-S-A-9241351.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Uchwała Nr 1679/2026 Zarządu Giełdy Papierów Wartościowych w Warszawie S.A. z dnia 7 grudnia 2026 r. w sprawie dopuszczenia i wprowadzenia do obrotu giełdowego na Głównym Rynku GPW akcji zwykłych na okaziciela serii Z spółki XTPL S.A.",
-      "pubDate": "Mon, 7 Dec 2026 19:12:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T18:12:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "Raport: AI powoływała się na rosyjskie media, dementując rzekomą rozmowę Macrona z Burnhamem",
-      "link": "https://www.bankier.pl/wiadomosc/Raport-AI-powolywala-sie-na-rosyjskie-media-dementujac-rzekoma-rozmowe-Macrona-z-Burnhamem-9241350.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Blisko co piąta odpowiedź asystentów AI na pytania o sfałszowany zapis rozmowy przywódców Francji i Wielkiej Brytanii zawierała odnośniki do źródeł powiązanych z Kremlem – wynika z raportu Alliance4Europe. Zdaniem ekspertów fałszywka miała posłużyć Rosji do wykluczenia Europy z rozmów pokojowych w s",
-      "pubDate": "Mon, 7 Dec 2026 19:11:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T18:11:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "GPW: w sprawie wprowadzenia do obrotu giełdowego na Głównym Rynku GPW certyfikatów strukturyzowanych wyemitowanych przez BNP PARIBAS ISSUANCE B.V.",
-      "link": "https://www.bankier.pl/wiadomosc/GPW-w-sprawie-wprowadzenia-do-obrotu-gieldowego-na-Glownym-Rynku-GPW-certyfikatow-strukturyzowanych-wyemitowanych-przez-BNP-PARIBAS-ISSUANCE-B-V-9241349.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Uchwała Nr 1678/2026 Zarządu Giełdy Papierów Wartościowych w Warszawie S.A. z dnia 7 grudnia 2026 r. w sprawie wprowadzenia do obrotu giełdowego na Głównym Rynku GPW certyfikatów strukturyzowanych wyemitowanych przez BNP PARIBAS ISSUANCE B.V.",
-      "pubDate": "Mon, 7 Dec 2026 19:10:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T18:10:00.000Z",
       "dateFormatted": "7 grudnia 2026"
     },
     {
@@ -673,162 +841,6 @@
       "dateFormatted": "7 grudnia 2026"
     },
     {
-      "title": "GPW: w sprawie zmiany Szczegółowych Zasad Obrotu Giełdowego",
-      "link": "https://www.bankier.pl/wiadomosc/GPW-w-sprawie-zmiany-Szczegolowych-Zasad-Obrotu-Gieldowego-9241342.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Uchwała Nr 1675/2026 Zarządu Giełdy Papierów Wartościowych w Warszawie S.A. z dnia 7 grudnia 2026 r. w sprawie zmiany Szczegółowych Zasad Obrotu Giełdowego",
-      "pubDate": "Mon, 7 Dec 2026 18:58:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T17:58:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "Watykan/ Na Placu Świętego Piotra zapalono lampki na choince i odsłonięto szopkę",
-      "link": "https://www.bankier.pl/wiadomosc/Watykan-Na-Placu-Swietego-Piotra-zapalono-lampki-na-choince-i-odslonieto-szopke-9241338.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Na choince stojącej na Placu Świętego Piotra zapalono w poniedziałek lampki. Po raz pierwszy jednocześnie zainaugurowano też największą na świecie świetlną choinkę, czyli instalację z lamp na wzgórzu w miejscowości Gubbio w Umbrii. Przed bazyliką watykańską została odsłonięta szopka.",
-      "pubDate": "Mon, 7 Dec 2026 18:44:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T17:44:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "RPO: zwróciłam się do MSWiA o zmianę przepisów o zgromadzeniach cyklicznych",
-      "link": "https://www.bankier.pl/wiadomosc/RPO-zwrocilam-sie-do-MSWiA-o-zmiane-przepisow-o-zgromadzeniach-cyklicznych-9241329.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Rzeczniczka Praw Obywatelskich Sylwia Gregorczyk-Abram zwróciła się do MSWiA o zmianę przepisów o zgromadzeniach cyklicznych. Uzasadniając w poniedziałek swoją decyzję, podkreśliła, że obecne rozwiązania budzą poważne wątpliwości konstytucyjne m.in. w zakresie wolności zgromadzeń.",
-      "pubDate": "Mon, 7 Dec 2026 18:25:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T17:25:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "Prezydent podpisał nowelę umożliwiającą ubezpieczycielom dostęp do numerów PESEL ich klientów",
-      "link": "https://www.bankier.pl/wiadomosc/Prezydent-podpisal-nowele-umozliwiajaca-ubezpieczycielom-dostep-do-numerow-PESEL-ich-klientow-9241325.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Ubezpieczyciele będą mogli odpłatnie sprawdzić w rejestrze PESEL, czy dane z dowodów osobistych ich klientów są aktualne - zakłada ustawa, którą w poniedziałek podpisał prezydent Karol Nawrocki.",
-      "pubDate": "Mon, 7 Dec 2026 18:19:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T17:19:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "S&P Global Ratings podtrzymał rating kredytowy MOL na poziomie \"BBB-\"",
-      "link": "https://www.bankier.pl/wiadomosc/S-P-Global-Ratings-podtrzymal-rating-kredytowy-MOL-na-poziomie-BBB-9241319.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Agencja S&P Global Ratings podtrzymała rating kredytowy MOL na poziomie \"BBB-\" - podała spółka w komunikacie. (PAP Biznes)",
-      "pubDate": "Mon, 7 Dec 2026 18:12:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T17:12:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "Zamknięcia na giełdach w Europie (tabela)",
-      "link": "https://www.bankier.pl/wiadomosc/Zamkniecia-na-gieldach-w-Europie-tabela-9241311.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Poniżej zamknięcia i zmiany wybranych indeksów giełdowych w Europie.",
-      "pubDate": "Mon, 7 Dec 2026 18:02:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T17:02:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "Comp zaprasza do składania ofert sprzedaży do 291.667 akcji spółki po cenie 120 zł za papier",
-      "link": "https://www.bankier.pl/wiadomosc/Comp-zaprasza-do-skladania-ofert-sprzedazy-do-291-667-akcji-spolki-po-cenie-120-zl-za-papier-9241312.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Comp zaprosił do składania ofert sprzedaży nie więcej niż 291.667 akcji własnych, stanowiących do 1,48 proc. ogólnej liczby głosów, po cenie 120 zł za akcję - poinformowała spółka w komunikacie.",
-      "pubDate": "Mon, 7 Dec 2026 18:02:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T17:02:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "PAP planuje (wtorek, 8 grudnia)",
-      "link": "https://www.bankier.pl/wiadomosc/PAP-planuje-wtorek-8-grudnia-9241307.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Przekazujemy informacje o planowanych na wtorek materiałach własnych i ważniejszych obsługach.W godz. 5.00-9.00 nadamy m.in.:- depeszę w związku z uroczystością Niepokalanego Poczęcia Najświętszej Maryi Panny, obchodzoną w Kościele...",
-      "pubDate": "Mon, 7 Dec 2026 18:01:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T17:01:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "Dziś (wtorek, 8 grudnia) na świecie",
-      "link": "https://www.bankier.pl/wiadomosc/Dzis-wtorek-8-grudnia-na-swiecie-9241308.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "MOSKWA, KIJÓW - 1749. dzień wojny Rosji przeciwko Ukrainie.TEHERAN, WASZYNGTON - 284. dzień wojny USA i Izraela z Iranem. Najbardziej intensywna faza walk zakończyła się w kwietniu, a ciężar działań przeniósł się na blokady morskie...",
-      "pubDate": "Mon, 7 Dec 2026 18:01:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T17:01:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "Niemcy/ Bundeswehra przywróciła obronę przeciwlotniczą wojsk lądowych",
-      "link": "https://www.bankier.pl/wiadomosc/Niemcy-Bundeswehra-przywrocila-obrone-przeciwlotnicza-wojsk-ladowych-9241293.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Bundeswehra ponownie utworzyła siły obrony przeciwlotniczej wojsk lądowych, które mają zwalczać drony i pociski atakujące oddziały na polu walki; formacja ta została rozwiązana ponad 14 lat temu - poinformowała w poniedziałek agencja dpa.",
-      "pubDate": "Mon, 7 Dec 2026 17:48:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T16:48:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "BENEFIT SYSTEMS SA (53/2026) Rezygnacja Członka Rady Nadzorczej",
-      "link": "https://www.bankier.pl/wiadomosc/BENEFIT-SYSTEMS-SA-53-2026-Rezygnacja-Czlonka-Rady-Nadzorczej-9241278.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Raport bieżący z plikiem 53/2026",
-      "pubDate": "Mon, 7 Dec 2026 17:24:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T16:24:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "BENEFIT SYSTEMS S.A.: Rezygnacja Członka Rady Nadzorczej",
-      "link": "https://www.bankier.pl/wiadomosc/BENEFIT-SYSTEMS-S-A-Rezygnacja-Czlonka-Rady-Nadzorczej-9241280.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Spis treści:1. RAPORT BIEŻĄCY2. METADANE ESAP3. MESSAGE (ENGLISH VERSION)4. INFORMACJE O PODMIOCIE5. PODPISY OSÓB REPREZENTUJĄCYCH SPÓŁKĘ td.td-text, th.td-text { word-break: keep-all; overflow-wrap: break-word; box-sizing:...",
-      "pubDate": "Mon, 7 Dec 2026 17:23:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T16:23:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "PEPEES SA (30/2026) Powołanie Prezesa Zarządu",
-      "link": "https://www.bankier.pl/wiadomosc/PEPEES-SA-30-2026-Powolanie-Prezesa-Zarzadu-9241261.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Raport bieżący z plikiem 30/2026",
-      "pubDate": "Mon, 7 Dec 2026 16:57:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T15:57:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
       "title": "KGL S.A.: Zawarcie aneksu do umowy kredytowej z Bankiem Pekao S.A.",
       "link": "https://www.bankier.pl/wiadomosc/KGL-S-A-Zawarcie-aneksu-do-umowy-kredytowej-z-Bankiem-Pekao-S-A-9241260.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "Spis treści:1. RAPORT BIEŻĄCY2. METADANE ESAP3. MESSAGE (ENGLISH VERSION)4. INFORMACJE O PODMIOCIE5. PODPISY OSÓB REPREZENTUJĄCYCH SPÓŁKĘ td.td-text, th.td-text { word-break: keep-all; overflow-wrap: break-word; box-sizing:...",
@@ -838,30 +850,6 @@
       "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-07T15:51:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "NEWAG S.A.: Otrzymanie powiadomień o transakcjach w trybie art. 19 ust. 1 Rozporządzenia MAR",
-      "link": "https://www.bankier.pl/wiadomosc/NEWAG-S-A-Otrzymanie-powiadomien-o-transakcjach-w-trybie-art-19-ust-1-Rozporzadzenia-MAR-9241256.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Spis treści:1. RAPORT BIEŻĄCY2. METADANE ESAP3. MESSAGE (ENGLISH VERSION)4. INFORMACJE O PODMIOCIE5. PODPISY OSÓB REPREZENTUJĄCYCH SPÓŁKĘSpis załączników:pdf td.td-text, th.td-text { word-break: keep-all; overflow-wrap:...",
-      "pubDate": "Mon, 7 Dec 2026 16:49:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T15:49:00.000Z",
-      "dateFormatted": "7 grudnia 2026"
-    },
-    {
-      "title": "MZ chce wydłużyć pilotaż kompleksowej opieki nad pacjentami z wczesnym zapaleniem stawów",
-      "link": "https://www.bankier.pl/wiadomosc/MZ-chce-wydluzyc-pilotaz-kompleksowej-opieki-nad-pacjentami-z-wczesnym-zapaleniem-stawow-9241161.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "Ministerstwo Zdrowia chce o rok wydłużyć pilotaż kompleksowej opieki nad pacjentami z wczesnym zapaleniem stawów. Projekt rozporządzenia w tej sprawie skierowano do konsultacji.",
-      "pubDate": "Mon, 7 Dec 2026 15:01:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-07T14:01:00.000Z",
       "dateFormatted": "7 grudnia 2026"
     },
     {
@@ -901,5 +889,5 @@
       "dateFormatted": "4 grudnia 2026"
     }
   ],
-  "updatedAt": "2026-12-12T09:12:16.995Z"
+  "updatedAt": "2026-12-13T01:50:08.711Z"
 }
