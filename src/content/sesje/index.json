@@ -1,1 +1,39 @@
-[]
+[
+  {
+    "date": "2026-12-15",
+    "title": "Podsumowanie sesji GPW — 15 grudnia 2026",
+    "summary": "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 15 grudnia 2026 przyniosła wyraźną presję podażową na indeksie blue chipów. Indeks WIG20 stracił 1,87% i zamknął notowania na poziomie 3969,53 pkt (-75,70 pkt). Szeroki indeks WIG osiągnął 151 945,75 pkt (-1,48%), mWIG40 wyniósł 10 626,91 pkt (-0,69%), a sWIG80 zamknął się na poziomie 28 989,81 pkt (+0,17%).",
+    "wig20": {
+      "value": 3969.53,
+      "changePct": -1.87
+    },
+    "wig": {
+      "value": 151945.75,
+      "changePct": -1.48
+    },
+    "mwig40": {
+      "value": 10626.91,
+      "changePct": -0.69
+    },
+    "swig80": {
+      "value": 28989.81,
+      "changePct": 0.17
+    },
+    "breadth": {
+      "advancing": 118,
+      "declining": 189,
+      "unchanged": 53,
+      "total": 360
+    },
+    "topGainer": {
+      "ticker": "UNF",
+      "name": "Unfold.vc ASI SA",
+      "changePct": 24.79
+    },
+    "topLoser": {
+      "ticker": "HEL",
+      "name": "Helio SA",
+      "changePct": -8.68
+    }
+  }
+]

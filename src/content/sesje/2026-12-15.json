@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T12:50:07.171Z",
+  "title": "Podsumowanie sesji GPW — 15 grudnia 2026",
+  "metaTitle": "Podsumowanie sesji GPW 15.12.2026: WIG20 -1,87%, liderzy i obroty — WIGmarkets.pl",
+  "metaDescription": "Sesja GPW 15 grudnia 2026: WIG20 -1,87% (3969,53 pkt), mWIG40 -0,69%, sWIG80 +0,17%. Wzrosło 118 z 360 spółek.",
+  "indices": {
+    "WIG20": {
+      "value": 3969.53,
+      "changePct": -1.87,
+      "changePts": -75.7,
+      "prevClose": 4045.23,
+      "date": "2026-12-15"
+    },
+    "WIG": {
+      "value": 151945.75,
+      "changePct": -1.48,
+      "changePts": -2278.86,
+      "prevClose": 154224.61,
+      "date": "2026-12-15"
+    },
+    "mWIG40": {
+      "value": 10626.91,
+      "changePct": -0.69,
+      "changePts": -74.36,
+      "prevClose": 10701.27,
+      "date": "2026-12-15"
+    },
+    "sWIG80": {
+      "value": 28989.81,
+      "changePct": 0.17,
+      "changePts": 48.43,
+      "prevClose": 28941.38,
+      "date": "2026-12-15"
+    }
+  },
+  "breadth": {
+    "advancing": 118,
+    "declining": 189,
+    "unchanged": 53,
+    "total": 360,
+    "advancingPct": 32.8,
+    "decliningPct": 52.5
+  },
+  "sectors": {
+    "strongest": {
+      "name": "Transport",
+      "avgChangePct": 1.64,
+      "count": 5
+    },
+    "weakest": {
+      "name": "Banki",
+      "avgChangePct": -2.48,
+      "count": 11
+    },
+    "all": [
+      {
+        "name": "Ekologia",
+        "avgChangePct": 1.68,
+        "count": 1
+      },
+      {
+        "name": "Transport",
+        "avgChangePct": 1.64,
+        "count": 5
+      },
+      {
+        "name": "Usługi",
+        "avgChangePct": 1.02,
+        "count": 2
+      },
+      {
+        "name": "Finanse",
+        "avgChangePct": 0.65,
+        "count": 36
+      },
+      {
+        "name": "Media",
+        "avgChangePct": 0.34,
+        "count": 11
+      },
+      {
+        "name": "Turystyka",
+        "avgChangePct": 0.31,
+        "count": 3
+      },
+      {
+        "name": "Medycyna",
+        "avgChangePct": 0.28,
+        "count": 12
+      },
+      {
+        "name": "Motoryzacja",
+        "avgChangePct": 0.19,
+        "count": 5
+      },
+      {
+        "name": "Budownictwo",
+        "avgChangePct": 0.03,
+        "count": 27
+      },
+      {
+        "name": "Nieruchomości",
+        "avgChangePct": -0.03,
+        "count": 25
+      },
+      {
+        "name": "Technologia",
+        "avgChangePct": -0.14,
+        "count": 43
+      },
+      {
+        "name": "Farmacja",
+        "avgChangePct": -0.23,
+        "count": 4
+      },
+      {
+        "name": "AGD",
+        "avgChangePct": -0.24,
+        "count": 1
+      },
+      {
+        "name": "Energetyka",
+        "avgChangePct": -0.27,
+        "count": 19
+      },
+      {
+        "name": "Rolnictwo",
+        "avgChangePct": -0.31,
+        "count": 6
+      },
+      {
+        "name": "Obronność",
+        "avgChangePct": -0.32,
+        "count": 4
+      },
+      {
+        "name": "Surowce",
+        "avgChangePct": -0.42,
+        "count": 6
+      },
+      {
+        "name": "Przemysł",
+        "avgChangePct": -0.43,
+        "count": 46
+      },
+      {
+        "name": "Chemia",
+        "avgChangePct": -0.59,
+        "count": 10
+      },
+      {
+        "name": "HR/Benefity",
+        "avgChangePct": -0.74,
+        "count": 2
+      },
+      {
+        "name": "Biotechnologia",
+        "avgChangePct": -0.82,
+        "count": 14
+      },
+      {
+        "name": "Gry",
+        "avgChangePct": -0.92,
+        "count": 24
+      },
+      {
+        "name": "Spożywczy",
+        "avgChangePct": -0.98,
+        "count": 12
+      },
+      {
+        "name": "E-commerce",
+        "avgChangePct": -1.24,
+        "count": 4
+      },
+      {
+        "name": "Handel",
+        "avgChangePct": -1.26,
+        "count": 16
+      },
+      {
+        "name": "FMCG",
+        "avgChangePct": -1.62,
+        "count": 4
+      },
+      {
+        "name": "Telekomunikacja",
+        "avgChangePct": -1.75,
+        "count": 2
+      },
+      {
+        "name": "Ubezpieczenia",
+        "avgChangePct": -2.3,
+        "count": 1
+      },
+      {
+        "name": "Restauracje",
+        "avgChangePct": -2.38,
+        "count": 4
+      },
+      {
+        "name": "Banki",
+        "avgChangePct": -2.48,
+        "count": 11
+      }
+    ]
+  },
+  "topGainers": [
+    {
+      "ticker": "UNF",
+      "name": "Unfold.vc ASI SA",
+      "sector": "Finanse",
+      "index": "WIG",
+      "close": 1.46,
+      "changePct": 24.79,
+      "volume": 34817,
+      "turnoverPln": 50833
+    },
+    {
+      "ticker": "IFC",
+      "name": "Investment Friends Capital SE",
+      "sector": "Finanse",
+      "index": "WIG",
+      "close": 2.4,
+      "changePct": 21.83,
+      "volume": 35154,
+      "turnoverPln": 84370
+    },
+    {
+      "ticker": "NVG",
+      "name": "Novavis Group SA",
+      "sector": "Finanse",
+      "index": "WIG",
+      "close": 0.56,
+      "changePct": 13.62,
+      "volume": 529625,
+      "turnoverPln": 296590
+    },
+    {
+      "ticker": "CPD",
+      "name": "CPD SA",
+      "sector": "Nieruchomości",
+      "index": "WIG",
+      "close": 0.54,
+      "changePct": 7.51,
+      "volume": 32775,
+      "turnoverPln": 17830
+    },
+    {
+      "ticker": "JRH",
+      "name": "JR Holding",
+      "sector": "Finanse",
+      "index": "WIG",
+      "close": 5.5,
+      "changePct": 7.42,
+      "volume": 121673,
+      "turnoverPln": 669202
+    }
+  ],
+  "topLosers": [
+    {
+      "ticker": "HEL",
+      "name": "Helio SA",
+      "sector": "Spożywczy",
+      "index": "WIG",
+      "close": 40,
+      "changePct": -8.68,
+      "volume": 1658,
+      "turnoverPln": 66320
+    },
+    {
+      "ticker": "GMT",
+      "name": "Genomtec SA",
+      "sector": "Medycyna",
+      "index": "WIG",
+      "close": 3.4,
+      "changePct": -8.11,
+      "volume": 245697,
+      "turnoverPln": 835370
+    },
+    {
+      "ticker": "GRN",
+      "name": "Grodno SA",
+      "sector": "Handel",
+      "index": "WIG",
+      "close": 13.8,
+      "changePct": -6.76,
+      "volume": 51421,
+      "turnoverPln": 709610
+    },
+    {
+      "ticker": "VIN",
+      "name": "Vindexus SA",
+      "sector": "Finanse",
+      "index": "WIG",
+      "close": 11.05,
+      "changePct": -6.36,
+      "volume": 13140,
+      "turnoverPln": 145197
+    },
+    {
+      "ticker": "ONO",
+      "name": "Onesano SA",
+      "sector": "Spożywczy",
+      "index": "WIG",
+      "close": 0.64,
+      "changePct": -5.59,
+      "volume": 45669,
+      "turnoverPln": 29319
+    }
+  ],
+  "topTurnover": [
+    {
+      "ticker": "PKO",
+      "name": "PKO Bank Polski",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 102.52,
+      "changePct": -4.24,
+      "volume": 1816656,
+      "turnoverPln": 186243573
+    },
+    {
+      "ticker": "ALE",
+      "name": "Allegro.eu",
+      "sector": "E-commerce",
+      "index": "WIG20",
+      "close": 70.23,
+      "changePct": -0.06,
+      "volume": 2205956,
+      "turnoverPln": 154924290
+    },
+    {
+      "ticker": "KGH",
+      "name": "KGHM Polska Miedź",
+      "sector": "Surowce",
+      "index": "WIG20",
+      "close": 226.85,
+      "changePct": -0.61,
+      "volume": 394417,
+      "turnoverPln": 89473496
+    },
+    {
+      "ticker": "PEO",
+      "name": "Bank Pekao",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 233.2,
+      "changePct": -3.12,
+      "volume": 375370,
+      "turnoverPln": 87536284
+    },
+    {
+      "ticker": "PZU",
+      "name": "PZU SA",
+      "sector": "Ubezpieczenia",
+      "index": "WIG20",
+      "close": 64.5,
+      "changePct": -2.3,
+      "volume": 1334585,
+      "turnoverPln": 86080733
+    }
+  ],
+  "totalTurnoverPln": 1416475370,
+  "commentary": [
+    "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 15 grudnia 2026 przyniosła wyraźną presję podażową na indeksie blue chipów. Indeks WIG20 stracił 1,87% i zamknął notowania na poziomie 3969,53 pkt (-75,70 pkt). Szeroki indeks WIG osiągnął 151 945,75 pkt (-1,48%), mWIG40 wyniósł 10 626,91 pkt (-0,69%), a sWIG80 zamknął się na poziomie 28 989,81 pkt (+0,17%).",
+    "Szerokość rynku wśród 360 aktywnych spółek GPW wyniosła 118 spółek rosnących (32,8%) wobec 189 spółek spadkowych (52,5%) oraz 53 bez zmian kursu. W ujęciu branżowym najlepiej poradził sobie sektor Transport ze średnią zmianą +1,64%, natomiast najsłabiej wypadł sektor Banki (-2,48%). Łączna wartość obrotów na monitorowanych spółkach wyniosła 1,42 mld zł.",
+    "Liderem wzrostów wśród analizowanych walorów był Unfold.vc ASI SA (UNF), którego kurs wzrósł o +24,79% do 1,46 zł. Na przeciwnym biegunie znalazł się Helio SA (HEL), tracąc 8,68% przy zamknięciu na 40,00 zł. Największą aktywność inwestorów przyciągnął PKO Bank Polski (PKO) z obrotem 186,2 mln zł i zmianą -4,24%."
+  ],
+  "faq": [
+    {
+      "question": "Jak zakończyła się sesja GPW w dniu 15 grudnia 2026?",
+      "answer": "W dniu 15 grudnia 2026 indeks WIG20 zamknął się na poziomie 3969,53 pkt (-1,87%), szeroki WIG osiągnął 151 945,75 pkt (-1,48%), mWIG40 wyniósł 10 626,91 pkt (-0,69%), a sWIG80 28 989,81 pkt (+0,17%)."
+    },
+    {
+      "question": "Które spółki GPW najbardziej wzrosły i spadły na dzisiejszej sesji?",
+      "answer": "Największe wzrosty zanotowały: Unfold.vc ASI SA (UNF: +24,79%), Investment Friends Capital SE (IFC: +21,83%), Novavis Group SA (NVG: +13,62%). Najmocniej spadły: Helio SA (HEL: -8,68%), Genomtec SA (GMT: -8,11%), Grodno SA (GRN: -6,76%)."
+    },
+    {
+      "question": "Jakie spółki miały najwyższe obroty na GPW?",
+      "answer": "Liderami obrotów na sesji 15.12.2026 były: PKO Bank Polski (PKO: 186,2 mln zł), Allegro.eu (ALE: 154,9 mln zł), KGHM Polska Miedź (KGH: 89,5 mln zł). Łączny obrót monitorowanych spółek wyniósł 1,42 mld zł."
+    },
+    {
+      "question": "Jaka była szerokość rynku na warszawskiej giełdzie?",
+      "answer": "Spośród 360 aktywnych spółek GPW na plusie zakończyło 118 (32,8%), spadło 189 (52,5%), a 53 nie zmieniło kursu. Najsilniejszym sektorem był Transport (+1,64%), a najsłabszym Banki (-2,48%)."
+    }
+  ],
+  "socialPost": "GPW 15.12.2026: WIG20 -1,87% (3970 pkt), mWIG40 -0,69%, sWIG80 +0,17%. Szerokość: 118↑ / 189↓. Lider: $UNF +24,79%, spadek: $HEL -8,68%. Obrót: $PKO (186,2 mln zł). Pełny raport: https://wigmarkets.pl/podsumowanie-sesji/2026-12-15"
+}

@@ -2360,8 +2360,14 @@
   </url>
   <url>
     <loc>https://wigmarkets.pl/podsumowanie-sesji</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wigmarkets.pl/podsumowanie-sesji/2026-12-15</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
