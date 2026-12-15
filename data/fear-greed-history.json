@@ -10736,5 +10736,50 @@
     ],
     "indicatorsUsed": 3,
     "updatedAt": "2026-12-12T09:15:46.441Z"
+  },
+  {
+    "date": "2026-12-15",
+    "value": 41,
+    "label": "Strach",
+    "color": "#ea580c",
+    "indicators": [
+      {
+        "name": "Siła wolumenu",
+        "value": 63,
+        "label": "Chciwość",
+        "description": "Stosunek wolumenu w dniach wzrostowych do spadkowych na GPW (30 sesji). Przewaga kupujących to sygnał chciwości. Ratio: 1.13.",
+        "weight": 0.1,
+        "details": {
+          "upVol": 562834182,
+          "downVol": 496696756,
+          "ratio": 1.13
+        }
+      },
+      {
+        "name": "Szerokość rynku",
+        "value": 33,
+        "label": "Strach",
+        "description": "Procent spółek GPW notujących powyżej 50-sesyjnej średniej. Im więcej spółek rośnie, tym wyższy wskaźnik. Obecnie 45 z 138 spółek.",
+        "weight": 0.2,
+        "details": {
+          "above": 45,
+          "total": 138,
+          "pct": 32.61
+        }
+      },
+      {
+        "name": "Nowe szczyty vs dołki",
+        "value": 38,
+        "label": "Strach",
+        "description": "Stosunek spółek blisko 52-tygodniowych maksimów do tych blisko minimów. Obecnie 14 spółek blisko szczytów, 23 blisko dołków.",
+        "weight": 0.15,
+        "details": {
+          "highs": 14,
+          "lows": 23
+        }
+      }
+    ],
+    "indicatorsUsed": 3,
+    "updatedAt": "2026-12-15T13:45:43.742Z"
   }
 ]
