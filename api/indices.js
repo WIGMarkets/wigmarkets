@@ -15,11 +15,89 @@ const INDEX_SYMBOLS = [
   { name: "sWIG80", yahoo: "SWIG80.WA", stooq: "swig80" },
 ];
 
-const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36";
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
+const WARSAW_DATE_FMT = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Warsaw",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+function toWarsawDate(unixSec) {
+  return WARSAW_DATE_FMT.format(new Date(unixSec * 1000));
+}
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
-// ─── Stooq.pl historical CSV fetcher ────────────────────────────
+// Aggregate Yahoo 60m bars into exact Warsaw-session daily closes
+function aggregateHourlyToDaily(timestamps, rawCloses) {
+  const byDate = new Map();
+  for (let i = 0; i < timestamps.length; i++) {
+    const close = rawCloses[i];
+    if (close == null || Number.isNaN(close) || close <= 0) continue;
+    const date = toWarsawDate(timestamps[i]);
+    byDate.set(date, { date, close });
+  }
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+// ─── Yahoo Finance fetcher (60m&range=1mo aggregates to exact daily + live meta) ──
+async function fetchFromYahoo(yahooSymbol) {
+  for (const host of ["query2.finance.yahoo.com", "query1.finance.yahoo.com"]) {
+    // Yahoo returns full 60m bars for GPW .WA indices (while 1d currently returns only 1 bar)
+    const url = `https://${host}/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=60m&range=1mo`;
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 4000);
+      const res = await fetch(url, { signal: controller.signal, headers: YF_HEADERS });
+      clearTimeout(timeout);
+      if (!res.ok) continue;
+
+      const json = await res.json();
+      const result = json?.chart?.result?.[0];
+      if (!result) continue;
+
+      const timestamps = result.timestamp || [];
+      const rawCloses = result.indicators?.quote?.[0]?.close || [];
+      const daily = aggregateHourlyToDaily(timestamps, rawCloses);
+
+      const metaPx = result.meta?.regularMarketPrice;
+      const metaPrev = result.meta?.chartPreviousClose ?? result.meta?.previousClose;
+
+      if (daily.length >= 2) {
+        const lastBar = daily[daily.length - 1];
+        const today = (typeof metaPx === "number" && metaPx > 0) ? metaPx : lastBar.close;
+        daily[daily.length - 1] = { date: lastBar.date, close: today };
+
+        const yesterday = daily[daily.length - 2].close;
+        const weekAgo = daily[Math.max(0, daily.length - 6)].close;
+
+        return {
+          value: parseFloat(today.toFixed(2)),
+          change24h: parseFloat((((today - yesterday) / yesterday) * 100).toFixed(2)),
+          change7d: parseFloat((((today - weekAgo) / weekAgo) * 100).toFixed(2)),
+          sparkline: daily,
+        };
+      }
+
+      // Single-bar fallback using live Yahoo meta
+      if (typeof metaPx === "number" && metaPx > 0 && typeof metaPrev === "number" && metaPrev > 0) {
+        return {
+          value: parseFloat(metaPx.toFixed(2)),
+          change24h: parseFloat((((metaPx - metaPrev) / metaPrev) * 100).toFixed(2)),
+          change7d: null,
+          sparkline: daily,
+        };
+      }
+    } catch {
+      // try next host
+    }
+  }
+  return null;
+}
+
+// ─── Stooq.pl historical CSV fallback ────────────────────────────
 async function fetchFromStooq(stooqSymbol) {
   const end = new Date();
   const start = new Date(end);
@@ -36,21 +114,10 @@ async function fetchFromStooq(stooqSymbol) {
       headers: { "User-Agent": UA, Accept: "text/csv, text/plain, */*" },
     });
     clearTimeout(timeout);
-    if (!res.ok) {
-      console.log(`[indices] Stooq hist ${stooqSymbol}: HTTP ${res.status}`);
-      return null;
-    }
+    if (!res.ok) return null;
     const csv = await res.text();
-    const parsed = parseCSV(csv);
-    if (parsed) {
-      const lastLine = csv.trim().split("\n").pop()?.split(",")[0];
-      console.log(`[indices] Stooq hist ${stooqSymbol}: OK, value=${parsed.value}, date=${lastLine}`);
-    } else {
-      console.log(`[indices] Stooq hist ${stooqSymbol}: parsed null, lines=${csv.trim().split("\n").length}`);
-    }
-    return parsed;
-  } catch (err) {
-    console.log(`[indices] Stooq hist ${stooqSymbol}: ${err.name === "AbortError" ? "timeout" : err.message}`);
+    return parseCSV(csv);
+  } catch {
     return null;
   }
 }
@@ -78,71 +145,21 @@ function parseCSV(csv) {
   };
 }
 
-// ─── Yahoo Finance fetcher ───────────────────────────────────────
-async function fetchFromYahoo(yahooSymbol) {
-  // Try both Yahoo hosts — query2 is often less rate-limited
-  for (const host of ["query2.finance.yahoo.com", "query1.finance.yahoo.com"]) {
-    const url = `https://${host}/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1mo`;
-    try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 3500);
-      const res = await fetch(url, { signal: controller.signal, headers: YF_HEADERS });
-      clearTimeout(timeout);
-      if (!res.ok) {
-        console.log(`[indices] Yahoo ${yahooSymbol} via ${host}: HTTP ${res.status}`);
-        continue;
-      }
-      const json = await res.json();
-      const result = json?.chart?.result?.[0];
-      if (!result) {
-        console.log(`[indices] Yahoo ${yahooSymbol} via ${host}: no chart result`);
-        continue;
-      }
-      const timestamps = result.timestamp || [];
-      const rawCloses = result.indicators?.quote?.[0]?.close || [];
-      const closes = rawCloses.filter(c => c != null && !isNaN(c) && c > 0);
-      if (closes.length < 2) {
-        console.log(`[indices] Yahoo ${yahooSymbol} via ${host}: only ${closes.length} close(s)`);
-        continue;
-      }
-      const today = closes[closes.length - 1];
-      const yesterday = closes[closes.length - 2];
-      const weekAgo = closes[Math.max(0, closes.length - 6)];
-      const sparkline = timestamps
-        .map((ts, i) => ({ date: new Date(ts * 1000).toISOString().slice(0, 10), close: rawCloses[i] }))
-        .filter(p => p.close != null && !isNaN(p.close) && p.close > 0);
-      console.log(`[indices] Yahoo ${yahooSymbol} via ${host}: OK, value=${today}`);
-      return {
-        value: today,
-        change24h: parseFloat((((today - yesterday) / yesterday) * 100).toFixed(2)),
-        change7d: parseFloat((((today - weekAgo) / weekAgo) * 100).toFixed(2)),
-        sparkline,
-      };
-    } catch (err) {
-      console.log(`[indices] Yahoo ${yahooSymbol} via ${host}: ${err.name === "AbortError" ? "timeout" : err.message}`);
-    }
-  }
-  return null;
-}
-
 // ─── Handler ─────────────────────────────────────────────────────
 export default async function handler(req, res) {
   const startTime = Date.now();
 
-  // Build cache lookup map from bundled data
   const cacheMap = {};
   for (const idx of (CACHE.indices || [])) {
     cacheMap[idx.name] = idx;
   }
-
-  // Baseline: bundled cache (always available, may be old)
   const baseline = INDEX_SYMBOLS.map(({ name }) =>
     cacheMap[name] || { name, value: null, change24h: null, change7d: null, sparkline: [] }
   );
 
   const results = new Array(INDEX_SYMBOLS.length).fill(null);
 
-  // Strategy 1: Parallel Yahoo Finance (fast ~250-400ms total instead of sequential Stooq waits)
+  // Strategy 1: Parallel Yahoo Finance (60m aggregated to daily + live meta)
   const yahooSettled = await Promise.allSettled(
     INDEX_SYMBOLS.map(({ yahoo }) => fetchFromYahoo(yahoo))
   );
@@ -153,26 +170,19 @@ export default async function handler(req, res) {
     }
   }
 
-  // Strategy 2: Stooq fallback (sequential with 350ms delay to respect rate limits) only for missing indices
+  // Strategy 2: Stooq fallback only for any missing index
   const missingAfterYahoo = INDEX_SYMBOLS
     .map((sym, i) => ({ ...sym, idx: i }))
     .filter((_, i) => results[i] == null);
 
   if (missingAfterYahoo.length > 0) {
-    console.log(`[indices] ${missingAfterYahoo.length} missing after Yahoo, trying Stooq...`);
     for (let j = 0; j < missingAfterYahoo.length; j++) {
       const { name, stooq, idx } = missingAfterYahoo[j];
       try {
         const data = await fetchFromStooq(stooq);
-        if (data) {
-          results[idx] = { name, ...data, _source: "stooq" };
-        }
-      } catch (err) {
-        console.log(`[indices] Stooq ${name}: unexpected error — ${err.message}`);
-      }
-      if (j < missingAfterYahoo.length - 1) {
-        await sleep(350);
-      }
+        if (data) results[idx] = { name, ...data, _source: "stooq" };
+      } catch {}
+      if (j < missingAfterYahoo.length - 1) await sleep(350);
     }
   }
 
@@ -184,7 +194,6 @@ export default async function handler(req, res) {
   ).join(", ")}`);
 
   if (hasLive) {
-    // Merge: live where available, cache per-index otherwise
     const merged = INDEX_SYMBOLS.map(({ name }, i) => {
       const live = results[i];
       if (live) {
@@ -200,8 +209,6 @@ export default async function handler(req, res) {
     return res.status(200).json(merged);
   }
 
-  // All live sources failed — return bundled cache
-  console.log("[indices] ALL SOURCES FAILED, returning bundled cache");
   res.setHeader("Cache-Control", "public, max-age=60, s-maxage=120, stale-while-revalidate=600");
   res.status(200).json(baseline);
 }

@@ -236,7 +236,7 @@ export async function fetchIndices() {
       const data = await res.json();
       const arr = Array.isArray(data) ? data : [];
       if (arr.length > 0) {
-        cacheSet("indices", arr);
+        cacheSet("indices_v2", arr);
         return arr;
       }
       return [];

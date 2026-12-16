@@ -112,31 +112,16 @@ export default async function handler(req, res) {
         : { openMaxAge: 300, openSMaxAge: 1800, openSwr: 7200, closedMaxAge: 900, closedSMaxAge: 7200, closedSwr: 86400 }
   ));
 
-  // ── Strategy 1: Stooq.pl (primary — deepest GPW history back to 1991) ──
-  try {
-    const stooqResult = await fetchStooqHistory(symbol, range, interval);
-    if (stooqResult && stooqResult.prices.length >= 2) {
-      return res.status(200).json(buildPayload(stooqResult.prices, {
-        range,
-        barInterval: stooqResult.barInterval,
-        source: "stooq",
-      }));
-    }
-  } catch {
-    // Stooq failed, fall through to Yahoo
-  }
-
-  // ── Strategy 2: Yahoo Finance (resilient fallback: query1 -> query2) ──
+  // ── Strategy 1: Yahoo Finance (primary — fast, reliable; 60m->1d for GPW indices) ──
   const symLower = String(symbol).toLowerCase();
   let yahooResult = null;
   try {
     yahooResult = await fetchYahooHistory(symbol, range, interval);
-    // For GPW indices on 5y/max, Yahoo only has partial history (WIG from 2019, WIG20 1 bar).
-    // Let Strategy 3 enrich GPW indices with full multi-decade history before returning.
+    // For GPW indices on 5y/max, stitch Bankier (1991+) + Yahoo 60m->1d (last 2y)
     const needsGpwEnrichment =
       INDEX_STOOQ_SYMBOLS.has(symLower) &&
       interval !== "1h" &&
-      (range === "max" || !yahooResult || yahooResult.prices.length < 200);
+      (range === "max" || range === "5y" || !yahooResult || yahooResult.prices.length < 200);
 
     if (yahooResult && yahooResult.prices.length >= 2 && !needsGpwEnrichment) {
       return res.status(200).json(buildPayload(yahooResult.prices, {
@@ -147,10 +132,10 @@ export default async function handler(req, res) {
       }));
     }
   } catch {
-    // Yahoo also failed
+    // Yahoo failed
   }
 
-  // ── Strategy 3: Multi-decade GPW Index fallback (Bankier + Cache + Yahoo merge) ──
+  // ── Strategy 2: Multi-decade GPW Index merge (Bankier 1991+ + Cache + Yahoo 2y daily) ──
   if (INDEX_STOOQ_SYMBOLS.has(symLower)) {
     const merged = await fetchGpwIndexFallback(symLower, range, interval, yahooResult);
     if (merged && merged.prices.length >= 2) {
@@ -161,6 +146,20 @@ export default async function handler(req, res) {
         source: merged.source,
       }));
     }
+  }
+
+  // ── Strategy 3: Stooq.pl fallback ──
+  try {
+    const stooqResult = await fetchStooqHistory(symbol, range, interval);
+    if (stooqResult && stooqResult.prices.length >= 2) {
+      return res.status(200).json(buildPayload(stooqResult.prices, {
+        range,
+        barInterval: stooqResult.barInterval,
+        source: "stooq",
+      }));
+    }
+  } catch {
+    // Stooq failed
   }
 
   if (yahooResult && yahooResult.prices.length >= 2) {
@@ -279,7 +278,7 @@ async function fetchStooqHistory(symbol, range = "1y", interval = "1d") {
 // ─── Yahoo Finance historical OHLCV ─────────────────────────────
 
 async function queryYahooChart(yahooSymbol, queryString) {
-  const hosts = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"];
+  const hosts = ["query2.finance.yahoo.com", "query1.finance.yahoo.com"];
   for (const host of hosts) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -338,15 +337,63 @@ function spanYears(prices) {
   return (t1 - t0) / (365.25 * 86400 * 1000);
 }
 
+// Aggregate Yahoo 60m bars into daily OHLCV (used for GPW .WA indices where Yahoo 1d returns only 1 bar)
+function aggregateHourlyToDaily(hourlyBars) {
+  const byDate = new Map();
+  for (const b of hourlyBars) {
+    const prev = byDate.get(b.date);
+    if (!prev) {
+      byDate.set(b.date, {
+        date: b.date,
+        open: b.open,
+        high: b.high,
+        low: b.low,
+        close: b.close,
+        volume: b.volume || 0,
+      });
+    } else {
+      if (b.high > prev.high) prev.high = b.high;
+      if (b.low < prev.low) prev.low = b.low;
+      prev.close = b.close;
+      prev.volume += b.volume || 0;
+    }
+  }
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
 async function fetchYahooHistory(symbol, range = "1y", interval = "1d") {
   const yahooSymbol = toYahoo(symbol);
+  const symLower = String(symbol).toLowerCase();
   const nowSec = Math.floor(Date.now() / 1000);
 
   if (interval === "1h") {
-    const res = await queryYahooChart(yahooSymbol, "interval=1h&range=10d");
+    const res = await queryYahooChart(yahooSymbol, "interval=60m&range=10d");
     if (!res) return null;
     const prices = parseYahooResult(res, true);
     return prices.length >= 2 ? { prices, barInterval: "1h", previousClose: res.meta?.chartPreviousClose ?? null } : null;
+  }
+
+  // GPW indices (.WA): Yahoo 1d returns only 1 bar, whereas 60m&range=2y returns ~4,500 exact bars (~500 sessions)
+  if (INDEX_STOOQ_SYMBOLS.has(symLower)) {
+    const hourlyRes = await queryYahooChart(yahooSymbol, "interval=60m&range=2y");
+    if (hourlyRes) {
+      const hourlyBars = parseYahooResult(hourlyRes, false);
+      const dailyPrices = aggregateHourlyToDaily(hourlyBars);
+      const metaPx = hourlyRes.meta?.regularMarketPrice;
+      if (dailyPrices.length >= 2 && typeof metaPx === "number" && metaPx > 0) {
+        const last = dailyPrices[dailyPrices.length - 1];
+        last.close = metaPx;
+        if (metaPx > last.high) last.high = metaPx;
+        if (metaPx < last.low) last.low = metaPx;
+      }
+      if (dailyPrices.length >= 2) {
+        return {
+          prices: dailyPrices,
+          barInterval: "1d",
+          previousClose: dailyPrices[dailyPrices.length - 2]?.close ?? hourlyRes.meta?.chartPreviousClose ?? null,
+        };
+      }
+    }
   }
 
   if (range === "max") {

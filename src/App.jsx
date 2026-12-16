@@ -147,7 +147,7 @@ export default function App() {
   const [changes, setChanges] = useState(() => initialCacheRef.current.changes);
   const [indices, setIndices] = useState(() => {
     try {
-      const raw = localStorage.getItem("wm_cache_indices");
+      const raw = localStorage.getItem("wm_cache_indices_v2");
       if (!raw) return [];
       const { data } = JSON.parse(raw);
       return Array.isArray(data) ? data : [];

@@ -59,23 +59,7 @@ export default async function handler(req, res) {
     closedMaxAge: 300, closedSMaxAge: 3600, closedSwr: 86400,
   }));
 
-  // ── Strategy 1: Stooq.pl 5-min bars (primary) ─────────
-  try {
-    const stooq = await fetchStooqIntraday(symbol);
-    if (stooq && stooq.prices.length >= 2) {
-      return res.status(200).json({
-        prices: stooq.prices,
-        previousClose: stooq.previousClose,
-        sessionDate: stooq.sessionDate,
-        isDailyFallback: false,
-        source: "stooq",
-      });
-    }
-  } catch {
-    // Stooq failed, fall through to Yahoo
-  }
-
-  // ── Strategy 2: Yahoo Finance (query1 -> query2) ──────
+  // ── Strategy 1: Yahoo Finance (primary — fast & live; covers GPW stocks & indices) ──
   try {
     const yahoo = await fetchYahooIntraday(symbol);
     if (yahoo && yahoo.prices.length >= 2) {
@@ -88,7 +72,23 @@ export default async function handler(req, res) {
       });
     }
   } catch {
-    // Yahoo also failed
+    // Yahoo failed, fall through to Stooq
+  }
+
+  // ── Strategy 2: Stooq.pl 5-min bars (fallback) ─────────
+  try {
+    const stooq = await fetchStooqIntraday(symbol);
+    if (stooq && stooq.prices.length >= 2) {
+      return res.status(200).json({
+        prices: stooq.prices,
+        previousClose: stooq.previousClose,
+        sessionDate: stooq.sessionDate,
+        isDailyFallback: false,
+        source: "stooq",
+      });
+    }
+  } catch {
+    // Stooq also failed
   }
 
   // ── Strategy 3: Daily data fallback (GPW indices) ─────
@@ -129,7 +129,7 @@ export default async function handler(req, res) {
 
 async function fetchYahooIntraday(symbol) {
   const yahooSymbol = toYahoo(symbol);
-  const hosts = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"];
+  const hosts = ["query2.finance.yahoo.com", "query1.finance.yahoo.com"];
 
   for (const host of hosts) {
     const ctrl = new AbortController();
@@ -169,19 +169,59 @@ async function fetchYahooIntraday(symbol) {
         });
       }
 
-      if (allBars.length < 2) continue;
+      if (allBars.length === 0) continue;
+
+      const metaPrev = result.meta?.regularMarketPreviousClose ?? result.meta?.previousClose ?? result.meta?.chartPreviousClose ?? null;
       const lastDate = allBars[allBars.length - 1].date;
-      const prices = allBars.filter(b => b.date === lastDate);
+      const todayBars = allBars.filter(b => b.date === lastDate);
       const prevBars = allBars.filter(b => b.date < lastDate);
       const prevDayClose = prevBars.length ? prevBars[prevBars.length - 1].close : null;
-      const metaPrev = result.meta?.regularMarketPreviousClose ?? result.meta?.previousClose ?? result.meta?.chartPreviousClose ?? null;
+      const previousClose = prevDayClose ?? metaPrev;
 
-      if (prices.length >= 2) {
+      // Normal liquid session: >= 2 5-min bars today
+      if (todayBars.length >= 2) {
         return {
-          prices,
-          previousClose: prevDayClose ?? metaPrev,
+          prices: todayBars,
+          previousClose,
           sessionDate: lastDate,
         };
+      }
+
+      // Low-liquidity stock with 1 trade today (e.g. SAN): anchor session start at previous close -> today's trade
+      if (todayBars.length === 1 && previousClose != null && previousClose > 0) {
+        const single = todayBars[0];
+        const refTime = single.time > "09:00" ? "09:00" : "08:55";
+        return {
+          prices: [
+            {
+              date: lastDate,
+              time: refTime,
+              open: previousClose,
+              high: previousClose,
+              low: previousClose,
+              close: previousClose,
+              volume: 0,
+            },
+            single,
+          ],
+          previousClose,
+          sessionDate: lastDate,
+        };
+      }
+
+      // Fallback: find the most recent trading day in the 5-day window that had >= 2 intraday bars
+      const datesDesc = [...new Set(allBars.map(b => b.date))].sort().reverse();
+      for (const d of datesDesc) {
+        const dayBars = allBars.filter(b => b.date === d);
+        if (dayBars.length >= 2) {
+          const earlier = allBars.filter(b => b.date < d);
+          const dayPrevClose = earlier.length ? earlier[earlier.length - 1].close : metaPrev;
+          return {
+            prices: dayBars,
+            previousClose: dayPrevClose,
+            sessionDate: d,
+          };
+        }
       }
     } catch {
       // try next Yahoo host
