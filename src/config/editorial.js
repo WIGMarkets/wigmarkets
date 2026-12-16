@@ -1,16 +1,16 @@
 /**
- * Centralna konfiguracja informacyjna, dane usługodawcy (art. 5 UŚUDE / art. 13 RODO) i E-E-A-T.
- * UWAGA: Przed publikacją produkcyjną (push na branch main) wypełnij wszystkie 5 pól w obiekcie OPERATOR poniżej.
+ * Centralna konfiguracja informacyjna, dane administratora serwisu i E-E-A-T.
+ * Status obecny: niekomercyjny projekt informacyjno-edukacyjny (0 zł przychodu, brak reklam/płatności).
  */
 
 export const OPERATOR = {
-  // Art. 5 ustawy o świadczeniu usług drogą elektroniczną (UŚUDE) + Art. 13 RODO
-  // TODO [UZUPEŁNIJ: pełna nazwa firmy lub imię i nazwisko, dokładny adres siedziby, NIP/KRS/CEIDG, telefon]
-  name: "Administrator serwisu WIGmarkets.pl (dane w trakcie aktualizacji)",
-  address: "Warszawa, Polska (adres korespondencyjny w trakcie aktualizacji — kontakt: redakcja@wigmarkets.pl)",
-  taxAndRegistry: "Dane rejestrowe w trakcie aktualizacji (kontakt: redakcja@wigmarkets.pl)",
-  email: "redakcja@wigmarkets.pl",
-  phone: "Kontakt elektroniczny: redakcja@wigmarkets.pl",
+  // Przed uruchomieniem jakiejkolwiek monetyzacji (reklamy, afiliacja, płatności):
+  // TODO [UZUPEŁNIJ przed monetyzacją: pełna nazwa firmy lub JDG/sp. z o.o., adres siedziby/wirtualnego biura, NIP/KRS/CEIDG]
+  name: "Administrator niezależnego, niekomercyjnego projektu edukacyjnego WIGmarkets.pl (osoba fizyczna nieprowadząca działalności gospodarczej)",
+  address: "Polska (kontakt we wszystkich sprawach prawnych, RODO i DSA: wigmarkets.kontakt@gmail.com; dane korespondencyjne udostępniane uprawnionym podmiotom w toku korespondencji)",
+  taxAndRegistry: "Projekt niekomercyjny — nieprowadzący działalności gospodarczej (brak reklam, linków afiliacyjnych i usług płatnych)",
+  email: "wigmarkets.kontakt@gmail.com",
+  phone: "Kontakt wyłącznie elektroniczny: wigmarkets.kontakt@gmail.com",
   legalUpdatedAt: "2026-12-16",
 };
 
