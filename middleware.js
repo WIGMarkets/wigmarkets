@@ -444,7 +444,7 @@ async function handleHome(reqUrl) {
           <li><a href="${SITE_URL}/kalkulatory">Kalkulatory finansowe</a> — IKE/IKZE/OKI 2027, obligacje skarbowe, podatek Belki PIT-38, kredyt hipoteczny</li>
           <li><a href="${SITE_URL}/analizy">Profile fundamentalne</a> — opracowania opisowe największych spółek GPW</li>
           <li><a href="${SITE_URL}/fear-greed">Indeks Nastrojów Rynku Akcji</a> — statystyczny wskaźnik nastrojów polskiego rynku akcji (0–100)</li>
-          <li><a href="${SITE_URL}/wiadomosci">Wiadomości rynkowe</a> — depesze redakcyjne i przegląd aktualności GPW</li>
+          <li><a href="${SITE_URL}/wiadomosci">Wiadomości rynkowe</a> — opracowania rynkowe i przegląd nagłówków GPW</li>
           <li><a href="${SITE_URL}/edukacja">Edukacja inwestycyjna</a> — poradniki inwestowania na GPW od podstaw</li>
           <li><a href="${SITE_URL}/edukacja/slowniczek">Słowniczek giełdowy</a> — definicje 70 pojęć i wskaźników giełdowych</li>
         </ul>
@@ -1348,9 +1348,9 @@ async function handleNews(reqUrl) {
   const articles = apiRes.status === "fulfilled" && Array.isArray(apiRes.value?.articles) ? apiRes.value.articles : [];
 
   const html = renderBotHtml({
-    title: "Wiadomości giełdowe GPW — depesze i newsy | WIGmarkets.pl",
+    title: "Wiadomości giełdowe GPW — przegląd nagłówków i opracowań | WIGmarkets.pl",
     description:
-      "Depesze redakcyjne oraz najnowsze wiadomości ze spółek GPW i rynków finansowych agregowane z polskich serwisów ekonomicznych.",
+      "Opracowania rynkowe oraz przegląd nagłówków ze spółek GPW i rynków finansowych z bezpośrednimi linkami do źródeł.",
     url: `${SITE_URL}/wiadomosci`,
     jsonLd: [
       {
@@ -1375,11 +1375,11 @@ async function handleNews(reqUrl) {
     ],
     bodyHtml: `
       <h1>Wiadomości giełdowe GPW</h1>
-      <p>Autorskie komentarze rynkowe redakcji WIGmarkets.pl oraz przegląd aktualności ze spółek GPW i rynków globalnych.</p>
+      <p>Opracowania rynkowe zespołu WIGmarkets.pl oraz przegląd nagłówków ze spółek GPW i rynków globalnych.</p>
       ${
         editorial.length > 0
           ? `<section>
-              <h2>Depesze i komentarze redakcyjne WIGmarkets.pl</h2>
+              <h2>Opracowania rynkowe WIGmarkets.pl</h2>
               <ul>
                 ${editorial
                   .map(

@@ -603,12 +603,12 @@ export default function HomePage({
           </div>
           </>)}
 
-          {/* Puls dnia: Depesze + ESPI */}
+          {/* Puls dnia: Opracowania + ESPI */}
           {tab === "akcje" && (
             <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 16, marginTop: 20 }}>
               <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 16 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, marginBottom: 10, borderBottom: `1px solid ${theme.border}` }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: theme.textSecondary }}>Depesze rynkowe</span>
+                  <span style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: theme.textSecondary }}>Opracowania rynkowe</span>
                   <Link to="/wiadomosci" style={{ fontSize: 12, fontWeight: 600, color: theme.accent, textDecoration: "none" }}>Wszystkie →</Link>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>

@@ -314,6 +314,59 @@ function walkFiles(dirRel, exts) {
   }
 }
 
+// 11. Zabezpieczenie przed kwalifikacją jako prasa periodyczna (art. 20 / 45 Prawa prasowego)
+{
+  const schemaTargets = [
+    "middleware.js",
+    ...walkFiles("src", [".js", ".jsx"]),
+    ...walkFiles("scripts", [".js", ".mjs"]).filter((f) => f !== "scripts/legal-audit.mjs" && f !== "scripts/seo-audit.mjs"),
+  ];
+  for (const rel of schemaTargets) {
+    const txt = readText(rel);
+    if (!txt) continue;
+    if (/"@type":\s*"(NewsArticle|NewsMediaOrganization)"/.test(txt)) {
+      addError("PrawoPrasowe/Schema", rel, "Wykryto typ Schema.org NewsArticle / NewsMediaOrganization — użyj neutralnego typu Article / Organization.");
+    }
+  }
+
+  if (fs.existsSync(path.join(ROOT, "public/sitemap-news.xml"))) {
+    addError("PrawoPrasowe/NewsSitemap", "public/sitemap-news.xml", "Plik public/sitemap-news.xml (Google News) nie powinien istnieć — serwis jest portalem edukacyjno-narzędziowym.");
+  }
+  for (const rel of ["public/sitemap.xml", "public/robots.txt", "public/llms.txt", "scripts/generate-bot-pages.mjs"]) {
+    const txt = readText(rel);
+    if (!txt) continue;
+    if (/<news:news>|xmlns:news|sitemap-news\.xml/i.test(txt)) {
+      // Allow explicit cleanup unlink of stale sitemap-news.xml in generate-bot-pages.mjs only
+      const cleaned = rel === "scripts/generate-bot-pages.mjs"
+        ? txt.replace(/for\s*\(const staleNewsMap[\s\S]*?\}\n/g, "")
+        : txt;
+      if (/<news:news>|xmlns:news|sitemap-news\.xml/i.test(cleaned)) {
+        addError("PrawoPrasowe/NewsSitemap", rel, "Wykryto odwołanie do mapy Google News (sitemap-news.xml / <news:news>).");
+      }
+    }
+  }
+
+  const pressLabelTargets = [
+    "src/components/layout/Footer.jsx",
+    "src/components/MobileDrawer.jsx",
+    "src/pages/EditorialPage.jsx",
+    "src/pages/NewsArticlePage.jsx",
+    "src/pages/HomePage.jsx",
+    "src/components/NewsPage.jsx",
+    "src/lib/bot-html.js",
+    "middleware.js",
+    "public/llms.txt",
+    ...walkFiles("src/content/edukacja", [".json"]),
+  ];
+  const pressLabelRe = /(Redakcja\s+WIGmarkets|Redakcja\s+i\s+|>\s*Redakcja\s*<|\[Redakcja\]|depesz[ey]?\s+redakcyjn|działy\s+redakcyjne|standardy\s+redakcyjne|komentarze\s+rynkowe\s+redakcji)/i;
+  for (const rel of pressLabelTargets) {
+    const txt = readText(rel);
+    if (txt && pressLabelRe.test(txt)) {
+      addError("PrawoPrasowe/Labels", rel, "Wykryto prasowe etykiety UI/metadanych ('Redakcja' / 'depesze redakcyjne') — użyj neutralnych określeń ('Zespół merytoryczny' / 'Opracowania rynkowe').");
+    }
+  }
+}
+
 // Raport końcowy
 console.log("\n══════════════════════════════════════════════════════════════");
 console.log("  AUDYT ZGODNOŚCI PRAWNEJ — WIGmarkets.pl");

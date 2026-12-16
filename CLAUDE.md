@@ -449,6 +449,10 @@ Wszystkie dane rynkowe pochodza z **Yahoo Finance API**, proxy'owane przez serve
    - Zachowuj atrybucje Open Source (**TradingView Lightweight Charts — Apache 2.0** w stopce i Regulaminie) oraz klauzule przejrzystosci AI Act (art. 50).
    - Kazdy nowy endpoint `/api/*` musi uzywac `api/_validate.js` (`singleParam`, allowlista symboli, `safeHttpUrl`), nie wyciekac `err.message`, ustawiac `Cache-Control` dopiero po sukcesie i miec bezpieczenstwo naglowkow w `vercel.json` (HSTS, CSP, nosniff, X-Frame-Options).
    - **WCAG 2.1 AA:** ZERO `outline: "none"`, kazdy klikalny element dostepny z klawiatury (`tabIndex`, `Enter`/`Space`), zachowane `<main id="main-content">` i skip-link.
+7. **Prawo prasowe — pozycjonowanie edukacyjno-narzedziowe (art. 20 / 45 Prawa prasowego):**
+   - ZERO Schema.org `"@type": "NewsArticle"` ani `"NewsMediaOrganization"` — uzywaj neutralnych `"Article"` i `"Organization"`.
+   - ZERO mapy Google News (`public/sitemap-news.xml`, tagow `<news:news>`, wpisu w `robots.txt` / `sitemap.xml`).
+   - ZERO prasowych etykiet UI/metadanych („Redakcja WIGmarkets”, „Redakcja i autorzy”, „depesze redakcyjne”) — uzywaj neutralnych okreslen „Zespol merytoryczny” / „Zespol WIGmarkets.pl” / „Opracowania rynkowe” (przy zachowaniu dzialajacych tras `/redakcja` i `/autor/:slug` bez 404).
    - **Przed kazdym commitem i pushem uruchom:** `npm run build && npm run legal:audit && npm run seo:audit` (a przed pushem na `main`: `npm run legal:audit:strict`).
 
 ## Zmienne srodowiskowe

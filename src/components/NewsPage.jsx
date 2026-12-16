@@ -412,7 +412,7 @@ export default function NewsPage({ theme }) {
         <section style={{ marginBottom: 24 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 12 }}>
             <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: 0 }}>
-              Depesze i analizy WIGmarkets.pl
+              Opracowania rynkowe WIGmarkets.pl
             </h2>
             <Link
               to="/espi"

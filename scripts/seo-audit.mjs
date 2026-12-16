@@ -5,7 +5,7 @@
  *
  * Verifies:
  * 1. robots.txt RFC 9309 directives across every User-agent group
- * 2. XML sitemaps validity, deduplication, no legacy/non-indexable URLs, Google News 48h spec
+ * 2. XML sitemaps validity, deduplication, no legacy/non-indexable URLs, no press sitemap-news.xml
  * 3. RSS 2.0 feed validity
  * 4. Raster PNG publisher logo + dist/index.html head invariants
  * 5. E-E-A-T editorial configuration (no fabricated template authors)
@@ -100,6 +100,9 @@ function auditRobots() {
     if (!readText(file).includes("Sitemap: https://wigmarkets.pl/sitemap.xml")) {
       fail(`${label} missing Sitemap: https://wigmarkets.pl/sitemap.xml`);
     }
+    if (readText(file).includes("sitemap-news.xml")) {
+      fail(`${label} should not reference sitemap-news.xml`);
+    }
   }
   note("robots.txt: verified RFC 9309 rules across all User-agent groups");
 }
@@ -160,26 +163,8 @@ async function auditSitemaps() {
     }
 
     const urlBlocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-    const isNewsSitemap = filename === "sitemap-news.xml";
-
-    if (isNewsSitemap) {
-      const nowMs = Date.now();
-      for (const block of urlBlocks) {
-        const uLoc = block.match(/<loc>(.*?)<\/loc>/)?.[1] || "";
-        if (!block.includes("<news:news>")) {
-          fail(`sitemap-news.xml contains <url> without <news:news>: ${uLoc}`);
-        }
-        const pubDate = block.match(/<news:publication_date>(.*?)<\/news:publication_date>/)?.[1];
-        if (!pubDate) {
-          fail(`sitemap-news.xml missing <news:publication_date> for ${uLoc}`);
-        } else {
-          const ageHours = (nowMs - Date.parse(pubDate)) / 3600000;
-          if (Number.isNaN(ageHours) || ageHours > 48.5) {
-            fail(`sitemap-news.xml entry older than 48h (${ageHours.toFixed(1)}h): ${uLoc}`);
-          }
-        }
-      }
-      note(`sitemap-news.xml: ${urlBlocks.length} news URLs (strictly <48h with <news:news>)`);
+    if (filename === "sitemap-news.xml" || xml.includes("<news:news>")) {
+      fail(`${filename} should not contain Google News press sitemap entries`);
       continue;
     }
 

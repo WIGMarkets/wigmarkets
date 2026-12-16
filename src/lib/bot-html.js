@@ -211,7 +211,7 @@ ${imgTags}
   <meta property="og:site_name" content="WIGmarkets.pl" />
 ${articleTimeTags ? `${articleTimeTags}\n` : ""}  <meta name="twitter:title" content="${t}" />
   <meta name="twitter:description" content="${d}" />
-${canonicalTag}  <link rel="alternate" type="application/rss+xml" title="WIGmarkets.pl — Podsumowania sesji i wiadomości GPW" href="${SITE_URL}/rss.xml" />
+${canonicalTag}  <link rel="alternate" type="application/rss+xml" title="WIGmarkets.pl — Podsumowania sesji i opracowania GPW" href="${SITE_URL}/rss.xml" />
 ${ldTags}
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0d1117; color: #e6edf3; margin: 0; line-height: 1.6; }
@@ -240,7 +240,7 @@ ${bodyHtml}
   </main>
   <footer>
     <p>WIGmarkets.pl — dane giełdowe i treści edukacyjne mają charakter wyłącznie informacyjny i nie stanowią rekomendacji inwestycyjnej w rozumieniu przepisów prawa.</p>
-    <p><a href="${SITE_URL}/o-nas">O nas</a> · <a href="${SITE_URL}/redakcja">Redakcja</a> · <a href="${SITE_URL}/metodologia">Metodologia</a> · <a href="${SITE_URL}/spolki">Spółki GPW A–Z</a> · <a href="${SITE_URL}/edukacja">Edukacja</a> · <a href="${SITE_URL}/analizy">Analizy</a> · <a href="${SITE_URL}/raporty">Raporty</a> · <a href="${SITE_URL}/edukacja/slowniczek">Słowniczek</a> · <a href="${SITE_URL}/rss.xml">RSS</a> · <a href="${SITE_URL}/sitemap.xml">Mapa strony</a> · <a href="${SITE_URL}/llms.txt">llms.txt</a></p>
+    <p><a href="${SITE_URL}/o-nas">O nas</a> · <a href="${SITE_URL}/redakcja">Zespół merytoryczny</a> · <a href="${SITE_URL}/metodologia">Metodologia</a> · <a href="${SITE_URL}/spolki">Spółki GPW A–Z</a> · <a href="${SITE_URL}/edukacja">Edukacja</a> · <a href="${SITE_URL}/analizy">Analizy</a> · <a href="${SITE_URL}/raporty">Raporty</a> · <a href="${SITE_URL}/edukacja/slowniczek">Słowniczek</a> · <a href="${SITE_URL}/rss.xml">RSS</a> · <a href="${SITE_URL}/sitemap.xml">Mapa strony</a> · <a href="${SITE_URL}/llms.txt">llms.txt</a></p>
   </footer>
 </body>
 </html>`;

@@ -988,7 +988,7 @@ for (const entry of sortedSessions) {
   const sessionJsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "NewsArticle",
+      "@type": "Article",
       headline: session.title,
       description: session.metaDescription,
       url: pageUrl,
@@ -1295,7 +1295,7 @@ writeSeoPage("o-nas/index.html", {
       </ul>
     </section>
     <section>
-      <h2>Standardy redakcyjne i źródła pierwotne</h2>
+      <h2>Standardy merytoryczne i źródła pierwotne</h2>
       <p>${escapeHtml(PUBLISHER.editorialPolicy)}</p>
       <ul>${PUBLISHER.dataSources.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
       <p>${escapeHtml(PUBLISHER.correctionPolicy)}</p>
@@ -1303,25 +1303,25 @@ writeSeoPage("o-nas/index.html", {
     <section>
       <h2>Zespoły merytoryczne</h2>
       <ul>${AUTHORS.map((a) => `<li><a href="${SITE_URL}/autor/${a.slug}"><strong>${escapeHtml(a.name)}</strong></a> — ${escapeHtml(a.role)}</li>`).join("")}</ul>
-      <p><a href="${SITE_URL}/redakcja">Redakcja</a> · <a href="${SITE_URL}/metodologia">Metodologia wyliczeń</a> · <a href="${SITE_URL}/kontakt">Kontakt</a></p>
+      <p><a href="${SITE_URL}/redakcja">Zespół merytoryczny</a> · <a href="${SITE_URL}/metodologia">Metodologia wyliczeń</a> · <a href="${SITE_URL}/kontakt">Kontakt</a></p>
     </section>
   `,
 });
 
 writeSeoPage("redakcja/index.html", {
-  title: "Redakcja i zespoły analityczne | WIGmarkets.pl",
-  description: "Poznaj zespoły redakcyjne WIGmarkets.pl, standardy weryfikacji źródeł pierwotnych (GPW, ESPI, NBP, GUS) i politykę korekt.",
+  title: "Zespół merytoryczny i obszary tematyczne | WIGmarkets.pl",
+  description: "Poznaj zespół merytoryczny WIGmarkets.pl, standardy weryfikacji źródeł pierwotnych (GPW, ESPI, NBP, GUS) i politykę korekt.",
   url: `${SITE_URL}/redakcja`,
   jsonLd: breadcrumbSchema([
     { name: "Strona główna", item: SITE_URL },
-    { name: "Redakcja", item: `${SITE_URL}/redakcja` },
+    { name: "Zespół merytoryczny", item: `${SITE_URL}/redakcja` },
   ]),
   bodyHtml: `
-    <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; Redakcja</p>
-    <h1>Redakcja i zespoły merytoryczne WIGmarkets.pl</h1>
+    <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; Zespół merytoryczny</p>
+    <h1>Zespół merytoryczny WIGmarkets.pl</h1>
     <p>${escapeHtml(PUBLISHER.editorialPolicy)}</p>
     <section>
-      <h2>Działy redakcyjne</h2>
+      <h2>Obszary tematyczne</h2>
       <ul>${AUTHORS.map((a) => `<li><a href="${SITE_URL}/autor/${a.slug}"><strong>${escapeHtml(a.name)}</strong></a> (${escapeHtml(a.role)}) — ${escapeHtml(a.bio)}</li>`).join("")}</ul>
     </section>
     <section>
@@ -1336,7 +1336,7 @@ for (const a of AUTHORS) {
   const deskArticles = articlesMeta.filter((art) => getAuthorForCategory(art.category).slug === a.slug);
   const deskAnalyses = a.slug === AUTHORS[1].slug ? ANALYSES : [];
   writeSeoPage(`autor/${a.slug}.html`, {
-    title: `${a.name} | Redakcja WIGmarkets.pl`,
+    title: `${a.name} | Zespół WIGmarkets.pl`,
     description: a.bio,
     url: `${SITE_URL}/autor/${a.slug}`,
     jsonLd: [
@@ -1354,12 +1354,12 @@ for (const a of AUTHORS) {
       },
       breadcrumbSchema([
         { name: "Strona główna", item: SITE_URL },
-        { name: "Redakcja", item: `${SITE_URL}/redakcja` },
+        { name: "Zespół merytoryczny", item: `${SITE_URL}/redakcja` },
         { name: a.name, item: `${SITE_URL}/autor/${a.slug}` },
       ]),
     ],
     bodyHtml: `
-      <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; <a href="${SITE_URL}/redakcja">Redakcja</a> &rsaquo; ${escapeHtml(a.name)}</p>
+      <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; <a href="${SITE_URL}/redakcja">Zespół merytoryczny</a> &rsaquo; ${escapeHtml(a.name)}</p>
       <h1>${escapeHtml(a.name)}</h1>
       <p><strong>${escapeHtml(a.role)}</strong></p>
       <p>${escapeHtml(a.bio)}</p>
@@ -1458,7 +1458,7 @@ for (const [slug, title, paragraphs] of [
       <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; ${escapeHtml(title.split(" | ")[0])}</p>
       <h1>${escapeHtml(title.split(" | ")[0])}</h1>
       ${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n")}
-      <p><a href="${SITE_URL}/o-nas">O WIGmarkets.pl</a> · <a href="${SITE_URL}/redakcja">Redakcja</a> · <a href="${SITE_URL}/metodologia">Metodologia</a></p>
+      <p><a href="${SITE_URL}/o-nas">O WIGmarkets.pl</a> · <a href="${SITE_URL}/redakcja">Zespół merytoryczny</a> · <a href="${SITE_URL}/metodologia">Metodologia</a></p>
     `,
   });
 }
@@ -1914,7 +1914,7 @@ for (const art of EDITORIAL_NEWS) {
     jsonLd: [
       {
         "@context": "https://schema.org",
-        "@type": "NewsArticle",
+        "@type": "Article",
         headline: art.title,
         description: art.summary,
         image: img,
@@ -2446,7 +2446,7 @@ for (const r of reportsList) {
   });
 }
 
-// ── 8. Multi-file Sitemaps (accurate lastmod, clean XML, valid Google News!) ──
+// ── 8. Multi-file Sitemaps (accurate lastmod, clean XML, no press News sitemap) ──
 function buildUrlSetXml(entries) {
   const urls = entries
     .map(
@@ -2565,46 +2565,16 @@ const eduEntries = [
   ...glossary.map((g) => ({ loc: `${SITE_URL}/edukacja/slowniczek/${g.slug}`, lastmod: glossaryLastMod })),
 ];
 
-// Google News Sitemap: STRICTLY articles published within the last 48 hours, EVERY <url> has <news:news>
-const nowMs = Date.now();
-const FORTY_EIGHT_HOURS_MS = 48 * 60 * 60 * 1000;
-const newsCandidates = [
-  ...EDITORIAL_NEWS.map((n) => ({
-    loc: `${SITE_URL}/wiadomosci/${n.slug}`,
-    pubDate: n.publishedAt,
-    title: n.title,
-  })),
-  ...sortedSessions.map((s) => ({
-    loc: `${SITE_URL}/podsumowanie-sesji/${s.date}`,
-    pubDate: `${s.date}T17:20:00+01:00`,
-    title: s.title,
-  })),
-].filter((item) => {
-  const ts = Date.parse(item.pubDate);
-  return Number.isFinite(ts) && nowMs - ts <= FORTY_EIGHT_HOURS_MS && ts <= nowMs + 24 * 60 * 60 * 1000;
-});
-
-const newsXmlItems = newsCandidates
-  .map(
-    (n) => `  <url>
-    <loc>${escapeHtml(n.loc)}</loc>
-    <news:news>
-      <news:publication><news:name>WIGmarkets.pl</news:name><news:language>pl</news:language></news:publication>
-      <news:publication_date>${escapeHtml(n.pubDate)}</news:publication_date>
-      <news:title>${escapeHtml(n.title)}</news:title>
-    </news:news>
-  </url>`
-  )
-  .join("\n");
-
-const newsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${newsXmlItems}\n</urlset>\n`;
-
 writePublicAndDist("sitemap-core.xml", buildUrlSetXml(coreEntries));
 writePublicAndDist("sitemap-spolki.xml", buildUrlSetXml(stockEntries));
 writePublicAndDist("sitemap-spolki-sub.xml", buildUrlSetXml(stockSubEntries));
 writePublicAndDist("sitemap-rynki.xml", buildUrlSetXml(marketEntries));
 writePublicAndDist("sitemap-edukacja.xml", buildUrlSetXml(eduEntries));
-writePublicAndDist("sitemap-news.xml", newsSitemapXml);
+
+// Usuń historyczną mapę Google News (portal edukacyjno-analityczny, nie prasa periodyczna)
+for (const staleNewsMap of [path.join(ROOT, "public", "sitemap-news.xml"), path.join(ROOT, "dist", "sitemap-news.xml")]) {
+  if (fs.existsSync(staleNewsMap)) fs.unlinkSync(staleNewsMap);
+}
 
 const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -2613,7 +2583,6 @@ const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
   <sitemap><loc>${SITE_URL}/sitemap-spolki-sub.xml</loc><lastmod>${TODAY_ISO}</lastmod></sitemap>
   <sitemap><loc>${SITE_URL}/sitemap-rynki.xml</loc><lastmod>${TODAY_ISO}</lastmod></sitemap>
   <sitemap><loc>${SITE_URL}/sitemap-edukacja.xml</loc><lastmod>${latestEduDate}</lastmod></sitemap>
-  <sitemap><loc>${SITE_URL}/sitemap-news.xml</loc><lastmod>${TODAY_ISO}</lastmod></sitemap>
 </sitemapindex>
 `;
 writePublicAndDist("sitemap.xml", sitemapIndexXml);
@@ -2652,9 +2621,9 @@ const rssItems = [
 const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>WIGmarkets.pl — Podsumowania sesji i wiadomości GPW</title>
+    <title>WIGmarkets.pl — Podsumowania sesji i opracowania GPW</title>
     <link>${SITE_URL}/</link>
-    <description>Codzienne podsumowania sesji GPW, depesze redakcyjne i raporty rynkowe z Giełdy Papierów Wartościowych w Warszawie.</description>
+    <description>Statystyczne podsumowania sesji GPW, opracowania edukacyjne i zestawienia statystyczne z Giełdy Papierów Wartościowych w Warszawie.</description>
     <language>pl-PL</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
@@ -2683,5 +2652,5 @@ const totalSitemapUrls =
   eduEntries.length;
 
 console.log(
-  `[generate-bot-pages] Generated ${articlesMeta.length} articles, ${glossary.length} glossary terms, ${ANALYSES.length} analyses, ${sessionCount} session recaps, ${stockJsonCount} stock JSONs, ${extraPagesCount + 1} expansion pages, 6 sitemaps (${totalSitemapUrls} unique URLs + ${newsCandidates.length} <48h Google News entries), and rss.xml (${rssItems.length} items).`
+  `[generate-bot-pages] Generated ${articlesMeta.length} articles, ${glossary.length} glossary terms, ${ANALYSES.length} analyses, ${sessionCount} session recaps, ${stockJsonCount} stock JSONs, ${extraPagesCount + 1} expansion pages, 5 sitemaps (${totalSitemapUrls} unique URLs), and rss.xml (${rssItems.length} items).`
 );

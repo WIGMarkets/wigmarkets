@@ -65,7 +65,7 @@ const FOOTER_COLUMNS = [
     title: "O portalu",
     links: [
       { to: "/o-nas", label: "O WIGmarkets.pl" },
-      { to: "/redakcja", label: "Redakcja i autorzy" },
+      { to: "/redakcja", label: "Zespół merytoryczny" },
       { to: "/metodologia", label: "Metodologia danych" },
       { to: "/kontakt", label: "Kontakt" },
       { to: "/polityka-prywatnosci", label: "Polityka prywatności" },

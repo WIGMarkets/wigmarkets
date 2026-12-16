@@ -62,7 +62,7 @@ const MENU = [
     children: [
       { icon: "briefcase", label: "Portfolio", href: "/portfolio" },
       { icon: "star", label: "Obserwowane", tab: "watchlist" },
-      { icon: "info-circle", label: "O nas / Redakcja", href: "/o-nas" },
+      { icon: "info-circle", label: "O nas i zespół", href: "/o-nas" },
       { icon: "clipboard-list", label: "Metodologia", href: "/metodologia" },
     ],
   },

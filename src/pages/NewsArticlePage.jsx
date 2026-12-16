@@ -28,7 +28,7 @@ export default function NewsArticlePage({ theme }) {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "NewsArticle",
+      "@type": "Article",
       headline: article.title,
       description: article.summary,
       image: ogImage,
@@ -109,7 +109,7 @@ export default function NewsArticlePage({ theme }) {
       </article>
 
       <section>
-        <h2 style={{ fontSize: 17, fontWeight: 700, color: theme.textBright, margin: "0 0 12px" }}>Kolejne depesze redakcyjne</h2>
+        <h2 style={{ fontSize: 17, fontWeight: 700, color: theme.textBright, margin: "0 0 12px" }}>Kolejne opracowania rynkowe</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 10 }}>
           {related.map((r) => (
             <Link

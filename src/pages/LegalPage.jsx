@@ -112,7 +112,7 @@ const PAGES = {
       {
         heading: "§2. Zakres usług i wymagania techniczne",
         paragraphs: [
-          "W ramach Serwisu Usługodawca udostępnia treści informacyjne i edukacyjne, orientacyjne notowania instrumentów finansowych (opóźnione o co najmniej 15 minut), interaktywne wykresy, kalkulatory poglądowe, wyszukiwarkę spółek, agregator nagłówków prasowych (z bezpośrednimi odnośnikami do wydawców) oraz narzędzia działające lokalnie w przeglądarce użytkownika (portfel, obserwowani, alerty, prywatne notatki).",
+          "W ramach Serwisu Usługodawca udostępnia treści informacyjne i edukacyjne, orientacyjne notowania instrumentów finansowych (opóźnione o co najmniej 15 minut), interaktywne wykresy, kalkulatory poglądowe, wyszukiwarkę spółek, agregator nagłówków prasowych (z bezpośrednimi odnośnikami do wydawców) oraz narzędzia działające lokalnie w przeglądarce użytkownika (portfel, obserwowani, alerty, prywatne notatki). Serwis jest niekomercyjnym portalem narzędziowo-edukacyjnym i nie stanowi dziennika ani czasopisma w rozumieniu ustawy z dnia 26 stycznia 1984 r. — Prawo prasowe.",
           "Wymagania techniczne niezbędne do korzystania z Serwisu: urządzenie z dostępem do sieci Internet oraz aktualna przeglądarka internetowa z włączoną obsługą JavaScript i pamięci lokalnej (localStorage dla funkcji zapisu ustawień i portfela).",
           "Zakazuje się dostarczania przez użytkowników treści o charakterze bezprawnym, a także automatycznego masowego pobierania danych (scrapingu), obchodzenia zabezpieczeń lub działań zakłócających stabilność Serwisu.",
         ],
@@ -147,7 +147,7 @@ const PAGES = {
       {
         heading: "§6. Przejrzystość automatyzacji i narzędzi AI (Rozporządzenie UE 2024/1689 — AI Act)",
         paragraphs: [
-          "W ramach przygotowywania wybranych podsumowań statystycznych, opracowań edukacyjnych oraz automatyzacji przetwarzania danych Serwis może korzystać ze wsparcia skryptów analitycznych oraz narzędzi sztucznej inteligencji (AI), przy czym publikowane materiały redakcyjne podlegają weryfikacji merytorycznej człowieka przed publikacją (zgodnie z art. 50 rozporządzenia UE 2024/1689 — AI Act).",
+          "W ramach przygotowywania wybranych podsumowań statystycznych, opracowań edukacyjnych oraz automatyzacji przetwarzania danych Serwis może korzystać ze wsparcia skryptów analitycznych oraz narzędzi sztucznej inteligencji (AI), przy czym publikowane materiały merytoryczne podlegają weryfikacji człowieka przed publikacją (zgodnie z art. 50 rozporządzenia UE 2024/1689 — AI Act).",
           "Wiążące dane emitentów, uchwały WZA, kursy średnie NBP, wskaźniki GUS oraz listy emisyjne obligacji należy zawsze weryfikować w oficjalnych rejestrach pierwotnych (espi.knf.gov.pl, gpw.pl, nbp.pl, stat.gov.pl, obligacjeskarbowe.pl).",
         ],
       },

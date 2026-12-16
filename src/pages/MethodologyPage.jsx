@@ -36,7 +36,7 @@ export default function MethodologyPage({ theme }) {
     {
       title: "4. Automatyzacja, przejrzystość AI oraz brak rekomendacji (MAR)",
       items: [
-        "Podsumowania sesji giełdowych generowane są deterministycznie na podstawie algorytmu statystycznego z danych po zamknięciu sesji; materiały edukacyjne przechodzą redakcyjną weryfikację merytoryczną zgodnie ze standardami przejrzystości (art. 50 Rozporządzenia UE 2024/1689 — AI Act).",
+        "Podsumowania sesji giełdowych generowane są deterministycznie na podstawie algorytmu statystycznego z danych po zamknięciu sesji; materiały edukacyjne przechodzą weryfikację merytoryczną człowieka zgodnie ze standardami przejrzystości (art. 50 Rozporządzenia UE 2024/1689 — AI Act).",
         "Żadna treść publikowana w serwisie — w tym profile fundamentalne, wskaźniki, zestawienia i kalkulatory — nie stanowi rekomendacji inwestycyjnej, oceny wartości godziwej ani doradztwa inwestycyjnego w rozumieniu rozporządzenia MAR (UE) nr 596/2014 ani doradztwa podatkowego.",
       ],
     },

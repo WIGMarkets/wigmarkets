@@ -20,11 +20,11 @@ export default function EditorialPage({ theme }) {
       : {
           path: isProfile ? `/autor/${author.slug}` : "/redakcja",
           title: isProfile
-            ? `${author.name} | Redakcja WIGmarkets.pl`
-            : "Redakcja i zespoły analityczne | WIGmarkets.pl",
+            ? `${author.name} | Zespół WIGmarkets.pl`
+            : "Zespół merytoryczny i obszary tematyczne | WIGmarkets.pl",
           description: isProfile
             ? author.bio
-            : "Poznaj zespoły redakcyjne i analityczne WIGmarkets.pl, standardy weryfikacji źródeł pierwotnych (GPW, ESPI, NBP, GUS) oraz politykę korekt.",
+            : "Poznaj zespół merytoryczny WIGmarkets.pl, standardy weryfikacji źródeł pierwotnych (GPW, ESPI, NBP, GUS) oraz politykę korekt.",
         }
   );
 
@@ -53,7 +53,7 @@ export default function EditorialPage({ theme }) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Strona główna", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Redakcja", item: `${SITE_URL}/redakcja` },
+          { "@type": "ListItem", position: 2, name: "Zespół merytoryczny", item: `${SITE_URL}/redakcja` },
           { "@type": "ListItem", position: 3, name: author.name, item: `${SITE_URL}/autor/${author.slug}` },
         ],
       },
@@ -66,7 +66,7 @@ export default function EditorialPage({ theme }) {
         <nav aria-label="Breadcrumb" style={{ fontSize: 12, color: theme.textMuted, marginBottom: 14 }}>
           <Link to="/" style={{ color: theme.textSecondary, textDecoration: "none" }}>Strona główna</Link>
           {" / "}
-          <Link to="/redakcja" style={{ color: theme.textSecondary, textDecoration: "none" }}>Redakcja</Link>
+          <Link to="/redakcja" style={{ color: theme.textSecondary, textDecoration: "none" }}>Zespół merytoryczny</Link>
           {" / "}
           <span>{author.name}</span>
         </nav>
@@ -156,7 +156,7 @@ export default function EditorialPage({ theme }) {
   return (
     <div style={{ maxWidth: 960, margin: "0 auto", padding: "28px 20px 64px", fontFamily: "var(--font-ui)", color: theme.text }}>
       <nav aria-label="Breadcrumb" style={{ fontSize: 12, color: theme.textMuted, marginBottom: 14 }}>
-        <Link to="/" style={{ color: theme.textSecondary, textDecoration: "none" }}>Strona główna</Link> / <span>Redakcja</span>
+        <Link to="/" style={{ color: theme.textSecondary, textDecoration: "none" }}>Strona główna</Link> / <span>Zespół merytoryczny</span>
       </nav>
 
       <h1 style={{ fontSize: 28, fontWeight: 700, color: theme.textBright, margin: "0 0 10px" }}>
