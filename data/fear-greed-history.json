@@ -25383,7 +25383,7 @@
   },
   {
     "date": "2026-12-16",
-    "value": 42,
+    "value": 43,
     "label": "Strach",
     "color": "#ea580c",
     "indicators": [
@@ -25391,25 +25391,25 @@
         "name": "Momentum rynku",
         "value": 43,
         "label": "Strach",
-        "description": "Porównuje kurs indeksu WIG20TR (ETFBW20TR) do średniej 125-sesyjnej. Odchylenie: -2.16%.",
+        "description": "Porównuje kurs indeksu WIG20TR (ETFBW20TR) do średniej 125-sesyjnej. Odchylenie: -2.17%.",
         "weight": 0.2,
         "details": {
-          "wig20": 81.52,
+          "wig20": 81.51,
           "sma125": 83.32,
-          "deviation": -2.16,
+          "deviation": -2.17,
           "benchmark": "WIG20TR"
         }
       },
       {
         "name": "Szerokość rynku",
-        "value": 40,
+        "value": 41,
         "label": "Strach",
-        "description": "Odsetek spółek WIG140 notowanych powyżej średniej 50-sesyjnej. Obecnie 55 z 138 spółek (39.9%).",
+        "description": "Odsetek spółek WIG140 notowanych powyżej średniej 50-sesyjnej. Obecnie 56 z 138 spółek (40.6%).",
         "weight": 0.2,
         "details": {
-          "above": 55,
+          "above": 56,
           "total": 138,
-          "pct": 39.86
+          "pct": 40.58
         }
       },
       {
@@ -25419,19 +25419,19 @@
         "description": "Zmienność 20-sesyjna WIG20TR względem średniej rocznej (z korektą kierunku trendu). Bieżąca: 30.5%, roczna: 19.8%.",
         "weight": 0.15,
         "details": {
-          "vol20d": 30.45,
+          "vol20d": 30.46,
           "volYear": 19.76,
           "ratio": 1.54
         }
       },
       {
         "name": "Nowe szczyty vs dołki",
-        "value": 48,
+        "value": 50,
         "label": "Neutralny",
-        "description": "Relacja spółek WIG140 blisko 52-tygodniowych maksimów do tych blisko minimów (±5%). Obecnie 13 blisko szczytów i 14 blisko dołków.",
+        "description": "Relacja spółek WIG140 blisko 52-tygodniowych maksimów do tych blisko minimów (±5%). Obecnie 14 blisko szczytów i 14 blisko dołków.",
         "weight": 0.15,
         "details": {
-          "highs": 13,
+          "highs": 14,
           "lows": 14,
           "total": 138
         }
@@ -25440,43 +25440,43 @@
         "name": "Siła wolumenu",
         "value": 58,
         "label": "Chciwość",
-        "description": "Udział wartości obrotu (PLN) w sesjach wzrostowych względem łącznego obrotu WIG140 (30 sesji). Udział popytu: 52.4%.",
+        "description": "Udział wartości obrotu (PLN) w sesjach wzrostowych względem łącznego obrotu WIG140 (30 sesji). Udział popytu: 52.3%.",
         "weight": 0.1,
         "details": {
-          "upTurnover": 39107383816,
-          "downTurnover": 35583935782,
-          "upShare": 52.36,
+          "upTurnover": 39113141281,
+          "downTurnover": 35606426103,
+          "upShare": 52.35,
           "ratio": 1.1
         }
       },
       {
         "name": "Małe vs duże spółki",
-        "value": 99,
+        "value": 100,
         "label": "Skrajna chciwość",
-        "description": "Relatywna siła małych spółek (sWIG80TR) względem blue chipów (WIG20TR) w ostatnich 20 sesjach. sWIG80TR: +2.8%, WIG20TR: -7.0%.",
+        "description": "Relatywna siła małych spółek (sWIG80TR) względem blue chipów (WIG20TR) w ostatnich 20 sesjach. sWIG80TR: +3.1%, WIG20TR: -7.0%.",
         "weight": 0.1,
         "details": {
-          "swig": 2.83,
-          "wig20": -7.03,
-          "diff": 9.86
+          "swig": 3.14,
+          "wig20": -7.04,
+          "diff": 10.17
         }
       },
       {
         "name": "Popyt na bezpieczne aktywa",
-        "value": 13,
+        "value": 12,
         "label": "Skrajna panika",
         "description": "Porównanie stopy zwrotu WIG20TR (20 sesji) do koszyka bezpiecznych przystani w PLN (50% obligacje skarbowe TBSP + 50% złoto w PLN). WIG20TR: -7.0%, Safe Haven: +0.5%.",
         "weight": 0.1,
         "details": {
-          "wig20": -7.03,
-          "safe": 0.47,
+          "wig20": -7.04,
+          "safe": 0.49,
           "bonds": 1.83,
-          "goldPln": -0.88,
-          "diff": -7.5
+          "goldPln": -0.84,
+          "diff": -7.53
         }
       }
     ],
     "indicatorsUsed": 7,
-    "updatedAt": "2026-12-16T11:03:43.991Z"
+    "updatedAt": "2026-12-16T11:07:54.657Z"
   }
 ]
