@@ -30,7 +30,7 @@ function cacheSet(key, data) {
 
 // TTL constants (ms)
 const TTL_STOCKS       = 2 * 60 * 1000;   // 2 min
-const TTL_FEAR         = 60 * 60 * 1000;  // 1 hour
+const TTL_FEAR         = 10 * 60 * 1000;  // 10 min (CDN handles 1h edge cache)
 const TTL_NEWS         = 10 * 60 * 1000;  // 10 min
 const TTL_INDICES      = 45 * 1000;       // 45s (under 60s refresh interval)
 const TTL_REDDIT       = 5 * 60 * 1000;   // 5 min
@@ -320,14 +320,16 @@ export async function fetchRedditTrends(tickers) {
 }
 
 export async function fetchFearGreed() {
-  return cachedFetch("feargreed", TTL_FEAR, async () => {
-    try {
-      const res = await fetch("/api/fear-greed");
-      if (!res.ok) return null;
-      const data = await res.json();
-      return data?.error ? null : data;
-    } catch { return null; }
-  });
+  return dedup("feargreed_v2", () =>
+    cachedFetch("feargreed_v2", TTL_FEAR, async () => {
+      try {
+        const res = await fetch("/api/fear-greed");
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data?.error ? null : data;
+      } catch { return null; }
+    })
+  );
 }
 
 /**
