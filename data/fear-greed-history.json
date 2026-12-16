@@ -25383,33 +25383,33 @@
   },
   {
     "date": "2026-12-16",
-    "value": 43,
-    "label": "Strach",
-    "color": "#ea580c",
+    "value": 45,
+    "label": "Neutralny",
+    "color": "#ca8a04",
     "indicators": [
       {
         "name": "Momentum rynku",
         "value": 43,
         "label": "Strach",
-        "description": "Porównuje kurs indeksu WIG20TR (ETFBW20TR) do średniej 125-sesyjnej. Odchylenie: -2.17%.",
+        "description": "Porównuje kurs indeksu WIG20TR (ETFBW20TR) do średniej 125-sesyjnej. Odchylenie: -2.30%.",
         "weight": 0.2,
         "details": {
-          "wig20": 81.51,
+          "wig20": 81.4,
           "sma125": 83.32,
-          "deviation": -2.17,
+          "deviation": -2.3,
           "benchmark": "WIG20TR"
         }
       },
       {
         "name": "Szerokość rynku",
-        "value": 41,
+        "value": 43,
         "label": "Strach",
-        "description": "Odsetek spółek WIG140 notowanych powyżej średniej 50-sesyjnej. Obecnie 56 z 138 spółek (40.6%).",
+        "description": "Odsetek spółek WIG140 notowanych powyżej średniej 50-sesyjnej. Obecnie 59 z 138 spółek (42.8%).",
         "weight": 0.2,
         "details": {
-          "above": 56,
+          "above": 59,
           "total": 138,
-          "pct": 40.58
+          "pct": 42.75
         }
       },
       {
@@ -25419,64 +25419,64 @@
         "description": "Zmienność 20-sesyjna WIG20TR względem średniej rocznej (z korektą kierunku trendu). Bieżąca: 30.5%, roczna: 19.8%.",
         "weight": 0.15,
         "details": {
-          "vol20d": 30.46,
-          "volYear": 19.76,
+          "vol20d": 30.51,
+          "volYear": 19.77,
           "ratio": 1.54
         }
       },
       {
         "name": "Nowe szczyty vs dołki",
-        "value": 50,
-        "label": "Neutralny",
-        "description": "Relacja spółek WIG140 blisko 52-tygodniowych maksimów do tych blisko minimów (±5%). Obecnie 14 blisko szczytów i 14 blisko dołków.",
+        "value": 65,
+        "label": "Chciwość",
+        "description": "Relacja spółek WIG140 blisko 52-tygodniowych maksimów do tych blisko minimów (±5%). Obecnie 22 blisko szczytów i 11 blisko dołków.",
         "weight": 0.15,
         "details": {
-          "highs": 14,
-          "lows": 14,
+          "highs": 22,
+          "lows": 11,
           "total": 138
         }
       },
       {
         "name": "Siła wolumenu",
-        "value": 58,
+        "value": 57,
         "label": "Chciwość",
-        "description": "Udział wartości obrotu (PLN) w sesjach wzrostowych względem łącznego obrotu WIG140 (30 sesji). Udział popytu: 52.3%.",
+        "description": "Udział wartości obrotu (PLN) w sesjach wzrostowych względem łącznego obrotu WIG140 (30 sesji). Udział popytu: 52.2%.",
         "weight": 0.1,
         "details": {
-          "upTurnover": 39113141281,
-          "downTurnover": 35606426103,
-          "upShare": 52.35,
-          "ratio": 1.1
+          "upTurnover": 39783099407,
+          "downTurnover": 36381676726,
+          "upShare": 52.23,
+          "ratio": 1.09
         }
       },
       {
         "name": "Małe vs duże spółki",
         "value": 100,
         "label": "Skrajna chciwość",
-        "description": "Relatywna siła małych spółek (sWIG80TR) względem blue chipów (WIG20TR) w ostatnich 20 sesjach. sWIG80TR: +3.1%, WIG20TR: -7.0%.",
+        "description": "Relatywna siła małych spółek (sWIG80TR) względem blue chipów (WIG20TR) w ostatnich 20 sesjach. sWIG80TR: +3.0%, WIG20TR: -7.2%.",
         "weight": 0.1,
         "details": {
-          "swig": 3.14,
-          "wig20": -7.04,
-          "diff": 10.17
+          "swig": 2.99,
+          "wig20": -7.16,
+          "diff": 10.15
         }
       },
       {
         "name": "Popyt na bezpieczne aktywa",
-        "value": 12,
+        "value": 11,
         "label": "Skrajna panika",
-        "description": "Porównanie stopy zwrotu WIG20TR (20 sesji) do koszyka bezpiecznych przystani w PLN (50% obligacje skarbowe TBSP + 50% złoto w PLN). WIG20TR: -7.0%, Safe Haven: +0.5%.",
+        "description": "Porównanie stopy zwrotu WIG20TR (20 sesji) do koszyka bezpiecznych przystani w PLN (50% obligacje skarbowe TBSP + 50% złoto w PLN). WIG20TR: -7.2%, Safe Haven: +0.6%.",
         "weight": 0.1,
         "details": {
-          "wig20": -7.04,
-          "safe": 0.49,
-          "bonds": 1.83,
-          "goldPln": -0.84,
-          "diff": -7.53
+          "wig20": -7.16,
+          "safe": 0.64,
+          "bonds": 1.63,
+          "goldPln": -0.35,
+          "diff": -7.8
         }
       }
     ],
     "indicatorsUsed": 7,
-    "updatedAt": "2026-12-16T11:07:54.657Z"
+    "updatedAt": "2026-12-16T23:52:03.610Z"
   }
 ]
