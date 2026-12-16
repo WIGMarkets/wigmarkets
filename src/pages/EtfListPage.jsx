@@ -137,6 +137,24 @@ export default function EtfListPage({ theme }) {
           </tbody>
         </table>
       </div>
+
+      <aside
+        role="note"
+        style={{
+          marginTop: 20,
+          padding: "12px 16px",
+          background: theme.bgCardAlt,
+          border: `1px solid ${theme.border}`,
+          borderRadius: 4,
+          fontSize: 12,
+          color: theme.textSecondary,
+          lineHeight: 1.6,
+        }}
+      >
+        <strong style={{ color: theme.textBright }}>Stan parametrów (16.12.2026) i źródła:</strong> Opłaty TER, kody ISIN oraz polityka dywidend mają charakter orientacyjny (stan na grudzień 2026 r.), a prezentowane notowania mogą być opóźnione o min. 15 minut. Przed zawarciem transakcji zweryfikuj aktualny dokument KID (Key Information Document) emitenta oraz oficjalne dane na{" "}
+        <a href="https://www.gpw.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>GPW.pl</a>{" "}
+        i w rejestrze <a href="https://www.knf.gov.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>KNF</a>. Treść nie stanowi rekomendacji inwestycyjnej.
+      </aside>
     </div>
   );
 }

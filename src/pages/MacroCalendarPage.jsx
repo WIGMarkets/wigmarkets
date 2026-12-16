@@ -101,6 +101,13 @@ export default function MacroCalendarPage({ theme }) {
             </tbody>
           </table>
         </div>
+        <div style={{ marginTop: 12, fontSize: 11.5, color: theme.textMuted, lineHeight: 1.55 }}>
+          Stan danych: grudzień 2026 (16.12.2026). Rok 2026 zawiera wartości szacunkowe do czasu oficjalnych komunikatów rocznych. Oficjalne źródła:{" "}
+          <a href="https://stat.gov.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>GUS</a>,{" "}
+          <a href="https://nbp.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>NBP</a>,{" "}
+          <a href="https://www.federalreserve.gov/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>Federal Reserve</a> oraz{" "}
+          <a href="https://www.ecb.europa.eu/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>EBC</a>.
+        </div>
       </section>
     </div>
   );

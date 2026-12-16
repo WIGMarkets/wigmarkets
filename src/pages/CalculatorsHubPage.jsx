@@ -82,6 +82,27 @@ export default function CalculatorsHubPage({ theme }) {
           </section>
         ))}
       </div>
+
+      <aside
+        role="note"
+        style={{
+          marginTop: 26,
+          padding: "12px 16px",
+          background: theme.bgCardAlt,
+          border: `1px solid ${theme.border}`,
+          borderRadius: 4,
+          fontSize: 12,
+          color: theme.textSecondary,
+          lineHeight: 1.6,
+        }}
+      >
+        <strong style={{ color: theme.textBright }}>Stan parametrów (16.12.2026) i źródła:</strong> Stawki podatkowe, limity IKE/IKZE/OKI, oprocentowanie obligacji skarbowych oraz wskaźniki makro używane w kalkulatorach odzwierciedlają stan na grudzień 2026 r. Przed podjęciem decyzji zweryfikuj bieżące dane w oficjalnych źródłach:{" "}
+        <a href="https://www.podatki.gov.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>podatki.gov.pl</a>,{" "}
+        <a href="https://www.obligacjeskarbowe.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>obligacjeskarbowe.pl</a>,{" "}
+        <a href="https://nbp.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>nbp.pl</a>,{" "}
+        <a href="https://stat.gov.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>stat.gov.pl</a> oraz{" "}
+        <a href="https://www.gov.pl/web/rodzina" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>gov.pl/web/rodzina</a>.
+      </aside>
     </div>
   );
 }

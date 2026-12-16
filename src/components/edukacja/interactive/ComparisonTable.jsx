@@ -69,39 +69,60 @@ const TABLE_CONFIG = {
     headers: ["Broker", "Min. depozyt", "Prowizja GPW (online)", "Prowizja USA", "Platforma", "Demo", "IKE/IKZE"],
     rows: BROKER_DATA,
     getRow: (row) => [row.name, row.minDeposit, row.commissionGPW, row.commissionUS, row.platform, row.demo, row.ikeIkze],
-    subtitle: "Dane orientacyjne (stan na grudzień 2026) · Prowizje promocyjne mogą się różnić — zweryfikuj aktualną TOiP brokera",
+    subtitle: "Dane orientacyjne (stan na 16.12.2026) · Prowizje promocyjne mogą się różnić — zweryfikuj aktualną TOiP brokera",
+    sources: [
+      { label: "Rejestr firm inwestycyjnych KNF", url: "https://www.knf.gov.pl/" },
+      { label: "Członkowie GPW", url: "https://www.gpw.pl/" },
+    ],
     footnote: CFD_WARNING,
   },
   etfComparison: {
     headers: ["ETF", "Ticker", "Indeks", "TER", "Dywidendy", "Dostawca"],
     rows: ETF_DATA,
     getRow: (row) => [row.name, row.ticker, row.index, row.ter, row.dywidendy, row.provider],
-    subtitle: "Dane orientacyjne (stan na grudzień 2026) · Sprawdź aktualny dokument KID u emitenta",
+    subtitle: "Dane orientacyjne (stan na 16.12.2026) · Sprawdź aktualny dokument KID u emitenta",
+    sources: [
+      { label: "ETF na GPW", url: "https://www.gpw.pl/" },
+      { label: "Beta ETF (dokumenty KID)", url: "https://www.betaetf.pl/" },
+    ],
   },
   ikeIkzeComparison: {
     headers: ["Cecha", "IKE", "IKZE"],
     rows: IKE_IKZE_DATA,
     getRow: (row) => [row.cecha, row.ike, row.ikze],
-    subtitle: "Oficjalne limity 2026 i 2027 (obwieszczenia MRPiPS) · Stan prawny na grudzień 2026",
+    subtitle: "Oficjalne limity 2026 i 2027 (obwieszczenia MRPiPS) · Stan prawny na 16.12.2026",
+    sources: [
+      { label: "MRPiPS (obwieszczenia o limitach)", url: "https://www.gov.pl/web/rodzina" },
+      { label: "Podatki.gov.pl (MF)", url: "https://www.podatki.gov.pl/" },
+    ],
   },
   obligacjeComparison: {
     headers: ["Obligacja", "Okres", "Oprocentowanie (emisja XII 2026)", "Typ", "Min. kwota", "Przedterm. wykup", "Indeksacja"],
     rows: OBLIGACJE_DATA,
     getRow: (row) => [row.nazwa, row.okres, row.oproc, row.typ, row.minKwota, row.wykup, row.indeksacja],
-    subtitle: "Dane orientacyjne dla emisji grudzień 2026 · Sprawdź aktualne listy emisyjne na obligacjeskarbowe.pl (PKO BP i Bank Pekao S.A.)",
+    subtitle: "Dane orientacyjne dla emisji grudzień 2026 (stan na 16.12.2026) · Aktualne listy emisyjne sprawdzaj w MF",
+    sources: [
+      { label: "ObligacjeSkarbowe.pl (MF)", url: "https://www.obligacjeskarbowe.pl/" },
+    ],
   },
   appComparison: {
     headers: ["Aplikacja", "GPW", "Rynki zagr.", "Prowizje (orientacyjne)", "Min. wpłata", "Demo", "IKE/IKZE"],
     rows: APP_DATA,
     getRow: (row) => [row.name, row.gpw, row.rynkiZagr, row.prowizje, row.minWplata, row.demo, row.ikeIkze],
-    subtitle: "Dane orientacyjne (stan na grudzień 2026) · Warunki i opłaty mogą ulegać zmianie — zweryfikuj w TOiP",
+    subtitle: "Dane orientacyjne (stan na 16.12.2026) · Warunki i opłaty mogą ulegać zmianie — zweryfikuj w TOiP",
+    sources: [
+      { label: "Rejestr KNF", url: "https://www.knf.gov.pl/" },
+    ],
     footnote: CFD_WARNING,
   },
   zleceniaComparison: {
     headers: ["Typ zlecenia", "Opis", "Kiedy używać", "Ryzyko", "Realizacja", "Szybkość"],
     rows: ZLECENIA_DATA,
     getRow: (row) => [row.typ, row.opis, row.kiedy, row.ryzyko, row.realizacja, row.szybkosc],
-    subtitle: "Typy zleceń dostępne na GPW (szczegóły w Szczegółowych Zasadach Obrotu Giełdowego)",
+    subtitle: "Typy zleceń dostępne na GPW (stan na 16.12.2026 · szczegóły w Szczegółowych Zasadach Obrotu Giełdowego)",
+    sources: [
+      { label: "GPW.pl (Regulacje obrotu)", url: "https://www.gpw.pl/" },
+    ],
   },
 };
 
@@ -117,7 +138,7 @@ function ScrollHint({ theme }) {
 export default function ComparisonTable({ title = "Porównanie kont maklerskich", data = "brokerComparison", theme }) {
   const isMobile = useIsMobile();
   const config = TABLE_CONFIG[data] || TABLE_CONFIG.brokerComparison;
-  const { headers, rows, getRow, subtitle, footnote } = config;
+  const { headers, rows, getRow, subtitle, sources, footnote } = config;
 
   return (
     <div style={{
@@ -152,9 +173,22 @@ export default function ComparisonTable({ title = "Porównanie kont maklerskich"
           </tbody>
         </table>
       </div>
-      {footnote && (
+      {(sources?.length > 0 || footnote) && (
         <div style={{ padding: "10px 16px", fontSize: 11, color: theme.textSecondary, lineHeight: 1.55, borderTop: `1px solid ${theme.border}` }}>
-          {footnote}
+          {sources?.length > 0 && (
+            <div style={{ marginBottom: footnote ? 6 : 0 }}>
+              <strong style={{ color: theme.textBright }}>Oficjalne źródła:</strong>{" "}
+              {sources.map((src, idx) => (
+                <span key={src.url}>
+                  {idx > 0 ? ", " : ""}
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>
+                    {src.label}
+                  </a>
+                </span>
+              ))}
+            </div>
+          )}
+          {footnote && <div>{footnote}</div>}
         </div>
       )}
     </div>

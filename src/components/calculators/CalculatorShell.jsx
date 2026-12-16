@@ -80,7 +80,25 @@ export default function CalculatorShell({ slug, theme, children }) {
           lineHeight: 1.6,
         }}
       >
-        <strong style={{ color: theme.textBright }}>Zastrzeżenie:</strong> Wyniki kalkulatora mają charakter wyłącznie orientacyjny i edukacyjny. Nie stanowią porady inwestycyjnej, doradztwa podatkowego ani prawnego, ani oferty zawarcia umowy w rozumieniu art. 66 Kodeksu cywilnego. Przed podjęciem decyzji finansowych lub złożeniem deklaracji podatkowej zweryfikuj aktualne przepisy, tabele opłat i prowizji oraz dane w oficjalnych źródłach (MF, NBP, GUS, KNF).
+        <div style={{ marginBottom: 6 }}>
+          <strong style={{ color: theme.textBright }}>Stan parametrów:</strong>{" "}
+          {meta?.dataAsOf || "grudzień 2026 (stan na 16.12.2026)"}
+          {meta?.sources?.length > 0 && (
+            <>
+              {" · "}
+              <strong style={{ color: theme.textBright }}>Oficjalne źródła:</strong>{" "}
+              {meta.sources.map((src, idx) => (
+                <span key={src.url}>
+                  {idx > 0 ? ", " : ""}
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>
+                    {src.label}
+                  </a>
+                </span>
+              ))}
+            </>
+          )}
+        </div>
+        <strong style={{ color: theme.textBright }}>Zastrzeżenie:</strong> Wyniki kalkulatora mają charakter wyłącznie orientacyjny i edukacyjny. Nie stanowią porady inwestycyjnej, doradztwa podatkowego ani prawnego, ani oferty zawarcia umowy w rozumieniu art. 66 Kodeksu cywilnego. Przed podjęciem decyzji finansowych lub złożeniem deklaracji podatkowej zweryfikuj aktualne przepisy, tabele opłat i prowizji oraz dane w oficjalnych źródłach.
       </aside>
 
       {meta?.faq?.length > 0 && (

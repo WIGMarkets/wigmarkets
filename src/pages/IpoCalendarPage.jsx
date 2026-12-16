@@ -60,6 +60,12 @@ export default function IpoCalendarPage({ theme }) {
           Przeczytaj pełny poradnik o debiutach IPO na GPW →
         </Link>
       </div>
+
+      <aside role="note" style={{ marginTop: 18, padding: "12px 16px", background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, fontSize: 12, color: theme.textSecondary, lineHeight: 1.6 }}>
+        <strong style={{ color: theme.textBright }}>Stan zestawienia (16.12.2026) i oficjalne źródła:</strong> Zestawienie ma charakter wyłącznie historyczno-edukacyjny. Oficjalne komunikaty o debiutach, prospekty emisyjne i listy zatwierdzonych ofert publicznych publikują{" "}
+        <a href="https://www.gpw.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>GPW.pl</a> oraz{" "}
+        <a href="https://www.knf.gov.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>KNF</a>.
+      </aside>
     </div>
   );
 }

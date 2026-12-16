@@ -108,7 +108,8 @@ export default function EtfDetailPage({ theme }) {
           Przykładowe domy maklerskie udostępniające ten fundusz (zestawienie przykładowe, niewyczerpujące): <strong>{etf.brokersPL.join(", ")}</strong>. Przed zawarciem transakcji zweryfikuj aktualną ofertę brokera oraz oficjalny dokument KID (Key Information Document) emitenta.
         </p>
         <p style={{ fontSize: 11.5, color: theme.textMuted, margin: "0 0 10px", lineHeight: 1.5 }}>
-          Parametry funduszu (TER, ISIN, replikacja) mają charakter orientacyjny, a notowania mogą być opóźnione o min. 15 minut. Materiał nie stanowi rekomendacji inwestycyjnej ani oferty w rozumieniu art. 66 KC.
+          Stan parametrów funduszu (TER, ISIN, replikacja): grudzień 2026 (16.12.2026) — dane mają charakter orientacyjny, a notowania mogą być opóźnione o min. 15 minut. Oficjalne informacje sprawdzaj w dokumencie KID emitenta oraz na{" "}
+          <a href="https://www.gpw.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>GPW.pl</a>. Materiał nie stanowi rekomendacji inwestycyjnej ani oferty w rozumieniu art. 66 KC.
         </p>
         <Link to="/kalkulator-ike-ikze-oki" style={{ fontSize: 13, fontWeight: 600, color: theme.accent, textDecoration: "none" }}>
           Oblicz oszczędność podatkową na IKE / IKZE / OKI →

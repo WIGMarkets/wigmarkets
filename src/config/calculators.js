@@ -5,6 +5,12 @@ export const CALCULATORS_CATALOG = [
     title: "Kalkulator IKE, IKZE i OKI 2027",
     shortDesc: "Porównanie korzyści podatkowych IKE, IKZE (limity 2026/2027), zwykłego konta z 19% Belką oraz nowego OKI 2027.",
     category: "Podatki i emerytura",
+    dataAsOf: "grudzień 2026 (stan na 16.12.2026)",
+    sources: [
+      { label: "MRPiPS (limity IKE/IKZE)", url: "https://www.gov.pl/web/rodzina" },
+      { label: "ISAP Sejm (ustawa o OKI / PIT)", url: "https://isap.sejm.gov.pl/" },
+      { label: "Podatki.gov.pl (MF)", url: "https://www.podatki.gov.pl/" },
+    ],
     seoTitle: "Kalkulator IKE, IKZE i OKI 2027 — podatek | WIGmarkets.pl",
     seoDescription: "Porównaj zysk netto na IKE, IKZE, OKI 2027 i zwykłym koncie maklerskim.",
     faq: [],
@@ -15,6 +21,12 @@ export const CALCULATORS_CATALOG = [
     title: "Kalkulator obligacji skarbowych (EDO, COI, TOS, ROR)",
     shortDesc: "Oblicz zysk brutto i netto z detalicznych obligacji Skarbu Państwa z uwzględnieniem inflacji, podatku Belki lub konta IKE.",
     category: "Oszczędności i obligacje",
+    dataAsOf: "emisja grudzień 2026 (stan na 16.12.2026)",
+    sources: [
+      { label: "ObligacjeSkarbowe.pl (MF)", url: "https://www.obligacjeskarbowe.pl/" },
+      { label: "NBP (stopa referencyjna)", url: "https://nbp.pl/" },
+      { label: "GUS (wskaźniki CPI)", url: "https://stat.gov.pl/" },
+    ],
     seoTitle: "Kalkulator obligacji skarbowych EDO, COI, TOS | WIGmarkets.pl",
     seoDescription: "Symulator zysku z obligacji skarbowych EDO, COI, TOS i ROR: uwzględnia ścieżkę inflacji CPI, kapitalizację odsetek, 19% podatek Belki oraz wariant IKE-Obligacje.",
     faq: [
@@ -34,6 +46,10 @@ export const CALCULATORS_CATALOG = [
     title: "Kalkulator procentu składanego",
     shortDesc: "Symulacja wzrostu kapitału przy regularnych dopłatach miesięcznych, z opcją 19% podatku Belki przy wypłacie końcowej.",
     category: "Giełda i inwestycje",
+    dataAsOf: "grudzień 2026 (stan na 16.12.2026)",
+    sources: [
+      { label: "Podatki.gov.pl (podatek 19% PIT)", url: "https://www.podatki.gov.pl/" },
+    ],
     seoTitle: "Kalkulator procentu składanego z dopłatami | WIGmarkets.pl",
     seoDescription: "Oblicz kapitał końcowy z procentu składanego przy regularnych miesięcznych dopłatach, wybranej stopie zwrotu oraz uwzględnieniu 19% podatku Belki.",
     faq: [
@@ -49,6 +65,12 @@ export const CALCULATORS_CATALOG = [
     title: "Kalkulator podatku Belki (PIT-38)",
     shortDesc: "Oblicz podatek 19% od sprzedaży akcji i ETF, dopłatę od dywidend zagranicznych (WHT) oraz odliczenie straty z lat ubiegłych.",
     category: "Podatki i emerytura",
+    dataAsOf: "grudzień 2026 (stan prawny na 16.12.2026)",
+    sources: [
+      { label: "Podatki.gov.pl (PIT-38)", url: "https://www.podatki.gov.pl/" },
+      { label: "ISAP Sejm (ustawa o PIT)", url: "https://isap.sejm.gov.pl/" },
+      { label: "NBP (kursy średnie D-1)", url: "https://nbp.pl/" },
+    ],
     seoTitle: "Kalkulator podatku Belki i PIT-38 (19%) | WIGmarkets.pl",
     seoDescription: "Policz podatek 19% do PIT-38: zysk ze sprzedaży akcji i ETF, rozliczenie straty z poprzednich lat oraz dopłatę podatku od dywidend zagranicznych.",
     faq: [
@@ -68,6 +90,12 @@ export const CALCULATORS_CATALOG = [
     title: "Kalkulator kredytu hipotecznego i nadpłat",
     shortDesc: "Oblicz ratę równą lub malejącą, całkowity koszt odsetek oraz oszczędność z jednorazowej lub comiesięcznej nadpłaty kredytu.",
     category: "Kredyty",
+    dataAsOf: "grudzień 2026 (stan prawny na 16.12.2026)",
+    sources: [
+      { label: "UOKiK (kredyt hipoteczny)", url: "https://uokik.gov.pl/" },
+      { label: "NBP (stopy procentowe)", url: "https://nbp.pl/" },
+      { label: "GPW Benchmark (WIBOR/POLSTR)", url: "https://gpwbenchmark.pl/" },
+    ],
     seoTitle: "Kalkulator kredytu hipotecznego i nadpłat | WIGmarkets.pl",
     seoDescription: "Policz wysokość raty kredytu hipotecznego (równe i malejące) oraz sprawdź, ile odsetek i miesięcy zaoszczędzisz dzięki regularnej nadpłacie.",
     faq: [
@@ -83,6 +111,12 @@ export const CALCULATORS_CATALOG = [
     title: "Kalkulator dochodu z dywidend (DRIP)",
     shortDesc: "Symulator portfela dywidendowego: miesięczny dochód pasywny, reinwestycja dywidend oraz wpływ wzrostu wypłat r/r.",
     category: "Giełda i inwestycje",
+    dataAsOf: "grudzień 2026 (limity IKE/IKZE na 16.12.2026)",
+    sources: [
+      { label: "Podatki.gov.pl (podatek 19%)", url: "https://www.podatki.gov.pl/" },
+      { label: "MRPiPS (limity IKE/IKZE)", url: "https://www.gov.pl/web/rodzina" },
+      { label: "ESPI KNF (uchwały dywidendowe)", url: "https://espi.knf.gov.pl/" },
+    ],
     seoTitle: "Kalkulator dywidendowy — dochód pasywny | WIGmarkets.pl",
     seoDescription: "Oblicz przyszły roczny i miesięczny dochód pasywny z dywidend na GPW oraz z ETF-ów z uwzględnieniem reinwestycji i podatku 19%.",
     faq: [
@@ -98,6 +132,12 @@ export const CALCULATORS_CATALOG = [
     title: "Kalkulator: Lokata bankowa vs Obligacje skarbowe",
     shortDesc: "Bezpośrednie porównanie zysku netto z lokaty terminowej oraz obligacji TOS, COI i EDO w wybranym horyzoncie.",
     category: "Oszczędności i obligacje",
+    dataAsOf: "emisja grudzień 2026 (stan na 16.12.2026)",
+    sources: [
+      { label: "ObligacjeSkarbowe.pl (MF)", url: "https://www.obligacjeskarbowe.pl/" },
+      { label: "GUS (inflacja CPI)", url: "https://stat.gov.pl/" },
+      { label: "BFG (gwarancje lokat)", url: "https://www.bfg.pl/" },
+    ],
     seoTitle: "Lokata czy obligacje skarbowe — kalkulator | WIGmarkets.pl",
     seoDescription: "Sprawdź co bardziej się opłaca w horyzoncie 1–10 lat: lokata bankowa czy obligacje Skarbu Państwa TOS, COI lub EDO po podatku Belki.",
     faq: [
@@ -113,6 +153,10 @@ export const CALCULATORS_CATALOG = [
     title: "Kalkulator inflacji GUS (2015–2025 + szacunek 2026)",
     shortDesc: "Sprawdź orientacyjną zmianę siły nabywczej pieniądza na podstawie historycznych wskaźników CPI GUS (2015–2025) oraz szacunku dla 2026 r.",
     category: "Oszczędności i obligacje",
+    dataAsOf: "grudzień 2026 (dane GUS 2015–2025 + szacunek 2026, stan na 16.12.2026)",
+    sources: [
+      { label: "GUS (wskaźniki cen towarów i usług CPI)", url: "https://stat.gov.pl/" },
+    ],
     seoTitle: "Kalkulator inflacji w Polsce (GUS) | WIGmarkets.pl",
     seoDescription: "Oblicz skumulowaną inflację w Polsce w latach 2015–2025 według oficjalnych danych GUS (plus szacunek za 2026 r.) oraz spadek siły nabywczej oszczędności.",
     faq: [

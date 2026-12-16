@@ -102,6 +102,12 @@ export default function EarningsCalendarPage({ theme }) {
           </tbody>
         </table>
       </div>
+
+      <aside role="note" style={{ marginTop: 18, padding: "12px 16px", background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, fontSize: 12, color: theme.textSecondary, lineHeight: 1.6 }}>
+        <strong style={{ color: theme.textBright }}>Stan harmonogramu (16.12.2026) i oficjalne źródła:</strong> Daty mają charakter orientacyjny i mogą zostać zmienione przez emitentów. Wiążące terminy publikacji raportów okresowych sprawdzaj w systemie{" "}
+        <a href="https://espi.knf.gov.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>ESPI KNF</a> (GPW) oraz w bazie{" "}
+        <a href="https://www.sec.gov/edgar/searchedgar/companysearch" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>SEC EDGAR</a> (spółki USA).
+      </aside>
     </div>
   );
 }

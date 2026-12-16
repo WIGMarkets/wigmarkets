@@ -245,6 +245,11 @@ export default function CurrenciesPage({ theme, mode = "hub" }) {
             </tbody>
           </table>
         </div>
+        <div style={{ marginTop: 12, fontSize: 11.5, color: theme.textMuted, lineHeight: 1.55 }}>
+          Źródło tabel kursowych A i C: oficjalne publiczne API Narodowego Banku Polskiego (
+          <a href="https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>nbp.pl</a>
+          {nbp?.effectiveDateA ? ` · data tabeli A: ${nbp.effectiveDateA}` : ""}). Kursy rynkowe Forex mają charakter orientacyjny i mogą być opóźnione o min. 15 minut.
+        </div>
       </section>
     </div>
   );

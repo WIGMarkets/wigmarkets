@@ -37,7 +37,9 @@ export default function DividendRanking({ theme }) {
             <Icon name="trophy" size={16} color="#f0883e" /> Przykładowe spółki dywidendowe GPW (zestawienie edukacyjne)
           </div>
           <div style={{ fontSize: 11, color: theme.textSecondary, marginTop: 2 }}>
-            Dane orientacyjne / historyczne · Przed decyzją zweryfikuj aktualne uchwały WZA w systemie ESPI KNF
+            Dane orientacyjne / historyczne (stan na 16.12.2026) · Przed decyzją zweryfikuj aktualne uchwały WZA w systemie{" "}
+            <a href="https://espi.knf.gov.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>ESPI KNF</a>{" "}
+            oraz na <a href="https://www.gpw.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>GPW.pl</a>.
           </div>
         </div>
         <span style={{ background: "rgba(34,197,94,0.12)", color: "#22c55e", fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 20 }}>

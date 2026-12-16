@@ -647,6 +647,24 @@ export default function DividendPage({ theme }) {
         {activeTab === "kalendarz" && <CalendarView theme={theme} isMobile={isMobile} onSelectStock={onSelectStock} filterYear={validYear} />}
         {activeTab === "ranking" && <RankingView theme={theme} isMobile={isMobile} onSelectStock={onSelectStock} />}
         {activeTab === "kalkulator" && <CalculatorView theme={theme} isMobile={isMobile} />}
+
+        <aside
+          role="note"
+          style={{
+            marginTop: 24,
+            padding: "12px 16px",
+            background: theme.bgCardAlt,
+            border: `1px solid ${theme.border}`,
+            borderRadius: 4,
+            fontSize: 12,
+            color: theme.textSecondary,
+            lineHeight: 1.6,
+          }}
+        >
+          <strong style={{ color: theme.textBright }}>Stan zestawienia dywidend (16.12.2026) i źródła:</strong> Dane o dywidendach, terminach dni dywidendy oraz symulacje kalkulatora mają charakter wyłącznie orientacyjny i edukacyjny. Wiążące uchwały Walnych Zgromadzeń Akcjonariuszy (WZA) oraz oficjalne terminy wypłat publikują emitenci w systemie{" "}
+          <a href="https://espi.knf.gov.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>ESPI KNF</a>{" "}
+          oraz na <a href="https://www.gpw.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>GPW.pl</a>. Treść nie stanowi rekomendacji inwestycyjnej (MAR).
+        </aside>
       </div>
 
       {/* SEO: Schema.org structured data */}

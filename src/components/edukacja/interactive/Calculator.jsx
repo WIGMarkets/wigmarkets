@@ -85,7 +85,7 @@ export default function Calculator({ type = "compound", title = "Kalkulator inwe
         ))}
       </div>
       <div style={{ fontSize: 11, color: theme.textSecondary, marginTop: 12, textAlign: "center" }}>
-        * Kalkulator poglądowy. Wyniki historyczne nie gwarantują przyszłych stóp zwrotu. Nie uwzględnia podatków i inflacji.
+        * Symulacja czysto matematyczna (nie uwzględnia 19% podatku Belki ani inflacji). Wyniki historyczne nie gwarantują przyszłych stóp zwrotu; treść nie stanowi porady inwestycyjnej.
       </div>
     </div>
   );
