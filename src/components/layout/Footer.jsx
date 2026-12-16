@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Link } from "react-router-dom";
 import WIGMarketsLogo from "../WIGMarketsLogo.jsx";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
@@ -73,7 +74,7 @@ const FOOTER_COLUMNS = [
   },
 ];
 
-export default function Footer({ theme }) {
+export default memo(function Footer({ theme }) {
   const isMobile = useIsMobile();
 
   return (
@@ -162,4 +163,4 @@ export default function Footer({ theme }) {
       </div>
     </footer>
   );
-}
+});

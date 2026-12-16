@@ -128,7 +128,7 @@ async function fetchYahooHistory(yahooSymbol) {
 // ── Handler ─────────────────────────────────────────────────────────
 
 export default async function handler(req, res) {
-  res.setHeader("Cache-Control", "s-maxage=3600, stale-while-revalidate=1800");
+  res.setHeader("Cache-Control", "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400");
 
   const rsi = {};
 

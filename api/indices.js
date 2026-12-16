@@ -1,5 +1,6 @@
 import { createRequire } from "module";
 import { YF_HEADERS } from "./_yahoo-map.js";
+import { marketCacheHeader } from "./_cache.js";
 
 // ─── Bundled cache data (guaranteed available on Vercel) ─────────
 const require = createRequire(import.meta.url);
@@ -29,7 +30,7 @@ async function fetchFromStooq(stooqSymbol) {
 
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const timeout = setTimeout(() => controller.abort(), 3500);
     const res = await fetch(url, {
       signal: controller.signal,
       headers: { "User-Agent": UA, Accept: "text/csv, text/plain, */*" },
@@ -84,7 +85,7 @@ async function fetchFromYahoo(yahooSymbol) {
     const url = `https://${host}/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=1mo`;
     try {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 8000);
+      const timeout = setTimeout(() => controller.abort(), 3500);
       const res = await fetch(url, { signal: controller.signal, headers: YF_HEADERS });
       clearTimeout(timeout);
       if (!res.ok) {
@@ -139,42 +140,38 @@ export default async function handler(req, res) {
     cacheMap[name] || { name, value: null, change24h: null, change7d: null, sparkline: [] }
   );
 
-  // Fetch live data SEQUENTIALLY to avoid rate-limiting
-  // (Stooq limits ~3 req/s, parallel requests all fail)
   const results = new Array(INDEX_SYMBOLS.length).fill(null);
 
-  // Strategy 1: Try Stooq sequentially with 400ms delays
+  // Strategy 1: Parallel Yahoo Finance (fast ~250-400ms total instead of sequential Stooq waits)
+  const yahooSettled = await Promise.allSettled(
+    INDEX_SYMBOLS.map(({ yahoo }) => fetchFromYahoo(yahoo))
+  );
   for (let i = 0; i < INDEX_SYMBOLS.length; i++) {
-    const { name, stooq } = INDEX_SYMBOLS[i];
-    try {
-      const data = await fetchFromStooq(stooq);
-      if (data) {
-        results[i] = { name, ...data, _source: "stooq" };
-      }
-    } catch (err) {
-      console.log(`[indices] Stooq ${name}: unexpected error — ${err.message}`);
-    }
-    // Delay between Stooq requests to avoid rate limiting
-    if (i < INDEX_SYMBOLS.length - 1) {
-      await sleep(400);
+    const r = yahooSettled[i];
+    if (r.status === "fulfilled" && r.value) {
+      results[i] = { name: INDEX_SYMBOLS[i].name, ...r.value, _source: "yahoo" };
     }
   }
 
-  // Strategy 2: Try Yahoo for indices that Stooq didn't return
-  const missingAfterStooq = INDEX_SYMBOLS
+  // Strategy 2: Stooq fallback (sequential with 350ms delay to respect rate limits) only for missing indices
+  const missingAfterYahoo = INDEX_SYMBOLS
     .map((sym, i) => ({ ...sym, idx: i }))
     .filter((_, i) => results[i] == null);
 
-  if (missingAfterStooq.length > 0) {
-    console.log(`[indices] ${missingAfterStooq.length} missing after Stooq, trying Yahoo...`);
-    for (const { name, yahoo, idx } of missingAfterStooq) {
+  if (missingAfterYahoo.length > 0) {
+    console.log(`[indices] ${missingAfterYahoo.length} missing after Yahoo, trying Stooq...`);
+    for (let j = 0; j < missingAfterYahoo.length; j++) {
+      const { name, stooq, idx } = missingAfterYahoo[j];
       try {
-        const data = await fetchFromYahoo(yahoo);
+        const data = await fetchFromStooq(stooq);
         if (data) {
-          results[idx] = { name, ...data, _source: "yahoo" };
+          results[idx] = { name, ...data, _source: "stooq" };
         }
       } catch (err) {
-        console.log(`[indices] Yahoo ${name}: unexpected error — ${err.message}`);
+        console.log(`[indices] Stooq ${name}: unexpected error — ${err.message}`);
+      }
+      if (j < missingAfterYahoo.length - 1) {
+        await sleep(350);
       }
     }
   }
@@ -196,12 +193,15 @@ export default async function handler(req, res) {
       }
       return cacheMap[name] || baseline[i];
     });
-    res.setHeader("Cache-Control", "s-maxage=30, stale-while-revalidate=60");
+    res.setHeader("Cache-Control", marketCacheHeader({
+      openMaxAge: 15, openSMaxAge: 60, openSwr: 300,
+      closedMaxAge: 300, closedSMaxAge: 3600, closedSwr: 86400,
+    }));
     return res.status(200).json(merged);
   }
 
   // All live sources failed — return bundled cache
   console.log("[indices] ALL SOURCES FAILED, returning bundled cache");
-  res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=120");
+  res.setHeader("Cache-Control", "public, max-age=60, s-maxage=120, stale-while-revalidate=600");
   res.status(200).json(baseline);
 }

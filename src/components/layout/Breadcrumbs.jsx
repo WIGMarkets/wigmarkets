@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 
@@ -9,7 +10,7 @@ const SUB_LABELS = {
   wiadomosci: "Wiadomości i ESPI",
 };
 
-export default function Breadcrumbs({ theme, allInstruments }) {
+export default memo(function Breadcrumbs({ theme, allInstruments }) {
   const location = useLocation();
   const isMobile = useIsMobile();
 
@@ -61,4 +62,4 @@ export default function Breadcrumbs({ theme, allInstruments }) {
       </ol>
     </nav>
   );
-}
+});

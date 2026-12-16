@@ -1,4 +1,5 @@
 import { toYahoo, YF_HEADERS } from "./_yahoo-map.js";
+import { marketCacheHeader } from "./_cache.js";
 import { fetchStooqBatch } from "./_stooq-fallback.js";
 import { getYahooCrumb } from "./_yahoo-crumb.js";
 
@@ -176,6 +177,9 @@ export default async function handler(req, res) {
     }
   }
 
-  res.setHeader("Cache-Control", "s-maxage=30, stale-while-revalidate=60");
+  res.setHeader("Cache-Control", marketCacheHeader({
+    openMaxAge: 15, openSMaxAge: 60, openSwr: 300,
+    closedMaxAge: 300, closedSMaxAge: 3600, closedSwr: 86400,
+  }));
   res.status(200).json(data);
 }

@@ -1,5 +1,6 @@
 import { toYahoo, YF_HEADERS } from "./_yahoo-map.js";
 import { fetchStooqQuote } from "./_stooq-fallback.js";
+import { marketCacheHeader } from "./_cache.js";
 
 const FETCH_TIMEOUT_MS = 8_000;
 
@@ -15,7 +16,7 @@ const NBP_FALLBACK_RATES = [
 ];
 
 async function handleNbpRates(res) {
-  res.setHeader("Cache-Control", "public, s-maxage=1800, stale-while-revalidate=3600");
+  res.setHeader("Cache-Control", "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400");
   try {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), 6000);
@@ -61,7 +62,10 @@ export default async function handler(req, res) {
   const { symbol } = req.query;
   if (!symbol) return res.status(400).json({ error: "symbol parameter required" });
 
-  res.setHeader("Cache-Control", "s-maxage=30, stale-while-revalidate=60");
+  res.setHeader("Cache-Control", marketCacheHeader({
+    openMaxAge: 15, openSMaxAge: 60, openSwr: 300,
+    closedMaxAge: 300, closedSMaxAge: 3600, closedSwr: 86400,
+  }));
 
   // ── Strategy 1: Yahoo Finance ──────────────────────────
   const yahooSymbol = toYahoo(symbol);

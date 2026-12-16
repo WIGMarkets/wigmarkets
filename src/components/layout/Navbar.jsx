@@ -1,13 +1,14 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, lazy, Suspense, memo } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import WIGMarketsLogo from "../WIGMarketsLogo.jsx";
 import DesktopNavMenu from "../DesktopNavMenu.jsx";
-import MobileDrawer from "../MobileDrawer.jsx";
-import AlertsModal from "../AlertsModal.jsx";
 import Icon from "../edukacja/Icon.jsx";
 
-export default function Navbar({
+const LazyMobileDrawer = lazy(() => import("../MobileDrawer.jsx"));
+const LazyAlertsModal = lazy(() => import("../AlertsModal.jsx"));
+
+const Navbar = memo(function Navbar({
   theme, darkMode, setDarkMode, watchlist, alerts, setAlerts,
   tab, setTab, setViewMode, prices, allInstruments,
   drawerOpen: drawerOpenProp, setDrawerOpen: setDrawerOpenProp, onOpenMobileSearch, onOpenGlobalSearch,
@@ -108,26 +109,32 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Mobile drawer */}
-      {isMobile && (
-        <MobileDrawer
-          open={drawerOpen} onClose={() => setDrawerOpen(false)}
-          theme={theme} darkMode={darkMode} setDarkMode={setDarkMode}
-          tab={isHome ? tab : null} setTab={handleSetTab}
-          navigate={navigate} watchlistSize={watchlist?.size ?? 0}
-          setViewMode={handleSetViewMode}
-        />
+      {/* Mobile drawer (lazy-loaded only when opened) */}
+      {isMobile && drawerOpen && (
+        <Suspense fallback={null}>
+          <LazyMobileDrawer
+            open={drawerOpen} onClose={() => setDrawerOpen(false)}
+            theme={theme} darkMode={darkMode} setDarkMode={setDarkMode}
+            tab={isHome ? tab : null} setTab={handleSetTab}
+            navigate={navigate} watchlistSize={watchlist?.size ?? 0}
+            setViewMode={handleSetViewMode}
+          />
+        </Suspense>
       )}
 
-      {/* Alerts modal */}
+      {/* Alerts modal (lazy-loaded only when opened) */}
       {showAlerts && (
-        <AlertsModal
-          onClose={() => setShowAlerts(false)}
-          theme={theme} prices={prices || {}}
-          allInstruments={allInstruments || []}
-          alerts={alerts || []} setAlerts={setAlerts}
-        />
+        <Suspense fallback={null}>
+          <LazyAlertsModal
+            onClose={() => setShowAlerts(false)}
+            theme={theme} prices={prices || {}}
+            allInstruments={allInstruments || []}
+            alerts={alerts || []} setAlerts={setAlerts}
+          />
+        </Suspense>
       )}
     </>
   );
-}
+});
+
+export default Navbar;

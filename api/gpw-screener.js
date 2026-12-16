@@ -20,11 +20,13 @@ import { GPW_COMPANIES } from "../src/data/gpw-companies.js";
 import { toYahoo, YF_HEADERS } from "./_yahoo-map.js";
 import { fetchStooqBatch } from "./_stooq-fallback.js";
 import { getYahooCrumb } from "./_yahoo-crumb.js";
+import { marketCacheHeader } from "./_cache.js";
 
 const CHART_BATCH = 25;
 const QUOTE_BATCH = 50;
+const QUOTE_CONCURRENCY = 4;
 const DELAY = 50;
-const FETCH_TIMEOUT_MS = 8_000;
+const FETCH_TIMEOUT_MS = 5_000;
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36";
 
@@ -107,7 +109,10 @@ async function fetchChart(yahoo, retries = 2) {
 // ── Handler ─────────────────────────────────────────────────────────
 
 export default async function handler(req, res) {
-  res.setHeader("Cache-Control", "s-maxage=1800, stale-while-revalidate=3600");
+  res.setHeader("Cache-Control", marketCacheHeader({
+    openMaxAge: 120, openSMaxAge: 900, openSwr: 3600,
+    closedMaxAge: 600, closedSMaxAge: 3600, closedSwr: 86400,
+  }));
 
   try {
     const quotes = {};
@@ -135,59 +140,62 @@ export default async function handler(req, res) {
       return s;
     });
 
-    // ── Strategy 1: v7/finance/quote (price + fundamentals) ──────
+    // ── Strategy 1: v7/finance/quote (price + fundamentals, parallel waves) ──────
     let quoteOk = false;
     try {
       const { crumb, cookieStr } = await getYahooCrumb();
 
+      const quoteBatches = [];
       for (let i = 0; i < entries.length; i += QUOTE_BATCH) {
-        const batch = entries.slice(i, i + QUOTE_BATCH);
-        const yahooSymbols = batch.map((e) => e.yahoo);
-        const quoteResults = await fetchQuoteBatch(
-          yahooSymbols,
-          crumb,
-          cookieStr
+        quoteBatches.push(entries.slice(i, i + QUOTE_BATCH));
+      }
+
+      for (let w = 0; w < quoteBatches.length; w += QUOTE_CONCURRENCY) {
+        const wave = quoteBatches.slice(w, w + QUOTE_CONCURRENCY);
+        const waveSettled = await Promise.allSettled(
+          wave.map((batch) => fetchQuoteBatch(batch.map((e) => e.yahoo), crumb, cookieStr))
         );
 
-        // Index results by Yahoo symbol for O(1) lookup
-        const bySymbol = new Map();
-        for (const q of quoteResults) bySymbol.set(q.symbol, q);
+        for (let bIdx = 0; bIdx < wave.length; bIdx++) {
+          const batch = wave[bIdx];
+          const quoteResults = waveSettled[bIdx].status === "fulfilled" ? waveSettled[bIdx].value : [];
 
-        for (const e of batch) {
-          const q = bySymbol.get(e.yahoo);
-          if (!q) continue;
+          // Index results by Yahoo symbol for O(1) lookup
+          const bySymbol = new Map();
+          for (const q of quoteResults) bySymbol.set(q.symbol, q);
 
-          const price = q.regularMarketPrice || q.regularMarketPreviousClose;
-          if (price) {
-            const prevClose = q.regularMarketPreviousClose;
-            const chgPct = q.regularMarketChangePercent != null
-              ? q.regularMarketChangePercent
-              : (prevClose ? ((price - prevClose) / prevClose) * 100 : 0);
-            quotes[e.ticker] = {
-              close: price,
-              volume: q.regularMarketVolume || 0,
-              change24h: parseFloat((chgPct || 0).toFixed(2)),
-              change7d: 0, // filled by bulk refresh
-            };
-          }
+          for (const e of batch) {
+            const q = bySymbol.get(e.yahoo);
+            if (!q) continue;
 
-          // Enrich stock with fundamentals
-          const stock = stockMap.get(e.ticker);
-          if (stock) {
-            if (q.marketCap) stock.cap = Math.round(q.marketCap / 1e6);
-            if (q.trailingPE > 0) stock.pe = parseFloat(q.trailingPE.toFixed(1));
-            if (q.dividendYield != null && q.dividendYield > 0) {
-              // Yahoo v7/finance/quote returns yield already as percentage (e.g. 5.1 = 5.1%)
-              stock.div = parseFloat(q.dividendYield.toFixed(2));
-            } else if (q.trailingAnnualDividendYield != null && q.trailingAnnualDividendYield > 0) {
-              // trailingAnnualDividendYield is expressed as ratio (0.051 = 5.1%)
-              stock.div = parseFloat((q.trailingAnnualDividendYield * 100).toFixed(2));
+            const price = q.regularMarketPrice || q.regularMarketPreviousClose;
+            if (price) {
+              const prevClose = q.regularMarketPreviousClose;
+              const chgPct = q.regularMarketChangePercent != null
+                ? q.regularMarketChangePercent
+                : (prevClose ? ((price - prevClose) / prevClose) * 100 : 0);
+              quotes[e.ticker] = {
+                close: price,
+                volume: q.regularMarketVolume || 0,
+                change24h: parseFloat((chgPct || 0).toFixed(2)),
+                change7d: 0, // filled by bulk refresh
+              };
+            }
+
+            // Enrich stock with fundamentals
+            const stock = stockMap.get(e.ticker);
+            if (stock) {
+              if (q.marketCap) stock.cap = Math.round(q.marketCap / 1e6);
+              if (q.trailingPE > 0) stock.pe = parseFloat(q.trailingPE.toFixed(1));
+              if (q.dividendYield != null && q.dividendYield > 0) {
+                // Yahoo v7/finance/quote returns yield already as percentage (e.g. 5.1 = 5.1%)
+                stock.div = parseFloat(q.dividendYield.toFixed(2));
+              } else if (q.trailingAnnualDividendYield != null && q.trailingAnnualDividendYield > 0) {
+                // trailingAnnualDividendYield is expressed as ratio (0.051 = 5.1%)
+                stock.div = parseFloat((q.trailingAnnualDividendYield * 100).toFixed(2));
+              }
             }
           }
-        }
-
-        if (i + QUOTE_BATCH < entries.length) {
-          await new Promise((w) => setTimeout(w, DELAY));
         }
       }
       quoteOk = true;

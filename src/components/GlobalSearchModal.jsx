@@ -25,6 +25,7 @@ export default function GlobalSearchModal({ open, onClose, allInstruments = [], 
   }, [open]);
 
   const staticIndex = useMemo(() => {
+    if (!open) return [];
     const items = [];
     for (const s of allInstruments) {
       if (s.sector === "PLN" || s.sector === "Główne" || s.sector === "EUR" || s.sector === "GBP" || s.sector === "Krzyżowe" || s.sector === "Egzotyczne") continue;
@@ -109,7 +110,7 @@ export default function GlobalSearchModal({ open, onClose, allInstruments = [], 
       });
     }
     return items;
-  }, [allInstruments]);
+  }, [allInstruments, open]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();

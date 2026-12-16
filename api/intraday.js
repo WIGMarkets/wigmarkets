@@ -1,5 +1,6 @@
 import { createRequire } from "module";
 import { toYahoo, YF_HEADERS } from "./_yahoo-map.js";
+import { marketCacheHeader } from "./_cache.js";
 
 // Bundled daily cache for GPW indices fallback
 const require2 = createRequire(import.meta.url);
@@ -53,7 +54,10 @@ export default async function handler(req, res) {
   const { symbol } = req.query;
   if (!symbol) return res.status(400).json({ error: "Symbol is required" });
 
-  res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=120");
+  res.setHeader("Cache-Control", marketCacheHeader({
+    openMaxAge: 30, openSMaxAge: 60, openSwr: 300,
+    closedMaxAge: 300, closedSMaxAge: 3600, closedSwr: 86400,
+  }));
 
   // ── Strategy 1: Stooq.pl 5-min bars (primary) ─────────
   try {

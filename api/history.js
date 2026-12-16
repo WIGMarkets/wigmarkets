@@ -1,5 +1,6 @@
 import { createRequire } from "module";
 import { toYahoo, YF_HEADERS } from "./_yahoo-map.js";
+import { marketCacheHeader } from "./_cache.js";
 
 // ─── Bundled cache data (guaranteed available on Vercel) ─────────
 const require = createRequire(import.meta.url);
@@ -103,8 +104,13 @@ export default async function handler(req, res) {
     ? "10d"
     : (reqRange === "max" ? "max" : reqRange === "5y" ? "5y" : "1y");
 
-  const maxAge = interval === "1h" ? 60 : range === "1y" ? 300 : 900;
-  res.setHeader("Cache-Control", `s-maxage=${maxAge}, stale-while-revalidate=${maxAge * 2}`);
+  res.setHeader("Cache-Control", marketCacheHeader(
+    interval === "1h"
+      ? { openMaxAge: 30, openSMaxAge: 60, openSwr: 300, closedMaxAge: 300, closedSMaxAge: 3600, closedSwr: 86400 }
+      : range === "1y"
+        ? { openMaxAge: 120, openSMaxAge: 600, openSwr: 3600, closedMaxAge: 600, closedSMaxAge: 3600, closedSwr: 86400 }
+        : { openMaxAge: 300, openSMaxAge: 1800, openSwr: 7200, closedMaxAge: 900, closedSMaxAge: 7200, closedSwr: 86400 }
+  ));
 
   // ── Strategy 1: Stooq.pl (primary — deepest GPW history back to 1991) ──
   try {

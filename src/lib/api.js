@@ -11,13 +11,14 @@ function hashKey(str) {
   return (h >>> 0).toString(36);
 }
 
-function cacheGet(key, maxAgeMs) {
+function cacheGetEntry(key, maxAgeMs) {
   try {
     const raw = localStorage.getItem(CACHE_PREFIX + key);
     if (!raw) return null;
     const { ts, data } = JSON.parse(raw);
-    if (Date.now() - ts > maxAgeMs) return null;
-    return data;
+    const age = Date.now() - ts;
+    if (age > maxAgeMs) return null;
+    return { data, age };
   } catch { return null; }
 }
 
@@ -28,23 +29,28 @@ function cacheSet(key, data) {
 }
 
 // TTL constants (ms)
-const TTL_STOCKS  = 2 * 60 * 1000;   // 2 min
-const TTL_FEAR    = 60 * 60 * 1000;   // 1 hour
-const TTL_NEWS    = 10 * 60 * 1000;   // 10 min
-const TTL_INDICES = 45 * 1000;         // 45s (under 60s refresh interval)
-const TTL_REDDIT  = 5 * 60 * 1000;    // 5 min
+const TTL_STOCKS       = 2 * 60 * 1000;   // 2 min
+const TTL_FEAR         = 60 * 60 * 1000;  // 1 hour
+const TTL_NEWS         = 10 * 60 * 1000;  // 10 min
+const TTL_INDICES      = 45 * 1000;       // 45s (under 60s refresh interval)
+const TTL_REDDIT       = 5 * 60 * 1000;   // 5 min
+const TTL_FUNDAMENTALS = 15 * 60 * 1000;  // 15 min
+const TTL_STOOQ_QUOTE  = 60 * 1000;       // 60 s
 
 /**
- * Cached fetch helper: returns cached data immediately if available,
- * then fetches fresh data in the background and calls onFresh with the result.
- * If no cache, fetches synchronously and returns the result.
+ * Cached fetch helper: returns cached data immediately if fresh,
+ * triggers background revalidation only once the entry passes half its TTL
+ * (true stale-while-revalidate without redundant network spam).
  */
 async function cachedFetch(cacheKey, ttl, fetcher) {
-  const cached = cacheGet(cacheKey, ttl);
-  if (cached !== null) {
-    // Fire background refresh (don't await)
-    fetcher().then(data => { if (data) cacheSet(cacheKey, data); }).catch(() => {});
-    return cached;
+  const hit = cacheGetEntry(cacheKey, ttl);
+  if (hit !== null) {
+    if (hit.age > ttl * 0.5) {
+      dedup(`bg_${cacheKey}`, () =>
+        fetcher().then(data => { if (data) cacheSet(cacheKey, data); }).catch(() => {})
+      );
+    }
+    return hit.data;
   }
   const data = await fetcher();
   if (data) cacheSet(cacheKey, data);
@@ -65,11 +71,19 @@ function dedup(key, fn) {
 // ── API functions ───────────────────────────────────────────────────────────
 
 export async function fetchStooq(symbol) {
-  try {
-    const res = await fetch(`/api/stooq?symbol=${symbol}`);
-    const data = await res.json();
-    return data;
-  } catch { return null; }
+  if (!symbol) return null;
+  const key = `stooq_${String(symbol).toLowerCase()}`;
+  const cached = memGet(key, TTL_STOOQ_QUOTE);
+  if (cached) return cached;
+  return dedup(key, async () => {
+    try {
+      const res = await fetch(`/api/stooq?symbol=${encodeURIComponent(symbol)}`);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data?.close) memSet(key, data);
+      return data;
+    } catch { return null; }
+  });
 }
 
 export async function fetchBulk(symbols) {
@@ -214,30 +228,43 @@ export async function fetchIntraday(symbol) {
 }
 
 export async function fetchIndices() {
-  // Always fetch fresh — indices must be live, no stale-while-revalidate.
-  // Cache is still used for initial state hydration in App.jsx useState.
-  const url = "/api/indices";
-  try {
-    const res = await fetch(url);
-    const data = await res.json();
-    const arr = Array.isArray(data) ? data : [];
-    if (arr.length > 0) {
-      cacheSet("indices", arr);
-      return arr;
+  // Deduplicate concurrent calls; cache is also used for instant hydration in App.jsx
+  return dedup("indices", async () => {
+    const url = "/api/indices";
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      const arr = Array.isArray(data) ? data : [];
+      if (arr.length > 0) {
+        cacheSet("indices", arr);
+        return arr;
+      }
+      return [];
+    } catch (err) {
+      console.error("Indeksy WIG — błąd fetch:", err, "url:", url);
+      return [];
     }
-    return [];
-  } catch (err) {
-    console.error("Indeksy WIG — błąd fetch:", err, "url:", url);
-    return [];
-  }
+  });
 }
 
 export async function fetchFundamentals(symbol) {
-  try {
-    const res = await fetch(`/api/fundamentals?symbol=${symbol}`);
-    const data = await res.json();
-    return data?.error ? null : data;
-  } catch { return null; }
+  if (!symbol) return null;
+  const norm = String(symbol).toLowerCase();
+  const key = `fund_${norm}`;
+  const cached = memGet(key, TTL_FUNDAMENTALS);
+  if (cached) return cached;
+  return dedup(key, async () => {
+    try {
+      const res = await fetch(`/api/fundamentals?symbol=${encodeURIComponent(norm)}`);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data && !data.error) {
+        memSet(key, data);
+        return data;
+      }
+      return null;
+    } catch { return null; }
+  });
 }
 
 export async function fetchMarketNews(q = "", limit = 0) {
@@ -308,13 +335,15 @@ export async function fetchFearGreed() {
  * Returns { stocks, quotes, lastRefresh } on success, or null if unavailable.
  */
 export async function fetchDynamicList() {
-  return cachedFetch("screener_v2", TTL_STOCKS, async () => {
-    try {
-      const res = await fetch("/api/gpw-screener");
-      if (!res.ok) return null;
-      const data = await res.json();
-      return data?.ok ? data : null;
-    } catch { return null; }
-  });
+  return dedup("screener_v2", () =>
+    cachedFetch("screener_v2", TTL_STOCKS, async () => {
+      try {
+        const res = await fetch("/api/gpw-screener");
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data?.ok ? data : null;
+      } catch { return null; }
+    })
+  );
 }
 

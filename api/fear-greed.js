@@ -59,7 +59,7 @@ export default function handler(req, res) {
     const monthAgo = history.length >= 23 ? history[history.length - 23].value : null;
     const yearAgo = history.length >= 253 ? history[history.length - 253].value : null;
 
-    res.setHeader("Cache-Control", "s-maxage=3600, stale-while-revalidate=1800");
+    res.setHeader("Cache-Control", "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400");
     res.status(200).json({
       current: {
         value: latest.value,

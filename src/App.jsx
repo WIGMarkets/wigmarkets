@@ -11,12 +11,46 @@ import ErrorBoundary from "./components/ErrorBoundary.jsx";
 import Navbar from "./components/layout/Navbar.jsx";
 import Footer from "./components/layout/Footer.jsx";
 import Breadcrumbs from "./components/layout/Breadcrumbs.jsx";
-import MobileBottomNav from "./components/layout/MobileBottomNav.jsx";
-import MobileSearchModal from "./components/MobileSearchModal.jsx";
-import GlobalSearchModal from "./components/GlobalSearchModal.jsx";
 import MarqueeTicker from "./components/MarqueeTicker.jsx";
 
+const LazyMobileBottomNav = lazy(() => import("./components/layout/MobileBottomNav.jsx"));
+const LazyMobileSearchModal = lazy(() => import("./components/MobileSearchModal.jsx"));
+const LazyGlobalSearchModal = lazy(() => import("./components/GlobalSearchModal.jsx"));
+
 const GPW_BY_TICKER = Object.fromEntries(GPW_COMPANIES.map(c => [c.ticker, c]));
+
+// Parse screener localStorage cache ONCE instead of 3 synchronous JSON.parse calls during mount
+function readInitialScreenerCache() {
+  const prices = {};
+  const changes = {};
+  let liveStocks = STOCKS;
+  try {
+    const raw = localStorage.getItem("wm_cache_screener_v2");
+    if (!raw) return { prices, changes, liveStocks };
+    const { data } = JSON.parse(raw);
+    if (data?.quotes) {
+      for (const [ticker, q] of Object.entries(data.quotes)) {
+        if (q?.close) {
+          prices[ticker] = q.close;
+          changes[ticker] = {
+            change24h: q.change24h ?? 0,
+            volume: q.volume ?? 0,
+            sparkline: q.sparkline ?? null,
+            change7d: q.change7d ?? 0,
+          };
+        }
+      }
+    }
+    if (data?.stocks?.length && data.stocks.some(s => s.cap > 0)) {
+      liveStocks = data.stocks
+        .map(s => ({ ...s, index: s.index || GPW_BY_TICKER[s.ticker]?.index || "WIG" }))
+        .sort((a, b) => (b.cap || 0) - (a.cap || 0));
+    }
+  } catch {
+    // ignore corrupted localStorage
+  }
+  return { prices, changes, liveStocks };
+}
 
 // ── Lazy-loaded pages (code splitting — HomePage is lazy so content/calculator routes skip dashboard bundle)
 const LazyHomePage = lazy(() => import("./pages/HomePage.jsx"));
@@ -104,41 +138,13 @@ export default function App() {
 
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem("theme") === "dark");
 
-  // Hydrate prices & changes from screener localStorage cache so the first
-  // render already shows data (eliminates "0.00%" flash in top gainers/losers).
-  const [prices, setPrices] = useState(() => {
-    try {
-      const raw = localStorage.getItem("wm_cache_screener_v2");
-      if (!raw) return {};
-      const { data } = JSON.parse(raw);
-      if (!data?.quotes) return {};
-      const p = {};
-      for (const [ticker, q] of Object.entries(data.quotes)) {
-        if (q?.close) p[ticker] = q.close;
-      }
-      return p;
-    } catch { return {}; }
-  });
-  const [changes, setChanges] = useState(() => {
-    try {
-      const raw = localStorage.getItem("wm_cache_screener_v2");
-      if (!raw) return {};
-      const { data } = JSON.parse(raw);
-      if (!data?.quotes) return {};
-      const c = {};
-      for (const [ticker, q] of Object.entries(data.quotes)) {
-        if (q?.close) {
-          c[ticker] = {
-            change24h: q.change24h ?? 0,
-            volume: q.volume ?? 0,
-            sparkline: q.sparkline ?? null,
-            change7d: q.change7d ?? 0,
-          };
-        }
-      }
-      return c;
-    } catch { return {}; }
-  });
+  // Hydrate prices, changes & liveStocks from screener localStorage cache in ONE JSON.parse
+  const initialCacheRef = useRef(null);
+  if (initialCacheRef.current === null) {
+    initialCacheRef.current = readInitialScreenerCache();
+  }
+  const [prices, setPrices] = useState(() => initialCacheRef.current.prices);
+  const [changes, setChanges] = useState(() => initialCacheRef.current.changes);
   const [indices, setIndices] = useState(() => {
     try {
       const raw = localStorage.getItem("wm_cache_indices");
@@ -152,21 +158,7 @@ export default function App() {
     try { return new Set(JSON.parse(localStorage.getItem("watchlist") || "[]")); } catch { return new Set(); }
   });
   const [alerts, setAlerts] = useState(loadAlerts);
-  const [liveStocks, setLiveStocks] = useState(() => {
-    try {
-      const raw = localStorage.getItem("wm_cache_screener_v2");
-      if (!raw) return STOCKS;
-      const { data } = JSON.parse(raw);
-      if (!data?.stocks?.length) return STOCKS;
-      // Only use cached stocks if they have real cap data (not stale zero-cap format)
-      const hasCaps = data.stocks.some(s => s.cap > 0);
-      if (!hasCaps) return STOCKS;
-      // Sort by cap descending — matches the default table sort so there's no visual jump
-      return data.stocks
-        .map(s => ({ ...s, index: s.index || GPW_BY_TICKER[s.ticker]?.index || "WIG" }))
-        .sort((a, b) => (b.cap || 0) - (a.cap || 0));
-    } catch { return STOCKS; }
-  });
+  const [liveStocks, setLiveStocks] = useState(() => initialCacheRef.current.liveStocks);
   const allInstruments = useMemo(() => [...liveStocks, ...COMMODITIES, ...FOREX], [liveStocks]);
 
   // Lifted from HomePage / Navbar so MobileBottomNav & MobileSearchModal share them
@@ -311,6 +303,7 @@ export default function App() {
     if (isContentOnlyRoute) return;
     fetchDynamicList().then(applyScreenerData);
     const interval = setInterval(() => {
+      if (document.hidden) return;
       fetchDynamicList().then(applyScreenerData);
     }, 120_000); // 2 minutes
     return () => clearInterval(interval);
@@ -332,7 +325,10 @@ export default function App() {
       return () => clearTimeout(deferTimer);
     }
     load();
-    const interval = setInterval(load, 60000);
+    const interval = setInterval(() => {
+      if (document.hidden) return;
+      load();
+    }, 60000);
     // Timeout: if indices haven't loaded after 15s, set fallback data
     const timeout = setTimeout(() => {
       if (!indicesLoaded.current) {
@@ -376,13 +372,25 @@ export default function App() {
       if (built.some(i => i.value !== null)) setWorldIndices(built);
     };
     loadWorld();
-    const worldInterval = setInterval(loadWorld, 60000);
+    const worldInterval = setInterval(() => {
+      if (document.hidden) return;
+      loadWorld();
+    }, 60000);
     return () => clearInterval(worldInterval);
   }, [isContentOnlyRoute]);
 
   const navigateToStock = useCallback((stock) => {
     navigate(`/spolka/${stock.ticker}`);
   }, [navigate]);
+  const openMobileSearch = useCallback(() => setMobileSearchOpen(true), []);
+  const closeMobileSearch = useCallback(() => setMobileSearchOpen(false), []);
+  const openGlobalSearch = useCallback(() => setGlobalSearchOpen(true), []);
+  const closeGlobalSearch = useCallback(() => setGlobalSearchOpen(false), []);
+  const openDrawer = useCallback(() => setDrawerOpen(true), []);
+  const handleMobileSelectTab = useCallback((t) => {
+    setTab(t);
+    if (t !== "akcje") setViewMode("table");
+  }, []);
 
   const isEmbed = location.pathname.startsWith("/embed/");
 
@@ -406,8 +414,8 @@ export default function App() {
         tab={tab} setTab={setTab} setViewMode={setViewMode}
         prices={prices} allInstruments={allInstruments}
         drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen}
-        onOpenMobileSearch={() => setMobileSearchOpen(true)}
-        onOpenGlobalSearch={() => setGlobalSearchOpen(true)}
+        onOpenMobileSearch={openMobileSearch}
+        onOpenGlobalSearch={openGlobalSearch}
       />
       <MarqueeTicker
         indices={indices}
@@ -509,37 +517,45 @@ export default function App() {
       </div>
       <Footer theme={theme} />
       {isMobile && (
-        <MobileBottomNav
-          theme={theme}
-          currentPath={location.pathname}
-          currentTab={tab}
-          drawerOpen={drawerOpen}
-          onSelectTab={(t) => { setTab(t); if (t !== "akcje") setViewMode("table"); }}
-          onNavigate={navigate}
-          onOpenDrawer={() => setDrawerOpen(true)}
-        />
+        <Suspense fallback={null}>
+          <LazyMobileBottomNav
+            theme={theme}
+            currentPath={location.pathname}
+            currentTab={tab}
+            drawerOpen={drawerOpen}
+            onSelectTab={handleMobileSelectTab}
+            onNavigate={navigate}
+            onOpenDrawer={openDrawer}
+          />
+        </Suspense>
       )}
-      {isMobile && (
-        <MobileSearchModal
-          open={mobileSearchOpen}
-          onClose={() => setMobileSearchOpen(false)}
-          allInstruments={allInstruments}
-          prices={prices}
-          changes={changes}
-          theme={theme}
-          onSelectStock={navigateToStock}
-          onNavigate={navigate}
-          onSelectTab={setTab}
-        />
+      {isMobile && mobileSearchOpen && (
+        <Suspense fallback={null}>
+          <LazyMobileSearchModal
+            open={mobileSearchOpen}
+            onClose={closeMobileSearch}
+            allInstruments={allInstruments}
+            prices={prices}
+            changes={changes}
+            theme={theme}
+            onSelectStock={navigateToStock}
+            onNavigate={navigate}
+            onSelectTab={setTab}
+          />
+        </Suspense>
       )}
-      <GlobalSearchModal
-        open={globalSearchOpen}
-        onClose={() => setGlobalSearchOpen(false)}
-        allInstruments={allInstruments}
-        prices={prices}
-        changes={changes}
-        theme={theme}
-      />
+      {globalSearchOpen && (
+        <Suspense fallback={null}>
+          <LazyGlobalSearchModal
+            open={globalSearchOpen}
+            onClose={closeGlobalSearch}
+            allInstruments={allInstruments}
+            prices={prices}
+            changes={changes}
+            theme={theme}
+          />
+        </Suspense>
+      )}
       <Analytics />
     </div>
   );

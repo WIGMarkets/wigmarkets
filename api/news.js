@@ -45,7 +45,7 @@ async function fetchRssXml(url) {
 }
 
 async function handleEspi(req, res) {
-  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+  res.setHeader('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=3600');
   const tickerFilter = (req.query?.ticker || '').toUpperCase();
   const limit = Math.min(50, Math.max(1, parseInt(req.query?.limit || '25', 10) || 25));
 
@@ -128,7 +128,7 @@ export default async function handler(req, res) {
       filtered = filtered.slice(0, parseInt(limit));
     }
 
-    res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=120');
+    res.setHeader('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=3600');
     res.json({
       articles: filtered,
       total: filtered.length,
