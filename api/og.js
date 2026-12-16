@@ -73,10 +73,11 @@ function fgColor(value) {
 }
 
 function fgLabel(value) {
-  if (value < 25) return "Skrajna panika";
-  if (value < 45) return "Strach";
-  if (value < 55) return "Neutralny";
-  if (value < 75) return "Chciwość";
+  const s = Math.round(value);
+  if (s <= 24) return "Skrajna panika";
+  if (s <= 44) return "Strach";
+  if (s <= 55) return "Neutralny";
+  if (s <= 74) return "Chciwość";
   return "Skrajna chciwość";
 }
 

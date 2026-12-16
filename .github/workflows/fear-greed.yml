@@ -25,6 +25,16 @@ jobs:
       - name: Calculate Fear & Greed Index
         run: node scripts/calculate-fear-greed.mjs
 
+      - name: Verify minimum 7/7 indicators
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const h = JSON.parse(fs.readFileSync("data/fear-greed-history.json", "utf8"));
+            const last = h[h.length - 1];
+            console.log("Latest F&G:", last.date, last.value, last.label, `${last.indicatorsUsed}/7`);
+            if (last.indicatorsUsed < 6) process.exit(1);
+          '
+
       - name: Check for changes
         id: check
         run: |

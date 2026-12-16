@@ -1,36 +1,39 @@
 import { useState, useEffect } from "react";
 
+// Unified 5-zone thresholds: 0-24, 25-44, 45-55, 56-74, 75-100
 export function getLabel(v) {
-  if (v < 25) return "Skrajna panika";
-  if (v < 45) return "Strach";
-  if (v < 55) return "Neutralny";
-  if (v < 75) return "Chciwość";
+  const s = Math.round(Number(v) || 0);
+  if (s <= 24) return "Skrajna panika";
+  if (s <= 44) return "Strach";
+  if (s <= 55) return "Neutralny";
+  if (s <= 74) return "Chciwość";
   return "Skrajna chciwość";
 }
 
 export function getColor(v, isDark) {
+  const s = Math.round(Number(v) || 0);
   const dark = isDark !== undefined
     ? isDark
     : (typeof document !== "undefined" && document.documentElement.dataset.theme === "dark");
   if (dark) {
-    if (v < 25) return "#EF4444";
-    if (v < 45) return "#F97316";
-    if (v < 55) return "#F59E0B";
-    if (v < 75) return "#22C55E";
+    if (s <= 24) return "#EF4444";
+    if (s <= 44) return "#F97316";
+    if (s <= 55) return "#F59E0B";
+    if (s <= 74) return "#22C55E";
     return "#10B981";
   }
-  if (v < 25) return "#DC2626";
-  if (v < 45) return "#C2410C";
-  if (v < 55) return "#B45309";
-  if (v < 75) return "#059669";
+  if (s <= 24) return "#DC2626";
+  if (s <= 44) return "#C2410C";
+  if (s <= 55) return "#B45309";
+  if (s <= 74) return "#059669";
   return "#047857";
 }
 
 const ZONES = [
-  { min: 0, max: 25, width: "25%" },
-  { min: 25, max: 45, width: "20%" },
-  { min: 45, max: 55, width: "10%" },
-  { min: 55, max: 75, width: "20%" },
+  { min: 0, max: 24, width: "25%" },
+  { min: 25, max: 44, width: "20%" },
+  { min: 45, max: 55, width: "11%" },
+  { min: 56, max: 74, width: "19%" },
   { min: 75, max: 100, width: "25%" },
 ];
 
@@ -60,10 +63,9 @@ export default function FearGreedGauge({ value = 50, size = 320, animate = true,
   const scaleTrack = (
     <div style={{ position: "relative", width: "100%", marginTop: 4, marginBottom: isHero ? 10 : 8 }}>
       <div style={{ display: "flex", gap: 2, width: "100%", height: trackHeight }}>
-        {ZONES.map((z, idx) => {
-          const isActiveZone = idx === ZONES.length - 1
-            ? clampedVal >= z.min && clampedVal <= z.max
-            : clampedVal >= z.min && clampedVal < z.max;
+        {ZONES.map((z) => {
+          const rounded = Math.round(clampedVal);
+          const isActiveZone = rounded >= z.min && rounded <= z.max;
           return (
             <div
               key={z.min}

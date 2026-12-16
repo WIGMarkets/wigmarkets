@@ -1,63 +1,146 @@
 #!/usr/bin/env node
 
 /**
- * GPW Fear & Greed Index — Real Calculation Engine
+ * GPW Fear & Greed Index — Calculation Engine (v2)
  *
- * Runs daily via GitHub Actions (after GPW close at 18:00 UTC).
- * Fetches market data from Yahoo Finance, calculates 7 sub-indicators,
- * aggregates a composite index, and appends to history JSON.
+ * Runs daily via GitHub Actions after GPW close (18:00 UTC Mon-Fri).
+ * Uses reliable GPW Total Return ETF proxies on Yahoo Finance (500+ daily bars):
+ *   - ETFBW20TR.WA (Beta ETF WIG20TR — large-cap GPW benchmark, total return)
+ *   - ETFBS80TR.WA (Beta ETF sWIG80TR — small-cap GPW benchmark, total return)
+ *   - ETFBTBSP.WA  (Beta ETF TBSP — Polish Treasury Bonds index in PLN)
+ *   - GC=F × PLN=X (Gold price converted to PLN)
+ *   - ~140 WIG20/mWIG40/sWIG80 constituents from GPW_COMPANIES
  *
- * Usage:  node scripts/calculate-fear-greed.mjs
+ * Calculates 7 mathematically symmetric, real-data sub-indicators:
+ *   1. Momentum rynku (20%)             — WIG20TR vs SMA125 (±16%)
+ *   2. Szerokość rynku (20%)            — % spółek WIG140 powyżej SMA50
+ *   3. Zmienność rynku (15%)            — Zmienność 20d vs 252d (skala logarytmiczna z korektą kierunku trendu)
+ *   4. Nowe szczyty vs dołki (15%)      — Blisko 52w high vs low (mutually exclusive + smoothed)
+ *   5. Siła obrotu (10%)                — Obrót w PLN w dni wzrostowe vs spadkowe (30 sesji, symetryczny udział)
+ *   6. Małe vs duże spółki (10%)        — sWIG80TR vs WIG20TR (20 sesji, ±10 pp)
+ *   7. Popyt na bezpieczne aktywa (10%) — WIG20TR vs koszyk 50% obligacje TBSP + 50% złoto w PLN (20 sesji, ±10 pp)
+ *
+ * Usage:
+ *   node scripts/calculate-fear-greed.mjs                 # Calculate & upsert latest GPW session
+ *   node scripts/calculate-fear-greed.mjs --backfill=255  # Rebuild last ~255 real GPW sessions from 2Y market data
  */
 
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { toYahoo } from "../api/_yahoo-map.js";
+import { GPW_COMPANIES } from "../src/data/gpw-companies.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const HISTORY_PATH = join(__dirname, "..", "data", "fear-greed-history.json");
 
-// ─── Configuration ──────────────────────────────────────
+// ─── Configuration ───────────────────────────────────────────────────────────
 
 const YF_HEADERS = {
   "User-Agent":
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
   Accept: "application/json, text/plain, */*",
   "Accept-Language": "en-US,en;q=0.9",
 };
 
-// Index tickers (Yahoo Finance format)
-const INDEX_TICKERS = {
-  wig20: "^WIG20",
-  wig: "^WIG",
-  swig80: "^SWIG80",
-  mwig40: "^MWIG40",
+const BENCHMARKS = {
+  wig20tr: "ETFBW20TR.WA", // Beta ETF WIG20TR (GPW)
+  swig80tr: "ETFBS80TR.WA", // Beta ETF sWIG80TR (GPW)
+  bondsPln: "ETFBTBSP.WA", // Beta ETF TBSP — Polish Treasury Bonds (GPW)
+  goldUsd: "GC=F", // Gold Futures (USD/oz)
+  usdPln: "PLN=X", // USD/PLN FX rate
 };
 
-// Safe haven tickers
-const SAFE_HAVEN_TICKER = "GC=F"; // Gold futures (USD-denominated, but relative perf is fine)
+const WEIGHTS = {
+  "Momentum rynku": 0.20,
+  "Szerokość rynku": 0.20,
+  "Zmienność rynku": 0.15,
+  "Nowe szczyty vs dołki": 0.15,
+  "Siła wolumenu": 0.10,
+  "Małe vs duże spółki": 0.10,
+  "Popyt na bezpieczne aktywa": 0.10,
+};
 
-// WIG140 stocks — loaded from GPW companies list
-// We import the list inline to avoid dependency issues with the Vite project structure
+const TARGET_INDICES = new Set(["WIG20", "mWIG40", "sWIG80"]);
+
 function loadWIG140Tickers() {
-  const filePath = join(__dirname, "..", "src", "data", "gpw-companies.js");
-  const raw = readFileSync(filePath, "utf-8");
-
-  // Parse the JS file to extract stooq symbols for WIG20/mWIG40/sWIG80 stocks
-  const tickers = [];
-  const regex = /\{\s*ticker:\s*"([^"]+)",\s*stooq:\s*"([^"]+)",\s*name:\s*"[^"]*",\s*sector:\s*"[^"]*",\s*index:\s*"(WIG20|mWIG40|sWIG80)"/g;
-  let match;
-  while ((match = regex.exec(raw)) !== null) {
-    tickers.push({ ticker: match[1], stooq: match[2], index: match[3] });
-  }
-  return tickers;
+  return GPW_COMPANIES.filter((c) => TARGET_INDICES.has(c.index)).map((c) => ({
+    ticker: c.ticker,
+    stooq: c.stooq,
+    index: c.index,
+  }));
 }
 
-// ─── Yahoo Finance Data Fetching ────────────────────────
+// ─── Math & Formatting Helpers ───────────────────────────────────────────────
 
-async function fetchYFChart(symbol, range = "1y", interval = "1d", retries = 2) {
-  const hosts = ["query1", "query2"];
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+function log(msg) {
+  console.log(`[F&G] ${msg}`);
+}
+
+function round2(v) {
+  return Math.round(v * 100) / 100;
+}
+
+function average(arr) {
+  if (!arr.length) return 0;
+  return arr.reduce((a, b) => a + b, 0) / arr.length;
+}
+
+function sampleStdDev(arr) {
+  if (arr.length < 2) return 0;
+  const avg = average(arr);
+  const sumSq = arr.reduce((acc, v) => acc + (v - avg) ** 2, 0);
+  return Math.sqrt(sumSq / (arr.length - 1));
+}
+
+function normalize(value, min, max) {
+  if (max === min) return 50;
+  if (min > max) {
+    const clamped = Math.max(max, Math.min(min, value));
+    return ((min - clamped) / (min - max)) * 100;
+  }
+  const clamped = Math.max(min, Math.min(max, value));
+  return ((clamped - min) / (max - min)) * 100;
+}
+
+// Unified 5-zone thresholds (matches frontend FearGreedGauge, FearGreedPage, api/og.js, EmbedWidgetPage)
+export function getLabel(score) {
+  const s = Math.round(score);
+  if (s <= 24) return "Skrajna panika";
+  if (s <= 44) return "Strach";
+  if (s <= 55) return "Neutralny";
+  if (s <= 74) return "Chciwość";
+  return "Skrajna chciwość";
+}
+
+export function getColor(score) {
+  const s = Math.round(score);
+  if (s <= 24) return "#dc2626";
+  if (s <= 44) return "#ea580c";
+  if (s <= 55) return "#ca8a04";
+  if (s <= 74) return "#16a34a";
+  return "#15803d";
+}
+
+// ─── Yahoo Finance Data Fetching ─────────────────────────────────────────────
+
+const WARSAW_DATE_FMT = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Warsaw",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+function unixToWarsawDate(tsSec) {
+  return WARSAW_DATE_FMT.format(new Date(tsSec * 1000));
+}
+
+async function fetchYFChart(symbol, range = "2y", interval = "1d", retries = 3) {
+  const hosts = ["query2", "query1"];
   const encoded = encodeURIComponent(symbol);
   const path = `/v8/finance/chart/${encoded}?interval=${interval}&range=${range}`;
 
@@ -65,10 +148,14 @@ async function fetchYFChart(symbol, range = "1y", interval = "1d", retries = 2) 
     const host = hosts[attempt % hosts.length];
     const url = `https://${host}.finance.yahoo.com${path}`;
     try {
-      const res = await fetch(url, { headers: YF_HEADERS });
+      const ctrl = new AbortController();
+      const timeout = setTimeout(() => ctrl.abort(), 10_000);
+      const res = await fetch(url, { headers: YF_HEADERS, signal: ctrl.signal });
+      clearTimeout(timeout);
+
       if (res.status === 429 || res.status >= 500) {
         if (attempt < retries) {
-          await sleep(500 * (attempt + 1));
+          await sleep(700 * (attempt + 1));
           continue;
         }
         return null;
@@ -85,18 +172,21 @@ async function fetchYFChart(symbol, range = "1y", interval = "1d", retries = 2) 
       const highs = quote.high || [];
       const lows = quote.low || [];
 
-      const bars = timestamps.map((ts, i) => ({
-        date: new Date(ts * 1000).toISOString().slice(0, 10),
-        close: closes[i],
-        volume: volumes[i],
-        high: highs[i],
-        low: lows[i],
-      })).filter(b => b.close !== null && !isNaN(b.close) && b.close > 0);
-
-      return bars;
+      // Deduplicate by Warsaw trading date (Yahoo can occasionally emit two bars for today)
+      const byDate = new Map();
+      for (let i = 0; i < timestamps.length; i++) {
+        const close = closes[i];
+        if (close == null || Number.isNaN(close) || close <= 0) continue;
+        const date = unixToWarsawDate(timestamps[i]);
+        const high = highs[i] != null && highs[i] > 0 ? highs[i] : close;
+        const low = lows[i] != null && lows[i] > 0 ? lows[i] : close;
+        const volume = volumes[i] != null && volumes[i] >= 0 ? volumes[i] : 0;
+        byDate.set(date, { date, close, high, low, volume });
+      }
+      return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
     } catch {
       if (attempt < retries) {
-        await sleep(500 * (attempt + 1));
+        await sleep(700 * (attempt + 1));
         continue;
       }
     }
@@ -104,251 +194,157 @@ async function fetchYFChart(symbol, range = "1y", interval = "1d", retries = 2) 
   return null;
 }
 
-// Stooq.pl fallback for indices
-async function fetchStooqCSV(symbol, retries = 1) {
-  const end = new Date();
-  const start = new Date(end);
-  start.setDate(start.getDate() - 400); // ~1.1 years of data
-
-  const d1 = start.toISOString().slice(0, 10).replace(/-/g, "");
-  const d2 = end.toISOString().slice(0, 10).replace(/-/g, "");
-  const url = `https://stooq.pl/q/d/l/?s=${symbol}&d1=${d1}&d2=${d2}&i=d`;
-
-  for (let attempt = 0; attempt <= retries; attempt++) {
-    try {
-      const res = await fetch(url, {
-        headers: { "User-Agent": YF_HEADERS["User-Agent"], Accept: "text/csv, */*" },
-      });
-      if (!res.ok) { if (attempt < retries) { await sleep(300); continue; } return null; }
-      const text = await res.text();
-      const lines = text.trim().split("\n");
-      if (lines.length < 2) return null;
-
-      const bars = [];
-      for (let i = 1; i < lines.length; i++) {
-        const cols = lines[i].split(",");
-        if (cols.length < 5) continue;
-        const close = parseFloat(cols[4]);
-        const volume = parseInt(cols[5] || "0") || 0;
-        const high = parseFloat(cols[2]) || close;
-        const low = parseFloat(cols[3]) || close;
-        if (isNaN(close) || close <= 0) continue;
-        bars.push({ date: cols[0].trim(), close, volume, high, low });
-      }
-      return bars.length > 0 ? bars : null;
-    } catch {
-      if (attempt < retries) { await sleep(300); continue; }
-      return null;
-    }
-  }
-  return null;
-}
-
-// Fetch with Yahoo Finance first, then Stooq fallback for indices
-async function fetchIndexHistory(yahooSymbol, stooqSymbol) {
-  let data = await fetchYFChart(yahooSymbol, "1y", "1d");
-  if (data && data.length >= 50) return data;
-
-  log(`  Yahoo failed for ${yahooSymbol}, trying Stooq (${stooqSymbol})...`);
-  data = await fetchStooqCSV(stooqSymbol);
-  if (data && data.length >= 50) return data;
-
-  log(`  WARN: Both sources failed for ${yahooSymbol}/${stooqSymbol}`);
-  return null;
-}
-
-// Fetch stock data in batches with rate limiting
-async function fetchStockHistories(stocks, range = "1y") {
+async function fetchStockHistories(stocks, range = "2y") {
   const results = {};
-  const BATCH = 5;
-  const DELAY = 300; // ms between batches
+  const BATCH = 6;
+  const DELAY = 250;
 
   for (let i = 0; i < stocks.length; i += BATCH) {
     const batch = stocks.slice(i, i + BATCH);
-    const promises = batch.map(async (s) => {
-      const yahoo = toYahoo(s.stooq);
-      const bars = await fetchYFChart(yahoo, range, "1d");
-      return { stooq: s.stooq, bars };
-    });
+    const settled = await Promise.allSettled(
+      batch.map(async (s) => {
+        const yahoo = toYahoo(s.stooq);
+        const bars = await fetchYFChart(yahoo, range, "1d");
+        return { stooq: s.stooq, bars };
+      })
+    );
 
-    const settled = await Promise.allSettled(promises);
     for (const r of settled) {
-      if (r.status === "fulfilled" && r.value.bars && r.value.bars.length >= 20) {
+      if (r.status === "fulfilled" && r.value.bars && r.value.bars.length >= 25) {
         results[r.value.stooq] = r.value.bars;
       }
     }
 
     if (i + BATCH < stocks.length) await sleep(DELAY);
-    if ((i + BATCH) % 50 === 0) {
-      log(`  Fetched ${Math.min(i + BATCH, stocks.length)}/${stocks.length} stocks...`);
+    if ((i + BATCH) % 48 === 0 || i + BATCH >= stocks.length) {
+      log(`  Fetched ${Math.min(i + BATCH, stocks.length)}/${stocks.length} stocks (${Object.keys(results).length} OK)...`);
     }
   }
 
   return results;
 }
 
-// ─── Math Helpers ───────────────────────────────────────
+// Build gold-in-PLN daily series aligned by trading date (carries forward FX rate for minor calendar diffs)
+function buildGoldPlnSeries(goldBars, usdPlnBars) {
+  if (!goldBars?.length || !usdPlnBars?.length) return null;
+  const fxByDate = new Map(usdPlnBars.map((b) => [b.date, b.close]));
+  const fxDates = usdPlnBars.map((b) => b.date);
 
-function average(arr) {
-  if (!arr.length) return 0;
-  return arr.reduce((a, b) => a + b, 0) / arr.length;
-}
+  const out = [];
+  let fxIdx = 0;
+  let lastFx = null;
 
-function stdDev(arr) {
-  if (arr.length < 2) return 0;
-  const avg = average(arr);
-  const squareDiffs = arr.map((v) => (v - avg) ** 2);
-  return Math.sqrt(average(squareDiffs));
-}
-
-function normalize(value, min, max) {
-  if (max === min) return 50;
-  // Handle inverted ranges (e.g., min=1.5, max=0.5 for inverted scoring)
-  if (min > max) {
-    const clamped = Math.max(max, Math.min(min, value));
-    return ((min - clamped) / (min - max)) * 100;
+  for (const g of goldBars) {
+    if (fxByDate.has(g.date)) {
+      lastFx = fxByDate.get(g.date);
+    } else {
+      while (fxIdx < fxDates.length && fxDates[fxIdx] <= g.date) {
+        lastFx = fxByDate.get(fxDates[fxIdx]);
+        fxIdx++;
+      }
+    }
+    if (lastFx && lastFx > 0) {
+      out.push({
+        date: g.date,
+        close: g.close * lastFx,
+        high: g.high * lastFx,
+        low: g.low * lastFx,
+        volume: g.volume,
+      });
+    }
   }
-  const clamped = Math.max(min, Math.min(max, value));
-  return ((clamped - min) / (max - min)) * 100;
+  return out.length >= 25 ? out : null;
 }
 
-function getLabel(score) {
-  if (score <= 24) return "Skrajna panika";
-  if (score <= 44) return "Strach";
-  if (score <= 55) return "Neutralny";
-  if (score <= 74) return "Chciwość";
-  return "Skrajna chciwość";
+// Slice any sorted bar array up to and including `asOfDate` using binary search
+function sliceUpTo(bars, asOfDate) {
+  if (!bars?.length) return [];
+  if (bars[bars.length - 1].date <= asOfDate) return bars;
+  let lo = 0;
+  let hi = bars.length - 1;
+  let ans = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (bars[mid].date <= asOfDate) {
+      ans = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  return ans >= 0 ? bars.slice(0, ans + 1) : [];
 }
 
-function getColor(score) {
-  if (score <= 24) return "#dc2626";
-  if (score <= 44) return "#ea580c";
-  if (score <= 55) return "#ca8a04";
-  if (score <= 74) return "#16a34a";
-  return "#15803d";
-}
-
-function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
-}
-
-function log(msg) {
-  console.log(`[F&G] ${msg}`);
-}
-
-// ─── Sub-Indicator Calculations ─────────────────────────
+// ─── Sub-Indicator Calculations (pure functions of sliced histories) ─────────
 
 /**
- * 1. Momentum rynku (weight: 20%)
- * Compares current WIG20 to its 125-session SMA.
+ * 1. Momentum rynku (20%)
+ * Compares WIG20TR (ETFBW20TR) to its 125-session SMA.
+ * Deviation [-12%, +12%] -> [0, 100].
  */
 function calcMomentum(wig20Bars) {
-  if (!wig20Bars || wig20Bars.length < 125)
-    return null;
+  if (!wig20Bars || wig20Bars.length < 125) return null;
 
   const closes = wig20Bars.map((b) => b.close);
   const current = closes[closes.length - 1];
   const sma125 = average(closes.slice(-125));
   const deviation = ((current - sma125) / sma125) * 100;
-
-  // -10% → 0, +10% → 100
-  const score = normalize(deviation, -10, 10);
+  const score = normalize(deviation, -16, 16);
 
   return {
     name: "Momentum rynku",
     value: Math.round(score),
     label: getLabel(score),
-    description: `Porównuje bieżący kurs WIG20 do średniej 125-sesyjnej. Wzrost ponad średnią oznacza chciwość. Odchylenie: ${deviation >= 0 ? "+" : ""}${deviation.toFixed(2)}%.`,
+    description: `Porównuje kurs indeksu WIG20TR (ETFBW20TR) do średniej 125-sesyjnej. Odchylenie: ${deviation >= 0 ? "+" : ""}${deviation.toFixed(2)}%.`,
     details: {
       wig20: round2(current),
       sma125: round2(sma125),
       deviation: round2(deviation),
+      benchmark: "WIG20TR",
     },
   };
 }
 
 /**
- * 2. Volume Strength (weight: 10%)
- * Ratio of volume on up-days vs down-days over last 30 sessions.
+ * 2. Szerokość rynku (20%)
+ * Percentage of WIG140 companies trading above their 50-session SMA.
  */
-function calcVolumeStrength(stockHistories) {
-  const stockKeys = Object.keys(stockHistories);
-  if (stockKeys.length < 10) return null;
-
-  let upVolume = 0;
-  let downVolume = 0;
-
-  for (const key of stockKeys) {
-    const bars = stockHistories[key];
-    const recent = bars.slice(-31); // 31 bars to get 30 day-over-day changes
-    for (let i = 1; i < recent.length; i++) {
-      const vol = recent[i].volume || 0;
-      if (vol <= 0) continue;
-      if (recent[i].close > recent[i - 1].close) {
-        upVolume += vol;
-      } else if (recent[i].close < recent[i - 1].close) {
-        downVolume += vol;
-      }
-    }
-  }
-
-  if (downVolume === 0 && upVolume === 0) return null;
-
-  const ratio = upVolume / Math.max(downVolume, 1);
-  // ratio 0.5 → 0, 1.0 → 50, 1.5 → 100
-  const score = normalize(ratio, 0.5, 1.5);
-
-  return {
-    name: "Siła wolumenu",
-    value: Math.round(score),
-    label: getLabel(score),
-    description: `Stosunek wolumenu w dniach wzrostowych do spadkowych na GPW (30 sesji). Przewaga kupujących to sygnał chciwości. Ratio: ${ratio.toFixed(2)}.`,
-    details: { upVol: upVolume, downVol: downVolume, ratio: round2(ratio) },
-  };
-}
-
-/**
- * 3. Market Breadth (weight: 20%)
- * Percentage of stocks trading above their 50-session SMA.
- */
-function calcMarketBreadth(stockHistories) {
-  const stockKeys = Object.keys(stockHistories);
-  if (stockKeys.length < 10) return null;
-
+function calcMarketBreadth(stockSlices) {
   let aboveSMA50 = 0;
   let total = 0;
 
-  for (const key of stockKeys) {
-    const bars = stockHistories[key];
+  for (const bars of stockSlices) {
     if (bars.length < 50) continue;
     total++;
-    const closes = bars.map((b) => b.close);
-    const sma50 = average(closes.slice(-50));
-    const current = closes[closes.length - 1];
+    const recent50 = bars.slice(-50);
+    const sma50 = average(recent50.map((b) => b.close));
+    const current = recent50[recent50.length - 1].close;
     if (current > sma50) aboveSMA50++;
   }
 
-  if (total < 10) return null;
+  if (total < 20) return null;
 
   const percent = (aboveSMA50 / total) * 100;
-  const score = percent; // Already 0-100
+  const score = Math.max(0, Math.min(100, percent));
 
   return {
     name: "Szerokość rynku",
     value: Math.round(score),
     label: getLabel(score),
-    description: `Procent spółek GPW notujących powyżej 50-sesyjnej średniej. Im więcej spółek rośnie, tym wyższy wskaźnik. Obecnie ${aboveSMA50} z ${total} spółek.`,
+    description: `Odsetek spółek WIG140 notowanych powyżej średniej 50-sesyjnej. Obecnie ${aboveSMA50} z ${total} spółek (${percent.toFixed(1)}%).`,
     details: { above: aboveSMA50, total, pct: round2(percent) },
   };
 }
 
 /**
- * 4. Volatility (weight: 15%)
- * Current 20-session volatility vs year average. INVERTED: high vol = fear.
+ * 3. Zmienność rynku (15%)
+ * Annualized 20-session volatility of WIG20TR vs trailing 1-year (252d) volatility.
+ * Direction-aware: elevated volatility during a 20d rally is damped (35% weight on excess > 1.0)
+ * so strong bull surges aren't misclassified as panic.
+ * Inverted symmetric normalization: ratio 1.55 -> 0, 1.00 -> 50, 0.45 -> 100.
  */
 function calcVolatility(wig20Bars) {
-  if (!wig20Bars || wig20Bars.length < 60)
-    return null;
+  if (!wig20Bars || wig20Bars.length < 60) return null;
 
   const closes = wig20Bars.map((b) => b.close);
   const returns = [];
@@ -357,103 +353,153 @@ function calcVolatility(wig20Bars) {
   }
 
   const recent20 = returns.slice(-20);
-  const currentVol = stdDev(recent20) * Math.sqrt(252) * 100;
-
+  const currentVol = sampleStdDev(recent20) * Math.sqrt(252) * 100;
   const yearReturns = returns.slice(-252);
-  const yearVol = stdDev(yearReturns) * Math.sqrt(252) * 100;
+  const yearVol = sampleStdDev(yearReturns) * Math.sqrt(252) * 100;
 
-  if (yearVol === 0) return null;
+  if (yearVol <= 0) return null;
 
-  const ratio = currentVol / yearVol;
-  // INVERTED: ratio 1.5 → 0 (panic), ratio 0.5 → 100 (greed)
-  const score = normalize(ratio, 1.5, 0.5);
+  const rawRatio = currentVol / yearVol;
+  const ret20d = ((closes[closes.length - 1] / closes[Math.max(0, closes.length - 21)] - 1) * 100);
+  const effectiveRatio = rawRatio > 1 && ret20d > 0 ? 1 + (rawRatio - 1) * 0.35 : rawRatio;
+
+  // Symmetric log-ratio scale: ratio 1.00 -> 50, ~1.73x (+0.55) -> 0, ~0.58x (-0.55) -> 100
+  const score = normalize(Math.log(Math.max(0.2, effectiveRatio)), 0.55, -0.55);
 
   return {
     name: "Zmienność rynku",
     value: Math.round(score),
     label: getLabel(score),
-    description: `Zmienność WIG20 w ostatnich 20 sesjach vs średnia roczna. Wysoka zmienność towarzyszy panice, niska — spokojowi. Bieżąca: ${currentVol.toFixed(1)}%, średnia: ${yearVol.toFixed(1)}%.`,
+    description: `Zmienność 20-sesyjna WIG20TR względem średniej rocznej (z korektą kierunku trendu). Bieżąca: ${currentVol.toFixed(1)}%, roczna: ${yearVol.toFixed(1)}%.`,
     details: {
       vol20d: round2(currentVol),
       volYear: round2(yearVol),
+      ratio: round2(rawRatio),
+    },
+  };
+}
+
+/**
+ * 4. Nowe szczyty vs dołki (15%)
+ * Mutually exclusive count of WIG140 stocks within 5% of their 52-week high vs 52-week low,
+ * with Laplace smoothing (+2/+4) so 1-stock edge cases never jump artificially to 0 or 100.
+ */
+function calcHighLowIndex(stockSlices) {
+  let newHighs = 0;
+  let newLows = 0;
+  let eligible = 0;
+
+  for (const bars of stockSlices) {
+    if (bars.length < 100) continue;
+    eligible++;
+    const window = bars.slice(-252);
+    const current = window[window.length - 1].close;
+    let high52 = -Infinity;
+    let low52 = Infinity;
+    for (const b of window) {
+      if (b.high > high52) high52 = b.high;
+      if (b.low < low52) low52 = b.low;
+    }
+    if (high52 <= 0 || low52 <= 0) continue;
+
+    const nearHigh = current >= high52 * 0.95;
+    const nearLow = current <= low52 * 1.05;
+
+    if (nearHigh && nearLow) {
+      // Narrow 52w range (<10%): classify by which extreme is closer, never double-count
+      const distHigh = (high52 - current) / high52;
+      const distLow = (current - low52) / low52;
+      if (distHigh < distLow) newHighs++;
+      else if (distLow < distHigh) newLows++;
+    } else if (nearHigh) {
+      newHighs++;
+    } else if (nearLow) {
+      newLows++;
+    }
+  }
+
+  if (eligible < 20) return null;
+
+  const score = ((newHighs + 2) / (newHighs + newLows + 4)) * 100;
+
+  return {
+    name: "Nowe szczyty vs dołki",
+    value: Math.round(score),
+    label: getLabel(score),
+    description: `Relacja spółek WIG140 blisko 52-tygodniowych maksimów do tych blisko minimów (±5%). Obecnie ${newHighs} blisko szczytów i ${newLows} blisko dołków.`,
+    details: { highs: newHighs, lows: newLows, total: eligible },
+  };
+}
+
+/**
+ * 5. Siła wolumenu / obrotu (10%)
+ * Value-weighted turnover in PLN (close * volume) on up-days vs down-days across WIG140
+ * over the trailing 30 sessions. Symmetric share: 35% -> 0, 50% -> 50, 65% -> 100.
+ */
+function calcVolumeStrength(stockSlices) {
+  let upTurnover = 0;
+  let downTurnover = 0;
+  let stocksWithVol = 0;
+
+  for (const bars of stockSlices) {
+    const recent = bars.slice(-31);
+    if (recent.length < 5) continue;
+    let hadVol = false;
+    for (let i = 1; i < recent.length; i++) {
+      const vol = recent[i].volume || 0;
+      if (vol <= 0) continue;
+      hadVol = true;
+      const turnoverPln = vol * recent[i].close;
+      if (recent[i].close > recent[i - 1].close) {
+        upTurnover += turnoverPln;
+      } else if (recent[i].close < recent[i - 1].close) {
+        downTurnover += turnoverPln;
+      }
+    }
+    if (hadVol) stocksWithVol++;
+  }
+
+  const totalTurnover = upTurnover + downTurnover;
+  if (stocksWithVol < 15 || totalTurnover <= 0) return null;
+
+  const upShare = (upTurnover / totalTurnover) * 100;
+  const ratio = upTurnover / Math.max(downTurnover, 1);
+  // Symmetric around 50%: 35% -> 0, 50% -> 50, 65% -> 100
+  const score = normalize(upShare, 35, 65);
+
+  return {
+    name: "Siła wolumenu",
+    value: Math.round(score),
+    label: getLabel(score),
+    description: `Udział wartości obrotu (PLN) w sesjach wzrostowych względem łącznego obrotu WIG140 (30 sesji). Udział popytu: ${upShare.toFixed(1)}%.`,
+    details: {
+      upTurnover: Math.round(upTurnover),
+      downTurnover: Math.round(downTurnover),
+      upShare: round2(upShare),
       ratio: round2(ratio),
     },
   };
 }
 
 /**
- * 5. New Highs vs Lows (weight: 15%)
- * Ratio of stocks near 52-week highs vs lows.
- */
-function calcHighLowIndex(stockHistories) {
-  const stockKeys = Object.keys(stockHistories);
-  if (stockKeys.length < 10) return null;
-
-  let newHighs = 0;
-  let newLows = 0;
-
-  for (const key of stockKeys) {
-    const bars = stockHistories[key];
-    if (bars.length < 100) continue; // Need reasonable history
-
-    const closes = bars.map((b) => b.close);
-    const current = closes[closes.length - 1];
-    const high52 = Math.max(...closes);
-    const low52 = Math.min(...closes);
-
-    // Within 5% of 52-week high
-    if (current >= high52 * 0.95) newHighs++;
-    // Within 5% of 52-week low
-    if (current <= low52 * 1.05) newLows++;
-  }
-
-  const total = newHighs + newLows;
-  if (total === 0) {
-    return {
-      name: "Nowe szczyty vs dołki",
-      value: 50,
-      label: "Neutralny",
-      description: "Brak spółek blisko rocznych ekstremiów. Rynek w neutralnej strefie.",
-      details: { highs: 0, lows: 0 },
-    };
-  }
-
-  const score = (newHighs / total) * 100;
-
-  return {
-    name: "Nowe szczyty vs dołki",
-    value: Math.round(score),
-    label: getLabel(score),
-    description: `Stosunek spółek blisko 52-tygodniowych maksimów do tych blisko minimów. Obecnie ${newHighs} spółek blisko szczytów, ${newLows} blisko dołków.`,
-    details: { highs: newHighs, lows: newLows },
-  };
-}
-
-/**
- * 6. Small vs Large Cap (weight: 10%)
- * Performance of sWIG80 vs WIG20 over last 20 sessions.
+ * 6. Małe vs duże spółki (10%)
+ * 20-session relative return of sWIG80TR vs WIG20TR.
+ * Symmetric spread [-6pp, +6pp] -> [0, 100].
  */
 function calcSmallVsLargeCap(swig80Bars, wig20Bars) {
   if (!swig80Bars || !wig20Bars) return null;
   if (swig80Bars.length < 21 || wig20Bars.length < 21) return null;
 
-  const sCloses = swig80Bars.map((b) => b.close);
-  const wCloses = wig20Bars.map((b) => b.close);
-
-  const sPerf =
-    ((sCloses[sCloses.length - 1] / sCloses[sCloses.length - 21] - 1) * 100);
-  const wPerf =
-    ((wCloses[wCloses.length - 1] / wCloses[wCloses.length - 21] - 1) * 100);
-
+  const sPerf = (swig80Bars[swig80Bars.length - 1].close / swig80Bars[swig80Bars.length - 21].close - 1) * 100;
+  const wPerf = (wig20Bars[wig20Bars.length - 1].close / wig20Bars[wig20Bars.length - 21].close - 1) * 100;
   const diff = sPerf - wPerf;
-  // -5% → 0, +5% → 100
-  const score = normalize(diff, -5, 5);
+  const score = normalize(diff, -10, 10);
 
   return {
     name: "Małe vs duże spółki",
     value: Math.round(score),
     label: getLabel(score),
-    description: `Porównanie wyników sWIG80 (małe spółki) do WIG20 (blue chipy) w ostatnich 20 sesjach. Gdy małe spółki wygrywają, inwestorzy szukają ryzyka — to sygnał chciwości. sWIG80: ${sPerf >= 0 ? "+" : ""}${sPerf.toFixed(1)}%, WIG20: ${wPerf >= 0 ? "+" : ""}${wPerf.toFixed(1)}%.`,
+    description: `Relatywna siła małych spółek (sWIG80TR) względem blue chipów (WIG20TR) w ostatnich 20 sesjach. sWIG80TR: ${sPerf >= 0 ? "+" : ""}${sPerf.toFixed(1)}%, WIG20TR: ${wPerf >= 0 ? "+" : ""}${wPerf.toFixed(1)}%.`,
     details: {
       swig: round2(sPerf),
       wig20: round2(wPerf),
@@ -463,148 +509,198 @@ function calcSmallVsLargeCap(swig80Bars, wig20Bars) {
 }
 
 /**
- * 7. Safe Haven Demand (weight: 10%)
- * Performance of WIG20 vs gold over last 20 sessions.
+ * 7. Popyt na bezpieczne aktywa (10%)
+ * 20-session return of WIG20TR vs Polish Safe-Haven Basket:
+ *   50% Polish Treasury Bonds (ETFBTBSP.WA, PLN) + 50% Gold in PLN (GC=F × USD/PLN).
+ * Symmetric spread [-6pp, +6pp] -> [0, 100].
  */
-function calcSafeHavenDemand(wig20Bars, goldBars) {
-  if (!wig20Bars || !goldBars) return null;
-  if (wig20Bars.length < 21 || goldBars.length < 21) return null;
+function calcSafeHavenDemand(wig20Bars, bondsBars, goldPlnBars) {
+  if (!wig20Bars || wig20Bars.length < 21) return null;
 
-  const wCloses = wig20Bars.map((b) => b.close);
-  const gCloses = goldBars.map((b) => b.close);
+  const wPerf = (wig20Bars[wig20Bars.length - 1].close / wig20Bars[wig20Bars.length - 21].close - 1) * 100;
+  const hasBonds = bondsBars && bondsBars.length >= 21;
+  const hasGold = goldPlnBars && goldPlnBars.length >= 21;
+  if (!hasBonds && !hasGold) return null;
 
-  const wPerf =
-    ((wCloses[wCloses.length - 1] / wCloses[wCloses.length - 21] - 1) * 100);
-  const gPerf =
-    ((gCloses[gCloses.length - 1] / gCloses[gCloses.length - 21] - 1) * 100);
+  const bondsPerf = hasBonds
+    ? (bondsBars[bondsBars.length - 1].close / bondsBars[bondsBars.length - 21].close - 1) * 100
+    : null;
+  const goldPerf = hasGold
+    ? (goldPlnBars[goldPlnBars.length - 1].close / goldPlnBars[goldPlnBars.length - 21].close - 1) * 100
+    : null;
 
-  const diff = wPerf - gPerf;
-  // -5% → 0 (fear), +5% → 100 (greed)
-  const score = normalize(diff, -5, 5);
+  const safePerf =
+    hasBonds && hasGold ? 0.5 * bondsPerf + 0.5 * goldPerf : hasBonds ? bondsPerf : goldPerf;
+  const diff = wPerf - safePerf;
+  const score = normalize(diff, -10, 10);
 
   return {
     name: "Popyt na bezpieczne aktywa",
     value: Math.round(score),
     label: getLabel(score),
-    description: `Porównanie wyników WIG20 vs złoto w ostatnich 20 sesjach. Gdy akcje wygrywają ze złotem, inwestorzy podejmują ryzyko — to sygnał chciwości. WIG20: ${wPerf >= 0 ? "+" : ""}${wPerf.toFixed(1)}%, Złoto: ${gPerf >= 0 ? "+" : ""}${gPerf.toFixed(1)}%.`,
+    description: `Porównanie stopy zwrotu WIG20TR (20 sesji) do koszyka bezpiecznych przystani w PLN (50% obligacje skarbowe TBSP + 50% złoto w PLN). WIG20TR: ${wPerf >= 0 ? "+" : ""}${wPerf.toFixed(1)}%, Safe Haven: ${safePerf >= 0 ? "+" : ""}${safePerf.toFixed(1)}%.`,
     details: {
       wig20: round2(wPerf),
-      safe: round2(gPerf),
+      safe: round2(safePerf),
+      bonds: bondsPerf != null ? round2(bondsPerf) : null,
+      goldPln: goldPerf != null ? round2(goldPerf) : null,
       diff: round2(diff),
     },
   };
 }
 
-function round2(v) {
-  return Math.round(v * 100) / 100;
-}
+// ─── Composite Aggregation for a Given Session Date ──────────────────────────
 
-// ─── Aggregation ────────────────────────────────────────
+function computeSnapshotForDate(asOfDate, data) {
+  const wig20Slice = sliceUpTo(data.wig20tr, asOfDate);
+  const swig80Slice = sliceUpTo(data.swig80tr, asOfDate);
+  const bondsSlice = sliceUpTo(data.bondsPln, asOfDate);
+  const goldPlnSlice = sliceUpTo(data.goldPln, asOfDate);
 
-const WEIGHTS = {
-  "Momentum rynku": 0.20,
-  "Siła wolumenu": 0.10,
-  "Szerokość rynku": 0.20,
-  "Zmienność rynku": 0.15,
-  "Nowe szczyty vs dołki": 0.15,
-  "Małe vs duże spółki": 0.10,
-  "Popyt na bezpieczne aktywa": 0.10,
-};
+  // Only include stocks that actually have recent data near asOfDate
+  const stockSlices = [];
+  for (const bars of Object.values(data.stockHistories)) {
+    const sl = sliceUpTo(bars, asOfDate);
+    if (sl.length >= 25) stockSlices.push(sl);
+  }
 
-function calculateFearGreedIndex(indicators) {
-  // Filter out null indicators and redistribute weights proportionally
+  const indicators = [
+    calcMomentum(wig20Slice),
+    calcMarketBreadth(stockSlices),
+    calcVolatility(wig20Slice),
+    calcHighLowIndex(stockSlices),
+    calcVolumeStrength(stockSlices),
+    calcSmallVsLargeCap(swig80Slice, wig20Slice),
+    calcSafeHavenDemand(wig20Slice, bondsSlice, goldPlnSlice),
+  ];
+
   const valid = indicators.filter(Boolean);
   if (valid.length === 0) return null;
 
   const totalWeight = valid.reduce((sum, ind) => sum + (WEIGHTS[ind.name] || 0), 0);
-  if (totalWeight === 0) return null;
+  if (totalWeight <= 0) return null;
 
   let weightedSum = 0;
   for (const ind of valid) {
-    const rawWeight = WEIGHTS[ind.name] || 0;
-    const normalizedWeight = rawWeight / totalWeight; // Redistribute
-    weightedSum += ind.value * normalizedWeight;
+    weightedSum += ind.value * ((WEIGHTS[ind.name] || 0) / totalWeight);
   }
-
   const index = Math.round(weightedSum);
 
   return {
+    date: asOfDate,
     value: index,
     label: getLabel(index),
     color: getColor(index),
-    indicators: valid,
+    indicators: valid.map((ind) => ({
+      name: ind.name,
+      value: ind.value,
+      label: ind.label,
+      description: ind.description,
+      weight: WEIGHTS[ind.name] || 0,
+      details: ind.details || null,
+    })),
     indicatorsUsed: valid.length,
-    indicatorsTotal: 7,
-    updatedAt: new Date().toISOString(),
+    updatedAt: `${asOfDate}T17:15:00.000Z`,
   };
 }
 
-// ─── Main ───────────────────────────────────────────────
+// ─── Main ────────────────────────────────────────────────────────────────────
 
 async function main() {
-  log("Starting GPW Fear & Greed Index calculation...");
-  const startTime = Date.now();
-
-  // 1. Load WIG140 stock list
-  const wig140 = loadWIG140Tickers();
-  log(`Loaded ${wig140.length} WIG140 stocks`);
-
-  // 2. Fetch index histories (Yahoo + Stooq fallback)
-  log("Fetching index histories...");
-  const [wig20Bars, wigBars, swig80Bars, mwig40Bars, goldBars] =
-    await Promise.all([
-      fetchIndexHistory(INDEX_TICKERS.wig20, "wig20"),
-      fetchIndexHistory(INDEX_TICKERS.wig, "wig"),
-      fetchIndexHistory(INDEX_TICKERS.swig80, "swig80"),
-      fetchIndexHistory(INDEX_TICKERS.mwig40, "mwig40"),
-      fetchYFChart(SAFE_HAVEN_TICKER, "3mo", "1d"),
-    ]);
+  const backfillArg = process.argv.find((a) => a.startsWith("--backfill"));
+  const backfillDays = backfillArg
+    ? parseInt(backfillArg.split("=")[1] || "255", 10)
+    : 0;
+  const fetchRange = backfillDays > 0 ? "2y" : "1y";
 
   log(
-    `  WIG20: ${wig20Bars?.length ?? 0} bars, WIG: ${wigBars?.length ?? 0} bars, sWIG80: ${swig80Bars?.length ?? 0} bars, Gold: ${goldBars?.length ?? 0} bars`
+    backfillDays > 0
+      ? `Starting GPW Fear & Greed BACKFILL for last ${backfillDays} GPW trading sessions (range=${fetchRange})...`
+      : "Starting GPW Fear & Greed daily calculation..."
+  );
+  const startTime = Date.now();
+
+  const wig140 = loadWIG140Tickers();
+  log(`Loaded ${wig140.length} WIG140 constituents`);
+
+  // Fetch benchmarks sequentially with short stagger to avoid Yahoo 429 burst limits
+  log("Fetching GPW ETF benchmarks, gold, and USD/PLN...");
+  const wig20tr = await fetchYFChart(BENCHMARKS.wig20tr, "2y", "1d");
+  await sleep(250);
+  const swig80tr = await fetchYFChart(BENCHMARKS.swig80tr, "2y", "1d");
+  await sleep(250);
+  const bondsPln = await fetchYFChart(BENCHMARKS.bondsPln, "2y", "1d");
+  await sleep(250);
+  const goldUsd = await fetchYFChart(BENCHMARKS.goldUsd, "2y", "1d");
+  await sleep(250);
+  const usdPln = await fetchYFChart(BENCHMARKS.usdPln, "2y", "1d");
+
+  const goldPln = buildGoldPlnSeries(goldUsd, usdPln);
+
+  log(
+    `  WIG20TR: ${wig20tr?.length ?? 0} | sWIG80TR: ${swig80tr?.length ?? 0} | TBSP Bonds: ${bondsPln?.length ?? 0} | Gold(PLN): ${goldPln?.length ?? 0}`
   );
 
-  // 3. Fetch individual stock histories (for breadth, volume, high-low)
-  log(`Fetching ${wig140.length} stock histories (batched)...`);
-  const stockHistories = await fetchStockHistories(wig140);
-  log(`  Got data for ${Object.keys(stockHistories).length}/${wig140.length} stocks`);
-
-  // 4. Calculate all 7 sub-indicators
-  log("Calculating sub-indicators...");
-
-  const indicators = [
-    calcMomentum(wig20Bars),
-    calcVolumeStrength(stockHistories),
-    calcMarketBreadth(stockHistories),
-    calcVolatility(wig20Bars),
-    calcHighLowIndex(stockHistories),
-    calcSmallVsLargeCap(swig80Bars, wig20Bars),
-    calcSafeHavenDemand(wig20Bars, goldBars),
-  ];
-
-  for (const ind of indicators) {
-    if (ind) {
-      log(`  ${ind.name}: ${ind.value} (${ind.label})`);
-    } else {
-      const idx = indicators.indexOf(ind);
-      const names = Object.keys(WEIGHTS);
-      log(`  ${names[idx] ?? "Unknown"}: FAILED — data unavailable`);
-    }
-  }
-
-  // 5. Aggregate
-  const result = calculateFearGreedIndex(indicators);
-  if (!result) {
-    log("ERROR: Could not calculate F&G Index — all indicators failed");
+  if (!wig20tr || wig20tr.length < 130) {
+    log("ERROR: Primary WIG20TR benchmark unavailable — aborting without corrupting history");
     process.exit(1);
   }
 
-  log(
-    `\n  ═══ GPW Fear & Greed Index: ${result.value} (${result.label}) ═══`
-  );
-  log(`  Using ${result.indicatorsUsed}/${result.indicatorsTotal} indicators`);
+  log(`Fetching ${wig140.length} WIG140 stock histories (${fetchRange})...`);
+  const stockHistories = await fetchStockHistories(wig140, fetchRange);
+  log(`  Got histories for ${Object.keys(stockHistories).length}/${wig140.length} stocks`);
 
-  // 6. Load existing history and append
+  const dataset = { wig20tr, swig80tr, bondsPln, goldPln, stockHistories };
+
+  if (backfillDays > 0) {
+    // Use real GPW trading session dates from ETFBW20TR.WA (zero weekends/holidays!)
+    const allDates = wig20tr.map((b) => b.date);
+    // Ensure at least 125 prior sessions exist for SMA125 & 52w range
+    const earliestValidIdx = Math.min(Math.max(125, allDates.length - backfillDays), allDates.length - 1);
+    const targetDates = allDates.slice(earliestValidIdx);
+
+    const rebuilt = [];
+    for (const d of targetDates) {
+      const snap = computeSnapshotForDate(d, dataset);
+      if (snap && snap.indicatorsUsed >= 6) {
+        rebuilt.push(snap);
+      }
+    }
+    if (rebuilt.length === 0) {
+      log("ERROR: Backfill produced 0 valid snapshots");
+      process.exit(1);
+    }
+    // Stamp the very latest entry with current real calculation timestamp
+    rebuilt[rebuilt.length - 1].updatedAt = new Date().toISOString();
+
+    writeFileSync(HISTORY_PATH, JSON.stringify(rebuilt, null, 2) + "\n");
+    const last = rebuilt[rebuilt.length - 1];
+    const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+    log(`\n  ═══ Backfill COMPLETE: ${rebuilt.length} real GPW sessions (${rebuilt[0].date} .. ${last.date}) ═══`);
+    log(`  Latest: ${last.date} -> ${last.value} (${last.label}), ${last.indicatorsUsed}/7 indicators`);
+    for (const ind of last.indicators) {
+      log(`    - ${ind.name}: ${ind.value} (${ind.label})`);
+    }
+    log(`  Took ${elapsed}s. Written to ${HISTORY_PATH}`);
+    return;
+  }
+
+  // Daily mode: compute for the latest actual GPW trading date from WIG20TR
+  const sessionDate = wig20tr[wig20tr.length - 1].date;
+  const snapshot = computeSnapshotForDate(sessionDate, dataset);
+  if (!snapshot || snapshot.indicatorsUsed < 5) {
+    log(
+      `ERROR: Only ${snapshot?.indicatorsUsed ?? 0}/7 indicators succeeded for ${sessionDate} — refusing to write degraded entry`
+    );
+    process.exit(1);
+  }
+  snapshot.updatedAt = new Date().toISOString();
+
+  log(`\n  ═══ GPW Fear & Greed Index (${sessionDate}): ${snapshot.value} (${snapshot.label}) — ${snapshot.indicatorsUsed}/7 ═══`);
+  for (const ind of snapshot.indicators) {
+    log(`    - ${ind.name}: ${ind.value} (${ind.label})`);
+  }
+
   let history = [];
   if (existsSync(HISTORY_PATH)) {
     try {
@@ -615,43 +711,20 @@ async function main() {
     }
   }
 
-  // Deduplicate by date — replace existing entry for today
-  const today = new Date().toISOString().slice(0, 10);
-  history = history.filter((h) => h.date !== today);
-  history.push({
-    date: today,
-    value: result.value,
-    label: result.label,
-    color: result.color,
-    indicators: result.indicators.map((ind) => ({
-      name: ind.name,
-      value: ind.value,
-      label: ind.label,
-      description: ind.description,
-      weight: WEIGHTS[ind.name] || 0,
-      details: ind.details || null,
-    })),
-    indicatorsUsed: result.indicatorsUsed,
-    updatedAt: result.updatedAt,
-  });
-
-  // Sort by date ascending
+  history = history.filter((h) => h.date !== sessionDate);
+  history.push(snapshot);
   history.sort((a, b) => a.date.localeCompare(b.date));
+  if (history.length > 730) history = history.slice(-730);
 
-  // Keep max 730 days (2 years)
-  if (history.length > 730) {
-    history = history.slice(-730);
-  }
-
-  // 7. Write
   writeFileSync(HISTORY_PATH, JSON.stringify(history, null, 2) + "\n");
-
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
   log(`Done! History now has ${history.length} entries. Took ${elapsed}s.`);
-  log(`Written to: ${HISTORY_PATH}`);
 }
 
-main().catch((err) => {
-  console.error("[F&G] Fatal error:", err);
-  process.exit(1);
-});
+// Run only when executed directly
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  main().catch((err) => {
+    console.error("[F&G] Fatal error:", err);
+    process.exit(1);
+  });
+}

@@ -4,6 +4,7 @@ import { useSEO, SITE_URL } from "../lib/seo.js";
 import { fetchFearGreed, fetchDynamicList } from "../lib/api.js";
 import { LIGHT_THEME, DARK_THEME } from "../lib/themes.js";
 import { fmt, changeFmt } from "../lib/formatters.js";
+import { getLabel, getColor } from "../components/FearGreedGauge.jsx";
 
 export default function EmbedWidgetPage({ type = "fear-greed" }) {
   const [searchParams] = useSearchParams();
@@ -40,8 +41,8 @@ export default function EmbedWidgetPage({ type = "fear-greed" }) {
   }, [type]);
 
   const val = fg?.current?.value ?? null;
-  const label = fg?.current?.label || "Ładowanie…";
-  const valColor = val == null ? theme.textMuted : val < 40 ? theme.red : val > 60 ? theme.green : theme.warning;
+  const label = val != null ? getLabel(val) : (fg?.current?.label || "Ładowanie…");
+  const valColor = val == null ? theme.textMuted : getColor(val, isDark);
 
   return (
     <div style={{ background: theme.bgCard, color: theme.text, fontFamily: "var(--font-ui)", padding: 14, minHeight: "100vh", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between", border: `1px solid ${theme.border}` }}>

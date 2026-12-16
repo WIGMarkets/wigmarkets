@@ -75,52 +75,93 @@ function buildFallbackData() {
   };
 }
 
-// Indicator metadata (descriptions, weights, detail formatters)
+// Indicator metadata (canonical order, descriptions, weights, detail formatters)
 const INDICATOR_META = {
   "Momentum rynku": {
     weight: "20%",
-    description: "Porównuje bieżący kurs WIG20 do średniej 125-sesyjnej. Wzrost ponad średnią oznacza chciwość na rynku.",
-    formatDetails: (d) => d ? `WIG20: ${d.wig20?.toFixed(2) ?? "b.d."} | SMA 125: ${d.sma125?.toFixed(2) ?? "b.d."} | Odchylenie: ${d.deviation != null ? (d.deviation > 0 ? "+" : "") + d.deviation.toFixed(2) + "%" : "b.d."}` : null,
+    description: "Porównuje bieżący kurs WIG20TR (ETFBW20TR) do średniej 125-sesyjnej (±16%). Wzrost ponad średnią sygnalizuje optymizm i chciwość.",
+    formatDetails: (d) => d ? `WIG20TR: ${d.wig20?.toFixed(2) ?? "b.d."} zł | SMA 125: ${d.sma125?.toFixed(2) ?? "b.d."} zł | Odchylenie: ${d.deviation != null ? (d.deviation > 0 ? "+" : "") + d.deviation.toFixed(2) + "%" : "b.d."}` : null,
   },
   "Szerokość rynku": {
     weight: "20%",
-    description: "Procent spółek GPW notujących powyżej swojej 50-sesyjnej średniej. Im więcej spółek rośnie, tym silniejszy jest trend wzrostowy.",
+    description: "Odsetek spółek z WIG140 (WIG20, mWIG40, sWIG80) notowanych powyżej swojej 50-sesyjnej średniej. Szeroki udział spółek potwierdza siłę trendu.",
     formatDetails: (d) => d ? `${d.above ?? "b.d."} z ${d.total ?? "b.d."} spółek (${d.pct != null ? d.pct.toFixed(1) + "%" : "b.d."}) powyżej SMA 50` : null,
   },
   "Zmienność rynku": {
     weight: "15%",
-    description: "Zmienność WIG20 w ostatnich 20 sesjach porównana do średniej rocznej. Wysoka zmienność towarzyszy panice, niska — spokojowi na rynku.",
-    formatDetails: (d) => d ? `Zmienność 20d: ${d.vol20d != null ? d.vol20d.toFixed(2) + "%" : "b.d."} | Średnia roczna: ${d.volYear != null ? d.volYear.toFixed(2) + "%" : "b.d."} | Ratio: ${d.ratio != null ? d.ratio.toFixed(2) : "b.d."}` : null,
+    description: "Zmienność 20-sesyjna WIG20TR względem średniej rocznej w symetrycznej skali logarytmicznej z korektą kierunku trendu. Skok zmienności w spadkach sygnalizuje panikę.",
+    formatDetails: (d) => d ? `Zmienność 20d: ${d.vol20d != null ? d.vol20d.toFixed(1) + "%" : "b.d."} | Roczna: ${d.volYear != null ? d.volYear.toFixed(1) + "%" : "b.d."} | Ratio: ${d.ratio != null ? d.ratio.toFixed(2) + "x" : "b.d."}` : null,
   },
   "Nowe szczyty vs dołki": {
     weight: "15%",
-    description: "Stosunek spółek blisko 52-tygodniowych maksimów do tych blisko minimów. Dominacja szczytów sygnalizuje optymizm inwestorów.",
-    formatDetails: (d) => d ? `Blisko szczytów: ${d.highs ?? "b.d."} | Blisko dołków: ${d.lows ?? "b.d."}` : null,
+    description: "Relacja spółek WIG140 blisko 52-tygodniowych maksimów do tych blisko minimów (±5%, bez podwójnego zliczania i z wygładzaniem statystycznym).",
+    formatDetails: (d) => d ? `Blisko szczytów: ${d.highs ?? "b.d."} | Blisko dołków: ${d.lows ?? "b.d."}${d.total ? ` (z ${d.total} spółek)` : ""}` : null,
   },
   "Siła wolumenu": {
     weight: "10%",
-    description: "Stosunek wolumenu w dniach wzrostowych do spadkowych w ostatnich 30 sesjach. Przewaga kupujących to sygnał chciwości.",
-    formatDetails: (d) => d ? `Wolumen wzrostowy: ${d.upVol != null ? (d.upVol / 1e9).toFixed(2) + " mld" : "b.d."} | Spadkowy: ${d.downVol != null ? (d.downVol / 1e9).toFixed(2) + " mld" : "b.d."} | Ratio: ${d.ratio != null ? d.ratio.toFixed(2) : "b.d."}` : null,
+    description: "Udział wartości obrotu w PLN podczas sesji wzrostowych względem łącznego obrotu WIG140 w ostatnich 30 sesjach (skala symetryczna 35%–65%).",
+    formatDetails: (d) => {
+      if (!d) return null;
+      if (d.upTurnover != null && d.downTurnover != null) {
+        return `Obrót wzrostowy: ${(d.upTurnover / 1e9).toFixed(2)} mld zł | Spadkowy: ${(d.downTurnover / 1e9).toFixed(2)} mld zł | Udział popytu: ${d.upShare != null ? d.upShare.toFixed(1) + "%" : "b.d."}`;
+      }
+      return `Wolumen wzrostowy: ${d.upVol != null ? (d.upVol / 1e9).toFixed(2) + " mld" : "b.d."} | Spadkowy: ${d.downVol != null ? (d.downVol / 1e9).toFixed(2) + " mld" : "b.d."} | Ratio: ${d.ratio != null ? d.ratio.toFixed(2) : "b.d."}`;
+    },
   },
   "Małe vs duże spółki": {
     weight: "10%",
-    description: "Porównanie wyników sWIG80 do WIG20 w ostatnich 20 sesjach. Gdy małe spółki wygrywają, inwestorzy szukają ryzyka — to sygnał chciwości.",
-    formatDetails: (d) => d ? `sWIG80 20d: ${d.swig != null ? d.swig.toFixed(2) + "%" : "b.d."} | WIG20 20d: ${d.wig20 != null ? d.wig20.toFixed(2) + "%" : "b.d."} | Różnica: ${d.diff != null ? d.diff.toFixed(2) + "pp" : "b.d."}` : null,
+    description: "Relatywna siła małych spółek (sWIG80TR) względem blue chipów (WIG20TR) w ostatnich 20 sesjach (±10 pp). Przewaga małych spółek oznacza apetyt na ryzyko.",
+    formatDetails: (d) => d ? `sWIG80TR 20d: ${d.swig != null ? (d.swig > 0 ? "+" : "") + d.swig.toFixed(2) + "%" : "b.d."} | WIG20TR 20d: ${d.wig20 != null ? (d.wig20 > 0 ? "+" : "") + d.wig20.toFixed(2) + "%" : "b.d."} | Różnica: ${d.diff != null ? (d.diff > 0 ? "+" : "") + d.diff.toFixed(2) + " pp" : "b.d."}` : null,
   },
   "Popyt na bezpieczne aktywa": {
     weight: "10%",
-    description: "Relatywna siła obligacji i złota vs akcji GPW. Napływy do bezpiecznych przystani kosztem akcji sygnalizują strach na rynku.",
-    formatDetails: (d) => d ? `WIG20 20d: ${d.wig20 != null ? d.wig20.toFixed(2) + "%" : "b.d."} | Obligacje/Złoto 20d: ${d.safe != null ? d.safe.toFixed(2) + "%" : "b.d."} | Różnica: ${d.diff != null ? d.diff.toFixed(2) + "pp" : "b.d."}` : null,
+    description: "Stopa zwrotu WIG20TR (20 sesji) vs koszyk bezpiecznych przystani w PLN (50% polskie obligacje skarbowe TBSP + 50% złoto w PLN, ±10 pp).",
+    formatDetails: (d) => {
+      if (!d) return null;
+      const parts = [`WIG20TR 20d: ${d.wig20 != null ? (d.wig20 > 0 ? "+" : "") + d.wig20.toFixed(2) + "%" : "b.d."}`];
+      if (d.bonds != null) parts.push(`Obligacje TBSP: ${d.bonds > 0 ? "+" : ""}${d.bonds.toFixed(2)}%`);
+      if (d.goldPln != null) parts.push(`Złoto PLN: ${d.goldPln > 0 ? "+" : ""}${d.goldPln.toFixed(2)}%`);
+      else if (d.safe != null) parts.push(`Safe Haven: ${d.safe > 0 ? "+" : ""}${d.safe.toFixed(2)}%`);
+      if (d.diff != null) parts.push(`Spread: ${d.diff > 0 ? "+" : ""}${d.diff.toFixed(2)} pp`);
+      return parts.join(" | ");
+    },
   },
 };
 
-// Zone bands for chart
+const CANONICAL_INDICATORS = Object.keys(INDICATOR_META);
+
+function shiftIsoDate(dateStr, deltaDays) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + deltaDays)).toISOString().slice(0, 10);
+}
+
+// Mini 30-session sparkline for indicator cards
+function IndicatorSparkline({ values, color }) {
+  if (!Array.isArray(values) || values.length < 2) return null;
+  const w = 76;
+  const h = 24;
+  const pts = values
+    .map((v, i) => {
+      const x = (i / (values.length - 1)) * w;
+      const y = h - 2 - (Math.max(0, Math.min(100, v)) / 100) * (h - 4);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ display: "block", flexShrink: 0 }} aria-hidden="true">
+      <line x1="0" y1={h / 2} x2={w} y2={h / 2} stroke="currentColor" strokeOpacity="0.16" strokeWidth="1" strokeDasharray="2 2" />
+      <polyline points={pts} fill="none" stroke={color} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+// Zone bands for chart (matches unified 0-24 / 25-44 / 45-55 / 56-74 / 75-100 scale)
 const ZONE_BANDS = [
-  { from: 75, to: 100, color: "rgba(16, 185, 129, 0.06)" },
-  { from: 55, to: 75,  color: "rgba(34, 197, 94, 0.04)" },
-  { from: 45, to: 55,  color: "rgba(234, 179, 8, 0.03)" },
-  { from: 25, to: 45,  color: "rgba(249, 115, 22, 0.04)" },
-  { from: 0,  to: 25,  color: "rgba(239, 68, 68, 0.06)" },
+  { from: 75, to: 100, color: "rgba(16, 185, 129, 0.08)" },
+  { from: 56, to: 75,  color: "rgba(34, 197, 94, 0.05)" },
+  { from: 45, to: 56,  color: "rgba(234, 179, 8, 0.04)" },
+  { from: 25, to: 45,  color: "rgba(249, 115, 22, 0.05)" },
+  { from: 0,  to: 25,  color: "rgba(239, 68, 68, 0.08)" },
 ];
 
 export default function FearGreedPage({ theme }) {
@@ -158,20 +199,33 @@ export default function FearGreedPage({ theme }) {
       .finally(() => setLoading(false));
   }, []);
 
-  // Chart data computation — must be before any conditional returns
+  // Chart data computation — filter by real calendar days (not entry count)
   const allHistory = data ? (data.history || []).filter(h => h && typeof h.value === "number" && !isNaN(h.value)) : [];
   const sliceDays = RANGES.find(r => r.key === range)?.days ?? 365;
-  const chartSlice = allHistory.slice(-sliceDays);
+  const latestHistDate = allHistory.length > 0 ? allHistory[allHistory.length - 1].date : null;
+  const chartSlice = (() => {
+    if (range === "max" || !latestHistDate) return allHistory;
+    const cutoff = shiftIsoDate(latestHistDate, -sliceDays);
+    const filtered = allHistory.filter(h => !h.date || h.date >= cutoff);
+    return filtered.length >= 2 ? filtered : allHistory.slice(-Math.min(allHistory.length, 30));
+  })();
   const chartData = chartSlice.map(h => h.value);
   const chartDates = chartSlice.map(h => h.date || "");
+
+  const rangeMinEntry = chartSlice.length > 0 ? chartSlice.reduce((a, b) => (b.value < a.value ? b : a)) : null;
+  const rangeMaxEntry = chartSlice.length > 0 ? chartSlice.reduce((a, b) => (b.value > a.value ? b : a)) : null;
 
   const updateHoverFromClientX = useCallback((clientX) => {
     const svg = svgRef.current;
     if (!svg || chartData.length === 0) return;
     const rect = svg.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    // Map mouse position accurately to the plot area [PAD.l .. CW - PAD.r] inside viewBox
+    const svgX = ((clientX - rect.left) / Math.max(rect.width, 1)) * CW;
+    const plotWidth = CW - PAD.l - PAD.r;
+    const ratio = Math.max(0, Math.min(1, (svgX - PAD.l) / plotWidth));
     const idx = Math.round(ratio * (chartData.length - 1));
-    setHover({ index: idx, ratioX: ratio, value: chartData[idx], date: chartDates[idx] });
+    const exactRatioX = toX(idx, chartData.length) / CW;
+    setHover({ index: idx, ratioX: exactRatioX, value: chartData[idx], date: chartDates[idx] });
   }, [chartData, chartDates]);
 
   const handleMouseMove = useCallback((e) => {
@@ -228,6 +282,10 @@ export default function FearGreedPage({ theme }) {
   const weekAgo = data.historical?.weekAgo;
   const monthAgo = data.historical?.monthAgo;
   const yearAgo = data.historical?.yearAgo;
+  const histDates = data.historicalDates || {};
+  const indicatorTrends = data.indicatorTrends || {};
+  const indicatorByName = Object.fromEntries(indicators.filter(f => f && f.name).map(f => [f.name, f]));
+  const orderedIndicators = CANONICAL_INDICATORS.map((name) => indicatorByName[name] || { name, missing: true });
 
   // Chart SVG paths
   const pts = chartData.length > 1
@@ -311,9 +369,11 @@ export default function FearGreedPage({ theme }) {
               <h1 style={{ fontSize: isMobile ? 24 : 32, fontWeight: 700, color: theme.textBright, margin: "0 0 6px", lineHeight: 1.2 }}>
                 GPW Fear & Greed Index
               </h1>
-              {updatedStr && !isFallback && (
+              {(data.current?.date || updatedStr) && !isFallback && (
                 <div style={{ fontSize: 13, color: theme.textMuted, marginBottom: 4 }}>
-                  Ostatnia aktualizacja: {updatedStr}
+                  {data.current?.date ? `Sesja GPW: ${formatDate(data.current.date)}` : ""}
+                  {data.current?.date && updatedStr ? " · " : ""}
+                  {updatedStr ? `Aktualizacja: ${updatedStr}` : ""}
                 </div>
               )}
               <p style={{ fontSize: 14, color: theme.textSecondary, margin: 0, lineHeight: 1.5 }}>
@@ -424,16 +484,17 @@ export default function FearGreedPage({ theme }) {
               marginRight: "auto",
             }}>
               {[
-                { label: "Wczoraj", val: yesterday },
-                { label: "Tydzień temu", val: weekAgo },
-                { label: "Miesiąc temu", val: monthAgo },
-                { label: "Rok temu", val: yearAgo },
+                { label: "Poprzednia sesja", val: yesterday, date: histDates.yesterday },
+                { label: "Tydzień temu", val: weekAgo, date: histDates.weekAgo },
+                { label: "Miesiąc temu", val: monthAgo, date: histDates.monthAgo },
+                { label: "Rok temu", val: yearAgo, date: histDates.yearAgo },
               ].map((item, idx) => (
                 <div
                   key={item.label}
+                  title={item.date ? `Sesja z dnia ${formatDate(item.date)}` : undefined}
                   className="fg-animate"
                   style={{
-                    animationDelay: `${600 + idx * 100}ms`,
+                    animationDelay: `${60 + idx * 40}ms`,
                     background: theme.bgCardAlt,
                     border: `1px solid ${theme.border}`,
                     borderRadius: 4,
@@ -445,7 +506,7 @@ export default function FearGreedPage({ theme }) {
                   onMouseEnter={e => { e.currentTarget.style.borderColor = theme.borderHover || theme.textMuted; }}
                   onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; }}
                 >
-                  <div style={{ fontSize: 11, color: theme.textMuted, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 8, fontWeight: 600 }}>
+                  <div style={{ fontSize: 11, color: theme.textMuted, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 6, fontWeight: 600 }}>
                     {item.label}
                   </div>
                   {item.val != null ? (
@@ -456,8 +517,9 @@ export default function FearGreedPage({ theme }) {
                       <div style={{ fontSize: 12, color: getColor(item.val, theme.isDark), fontWeight: 500, marginTop: 4 }}>
                         {getLabel(item.val)}
                       </div>
-                      <div style={{ marginTop: 6 }}>
+                      <div style={{ marginTop: 6, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
                         {diffArrow(item.val)}
+                        {item.date && <span style={{ fontSize: 10, color: theme.textMuted, fontFamily: "var(--font-mono)" }}>{formatDateShort(item.date)}</span>}
                       </div>
                     </>
                   ) : (
@@ -470,7 +532,7 @@ export default function FearGreedPage({ theme }) {
         </div>
 
         {/* HISTORY CHART */}
-        <div className="fg-animate" style={{ animationDelay: "800ms", marginBottom: 32 }}>
+        <div className="fg-animate" style={{ animationDelay: "80ms", marginBottom: 32 }}>
           <div style={{
             background: theme.bgCard,
             border: `1px solid ${theme.border}`,
@@ -485,8 +547,8 @@ export default function FearGreedPage({ theme }) {
                 </div>
                 {hover ? (
                   <div style={{ fontSize: 13, color: theme.textSecondary }}>
-                    {formatDate(hover.date)} — <span style={{ color: getColor(hover.value), fontWeight: 700 }}>{hover.value}</span>{" "}
-                    <span style={{ color: getColor(hover.value) }}>{getLabel(hover.value)}</span>
+                    {formatDate(hover.date)} — <span style={{ color: getColor(hover.value, theme.isDark), fontWeight: 700 }}>{hover.value}</span>{" "}
+                    <span style={{ color: getColor(hover.value, theme.isDark) }}>{getLabel(hover.value)}</span>
                   </div>
                 ) : (
                   <div style={{ fontSize: 13, color: theme.textMuted }}>Najedź na wykres, aby zobaczyć wartość</div>
@@ -535,11 +597,25 @@ export default function FearGreedPage({ theme }) {
                     </linearGradient>
                   </defs>
 
+                  {/* Zone background bands */}
+                  {ZONE_BANDS.map((z) => (
+                    <rect
+                      key={z.from}
+                      x={PAD.l}
+                      y={toY(z.to)}
+                      width={CW - PAD.l - PAD.r}
+                      height={Math.max(0, toY(z.from) - toY(z.to))}
+                      fill={z.color}
+                    />
+                  ))}
+
                   {/* Gridlines */}
-                  {[25, 50, 75].map(gv => (
+                  {[25, 45, 55, 75].map(gv => (
                     <g key={gv}>
                       <line x1={PAD.l} y1={toY(gv)} x2={CW - PAD.r} y2={toY(gv)} stroke={theme.border} strokeWidth="0.8" strokeDasharray="4 4" opacity="0.7" />
-                      <text x={PAD.l - 6} y={toY(gv) + 3.5} fill={theme.textSecondary} fontSize="10" textAnchor="end" fontFamily="var(--font-mono)" opacity="0.9">{gv}</text>
+                      {(gv === 25 || gv === 55 || gv === 75) && (
+                        <text x={PAD.l - 6} y={toY(gv) + 3.5} fill={theme.textSecondary} fontSize="10" textAnchor="end" fontFamily="var(--font-mono)" opacity="0.9">{gv}</text>
+                      )}
                     </g>
                   ))}
 
@@ -564,7 +640,7 @@ export default function FearGreedPage({ theme }) {
                   {hover && (
                     <>
                       <line x1={toX(hover.index, chartData.length)} y1={PAD.t} x2={toX(hover.index, chartData.length)} y2={CH - PAD.b} stroke={theme.textSecondary} strokeWidth="1" strokeDasharray="4 3" opacity="0.5" />
-                      <circle cx={toX(hover.index, chartData.length)} cy={toY(hover.value)} r="5" fill={getColor(hover.value)} stroke={theme.bgCard} strokeWidth="2" />
+                      <circle cx={toX(hover.index, chartData.length)} cy={toY(hover.value)} r="5" fill={getColor(hover.value, theme.isDark)} stroke={theme.bgCard} strokeWidth="2" />
                     </>
                   )}
                 </svg>
@@ -590,8 +666,8 @@ export default function FearGreedPage({ theme }) {
                   boxShadow: "0 4px 20px rgba(0,0,0,0.25)",
                 }}>
                   <div style={{ fontSize: 11, color: theme.textSecondary, marginBottom: 4 }}>{formatDate(hover.date)}</div>
-                  <div style={{ fontSize: 24, fontWeight: 700, color: getColor(hover.value), lineHeight: 1, fontFamily: "var(--font-mono)" }}>{hover.value}</div>
-                  <div style={{ fontSize: 11, color: getColor(hover.value), fontWeight: 600, marginTop: 3 }}>{getLabel(hover.value)}</div>
+                  <div style={{ fontSize: 24, fontWeight: 700, color: getColor(hover.value, theme.isDark), lineHeight: 1, fontFamily: "var(--font-mono)" }}>{hover.value}</div>
+                  <div style={{ fontSize: 11, color: getColor(hover.value, theme.isDark), fontWeight: 600, marginTop: 3 }}>{getLabel(hover.value)}</div>
                 </div>
               )}
             </div>
@@ -613,11 +689,11 @@ export default function FearGreedPage({ theme }) {
                 ))}
               </div>
               <div style={{ fontSize: 12, color: theme.textMuted }}>
-                {data.yearMin != null && (
-                  <span>Min: <span style={{ color: getColor(data.yearMin), fontWeight: 600 }}>{data.yearMin}</span>{data.yearMinDate && ` (${formatDateShort(data.yearMinDate)})`}</span>
+                {rangeMinEntry && (
+                  <span>Min ({range}): <span style={{ color: getColor(rangeMinEntry.value, theme.isDark), fontWeight: 600 }}>{rangeMinEntry.value}</span>{rangeMinEntry.date && ` (${formatDateShort(rangeMinEntry.date)})`}</span>
                 )}
-                {data.yearMax != null && (
-                  <span style={{ marginLeft: 16 }}>Max: <span style={{ color: getColor(data.yearMax), fontWeight: 600 }}>{data.yearMax}</span>{data.yearMaxDate && ` (${formatDateShort(data.yearMaxDate)})`}</span>
+                {rangeMaxEntry && (
+                  <span style={{ marginLeft: 16 }}>Max ({range}): <span style={{ color: getColor(rangeMaxEntry.value, theme.isDark), fontWeight: 600 }}>{rangeMaxEntry.value}</span>{rangeMaxEntry.date && ` (${formatDateShort(rangeMaxEntry.date)})`}</span>
                 )}
               </div>
             </div>
@@ -625,7 +701,7 @@ export default function FearGreedPage({ theme }) {
         </div>
 
         {/* COMPONENT CARDS */}
-        <div className="fg-animate" style={{ animationDelay: "1000ms", marginBottom: 32 }}>
+        <div className="fg-animate" style={{ animationDelay: "120ms", marginBottom: 32 }}>
           <div style={{ fontSize: 10, color: theme.textSecondary, textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 600, marginBottom: 16 }}>
             Składowe indeksu
             {!isFallback && data.current?.indicatorsUsed != null && (
@@ -635,28 +711,28 @@ export default function FearGreedPage({ theme }) {
             )}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", gap: 16 }}>
-            {indicators.filter(f => f && f.name).map((f, idx) => {
-              const fv = typeof f.value === "number" ? f.value : 50;
-              const fc = getColor(fv);
-              const fl = getLabel(fv);
+            {orderedIndicators.map((f, idx) => {
+              const isMissing = f.missing === true;
+              const fv = !isMissing && typeof f.value === "number" ? f.value : null;
+              const fc = fv != null ? getColor(fv, theme.isDark) : theme.textMuted;
+              const fl = fv != null ? getLabel(fv) : "Brak danych";
               const meta = INDICATOR_META[f.name] || {};
               const weight = meta.weight || (f.weight ? `${(f.weight * 100).toFixed(0)}%` : "");
-              const desc = f.description || meta.description || "";
-              const detailStr = meta.formatDetails ? meta.formatDetails(f.details) : null;
-
-              // Mini sparkline from history (last 30 values for this indicator)
-              // Not available from API per indicator, so skip
+              const desc = (!isMissing && f.description) || meta.description || "";
+              const detailStr = !isMissing && meta.formatDetails ? meta.formatDetails(f.details) : null;
+              const trend = indicatorTrends[f.name];
 
               return (
                 <div
                   key={f.name}
                   className="fg-animate"
                   style={{
-                    animationDelay: `${1000 + idx * 80}ms`,
+                    animationDelay: `${120 + idx * 30}ms`,
                     background: theme.bgCard,
                     border: `1px solid ${theme.border}`,
                     borderRadius: 12,
                     padding: isMobile ? "16px" : "20px 24px",
+                    opacity: isMissing ? 0.65 : 1,
                     transition: "border-color 0.2s",
                   }}
                   onMouseEnter={e => e.currentTarget.style.borderColor = theme.textMuted}
@@ -668,15 +744,23 @@ export default function FearGreedPage({ theme }) {
                     {weight && <div style={{ fontSize: 12, color: theme.textMuted, fontFamily: "var(--font-mono)", flexShrink: 0, marginLeft: 8 }}>{weight}</div>}
                   </div>
 
-                  {/* Value + label */}
-                  <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 12 }}>
-                    <div style={{ fontSize: 32, fontWeight: 700, color: fc, lineHeight: 1, fontFamily: "var(--font-mono)" }}>{fv}</div>
-                    <div style={{ fontSize: 13, color: fc, fontWeight: 500 }}>{fl}</div>
+                  {/* Value + label + 30-session sparkline */}
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 12 }}>
+                    <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+                      <div style={{ fontSize: 32, fontWeight: 700, color: fc, lineHeight: 1, fontFamily: "var(--font-mono)" }}>
+                        {fv != null ? fv : "—"}
+                      </div>
+                      <div style={{ fontSize: 13, color: fc, fontWeight: 500 }}>{fl}</div>
+                    </div>
+                    {!isMissing && trend && trend.length >= 2 && (
+                      <div title="Trend z ostatnich 30 sesji" style={{ color: theme.textMuted }}>
+                        <IndicatorSparkline values={trend} color={fc} />
+                      </div>
+                    )}
                   </div>
 
                   {/* Progress bar with marker dot */}
                   <div style={{ position: "relative", height: 6, background: theme.bgElevated, borderRadius: 3, marginBottom: 14, overflow: "visible" }}>
-                    {/* Gradient bar */}
                     <div style={{
                       position: "absolute",
                       top: 0, left: 0, bottom: 0,
@@ -685,19 +769,20 @@ export default function FearGreedPage({ theme }) {
                       background: "linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #10b981)",
                       opacity: 0.25,
                     }} />
-                    {/* Marker dot */}
-                    <div style={{
-                      position: "absolute",
-                      top: "50%",
-                      left: `${Math.min(100, Math.max(0, fv))}%`,
-                      transform: "translate(-50%, -50%)",
-                      width: 10,
-                      height: 10,
-                      borderRadius: "50%",
-                      background: fc,
-                      boxShadow: `0 0 8px ${fc}`,
-                      transition: "left 0.8s ease",
-                    }} />
+                    {fv != null && (
+                      <div style={{
+                        position: "absolute",
+                        top: "50%",
+                        left: `${Math.min(100, Math.max(0, fv))}%`,
+                        transform: "translate(-50%, -50%)",
+                        width: 10,
+                        height: 10,
+                        borderRadius: "50%",
+                        background: fc,
+                        boxShadow: `0 0 8px ${fc}`,
+                        transition: "left 0.6s ease",
+                      }} />
+                    )}
                   </div>
 
                   {/* Description */}
@@ -720,7 +805,7 @@ export default function FearGreedPage({ theme }) {
         </div>
 
         {/* METHODOLOGY (collapsible) */}
-        <div className="fg-animate" style={{ animationDelay: "1200ms", marginBottom: 20 }}>
+        <div className="fg-animate" style={{ animationDelay: "160ms", marginBottom: 20 }}>
           <div style={{
             background: theme.bgCard,
             border: `1px solid ${theme.border}`,
@@ -789,7 +874,7 @@ export default function FearGreedPage({ theme }) {
                 </div>
 
                 <p style={{ fontSize: 13, color: theme.textSecondary, lineHeight: 1.7, margin: 0 }}>
-                  Dane rynkowe pobierane ze Stooq.pl. Obliczenia wykonywane codziennie po zamknięciu sesji GPW.
+                  Dane rynkowe obejmują indeksy dochodowe GPW (Beta ETF WIG20TR, sWIG80TR, obligacje skarbowe TBSP), złoto przeliczone na PLN (GC=F × USD/PLN) oraz ok. 138 spółek z indeksów WIG20, mWIG40 i sWIG80 (źródło: Yahoo Finance). Obliczenia wykonywane są codziennie po zamknięciu sesji GPW (po 17:05 CET).
                 </p>
               </div>
             </div>
@@ -797,7 +882,7 @@ export default function FearGreedPage({ theme }) {
         </div>
 
         {/* DISCLAIMER */}
-        <div className="fg-animate" style={{ animationDelay: "1300ms" }}>
+        <div className="fg-animate" style={{ animationDelay: "180ms" }}>
           <div style={{
             background: theme.bgCard,
             border: `1px solid ${theme.border}`,

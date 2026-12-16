@@ -30,7 +30,7 @@ export default function MethodologyPage({ theme }) {
     {
       title: "3. GPW Fear & Greed Index (0–100)",
       items: [
-        "Autorski indeks sentymentu polskiego rynku akcji wyliczany z 7 składowych: momentum WIG20 vs średnia krocząca, szerokość rynku (spółki rosnące vs spadające), zmienność rynku, relacja nowych szczytów i dołków 52-tygodniowych, wolumen wzrostów vs spadków, relacja małych i dużych spółek (sWIG80 vs WIG20) oraz popyt na bezpieczne aktywa.",
+        "Autorski indeks sentymentu polskiego rynku akcji wyliczany codziennie po zamknięciu sesji GPW z 7 składowych (skala 0–100): momentum WIG20TR (ETFBW20TR) vs SMA125 (20%), szerokość rynku WIG140 powyżej SMA50 (20%), zmienność 20d vs roczna w skali logarytmicznej z korektą kierunku (15%), nowe 52-tygodniowe szczyty vs dołki (15%), udział wartości obrotu w PLN w sesjach wzrostowych (10%), relacja małych do dużych spółek sWIG80TR vs WIG20TR (10%) oraz popyt na bezpieczne aktywa (WIG20TR vs koszyk 50% polskie obligacje skarbowe TBSP + 50% złoto w PLN, 10%).",
       ],
     },
     {
