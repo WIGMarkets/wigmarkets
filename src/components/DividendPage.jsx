@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { DIVIDENDS, MONTHS_PL } from "../data/dividends.js";
 import { fmt } from "../lib/formatters.js";
@@ -52,18 +52,23 @@ const TABS = [
 ];
 
 // ─── Calendar Tab ──────────────────────────────────────────────────
-function CalendarView({ theme, isMobile, onSelectStock }) {
+function CalendarView({ theme, isMobile, onSelectStock, filterYear = null }) {
   const [selectedMonth, setSelectedMonth] = useState(null);
   const [showPast, setShowPast] = useState(false);
 
   const dividends = useMemo(() => {
     const all = getActiveDividends();
+    if (filterYear) {
+      return all
+        .filter(d => String(d.exDate).startsWith(filterYear))
+        .sort((a, b) => parseDate(a.exDate) - parseDate(b.exDate));
+    }
     const now = new Date();
     now.setHours(0, 0, 0, 0);
     return all
       .filter(d => showPast || parseDate(d.exDate) >= now)
       .sort((a, b) => parseDate(a.exDate) - parseDate(b.exDate));
-  }, [showPast]);
+  }, [showPast, filterYear]);
 
   // Group by month
   const byMonth = useMemo(() => {
@@ -548,6 +553,8 @@ function CalculatorView({ theme, isMobile }) {
 // ─── Main Page Component ───────────────────────────────────────────
 export default function DividendPage({ theme }) {
   const navigate = useNavigate();
+  const { year: yearParam } = useParams();
+  const validYear = ["2025", "2026", "2027"].includes(yearParam) ? yearParam : null;
   const isMobile = useIsMobile();
   const onSelectStock = useCallback((stock) => {
     navigate(`/spolka/${stock.ticker}`);
@@ -555,9 +562,13 @@ export default function DividendPage({ theme }) {
   const [activeTab, setActiveTab] = useState("kalendarz");
 
   useSEO({
-    path: "/dywidendy",
-    title: "Dywidendy GPW — kalendarz, ranking i kalkulator — WIGmarkets.pl",
-    description: "Kalendarz dywidend GPW, ranking spółek o najwyższej stopie dywidendy oraz kalkulator dochodu pasywnego z akcji polskich spółek.",
+    path: validYear ? `/dywidendy/${validYear}` : "/dywidendy",
+    title: validYear
+      ? `Kalendarz dywidend GPW ${validYear} — terminy i stopy wypłat | WIGmarkets.pl`
+      : "Dywidendy GPW — kalendarz, ranking i kalkulator — WIGmarkets.pl",
+    description: validYear
+      ? `Sprawdź wypłaty dywidend spółek GPW w ${validYear} roku: wysokość na akcję, stopa dywidendy, dzień dywidendy oraz dzień wypłaty.`
+      : "Kalendarz dywidend GPW, ranking spółek o najwyższej stopie dywidendy oraz kalkulator dochodu pasywnego z akcji polskich spółek.",
   });
 
   return (
@@ -567,11 +578,37 @@ export default function DividendPage({ theme }) {
         <div style={{ marginBottom: 20 }}>
           <h1 style={{ fontSize: isMobile ? 22 : 28, fontWeight: 800, color: theme.textBright, margin: 0, display: "flex", alignItems: "center", gap: 10 }}>
             <Icon name="calendar" size={isMobile ? 24 : 28} color={theme.accent} />
-            Dywidendy GPW
+            {validYear ? `Dywidendy GPW ${validYear}` : "Dywidendy GPW"}
           </h1>
-          <p style={{ fontSize: 13, color: theme.textSecondary, margin: "6px 0 0", lineHeight: 1.5 }}>
+          <p style={{ fontSize: 13, color: theme.textSecondary, margin: "6px 0 10px", lineHeight: 1.5 }}>
             Kalendarz dywidend, ranking spółek dywidendowych i kalkulator zwrotu z dywidend na GPW
           </p>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+            {[
+              { to: "/dywidendy", label: "Wszystkie", active: !validYear },
+              { to: "/dywidendy/2025", label: "2025", active: validYear === "2025" },
+              { to: "/dywidendy/2026", label: "2026", active: validYear === "2026" },
+              { to: "/dywidendy/2027", label: "2027", active: validYear === "2027" },
+            ].map(yr => (
+              <Link
+                key={yr.to}
+                to={yr.to}
+                style={{
+                  padding: "4px 10px",
+                  borderRadius: 4,
+                  fontSize: 12,
+                  fontWeight: 600,
+                  fontFamily: "var(--font-mono)",
+                  textDecoration: "none",
+                  border: `1px solid ${yr.active ? theme.accent : theme.border}`,
+                  background: yr.active ? theme.accentBg : theme.bgCard,
+                  color: yr.active ? theme.textBright : theme.textSecondary,
+                }}
+              >
+                {yr.label}
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Sub-tabs */}
@@ -605,7 +642,7 @@ export default function DividendPage({ theme }) {
 
       {/* Content */}
       <div style={{ padding: isMobile ? "0 12px 40px" : "0 24px 60px", maxWidth: 1400, margin: "0 auto" }}>
-        {activeTab === "kalendarz" && <CalendarView theme={theme} isMobile={isMobile} onSelectStock={onSelectStock} />}
+        {activeTab === "kalendarz" && <CalendarView theme={theme} isMobile={isMobile} onSelectStock={onSelectStock} filterYear={validYear} />}
         {activeTab === "ranking" && <RankingView theme={theme} isMobile={isMobile} onSelectStock={onSelectStock} />}
         {activeTab === "kalkulator" && <CalculatorView theme={theme} isMobile={isMobile} />}
       </div>

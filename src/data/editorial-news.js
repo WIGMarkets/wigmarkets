@@ -1,0 +1,115 @@
+export const EDITORIAL_NEWS = [
+  {
+    slug: "podsumowanie-rynku-gpw-grudzien-2026-banki-i-surowce",
+    title: "Banki i sektor surowcowy podtrzymują nastroje na GPW — przegląd WIG20",
+    summary: "Największe polskie banki oraz KGHM pozostają kluczowymi filarami indeksu WIG20 w końcówce 2026 roku. Sprawdzamy wyceny P/E, oczekiwania dywidendowe oraz sentyment inwestorów.",
+    category: "Rynek GPW",
+    publishedAt: "2026-12-15T16:45:00+01:00",
+    authorSlug: "marek-kowalczyk",
+    tickers: ["PKO", "PEO", "KGH", "PKN"],
+    paragraphs: [
+      "Na Giełdzie Papierów Wartościowych w Warszawie końcówka roku upływa pod znakiem selektywnego napływu kapitału do spółek o wysokiej płynności i stabilnych przepływach gotówkowych. Indeks WIG20 utrzymuje się w centrum uwagi inwestorów zagranicznych dzięki relatywnie atrakcyjnym mnożnikom wyceny na tle rynków bazowych.",
+      "W sektorze bankowym (PKO BP, Bank Pekao, ING BSK, Erste Bank Polska d. Santander BP) kluczowym tematem pozostaje potencjał do wypłaty wysokich dywidend w 2027 roku oraz odporność wyniku odsetkowego przy stabilnych stopach procentowych NBP.",
+      "Z kolei notowania KGHM i PKN Orlen pozostają wrażliwe na globalne ceny miedzi, ropy oraz kurs USD/PLN, który bezpośrednio wpływa na przeliczenie przychodów surowcowych na polskiego złotego.",
+    ],
+  },
+  {
+    slug: "oki-2027-vs-ike-ikze-co-sie-zmieni-dla-inwestorow-gpw",
+    title: "OKI 2027 a IKE i IKZE — jak połączyć limity zwolnień z podatku Belki",
+    summary: "Osobiste Konto Inwestycyjne (OKI) planowane na 2027 rok wprowadza kwotę wolną od podatku do 100 000 zł. Wyjaśniamy, jak efektywnie łączyć je z IKE oraz IKZE.",
+    category: "Podatki i Prawo",
+    publishedAt: "2026-12-14T11:20:00+01:00",
+    authorSlug: "tomasz-nowakowski",
+    tickers: ["XTP", "GPW"],
+    paragraphs: [
+      "Dla inwestorów indywidualnych na GPW i rynkach ETF nadchodzący 2027 rok przynosi istotną zmianę w architekturze oszczędzania długoterminowego. Obok sprawdzonych kont IKE oraz IKZE pojawia się projekt Osobistego Konta Inwestycyjnego (OKI) z limitem zwolnienia do 100 000 zł.",
+      "W praktyce IKE pozostaje bezkonkurencyjne w wieloletnim horyzoncie emerytalnym dzięki całkowitemu zwolnieniu z 19% podatku Belki bez limitu wartości zgromadzonego kapitału, natomiast IKZE daje natychmiastową korzyść w rozliczeniu PIT.",
+      "W naszym interaktywnym kalkulatorze IKE/IKZE/OKI możesz porównać wszystkie cztery typy rachunków na własnych parametrach wpłat i stopy zwrotu.",
+    ],
+  },
+  {
+    slug: "spolki-dywidendowe-gpw-2026-2027-na-co-zwrocic-uwage",
+    title: "Dywidendy na GPW 2026/2027: banki, ubezpieczyciele i przemysł w czołówce",
+    summary: "Przegląd spółek o najdłuższych seriach wypłat dywidendy na GPW — od Kęt i PZU po banki oraz Dom Development.",
+    category: "Dywidendy",
+    publishedAt: "2026-12-12T09:30:00+01:00",
+    authorSlug: "anna-zielinska",
+    tickers: ["PZU", "KTY", "DOM", "PKO", "PEO", "XTP"],
+    paragraphs: [
+      "Inwestowanie dywidendowe na GPW od lat stanowi jedną z najpopularniejszych strategii wśród polskich inwestorów indywidualnych. Wiele spółek z mWIG40 i WIG20 dzieli się zyskiem nieprzerwanie od ponad dekady.",
+      "Oceniając atrakcyjność dywidendy, nie należy patrzeć wyłącznie na nominalną stopę wypłaty (Dividend Yield). Równie ważne są wskaźnik wypłaty (Payout Ratio), generowane wolne przepływy pieniężne (FCF) oraz poziom zadłużenia netto.",
+      "Wszystkie nadchodzące terminy odcięcia praw do dywidendy (ex-date) oraz daty wypłat znajdziesz w naszym kalendarzu dywidend GPW.",
+    ],
+  },
+  {
+    slug: "etf-na-sp500-czy-globalny-vwce-porownanie-dla-polaka",
+    title: "ETF na S&P 500 czy globalny VWCE — co lepiej pasuje do portfela z Polski?",
+    summary: "Porównujemy koszty TER, ekspozycję walutową USD/PLN, dywersyfikację geograficzną oraz dostępność w ramach IKE/IKZE.",
+    category: "ETF i Świat",
+    publishedAt: "2026-12-10T14:00:00+01:00",
+    authorSlug: "tomasz-nowakowski",
+    tickers: ["ETFBSPXPL", "ETFBW20TR"],
+    paragraphs: [
+      "Polscy inwestorzy coraz częściej łączą ekspozycję na krajową GPW z globalnymi funduszami ETF notowanymi na giełdach we Frankfurcie i Londynie. Najczęstszy dylemat dotyczy wyboru między indeksem amerykańskim S&P 500 (np. CSPX/SXR8) a koszykiem całego świata FTSE All-World (VWCE).",
+      "Fundusz śledzący S&P 500 cechuje się niższym kosztem rocznym TER (często 0,07%), ale koncentruje ryzyko w jednej gospodarce i w sektorze technologicznym USA. VWCE zapewnia automatyczną ekspozycję na rynki rozwinięte i wschodzące.",
+      "Wszystkie parametry kluczowych funduszy ETF dostępnych dla inwestorów z Polski zestawiamy w nowej bazie ETF na WIGmarkets.pl.",
+    ],
+  },
+  {
+    slug: "zloto-i-kurs-dolara-jak-wplywaja-na-wycene-w-pln",
+    title: "Złoto w USD a złoto w PLN — dlaczego kurs dolara decyduje o zysku Polaka",
+    summary: "Wyjaśniamy mechanizm podwójnej ekspozycji przy inwestowaniu w metale szlachetne i akcje amerykańskie z perspektywy złotego.",
+    category: "Waluty i Surowce",
+    publishedAt: "2026-12-08T10:15:00+01:00",
+    authorSlug: "marek-kowalczyk",
+    tickers: ["KGH"],
+    paragraphs: [
+      "Cena uncji złota kwotowana jest globalnie w dolarze amerykańskim (XAU/USD). Oznacza to, że polski inwestor kupujący fizyczne złoto lub ETF na ten kruszec w praktyce posiada ekspozycję na dwa czynniki: cenę samego surowca oraz kurs USD/PLN.",
+      "Gdy dolar umacnia się względem złotego, stopa zwrotu liczona w PLN rośnie szybciej niż wynikałoby to z samego wykresu dolarowego. Z kolei silny złoty potrafi skorygować część wzrostów kruszcu.",
+      "Bieżące notowania złota w USD i orientacyjne przeliczenie na PLN śledzisz na żywo w dziale Surowce oraz Waluty NBP.",
+    ],
+  },
+  {
+    slug: "jak-czytac-komunikaty-espi-i-ebi-przewodnik-inwestora",
+    title: "Komunikaty ESPI i EBI na GPW — na jakie raporty reaguje rynek najsilniej",
+    summary: "Praktyczny poradnik czytania raportów bieżących: szacunki wyników, rekomendacje dywidend, ABB oraz transakcje insiderów.",
+    category: "Edukacja rynkowa",
+    publishedAt: "2026-12-05T13:40:00+01:00",
+    authorSlug: "anna-zielinska",
+    tickers: ["PKN", "CDR", "ALE", "LPP"],
+    paragraphs: [
+      "System ESPI to oficjalny kanał przekazywania informacji poufnych i okresowych przez spółki notowane na głównym rynku GPW. To z niego jako pierwsze trafiają na rynek dane o szacunkowych wynikach kwartalnych, dużych kontraktach, wezwaniach czy projektach uchwał WZA.",
+      "Szczególną uwagę warto zwracać na raporty zawierające słowo „szacunkowe wyniki”, „rekomendacja zarządu w sprawie podziału zysku” oraz „zawiadomienie o transakcji osoby pełniącej obowiązki zarządcze”.",
+    ],
+  },
+  {
+    slug: "obligacje-skarbowe-edo-coi-czy-tos-porownanie-przy-spadajacej-inflacji",
+    title: "Obligacje skarbowe EDO, COI czy TOS — co wybrać w obecnym cyklu stóp NBP?",
+    summary: "Analizujemy konstrukcję oprocentowania stałego (TOS) oraz indeksowanego inflacją (COI, EDO) wraz z kosztem wcześniejszego wykupu.",
+    category: "Obligacje",
+    publishedAt: "2026-12-02T11:00:00+01:00",
+    authorSlug: "tomasz-nowakowski",
+    tickers: [],
+    paragraphs: [
+      "Detaliczne obligacje Skarbu Państwa pozostają jednym z filarów bezpiecznej części portfela polskich gospodarstw domowych. Wybór między 3-letnimi obligacjami stałoprocentowymi TOS a 4-letnimi COI i 10-letnimi EDO zależy przede wszystkim od oczekiwań dotyczących inflacji w kolejnych latach.",
+      "Kluczową zaletą obligacji EDO jest roczna kapitalizacja odsetek oraz niski koszt przedterminowego wykupu w przeliczeniu na wieloletni okres trzymania, a także możliwość zakupu w ramach konta IKE-Obligacje.",
+    ],
+  },
+  {
+    slug: "wig20-vs-mwig40-vs-swig80-gdzie-szukac-wzrostu-w-2027",
+    title: "WIG20, mWIG40 czy sWIG80 — charakterystyka trzech głównych segmentów GPW",
+    summary: "Porównanie struktury sektorowej, płynności i historycznych stóp zwrotu dużych, średnich i małych spółek na warszawskiej giełdzie.",
+    category: "Rynek GPW",
+    publishedAt: "2026-11-28T15:10:00+01:00",
+    authorSlug: "marek-kowalczyk",
+    tickers: ["PKN", "PKO", "DNP", "XTP", "BDX"],
+    paragraphs: [
+      "Warszawski parkiet charakteryzuje się wyraźnym podziałem na trzy główne indeksy: WIG20 zdominowany przez banki, energetykę i surowce, bardziej zdywersyfikowany mWIG40 oraz sWIG80 skupiający mniejsze spółki przemysłowe, deweloperskie i technologiczne.",
+      "Średnie i małe spółki historycznie często osiągały wyższe stopy zwrotu w okresach ożywienia gospodarczego, ale wymagają większej uwagi w zakresie płynności arkusza zleceń.",
+    ],
+  },
+];
+
+export function getEditorialNewsBySlug(slug) {
+  return EDITORIAL_NEWS.find((n) => n.slug === slug) || null;
+}

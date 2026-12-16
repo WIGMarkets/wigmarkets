@@ -1,0 +1,129 @@
+export const CALCULATORS_CATALOG = [
+  {
+    slug: "ike-ikze-oki",
+    path: "/kalkulator-ike-ikze-oki",
+    title: "Kalkulator IKE, IKZE i OKI 2027",
+    shortDesc: "Porównanie korzyści podatkowych IKE, IKZE (limity 2026/2027), zwykłego konta z 19% Belką oraz nowego OKI 2027.",
+    category: "Podatki i emerytura",
+    seoTitle: "Kalkulator IKE, IKZE i OKI 2027 — porównanie podatku Belki | WIGmarkets.pl",
+    seoDescription: "Porównaj zysk netto na IKE, IKZE, OKI 2027 i zwykłym koncie maklerskim.",
+    faq: [],
+  },
+  {
+    slug: "obligacje-skarbowe",
+    path: "/kalkulatory/obligacje-skarbowe",
+    title: "Kalkulator obligacji skarbowych (EDO, COI, TOS, ROR)",
+    shortDesc: "Oblicz zysk brutto i netto z detalicznych obligacji Skarbu Państwa z uwzględnieniem inflacji, podatku Belki lub konta IKE.",
+    category: "Oszczędności i obligacje",
+    seoTitle: "Kalkulator obligacji skarbowych 2026/2027 — EDO, COI, TOS, ROR | WIGmarkets.pl",
+    seoDescription: "Symulator zysku z obligacji skarbowych EDO, COI, TOS i ROR: uwzględnia ścieżkę inflacji CPI, kapitalizację odsetek, 19% podatek Belki oraz wariant IKE-Obligacje.",
+    faq: [
+      {
+        question: "Czy od obligacji skarbowych na IKE płaci się podatek Belki?",
+        answer: "Nie. Jeśli kupujesz obligacje skarbowe w ramach konta IKE-Obligacje i dotrzymasz warunków wypłaty po 60. roku życia, zysk jest w 100% zwolniony z 19% podatku od zysków kapitałowych.",
+      },
+      {
+        question: "Które obligacje mają roczną kapitalizację odsetek?",
+        answer: "Roczną kapitalizację odsetek (procent składany) posiadają serie EDO (10-letnie), TOS (3-letnie) oraz rodzinne ROS i ROD.",
+      },
+    ],
+  },
+  {
+    slug: "procent-skladany",
+    path: "/kalkulatory/procent-skladany",
+    title: "Kalkulator procentu składanego",
+    shortDesc: "Symulacja wzrostu kapitału przy regularnych dopłatach miesięcznych, z opcją 19% podatku Belki i inflacji.",
+    category: "Giełda i inwestycje",
+    seoTitle: "Kalkulator procentu składanego z dopłatami i podatkiem Belki | WIGmarkets.pl",
+    seoDescription: "Oblicz kapitał końcowy z procentu składanego przy regularnych miesięcznych dopłatach, wybranej stopie zwrotu oraz uwzględnieniu podatku Belki i inflacji.",
+    faq: [
+      {
+        question: "Jak działa procent składany na giełdzie i w ETF?",
+        answer: "Procent składany polega na reinwestowaniu wypracowanych zysków i dywidend, dzięki czemu w kolejnych latach zysk pracuje również na wcześniej wypracowane odsetki.",
+      },
+    ],
+  },
+  {
+    slug: "podatek-belki-pit-38",
+    path: "/kalkulatory/podatek-belki-pit-38",
+    title: "Kalkulator podatku Belki (PIT-38)",
+    shortDesc: "Oblicz podatek 19% od sprzedaży akcji i ETF, dopłatę od dywidend zagranicznych (WHT) oraz odliczenie straty z lat ubiegłych.",
+    category: "Podatki i emerytura",
+    seoTitle: "Kalkulator podatku Belki i PIT-38 (akcje, ETF, dywidendy) | WIGmarkets.pl",
+    seoDescription: "Policz podatek 19% do PIT-38: zysk ze sprzedaży akcji i ETF, rozliczenie straty z poprzednich lat oraz dopłatę podatku od dywidend zagranicznych.",
+    faq: [
+      {
+        question: "Ile wynosi podatek Belki od akcji i dywidend?",
+        answer: "W Polsce standardowa stawka podatku od zysków kapitałowych wynosi 19% zarówno od zysku ze sprzedaży papierów wartościowych (PIT-38), jak i od dywidend.",
+      },
+      {
+        question: "Jak odliczyć stratę giełdową z poprzednich lat w PIT-38?",
+        answer: "Stratę z lat ubiegłych można rozliczać przez maksymalnie 5 kolejnych lat — do 50% wysokości straty rocznie (lub jednorazowo do kwoty 5 mln zł).",
+      },
+    ],
+  },
+  {
+    slug: "kredyt-hipoteczny",
+    path: "/kalkulatory/kredyt-hipoteczny",
+    title: "Kalkulator kredytu hipotecznego i nadpłat",
+    shortDesc: "Oblicz ratę równą lub malejącą, całkowity koszt odsetek oraz oszczędność z jednorazowej lub comiesięcznej nadpłaty kredytu.",
+    category: "Kredyty",
+    seoTitle: "Kalkulator kredytu hipotecznego i nadpłaty kredytu | WIGmarkets.pl",
+    seoDescription: "Policz wysokość raty kredytu hipotecznego (równe i malejące) oraz sprawdź, ile odsetek i miesięcy zaoszczędzisz dzięki regularnej nadpłacie.",
+    faq: [
+      {
+        question: "Czy nadpłata kredytu hipotecznego bardziej opłaca się ze skróceniem okresu?",
+        answer: "Skrócenie okresu kredytowania przy zachowaniu dotychczasowej raty przynosi najwyższą oszczędność na odsetkach, ponieważ kapitał spłacany jest najszybciej.",
+      },
+    ],
+  },
+  {
+    slug: "dywidendowy",
+    path: "/kalkulatory/dywidendowy",
+    title: "Kalkulator dochodu z dywidend (DRIP)",
+    shortDesc: "Symulator portfela dywidendowego: miesięczny dochód pasywny, reinwestycja dywidend oraz wpływ wzrostu wypłat r/r.",
+    category: "Giełda i inwestycje",
+    seoTitle: "Kalkulator dywidendowy — dochód pasywny i reinwestycja DRIP | WIGmarkets.pl",
+    seoDescription: "Oblicz przyszły roczny i miesięczny dochód pasywny z dywidend na GPW oraz z ETF-ów z uwzględnieniem reinwestycji i podatku 19%.",
+    faq: [
+      {
+        question: "Czy dywidendy na IKE/IKZE są zwolnione z 19% podatku?",
+        answer: "Dywidendy od polskich spółek GPW wypłacane na IKE i IKZE trafiają na konto w pełnej kwocie brutto (bez potrącania 19% podatku Belki).",
+      },
+    ],
+  },
+  {
+    slug: "lokata-vs-obligacje",
+    path: "/kalkulatory/lokata-vs-obligacje",
+    title: "Kalkulator: Lokata bankowa vs Obligacje skarbowe",
+    shortDesc: "Bezpośrednie porównanie zysku netto z lokaty terminowej oraz obligacji TOS, COI i EDO w wybranym horyzoncie.",
+    category: "Oszczędności i obligacje",
+    seoTitle: "Lokata czy obligacje skarbowe — kalkulator porównania netto | WIGmarkets.pl",
+    seoDescription: "Sprawdź co bardziej się opłaca w horyzoncie 1–10 lat: lokata bankowa czy obligacje Skarbu Państwa TOS, COI lub EDO po podatku Belki.",
+    faq: [
+      {
+        question: "Dlaczego obligacje EDO i TOS wygrywają z lokatą w dłuższym terminie?",
+        answer: "Na lokacie odnawianej co roku podatek Belki pobierany jest co rok od odsetek, co zmniejsza bazę do dalszego procentowania. W obligacjach TOS i EDO podatek płaci się dopiero przy wykupie.",
+      },
+    ],
+  },
+  {
+    slug: "inflacja",
+    path: "/kalkulatory/inflacja",
+    title: "Kalkulator inflacji GUS (2015–2026)",
+    shortDesc: "Sprawdź ile realnie warte są dziś pieniądze z poprzednich lat na podstawie historycznych wskaźników CPI GUS.",
+    category: "Oszczędności i obligacje",
+    seoTitle: "Kalkulator inflacji w Polsce (GUS 2015–2026) — siła nabywcza | WIGmarkets.pl",
+    seoDescription: "Oblicz skumulowaną inflację w Polsce w latach 2015–2026 według danych GUS oraz spadek siły nabywczej oszczędności w czasie.",
+    faq: [
+      {
+        question: "Jak liczona jest skumulowana inflacja w kalkulatorze?",
+        answer: "Skumulowana inflacja jest iloczynem rocznych wskaźników CPI GUS dla wybranych lat: (1 + r1) × (1 + r2) × ... − 1.",
+      },
+    ],
+  },
+];
+
+export function getCalculatorBySlug(slug) {
+  return CALCULATORS_CATALOG.find((c) => c.slug === slug) || null;
+}

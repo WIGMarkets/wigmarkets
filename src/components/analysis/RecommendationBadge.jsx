@@ -1,7 +1,7 @@
 const COLORS = {
-  "Kupuj":   { bg: "rgba(16,185,129,0.12)", text: "#10b981", border: "rgba(16,185,129,0.25)" },
-  "Trzymaj": { bg: "rgba(59,130,246,0.12)", text: "#3b82f6", border: "rgba(59,130,246,0.25)" },
-  "Sprzedaj":{ bg: "rgba(239,68,68,0.12)",  text: "#ef4444", border: "rgba(239,68,68,0.25)"  },
+  "Kupuj":    { bg: "rgba(5,150,105,0.10)", text: "#059669", border: "rgba(5,150,105,0.28)", label: "Pozytywna (eduk.)" },
+  "Trzymaj":  { bg: "rgba(30,58,95,0.10)",  text: "#8BAAD0", border: "rgba(139,170,208,0.3)", label: "Neutralna (eduk.)" },
+  "Sprzedaj": { bg: "rgba(220,38,38,0.10)", text: "#DC2626", border: "rgba(220,38,38,0.28)", label: "Ostrożna (eduk.)" },
 };
 
 export default function RecommendationBadge({ recommendation, size = "md" }) {
@@ -10,18 +10,18 @@ export default function RecommendationBadge({ recommendation, size = "md" }) {
   return (
     <span style={{
       display: "inline-flex", alignItems: "center", gap: 6,
-      padding: isLg ? "6px 16px" : "3px 10px",
-      borderRadius: 8,
+      padding: isLg ? "5px 12px" : "3px 9px",
+      borderRadius: 4,
       background: c.bg,
       border: `1px solid ${c.border}`,
       color: c.text,
-      fontSize: isLg ? 15 : 12,
+      fontSize: isLg ? 13 : 11.5,
       fontWeight: 600,
       fontFamily: "var(--font-ui)",
       letterSpacing: "0.02em",
       whiteSpace: "nowrap",
     }}>
-      {recommendation}
+      {c.label}
     </span>
   );
 }

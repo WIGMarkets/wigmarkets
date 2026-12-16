@@ -4,7 +4,7 @@
  * Each analysis contains: company profile, financial results, valuation,
  * dividend policy, risks, and summary with recommendation.
  *
- * 10 companies: PKN, PKO, KGH, SPL, PEO, PZU, ING, DNP, LPP, CDR
+ * 10 companies: PKN, PKO, KGH, EBP, PEO, PZU, ING, DNP, LPP, CDR
  * Last updated: 2026-02-26
  */
 
@@ -380,9 +380,9 @@ Dywidenda KGHM jest cykliczna i mocno zależy od cen surowców. W latach wysokic
     },
   },
   {
-    ticker: "SPL",
+    ticker: "EBP",
     slug: "santander-bp",
-    name: "Santander Bank Polska",
+    name: "Erste Bank Polska (d. Santander BP)",
     title: "Analiza fundamentalna Santander BP — najefektywniejszy bank na GPW",
     author: "WIGmarkets Research",
     publishedAt: "2026-02-20",

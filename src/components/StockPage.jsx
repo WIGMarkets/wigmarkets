@@ -23,6 +23,8 @@ import CompanyMonogram from "./CompanyMonogram.jsx";
 import WatchStar from "./WatchStar.jsx";
 import ProfitCalculatorModal from "./ProfitCalculatorModal.jsx";
 import Icon from "./edukacja/Icon.jsx";
+import StockSubNav from "./stock/StockSubNav.jsx";
+import CommunityPulse from "./CommunityPulse.jsx";
 
 function fmtVol(v) {
   if (!v) return "b.d.";
@@ -495,6 +497,9 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
             </button>
           </div>
         </div>
+
+        {/* ═══ SECTION 2b: Intent Sub-Navigation (for GPW stocks) ═══ */}
+        {isStock && <StockSubNav ticker={stock.ticker} activeTab="overview" theme={theme} />}
 
         {/* ═══ SECTION 3: Above-the-fold 2-column Chart (69%) + Kluczowe wskaźniki (31%) ═══ */}
         <div style={{
@@ -1175,6 +1180,8 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
           </>,
           { marginBottom: 32 }
         )}
+
+        {isStock && <CommunityPulse symbol={stock.ticker} name={stockName} theme={theme} />}
       </div>
 
       {showCalc && (

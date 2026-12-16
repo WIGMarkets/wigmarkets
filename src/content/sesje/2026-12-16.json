@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-16T09:10:06.490Z",
+  "title": "Podsumowanie sesji GPW — 16 grudnia 2026",
+  "metaTitle": "Podsumowanie sesji GPW 16.12.2026: WIG20 -0,35%, liderzy i obroty — WIGmarkets.pl",
+  "metaDescription": "Sesja GPW 16 grudnia 2026: WIG20 -0,35% (3957,00 pkt), mWIG40 -1,18%, sWIG80 -0,37%. Wzrosło 118 z 333 spółek.",
+  "indices": {
+    "WIG20": {
+      "value": 3957,
+      "changePct": -0.35,
+      "changePts": -13.86,
+      "prevClose": 3970.86,
+      "date": "2026-12-16"
+    },
+    "WIG": {
+      "value": 151979.22,
+      "changePct": -0.51,
+      "changePts": -775.97,
+      "prevClose": 152755.19,
+      "date": "2026-12-16"
+    },
+    "mWIG40": {
+      "value": 10690.02,
+      "changePct": -1.18,
+      "changePts": -128.17,
+      "prevClose": 10818.19,
+      "date": "2026-12-16"
+    },
+    "sWIG80": {
+      "value": 29623.7,
+      "changePct": -0.37,
+      "changePts": -108.9,
+      "prevClose": 29732.6,
+      "date": "2026-12-16"
+    }
+  },
+  "breadth": {
+    "advancing": 118,
+    "declining": 157,
+    "unchanged": 58,
+    "total": 333,
+    "advancingPct": 35.4,
+    "decliningPct": 47.1
+  },
+  "sectors": {
+    "strongest": {
+      "name": "Farmacja",
+      "avgChangePct": 1.06,
+      "count": 3
+    },
+    "weakest": {
+      "name": "Turystyka",
+      "avgChangePct": -3.95,
+      "count": 2
+    },
+    "all": [
+      {
+        "name": "Ekologia",
+        "avgChangePct": 1.96,
+        "count": 1
+      },
+      {
+        "name": "Farmacja",
+        "avgChangePct": 1.06,
+        "count": 3
+      },
+      {
+        "name": "Surowce",
+        "avgChangePct": 0.76,
+        "count": 6
+      },
+      {
+        "name": "Media",
+        "avgChangePct": 0.55,
+        "count": 11
+      },
+      {
+        "name": "Finanse",
+        "avgChangePct": 0.43,
+        "count": 25
+      },
+      {
+        "name": "Rolnictwo",
+        "avgChangePct": 0.36,
+        "count": 6
+      },
+      {
+        "name": "FMCG",
+        "avgChangePct": 0.29,
+        "count": 4
+      },
+      {
+        "name": "Gry",
+        "avgChangePct": 0.22,
+        "count": 21
+      },
+      {
+        "name": "Chemia",
+        "avgChangePct": 0.19,
+        "count": 10
+      },
+      {
+        "name": "Technologia",
+        "avgChangePct": 0.13,
+        "count": 41
+      },
+      {
+        "name": "Budownictwo",
+        "avgChangePct": 0.04,
+        "count": 26
+      },
+      {
+        "name": "Handel",
+        "avgChangePct": 0.01,
+        "count": 15
+      },
+      {
+        "name": "Obronność",
+        "avgChangePct": 0,
+        "count": 4
+      },
+      {
+        "name": "AGD",
+        "avgChangePct": 0,
+        "count": 1
+      },
+      {
+        "name": "Telekomunikacja",
+        "avgChangePct": -0.08,
+        "count": 2
+      },
+      {
+        "name": "Biotechnologia",
+        "avgChangePct": -0.08,
+        "count": 14
+      },
+      {
+        "name": "Energetyka",
+        "avgChangePct": -0.15,
+        "count": 17
+      },
+      {
+        "name": "Transport",
+        "avgChangePct": -0.18,
+        "count": 5
+      },
+      {
+        "name": "Ubezpieczenia",
+        "avgChangePct": -0.28,
+        "count": 1
+      },
+      {
+        "name": "E-commerce",
+        "avgChangePct": -0.31,
+        "count": 4
+      },
+      {
+        "name": "Spożywczy",
+        "avgChangePct": -0.36,
+        "count": 11
+      },
+      {
+        "name": "Przemysł",
+        "avgChangePct": -0.41,
+        "count": 44
+      },
+      {
+        "name": "Nieruchomości",
+        "avgChangePct": -0.48,
+        "count": 23
+      },
+      {
+        "name": "Motoryzacja",
+        "avgChangePct": -0.55,
+        "count": 5
+      },
+      {
+        "name": "Restauracje",
+        "avgChangePct": -0.91,
+        "count": 4
+      },
+      {
+        "name": "Banki",
+        "avgChangePct": -0.93,
+        "count": 11
+      },
+      {
+        "name": "Medycyna",
+        "avgChangePct": -1.01,
+        "count": 12
+      },
+      {
+        "name": "HR/Benefity",
+        "avgChangePct": -1.05,
+        "count": 2
+      },
+      {
+        "name": "Usługi",
+        "avgChangePct": -2.87,
+        "count": 2
+      },
+      {
+        "name": "Turystyka",
+        "avgChangePct": -3.95,
+        "count": 2
+      }
+    ]
+  },
+  "topGainers": [
+    {
+      "ticker": "UNF",
+      "name": "Unfold.vc ASI SA",
+      "sector": "Finanse",
+      "index": "WIG",
+      "close": 1.7,
+      "changePct": 16.44,
+      "volume": 13800,
+      "turnoverPln": 23460
+    },
+    {
+      "ticker": "WAS",
+      "name": "Wasko SA",
+      "sector": "Technologia",
+      "index": "WIG",
+      "close": 10.95,
+      "changePct": 8.42,
+      "volume": 190867,
+      "turnoverPln": 2089994
+    },
+    {
+      "ticker": "OML",
+      "name": "One More Level SA",
+      "sector": "Gry",
+      "index": "WIG",
+      "close": 1.16,
+      "changePct": 7.41,
+      "volume": 137658,
+      "turnoverPln": 159683
+    },
+    {
+      "ticker": "GRX",
+      "name": "GreenX Metals",
+      "sector": "Surowce",
+      "index": "sWIG80",
+      "close": 2.28,
+      "changePct": 5.27,
+      "volume": 395830,
+      "turnoverPln": 902492
+    },
+    {
+      "ticker": "IMS",
+      "name": "IMS SA",
+      "sector": "Media",
+      "index": "WIG",
+      "close": 3.48,
+      "changePct": 5.01,
+      "volume": 38009,
+      "turnoverPln": 132081
+    }
+  ],
+  "topLosers": [
+    {
+      "ticker": "IFC",
+      "name": "Investment Friends Capital SE",
+      "sector": "Finanse",
+      "index": "WIG",
+      "close": 2.1,
+      "changePct": -11.76,
+      "volume": 5217,
+      "turnoverPln": 10956
+    },
+    {
+      "ticker": "ASE",
+      "name": "Asseco South Eastern Europe",
+      "sector": "Technologia",
+      "index": "mWIG40",
+      "close": 75,
+      "changePct": -8.32,
+      "volume": 2525,
+      "turnoverPln": 189375
+    },
+    {
+      "ticker": "MNC",
+      "name": "Mennica Polska",
+      "sector": "Przemysł",
+      "index": "sWIG80",
+      "close": 39.9,
+      "changePct": -7.18,
+      "volume": 1645,
+      "turnoverPln": 65636
+    },
+    {
+      "ticker": "ABE",
+      "name": "AB SA",
+      "sector": "Technologia",
+      "index": "mWIG40",
+      "close": 134,
+      "changePct": -5.77,
+      "volume": 2677,
+      "turnoverPln": 358718
+    },
+    {
+      "ticker": "GMT",
+      "name": "Genomtec SA",
+      "sector": "Medycyna",
+      "index": "WIG",
+      "close": 3.18,
+      "changePct": -5.65,
+      "volume": 54810,
+      "turnoverPln": 174022
+    }
+  ],
+  "topTurnover": [
+    {
+      "ticker": "PKO",
+      "name": "PKO Bank Polski",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 101.36,
+      "changePct": -0.63,
+      "volume": 461309,
+      "turnoverPln": 46758280
+    },
+    {
+      "ticker": "ALE",
+      "name": "Allegro.eu",
+      "sector": "E-commerce",
+      "index": "WIG20",
+      "close": 71.34,
+      "changePct": 0.42,
+      "volume": 533641,
+      "turnoverPln": 38069949
+    },
+    {
+      "ticker": "KGH",
+      "name": "KGHM Polska Miedź",
+      "sector": "Surowce",
+      "index": "WIG20",
+      "close": 224.2,
+      "changePct": -0.71,
+      "volume": 116331,
+      "turnoverPln": 26081410
+    },
+    {
+      "ticker": "PEO",
+      "name": "Bank Pekao",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 229.2,
+      "changePct": -0.91,
+      "volume": 89769,
+      "turnoverPln": 20575055
+    },
+    {
+      "ticker": "CDR",
+      "name": "CD Projekt",
+      "sector": "Gry",
+      "index": "WIG20",
+      "close": 300.6,
+      "changePct": -0.46,
+      "volume": 49598,
+      "turnoverPln": 14909159
+    }
+  ],
+  "totalTurnoverPln": 295906971,
+  "commentary": [
+    "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 16 grudnia 2026 przyniosła zrównoważony układ sił na głównym parkiecie. Indeks WIG20 zniżkował o 0,35% i zamknął notowania na poziomie 3957,00 pkt (-13,86 pkt). Szeroki indeks WIG osiągnął 151 979,22 pkt (-0,51%), mWIG40 wyniósł 10 690,02 pkt (-1,18%), a sWIG80 zamknął się na poziomie 29 623,70 pkt (-0,37%).",
+    "Szerokość rynku wśród 333 aktywnych spółek GPW wyniosła 118 spółek rosnących (35,4%) wobec 157 spółek spadkowych (47,1%) oraz 58 bez zmian kursu. W ujęciu branżowym najlepiej poradził sobie sektor Farmacja ze średnią zmianą +1,06%, natomiast najsłabiej wypadł sektor Turystyka (-3,95%). Łączna wartość obrotów na monitorowanych spółkach wyniosła 295,9 mln zł.",
+    "Liderem wzrostów wśród analizowanych walorów był Unfold.vc ASI SA (UNF), którego kurs wzrósł o +16,44% do 1,70 zł. Na przeciwnym biegunie znalazł się Investment Friends Capital SE (IFC), tracąc 11,76% przy zamknięciu na 2,10 zł. Największą aktywność inwestorów przyciągnął PKO Bank Polski (PKO) z obrotem 46,8 mln zł i zmianą -0,63%."
+  ],
+  "faq": [
+    {
+      "question": "Jak zakończyła się sesja GPW w dniu 16 grudnia 2026?",
+      "answer": "W dniu 16 grudnia 2026 indeks WIG20 zamknął się na poziomie 3957,00 pkt (-0,35%), szeroki WIG osiągnął 151 979,22 pkt (-0,51%), mWIG40 wyniósł 10 690,02 pkt (-1,18%), a sWIG80 29 623,70 pkt (-0,37%)."
+    },
+    {
+      "question": "Które spółki GPW najbardziej wzrosły i spadły na dzisiejszej sesji?",
+      "answer": "Największe wzrosty zanotowały: Unfold.vc ASI SA (UNF: +16,44%), Wasko SA (WAS: +8,42%), One More Level SA (OML: +7,41%). Najmocniej spadły: Investment Friends Capital SE (IFC: -11,76%), Asseco South Eastern Europe (ASE: -8,32%), Mennica Polska (MNC: -7,18%)."
+    },
+    {
+      "question": "Jakie spółki miały najwyższe obroty na GPW?",
+      "answer": "Liderami obrotów na sesji 16.12.2026 były: PKO Bank Polski (PKO: 46,8 mln zł), Allegro.eu (ALE: 38,1 mln zł), KGHM Polska Miedź (KGH: 26,1 mln zł). Łączny obrót monitorowanych spółek wyniósł 295,9 mln zł."
+    },
+    {
+      "question": "Jaka była szerokość rynku na warszawskiej giełdzie?",
+      "answer": "Spośród 333 aktywnych spółek GPW na plusie zakończyło 118 (35,4%), spadło 157 (47,1%), a 58 nie zmieniło kursu. Najsilniejszym sektorem był Farmacja (+1,06%), a najsłabszym Turystyka (-3,95%)."
+    }
+  ],
+  "socialPost": "GPW 16.12.2026: WIG20 -0,35% (3957 pkt), mWIG40 -1,18%, sWIG80 -0,37%. Szerokość: 118↑ / 157↓. Lider: $UNF +16,44%, spadek: $IFC -11,76%. Obrót: $PKO (46,8 mln zł). Pełny raport: https://wigmarkets.pl/podsumowanie-sesji/2026-12-16"
+}

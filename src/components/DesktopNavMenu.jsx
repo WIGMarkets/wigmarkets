@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import Icon from "./edukacja/Icon.jsx";
 
 const POPULAR_ARTICLES = [
@@ -8,6 +9,7 @@ const POPULAR_ARTICLES = [
 ];
 
 export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setTab, navigate, watchlistSize, showAlerts, setShowAlerts, alerts, setViewMode }) {
+  const location = useLocation();
   const [openDropdown, setOpenDropdown] = useState(null);
   const closeTimer = useRef(null);
 
@@ -53,25 +55,46 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
     }}>{text}</div>
   );
 
-  const dropdownLink = (iconName, label, onClick, isSoon = false, isActive = false) => (
-    <div
-      onClick={isSoon ? undefined : onClick}
-      className={isSoon ? undefined : "wm-menu-link"}
-      style={{
-        display: "flex", alignItems: "center", gap: 10,
-        padding: "9px 12px", borderRadius: 4,
-        fontSize: 14, color: isSoon ? theme.textMuted : (isActive ? theme.accent : theme.textBright),
-        cursor: isSoon ? "default" : "pointer",
-        fontFamily: "var(--font-ui)",
-        opacity: isSoon ? 0.5 : 1,
-        background: isActive ? theme.accentBg : undefined,
-      }}
-    >
-      <Icon name={iconName} size={18} />
-      <span>{label}</span>
-      {isSoon && <span style={{ fontSize: 10, background: theme.bgCardAlt, borderRadius: 4, padding: "2px 6px", marginLeft: "auto", color: theme.textMuted }}>Wkrótce</span>}
-    </div>
-  );
+  const dropdownLink = (iconName, label, onClick, isSoon = false, isActive = false, href = null) => {
+    const style = {
+      display: "flex", alignItems: "center", gap: 10,
+      padding: "8px 12px", borderRadius: 4,
+      fontSize: 13.5, color: isSoon ? theme.textMuted : (isActive ? theme.accent : theme.textBright),
+      cursor: isSoon ? "default" : "pointer",
+      fontFamily: "var(--font-ui)",
+      opacity: isSoon ? 0.5 : 1,
+      background: isActive ? theme.accentBg : undefined,
+      textDecoration: "none",
+    };
+    const inner = (
+      <>
+        <Icon name={iconName} size={17} />
+        <span>{label}</span>
+        {isSoon && <span style={{ fontSize: 10, background: theme.bgCardAlt, borderRadius: 4, padding: "2px 6px", marginLeft: "auto", color: theme.textMuted }}>Wkrótce</span>}
+      </>
+    );
+    if (href && !isSoon) {
+      return (
+        <Link
+          to={href}
+          onClick={() => setOpenDropdown(null)}
+          className="wm-menu-link"
+          style={style}
+        >
+          {inner}
+        </Link>
+      );
+    }
+    return (
+      <div
+        onClick={isSoon ? undefined : onClick}
+        className={isSoon ? undefined : "wm-menu-link"}
+        style={style}
+      >
+        {inner}
+      </div>
+    );
+  };
 
   const dropdown = (key, content) => (
     <div
@@ -98,18 +121,37 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
   );
 
   const isActivePage = (key) => {
-    const path = typeof window !== "undefined" ? window.location.pathname : "";
-    if (key === "rynki") return path.startsWith("/podsumowanie-sesji") || path.startsWith("/indeksy");
-    if (key === "dywidendy") return path === "/dywidendy";
-    if (key === "narzedzia") return path === "/kalkulator-ike-ikze-oki" || path === "/portfolio";
-    if (key === "rankingi") return path.startsWith("/rankingi");
-    if (key === "wiadomosci") return path === "/wiadomosci";
+    const path = location.pathname;
+    if (key === "rynki") return path.startsWith("/podsumowanie-sesji") || path.startsWith("/indeksy") || path.startsWith("/sektory") || path.startsWith("/waluty") || path.startsWith("/surowce") || path.startsWith("/etf") || path.startsWith("/akcje-usa") || path.startsWith("/obligacje") || path === "/finanse-osobiste" || path === "/heatmapa";
+    if (key === "dywidendy") return path.startsWith("/dywidendy");
+    if (key === "narzedzia") return path === "/kalkulator-ike-ikze-oki" || path.startsWith("/kalkulatory") || path === "/portfolio" || path === "/screener" || path.startsWith("/porownaj") || path === "/widgety" || path.startsWith("/kalendarz-") || path === "/ipo";
+    if (key === "rankingi") return path.startsWith("/rankingi") || path.startsWith("/analizy") || path.startsWith("/raporty");
+    if (key === "wiadomosci") return path.startsWith("/wiadomosci") || path.startsWith("/espi");
     if (key === "edukacja") return path.startsWith("/edukacja");
     return false;
   };
 
-  const navButton = (label, key, hasDropdown = true) => {
+  const navButton = (label, key, hasDropdown = true, directHref = null) => {
     const active = isActivePage(key);
+    const btnStyle = {
+      background: "transparent",
+      border: "none",
+      borderBottom: active ? `2px solid ${theme.accentLine || theme.accent}` : "2px solid transparent",
+      color: openDropdown === key || active ? theme.textBright : theme.textSecondary,
+      fontSize: 14, fontWeight: active ? 600 : 500, cursor: "pointer",
+      padding: "8px 12px", borderRadius: 0,
+      fontFamily: "var(--font-ui)",
+      display: "inline-flex", alignItems: "center", gap: 4,
+      transition: "color 0.15s, border-color 0.15s",
+      textDecoration: "none",
+    };
+    if (!hasDropdown && directHref) {
+      return (
+        <Link to={directHref} style={btnStyle}>
+          {label}
+        </Link>
+      );
+    }
     return (
       <button
         onClick={() => {
@@ -117,17 +159,7 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
           else if (key === "dywidendy") navigate("/dywidendy");
           else if (key === "wiadomosci") navigate("/wiadomosci");
         }}
-        style={{
-          background: "transparent",
-          border: "none",
-          borderBottom: active ? `2px solid ${theme.accentLine || theme.accent}` : "2px solid transparent",
-          color: openDropdown === key || active ? theme.textBright : theme.textSecondary,
-          fontSize: 14, fontWeight: active ? 600 : 500, cursor: "pointer",
-          padding: "8px 14px", borderRadius: 0,
-          fontFamily: "var(--font-ui)",
-          display: "inline-flex", alignItems: "center", gap: 4,
-          transition: "color 0.15s, border-color 0.15s",
-        }}
+        style={btnStyle}
         onMouseEnter={e => { if (!active) e.currentTarget.style.color = theme.textBright; }}
         onMouseLeave={e => { if (!active && openDropdown !== key) e.currentTarget.style.color = theme.textSecondary; }}
       >
@@ -146,25 +178,28 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
       >
         {navButton("Rynki", "rynki")}
         {dropdown("rynki", (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 20, minWidth: 480 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 20, minWidth: 560 }}>
             <div>
-              {sectionTitle("Akcje")}
-              {dropdownLink("building", "Akcje GPW", () => handleNavClick({ tab: "akcje" }), false, tab === "akcje")}
+              {sectionTitle("GPW")}
+              {dropdownLink("building", "Akcje GPW", () => handleNavClick({ tab: "akcje" }), false, location.pathname === "/" && tab === "akcje", "/")}
               {dropdownLink("flame", "Popularne", () => handleNavClick({ tab: "popularne" }), false, tab === "popularne")}
-              {dropdownLink("list", "Indeksy", () => handleNavClick({ href: "/indeksy" }))}
-              {dropdownLink("file-text", "Podsumowanie sesji", () => handleNavClick({ href: "/podsumowanie-sesji" }), false, typeof window !== "undefined" && window.location.pathname.startsWith("/podsumowanie-sesji"))}
+              {dropdownLink("list", "Indeksy", null, false, location.pathname.startsWith("/indeksy"), "/indeksy")}
+              {dropdownLink("grid", "Sektory GPW", null, false, location.pathname.startsWith("/sektory"), "/sektory")}
+              {dropdownLink("maximize-2", "Heatmapa pełny ekran", null, false, location.pathname === "/heatmapa", "/heatmapa")}
+              {dropdownLink("file-text", "Podsumowanie sesji", null, false, location.pathname.startsWith("/podsumowanie-sesji"), "/podsumowanie-sesji")}
             </div>
             <div>
-              {sectionTitle("Inne rynki")}
-              {dropdownLink("diamond", "Surowce", () => handleNavClick({ tab: "surowce" }), false, tab === "surowce")}
-              {dropdownLink("dollar-sign", "Forex", () => handleNavClick({ tab: "forex" }), false, tab === "forex")}
-              {dropdownLink("globe", "Indeksy światowe", () => handleNavClick({ tab: "swiatowe" }), false, tab === "swiatowe")}
+              {sectionTitle("Świat i Surowce")}
+              {dropdownLink("dollar-sign", "Waluty i kursy NBP", null, false, location.pathname.startsWith("/waluty"), "/waluty")}
+              {dropdownLink("diamond", "Surowce", null, false, location.pathname.startsWith("/surowce"), "/surowce")}
+              {dropdownLink("globe", "Fundusze ETF", null, false, location.pathname.startsWith("/etf"), "/etf")}
+              {dropdownLink("trending-up", "Akcje USA i EU", null, false, location.pathname.startsWith("/akcje-usa"), "/akcje-usa")}
             </div>
             <div>
-              {sectionTitle("Widoki")}
-              {dropdownLink("chart-bar", "Tabela", () => { handleNavClick({ tab: "akcje" }); setViewMode("table"); })}
-              {dropdownLink("grid", "Heatmapa", () => handleNavClick({ action: "heatmap" }))}
-              {dropdownLink("maximize-2", "Heatmapa pełny ekran", () => handleNavClick({ href: "/heatmapa" }))}
+              {sectionTitle("Obligacje i Stopy")}
+              {dropdownLink("coins", "Obligacje skarbowe", null, false, location.pathname.startsWith("/obligacje"), "/obligacje")}
+              {dropdownLink("wallet", "Finanse osobiste", null, false, location.pathname === "/finanse-osobiste", "/finanse-osobiste")}
+              {dropdownLink("activity", "Fear & Greed Index", null, false, location.pathname === "/fear-greed", "/fear-greed")}
             </div>
           </div>
         ))}
@@ -177,26 +212,36 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
       >
         {navButton("Narzędzia", "narzedzia")}
         {dropdown("narzedzia", (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, minWidth: 380 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 20, minWidth: 580 }}>
             <div>
               {sectionTitle("Analiza")}
-              {dropdownLink("search", "Screener", () => handleNavClick({ tab: "screener" }), false, tab === "screener")}
-              {dropdownLink("calculator", "Kalkulator IKE / IKZE / OKI", () => handleNavClick({ href: "/kalkulator-ike-ikze-oki" }), false, typeof window !== "undefined" && window.location.pathname === "/kalkulator-ike-ikze-oki")}
-              {dropdownLink("calculator", "Kalkulator dyw.", () => handleNavClick({ href: "/dywidendy" }))}
-              {dropdownLink("sliders", "Porównywarka", null, true)}
+              {dropdownLink("search", "Screener GPW", null, false, location.pathname === "/screener", "/screener")}
+              {dropdownLink("sliders", "Porównywarka spółek", null, false, location.pathname.startsWith("/porownaj"), "/porownaj")}
+              {dropdownLink("briefcase", "Portfolio", null, false, location.pathname === "/portfolio", "/portfolio")}
+              {dropdownLink("star", `Obserwowane${watchlistSize > 0 ? ` (${watchlistSize})` : ""}`, () => handleNavClick({ tab: "watchlist" }), false, tab === "watchlist")}
+              {dropdownLink("share-2", "Widgety na stronę", null, false, location.pathname === "/widgety", "/widgety")}
             </div>
             <div>
-              {sectionTitle("Portfolio")}
-              {dropdownLink("briefcase", "Portfolio", () => handleNavClick({ href: "/portfolio" }))}
-              {dropdownLink("star", `Obserwowane${watchlistSize > 0 ? ` (${watchlistSize})` : ""}`, () => handleNavClick({ tab: "watchlist" }), false, tab === "watchlist")}
-              {dropdownLink("trending-up", "Moje screeny", null, true)}
+              {sectionTitle("Kalkulatory")}
+              {dropdownLink("calculator", "Wszystkie kalkulatory", null, false, location.pathname === "/kalkulatory", "/kalkulatory")}
+              {dropdownLink("calculator", "IKE / IKZE / OKI", null, false, location.pathname === "/kalkulator-ike-ikze-oki", "/kalkulator-ike-ikze-oki")}
+              {dropdownLink("calculator", "Obligacje skarbowe", null, false, location.pathname === "/kalkulatory/obligacje-skarbowe", "/kalkulatory/obligacje-skarbowe")}
+              {dropdownLink("calculator", "Kredyt hipoteczny", null, false, location.pathname === "/kalkulatory/kredyt-hipoteczny", "/kalkulatory/kredyt-hipoteczny")}
+              {dropdownLink("calculator", "Podatek Belki PIT-38", null, false, location.pathname === "/kalkulatory/podatek-belki-pit-38", "/kalkulatory/podatek-belki-pit-38")}
+            </div>
+            <div>
+              {sectionTitle("Kalendarze")}
+              {dropdownLink("calendar", "Kalendarz dywidend", null, false, location.pathname.startsWith("/dywidendy"), "/dywidendy")}
+              {dropdownLink("calendar", "Kalendarz wyników", null, false, location.pathname === "/kalendarz-wynikow", "/kalendarz-wynikow")}
+              {dropdownLink("calendar", "Kalendarz makro", null, false, location.pathname === "/kalendarz-makro", "/kalendarz-makro")}
+              {dropdownLink("rocket", "Kalendarz IPO", null, false, location.pathname === "/ipo", "/ipo")}
             </div>
           </div>
         ))}
       </div>
 
       {/* Direct links */}
-      {navButton("Dywidendy", "dywidendy", false)}
+      {navButton("Dywidendy", "dywidendy", false, "/dywidendy")}
 
       {/* Edukacja dropdown */}
       <div style={{ position: "relative" }}
@@ -207,29 +252,31 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
         {dropdown("edukacja", (
           <div style={{ minWidth: 360 }}>
             <div style={{ marginBottom: 16 }}>
-              {dropdownLink("book", "Podstawy inwestowania", () => handleNavClick({ href: "/edukacja/podstawy" }))}
-              {dropdownLink("chart-bar", "Analiza fundamentalna i techniczna", () => handleNavClick({ href: "/edukacja/analiza" }))}
-              {dropdownLink("target", "Strategie inwestycyjne", () => handleNavClick({ href: "/edukacja/strategia" }))}
-              {dropdownLink("book-open", "Słowniczek pojęć", () => handleNavClick({ href: "/edukacja/slowniczek" }))}
-              {dropdownLink("file-text", "Wszystkie artykuły", () => handleNavClick({ href: "/edukacja" }))}
+              {dropdownLink("book", "Podstawy inwestowania", null, false, location.pathname === "/edukacja/podstawy", "/edukacja/podstawy")}
+              {dropdownLink("chart-bar", "Analiza fundamentalna i techniczna", null, false, location.pathname === "/edukacja/analiza", "/edukacja/analiza")}
+              {dropdownLink("target", "Strategie inwestycyjne", null, false, location.pathname === "/edukacja/strategia", "/edukacja/strategia")}
+              {dropdownLink("book-open", "Słowniczek pojęć", null, false, location.pathname.startsWith("/edukacja/slowniczek"), "/edukacja/slowniczek")}
+              {dropdownLink("file-text", "Wszystkie artykuły", null, false, location.pathname === "/edukacja", "/edukacja")}
             </div>
             <div style={{ borderTop: `1px solid ${theme.border}`, paddingTop: 14 }}>
               {sectionTitle("Popularne")}
               {POPULAR_ARTICLES.map(a => (
-                <div
+                <Link
                   key={a.slug}
                   className="wm-menu-link"
-                  onClick={() => handleNavClick({ href: `/edukacja/${a.slug}` })}
+                  to={`/edukacja/${a.slug}`}
+                  onClick={() => setOpenDropdown(null)}
                   style={{
                     padding: "8px 12px", borderRadius: 4,
                     fontSize: 13, color: theme.textSecondary,
                     cursor: "pointer",
                     fontFamily: "var(--font-ui)",
                     display: "flex", alignItems: "center", gap: 6,
+                    textDecoration: "none",
                   }}
                 >
                   <Icon name="arrow-right" size={14} style={{ color: theme.accent }} /> {a.title}
-                </div>
+                </Link>
               ))}
             </div>
           </div>
@@ -245,25 +292,24 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
         {dropdown("rankingi", (
           <div style={{ minWidth: 320 }}>
             <div style={{ marginBottom: 12 }}>
-              {dropdownLink("trophy", "Wszystkie rankingi", () => handleNavClick({ href: "/rankingi" }))}
+              {dropdownLink("trophy", "Wszystkie rankingi", null, false, location.pathname === "/rankingi", "/rankingi")}
+              {dropdownLink("file-text", "Analizy fundamentalne", null, false, location.pathname === "/analizy", "/analizy")}
+              {dropdownLink("clipboard-list", "Raporty rynkowe", null, false, location.pathname.startsWith("/raporty"), "/raporty")}
             </div>
             <div style={{ borderTop: `1px solid ${theme.border}`, paddingTop: 12 }}>
-              {dropdownLink("trending-up", "Największe wzrosty dziś", () => handleNavClick({ href: "/rankingi/najwieksze-wzrosty-dzis" }))}
-              {dropdownLink("trending-down", "Największe spadki dziś", () => handleNavClick({ href: "/rankingi/najwieksze-spadki-dzis" }))}
-              {dropdownLink("coins", "Najwyższe dywidendy", () => handleNavClick({ href: "/rankingi/najwyzsze-dywidendy" }))}
-              {dropdownLink("building-2", "Największe spółki", () => handleNavClick({ href: "/rankingi/najwieksze-spolki" }))}
-              {dropdownLink("flame", "Najaktywniejsze spółki", () => handleNavClick({ href: "/rankingi/najaktywniejsze-spolki" }))}
-              {dropdownLink("search", "Najtańsze P/E", () => handleNavClick({ href: "/rankingi/najtansze-spolki-pe" }))}
-              {dropdownLink("gem", "Najdroższe P/E", () => handleNavClick({ href: "/rankingi/najdrozsze-spolki-pe" }))}
-              {dropdownLink("rocket", "Wzrosty 7 dni", () => handleNavClick({ href: "/rankingi/najwieksze-wzrosty-tydzien" }))}
-              {dropdownLink("arrow-down-circle", "Spadki 7 dni", () => handleNavClick({ href: "/rankingi/najwieksze-spadki-tydzien" }))}
-              {dropdownLink("trophy", "Spółki WIG20", () => handleNavClick({ href: "/rankingi/spolki-wig20" }))}
+              {dropdownLink("trending-up", "Największe wzrosty dziś", null, false, false, "/rankingi/najwieksze-wzrosty-dzis")}
+              {dropdownLink("trending-down", "Największe spadki dziś", null, false, false, "/rankingi/najwieksze-spadki-dzis")}
+              {dropdownLink("coins", "Najwyższe dywidendy", null, false, false, "/rankingi/najwyzsze-dywidendy")}
+              {dropdownLink("building-2", "Największe spółki", null, false, false, "/rankingi/najwieksze-spolki")}
+              {dropdownLink("flame", "Najaktywniejsze spółki", null, false, false, "/rankingi/najaktywniejsze-spolki")}
+              {dropdownLink("search", "Najtańsze P/E", null, false, false, "/rankingi/najtansze-spolki-pe")}
+              {dropdownLink("trophy", "Spółki WIG20", null, false, false, "/rankingi/spolki-wig20")}
             </div>
           </div>
         ))}
       </div>
 
-      {navButton("Wiadomości", "wiadomosci", false)}
+      {navButton("Wiadomości", "wiadomosci", false, "/wiadomosci")}
 
       {/* Right side controls */}
       <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>

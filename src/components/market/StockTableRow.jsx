@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { Link } from "react-router-dom";
 import { usePriceFlash } from "../../hooks/usePriceFlash.js";
 import Sparkline from "../Sparkline.jsx";
 import WatchStar from "../WatchStar.jsx";
@@ -24,7 +25,11 @@ export default memo(function StockTableRow({ s, i, rank, isMobile, tab, theme, c
           <WatchStar active={isWatched} onClick={() => toggleWatch(s.ticker)} theme={theme} />
         </td>
         <td style={{ padding: `${PAD} 6px`, maxWidth: 0, width: "100%" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 9, minWidth: 0 }}>
+          <Link
+            to={`/spolka/${s.ticker}`}
+            onClick={(e) => e.stopPropagation()}
+            style={{ display: "flex", alignItems: "center", gap: 9, minWidth: 0, textDecoration: "none", color: "inherit" }}
+          >
             <StockLogo ticker={s.ticker} size={28} borderRadius={4} sector={s.sector} />
             <div style={{ minWidth: 0, flex: 1 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
@@ -41,7 +46,7 @@ export default memo(function StockTableRow({ s, i, rank, isMobile, tab, theme, c
                 {s.name}
               </div>
             </div>
-          </div>
+          </Link>
         </td>
         <td style={{ padding: `${PAD} 10px ${PAD} 6px`, textAlign: "right", whiteSpace: "nowrap" }}>
           <div style={{ fontWeight: 600, color: theme.textBright, fontSize: 13, fontVariantNumeric: "tabular-nums", fontFamily: "var(--font-mono)", lineHeight: 1.2 }}>
@@ -70,13 +75,17 @@ export default memo(function StockTableRow({ s, i, rank, isMobile, tab, theme, c
         </div>
       </td>
       <td style={{ padding: `${PAD} 16px` }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <Link
+          to={`/spolka/${s.ticker}`}
+          onClick={(e) => e.stopPropagation()}
+          style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "inherit" }}
+        >
           <StockLogo ticker={s.ticker} size={32} borderRadius={6} sector={s.sector} />
           <div>
             <div style={{ fontWeight: 700, color: theme.textBright, fontSize: 14, fontFamily: "var(--font-mono)", letterSpacing: "0.01em" }}>{s.ticker}</div>
             <div style={{ fontSize: 11, color: theme.textMuted, maxWidth: 180, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.name}</div>
           </div>
-        </div>
+        </Link>
       </td>
       <td style={{ padding: `${PAD} 16px`, textAlign: "right", fontWeight: 600, color: theme.textBright, fontSize: 14, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", fontFamily: "var(--font-mono)" }}>{fmt(currentPrice)} {s.unit || "zł"}</td>
       <td style={{ padding: `${PAD} 16px`, textAlign: "right", fontWeight: 600, fontSize: 13, color: changeColor(c24h, theme), whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", fontFamily: "var(--font-mono)" }}>

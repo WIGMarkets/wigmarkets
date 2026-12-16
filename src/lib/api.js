@@ -168,10 +168,42 @@ export async function fetchFundamentals(symbol) {
   } catch { return null; }
 }
 
-export async function fetchMarketNews() {
+export async function fetchMarketNews(q = "", limit = 0) {
+  if (q || limit) {
+    try {
+      const params = new URLSearchParams();
+      if (q) params.set("q", q);
+      if (limit) params.set("limit", String(limit));
+      const res = await fetch(`/api/news?${params.toString()}`);
+      return await res.json();
+    } catch { return null; }
+  }
   return cachedFetch("news", TTL_NEWS, async () => {
     try {
       const res = await fetch("/api/news");
+      return await res.json();
+    } catch { return null; }
+  });
+}
+
+export async function fetchEspiFilings(ticker = "", limit = 25) {
+  const key = `espi_${ticker || "all"}_${limit}`;
+  return cachedFetch(key, 5 * 60 * 1000, async () => {
+    try {
+      const params = new URLSearchParams({ type: "espi", limit: String(limit) });
+      if (ticker) params.set("ticker", ticker);
+      const res = await fetch(`/api/news?${params.toString()}`);
+      if (!res.ok) return null;
+      return await res.json();
+    } catch { return null; }
+  });
+}
+
+export async function fetchNbpRates() {
+  return cachedFetch("nbp_rates", 30 * 60 * 1000, async () => {
+    try {
+      const res = await fetch("/api/stooq?type=nbp");
+      if (!res.ok) return null;
       return await res.json();
     } catch { return null; }
   });

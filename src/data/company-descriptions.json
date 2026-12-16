@@ -1951,5 +1951,1223 @@
     "indices": [
       "WIG"
     ]
+  },
+  "CBF": {
+    "description": "cyber_Folks SA (CBF) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Wchodzi w skład indeksu średnich spółek mWIG40 na Giełdzie Papierów Wartościowych w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CBF, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "mWIG40"
+    ]
+  },
+  "MUR": {
+    "description": "Murapol SA (MUR) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Wchodzi w skład indeksu średnich spółek mWIG40 na Giełdzie Papierów Wartościowych w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji MUR, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "mWIG40"
+    ]
+  },
+  "BCX": {
+    "description": "Bioceltix SA (BCX) to polska spółka giełdowa z sektora Biotechnologia. Przedsiębiorstwo działa w sektorze Biotechnologia, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest komponentem indeksu małych spółek sWIG80 notowanych na głównym rynku GPW w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji BCX, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Biotechnologia",
+    "indices": [
+      "sWIG80"
+    ]
+  },
+  "CRQ": {
+    "description": "Creotech Quantum (CRQ) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest komponentem indeksu małych spółek sWIG80 notowanych na głównym rynku GPW w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CRQ, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "sWIG80"
+    ]
+  },
+  "CTX": {
+    "description": "Captor Therapeutics (CTX) to polska spółka giełdowa z sektora Biotechnologia. Przedsiębiorstwo działa w sektorze Biotechnologia, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest komponentem indeksu małych spółek sWIG80 notowanych na głównym rynku GPW w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CTX, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Biotechnologia",
+    "indices": [
+      "sWIG80"
+    ]
+  },
+  "ELT": {
+    "description": "Elektrotim SA (ELT) to polska spółka giełdowa z sektora Budownictwo. Przedsiębiorstwo realizuje kontrakty budowlane, infrastrukturalne lub przemysłowe na rynku polskim i europejskim; kondycję spółki odzwierciedla portfel zamówień, rentowność kontraktów oraz dyscyplina kosztowa. Jest komponentem indeksu małych spółek sWIG80 notowanych na głównym rynku GPW w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ELT, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Budownictwo",
+    "indices": [
+      "sWIG80"
+    ]
+  },
+  "ICE": {
+    "description": "Medinice SA (ICE) to polska spółka giełdowa z sektora Medycyna. Przedsiębiorstwo działa w sektorze Medycyna, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest komponentem indeksu małych spółek sWIG80 notowanych na głównym rynku GPW w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ICE, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Medycyna",
+    "indices": [
+      "sWIG80"
+    ]
+  },
+  "PAS": {
+    "description": "Passus SA (PAS) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest komponentem indeksu małych spółek sWIG80 notowanych na głównym rynku GPW w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji PAS, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "sWIG80"
+    ]
+  },
+  "REX": {
+    "description": "Rex Concepts SA (REX) to polska spółka giełdowa z sektora Restauracje. Przedsiębiorstwo działa w sektorze Restauracje, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest komponentem indeksu małych spółek sWIG80 notowanych na głównym rynku GPW w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji REX, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Restauracje",
+    "indices": [
+      "sWIG80"
+    ]
+  },
+  "ROB": {
+    "description": "Robyg SA (ROB) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest komponentem indeksu małych spółek sWIG80 notowanych na głównym rynku GPW w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ROB, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "sWIG80"
+    ]
+  },
+  "S2B": {
+    "description": "Syn2bio SA (S2B) to polska spółka giełdowa z sektora Biotechnologia. Przedsiębiorstwo działa w sektorze Biotechnologia, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest komponentem indeksu małych spółek sWIG80 notowanych na głównym rynku GPW w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji S2B, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Biotechnologia",
+    "indices": [
+      "sWIG80"
+    ]
+  },
+  "SGN": {
+    "description": "Sygnity SA (SGN) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest komponentem indeksu małych spółek sWIG80 notowanych na głównym rynku GPW w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SGN, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "sWIG80"
+    ]
+  },
+  "SVE": {
+    "description": "Synthaverse SA (SVE) to polska spółka giełdowa z sektora Biotechnologia. Przedsiębiorstwo działa w sektorze Biotechnologia, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest komponentem indeksu małych spółek sWIG80 notowanych na głównym rynku GPW w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SVE, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Biotechnologia",
+    "indices": [
+      "sWIG80"
+    ]
+  },
+  "UNI": {
+    "description": "Unibep SA (UNI) to polska spółka giełdowa z sektora Budownictwo. Przedsiębiorstwo realizuje kontrakty budowlane, infrastrukturalne lub przemysłowe na rynku polskim i europejskim; kondycję spółki odzwierciedla portfel zamówień, rentowność kontraktów oraz dyscyplina kosztowa. Jest komponentem indeksu małych spółek sWIG80 notowanych na głównym rynku GPW w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji UNI, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Budownictwo",
+    "indices": [
+      "sWIG80"
+    ]
+  },
+  "ZRE": {
+    "description": "ZREMB-Chojnice (ZRE) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest komponentem indeksu małych spółek sWIG80 notowanych na głównym rynku GPW w Warszawie. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ZRE, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "sWIG80"
+    ]
+  },
+  "06N": {
+    "description": "Magna Polonia SA (06N) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji 06N, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "08N": {
+    "description": "NFI Octava SA (08N) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji 08N, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "3RG": {
+    "description": "3R Games SA (3RG) to polska spółka giełdowa z sektora Gry. Przedsiębiorstwo działa w sektorze Gry, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji 3RG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Gry",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "4MS": {
+    "description": "4MASS SA (4MS) to polska spółka giełdowa z sektora FMCG. Przedsiębiorstwo działa w sektorze FMCG, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji 4MS, wskaźniki wyceny oraz historię notowań.",
+    "sector": "FMCG",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "AAT": {
+    "description": "Alta SA (AAT) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji AAT, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ADV": {
+    "description": "Adiuvo Investments SA (ADV) to polska spółka giełdowa z sektora Medycyna. Przedsiębiorstwo działa w sektorze Medycyna, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ADV, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Medycyna",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ADX": {
+    "description": "Adatex SA (ADX) to polska spółka giełdowa z sektora Handel. Przedsiębiorstwo prowadzi działalność w handlu detalicznym lub hurtowym, rozwijając sieć sprzedaży stacjonarnej oraz kanały omnichannel; kluczowymi parametrami są sprzedaż LFL, marża brutto oraz koszty najmu i wynagrodzeń. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ADX, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Handel",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "AGT": {
+    "description": "Agroton Public Limited (AGT) to polska spółka giełdowa z sektora Rolnictwo. Przedsiębiorstwo działa w sektorze Rolnictwo, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji AGT, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Rolnictwo",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ALG": {
+    "description": "All in! Games SA (ALG) to polska spółka giełdowa z sektora Gry. Przedsiębiorstwo działa w sektorze Gry, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ALG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Gry",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ALI": {
+    "description": "Altus SA (ALI) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ALI, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "APE": {
+    "description": "APS Energia (APE) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji APE, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "APL": {
+    "description": "LC SA (APL) to polska spółka giełdowa z sektora Usługi. Przedsiębiorstwo działa w sektorze Usługi, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji APL, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Usługi",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "APN": {
+    "description": "Aplisens SA (APN) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji APN, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ASM": {
+    "description": "ASM Group SA (ASM) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ASM, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ATP": {
+    "description": "Atlanta Poland (ATP) to polska spółka giełdowa z sektora Spożywczy. Przedsiębiorstwo zajmuje się produkcją, przetwórstwem lub dystrybucją artykułów spożywczych i napojów; na marże wpływają ceny surowców rolnych, koszty energii oraz siła marek własnych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ATP, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Spożywczy",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ATS": {
+    "description": "Atlantis SE (ATS) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ATS, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "AWM": {
+    "description": "Airway Medix SA (AWM) to polska spółka giełdowa z sektora Medycyna. Przedsiębiorstwo działa w sektorze Medycyna, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji AWM, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Medycyna",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "BBD": {
+    "description": "BBI Development SA (BBD) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji BBD, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "BCM": {
+    "description": "Betacom SA (BCM) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji BCM, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "BCS": {
+    "description": "Big Cheese Studio SA (BCS) to polska spółka giełdowa z sektora Gry. Przedsiębiorstwo działa w sektorze Gry, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji BCS, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Gry",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "BDF": {
+    "description": "Bumech Defense Partners (BDF) to polska spółka giełdowa z sektora Obronność. Przedsiębiorstwo działa w sektorze Obronność, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji BDF, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Obronność",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "BIP": {
+    "description": "Bio Planet SA (BIP) to polska spółka giełdowa z sektora Spożywczy. Przedsiębiorstwo zajmuje się produkcją, przetwórstwem lub dystrybucją artykułów spożywczych i napojów; na marże wpływają ceny surowców rolnych, koszty energii oraz siła marek własnych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji BIP, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Spożywczy",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "BMX": {
+    "description": "BioMaxima SA (BMX) to polska spółka giełdowa z sektora Medycyna. Przedsiębiorstwo działa w sektorze Medycyna, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji BMX, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Medycyna",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "CAP": {
+    "description": "Capitea SA (CAP) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CAP, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "CAV": {
+    "description": "Cavatina Holding (CAV) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CAV, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "CCE": {
+    "description": "Clean&Carbon Energy SA (CCE) to polska spółka giełdowa z sektora Energetyka. Przedsiębiorstwo funkcjonuje w sektorze energetycznym i paliwowym, uczestnicząc w wytwarzaniu, dystrybucji lub obrocie energią i surowcami; wyniki są wrażliwe na ceny surowców, regulacje taryfowe oraz nakłady na transformację OZE. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CCE, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Energetyka",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "CEZ": {
+    "description": "CEZ a.s. (CEZ) to polska spółka giełdowa z sektora Energetyka. Przedsiębiorstwo funkcjonuje w sektorze energetycznym i paliwowym, uczestnicząc w wytwarzaniu, dystrybucji lub obrocie energią i surowcami; wyniki są wrażliwe na ceny surowców, regulacje taryfowe oraz nakłady na transformację OZE. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CEZ, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Energetyka",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "CFI": {
+    "description": "CFI Holding (CFI) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CFI, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "CLD": {
+    "description": "Cloud Technologies (CLD) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CLD, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "CPI": {
+    "description": "CPI Europe (CPI) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CPI, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "CPL": {
+    "description": "Comperia.pl SA (CPL) to polska spółka giełdowa z sektora Media. Przedsiębiorstwo działa w segmencie mediów, reklamy, wydawnictw lub rozrywki cyfrowej, monetyzując zasięgi reklamowe, subskrypcje oraz produkcję treści. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CPL, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Media",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "CPR": {
+    "description": "Compremum SA (CPR) to polska spółka giełdowa z sektora Budownictwo. Przedsiębiorstwo realizuje kontrakty budowlane, infrastrukturalne lub przemysłowe na rynku polskim i europejskim; kondycję spółki odzwierciedla portfel zamówień, rentowność kontraktów oraz dyscyplina kosztowa. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CPR, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Budownictwo",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "CRM": {
+    "description": "PZ Cormay SA (CRM) to polska spółka giełdowa z sektora Medycyna. Przedsiębiorstwo działa w sektorze Medycyna, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CRM, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Medycyna",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "CSR": {
+    "description": "Caspar Asset Management (CSR) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CSR, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "CTS": {
+    "description": "City Service SE (CTS) to polska spółka giełdowa z sektora Usługi. Przedsiębiorstwo działa w sektorze Usługi, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CTS, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Usługi",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "CZT": {
+    "description": "Czerwona Torebka SA (CZT) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji CZT, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "DBE": {
+    "description": "DB Energy SA (DBE) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji DBE, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "DGE": {
+    "description": "DRAGO entertainment SA (DGE) to polska spółka giełdowa z sektora Gry. Przedsiębiorstwo działa w sektorze Gry, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji DGE, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Gry",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "DMG": {
+    "description": "Dr. Miele Cosmed Group (DMG) to polska spółka giełdowa z sektora FMCG. Przedsiębiorstwo działa w sektorze FMCG, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji DMG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "FMCG",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "DTR": {
+    "description": "Digitree Group SA (DTR) to polska spółka giełdowa z sektora Media. Przedsiębiorstwo działa w segmencie mediów, reklamy, wydawnictw lub rozrywki cyfrowej, monetyzując zasięgi reklamowe, subskrypcje oraz produkcję treści. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji DTR, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Media",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ECB": {
+    "description": "ECB SA (ECB) to polska spółka giełdowa z sektora Energetyka. Przedsiębiorstwo funkcjonuje w sektorze energetycznym i paliwowym, uczestnicząc w wytwarzaniu, dystrybucji lub obrocie energią i surowcami; wyniki są wrażliwe na ceny surowców, regulacje taryfowe oraz nakłady na transformację OZE. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ECB, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Energetyka",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "EDI": {
+    "description": "ED Invest SA (EDI) to polska spółka giełdowa z sektora Handel. Przedsiębiorstwo prowadzi działalność w handlu detalicznym lub hurtowym, rozwijając sieć sprzedaży stacjonarnej oraz kanały omnichannel; kluczowymi parametrami są sprzedaż LFL, marża brutto oraz koszty najmu i wynagrodzeń. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji EDI, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Handel",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "EFK": {
+    "description": "Korporacja Efekt SA (EFK) to polska spółka giełdowa z sektora Usługi. Przedsiębiorstwo działa w sektorze Usługi, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji EFK, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Usługi",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "EGO": {
+    "description": "European Defence Group (EGO) to polska spółka giełdowa z sektora Obronność. Przedsiębiorstwo działa w sektorze Obronność, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji EGO, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Obronność",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "EHG": {
+    "description": "Eurohold Bulgaria (EHG) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji EHG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ENE": {
+    "description": "CM ENEL-MED SA (ENE) to polska spółka giełdowa z sektora Medycyna. Przedsiębiorstwo działa w sektorze Medycyna, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ENE, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Medycyna",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ENG": {
+    "description": "Energa SA (ENG) to polska spółka giełdowa z sektora Energetyka. Przedsiębiorstwo funkcjonuje w sektorze energetycznym i paliwowym, uczestnicząc w wytwarzaniu, dystrybucji lub obrocie energią i surowcami; wyniki są wrażliwe na ceny surowców, regulacje taryfowe oraz nakłady na transformację OZE. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ENG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Energetyka",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ENI": {
+    "description": "Energoinstal SA (ENI) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ENI, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ENP": {
+    "description": "Energoaparatura SA (ENP) to polska spółka giełdowa z sektora Budownictwo. Przedsiębiorstwo realizuje kontrakty budowlane, infrastrukturalne lub przemysłowe na rynku polskim i europejskim; kondycję spółki odzwierciedla portfel zamówień, rentowność kontraktów oraz dyscyplina kosztowa. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ENP, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Budownictwo",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "EQU": {
+    "description": "Equnico SE (EQU) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji EQU, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ERG": {
+    "description": "Erg SA (ERG) to polska spółka giełdowa z sektora Chemia. Przedsiębiorstwo produkuje wyroby chemiczne, nawozy, tworzywa lub półprodukty dla rolnictwa i przemysłu; rentowność zależy od cen gazu ziemnego, surowców chemicznych i popytu europejskiego. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ERG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Chemia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "EST": {
+    "description": "ENEFI Nyrt. (EST) to polska spółka giełdowa z sektora Energetyka. Przedsiębiorstwo funkcjonuje w sektorze energetycznym i paliwowym, uczestnicząc w wytwarzaniu, dystrybucji lub obrocie energią i surowcami; wyniki są wrażliwe na ceny surowców, regulacje taryfowe oraz nakłady na transformację OZE. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji EST, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Energetyka",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ETL": {
+    "description": "Eurotel SA (ETL) to polska spółka giełdowa z sektora Telekomunikacja. Przedsiębiorstwo działa w sektorze Telekomunikacja, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ETL, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Telekomunikacja",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "FAB": {
+    "description": "Fabrity SA (FAB) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji FAB, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "FEE": {
+    "description": "Feerum SA (FEE) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji FEE, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "FHB": {
+    "description": "FoodHub SA (FHB) to polska spółka giełdowa z sektora Spożywczy. Przedsiębiorstwo zajmuje się produkcją, przetwórstwem lub dystrybucją artykułów spożywczych i napojów; na marże wpływają ceny surowców rolnych, koszty energii oraz siła marek własnych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji FHB, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Spożywczy",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "FON": {
+    "description": "Fon SE (FON) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji FON, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "FSG": {
+    "description": "FASING SA (FSG) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji FSG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "GIF": {
+    "description": "Gaming Factory SA (GIF) to polska spółka giełdowa z sektora Gry. Przedsiębiorstwo działa w sektorze Gry, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji GIF, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Gry",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "GMT": {
+    "description": "Genomtec SA (GMT) to polska spółka giełdowa z sektora Medycyna. Przedsiębiorstwo działa w sektorze Medycyna, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji GMT, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Medycyna",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "GNS": {
+    "description": "Niewiadów PGM (GNS) to polska spółka giełdowa z sektora Obronność. Przedsiębiorstwo działa w sektorze Obronność, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji GNS, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Obronność",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "GOP": {
+    "description": "Games Operators SA (GOP) to polska spółka giełdowa z sektora Gry. Przedsiębiorstwo działa w sektorze Gry, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji GOP, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Gry",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "GRN": {
+    "description": "Grodno SA (GRN) to polska spółka giełdowa z sektora Handel. Przedsiębiorstwo prowadzi działalność w handlu detalicznym lub hurtowym, rozwijając sieć sprzedaży stacjonarnej oraz kanały omnichannel; kluczowymi parametrami są sprzedaż LFL, marża brutto oraz koszty najmu i wynagrodzeń. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji GRN, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Handel",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "GVT": {
+    "description": "Grupa Virtus SA (GVT) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji GVT, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "HDR": {
+    "description": "Hydrotor SA (HDR) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji HDR, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "HEL": {
+    "description": "Helio SA (HEL) to polska spółka giełdowa z sektora Spożywczy. Przedsiębiorstwo zajmuje się produkcją, przetwórstwem lub dystrybucją artykułów spożywczych i napojów; na marże wpływają ceny surowców rolnych, koszty energii oraz siła marek własnych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji HEL, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Spożywczy",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "IDM": {
+    "description": "IDM SA (IDM) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji IDM, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "IFC": {
+    "description": "Investment Friends Capital SE (IFC) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji IFC, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "IFR": {
+    "description": "Investment Friends SE (IFR) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji IFR, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "IMP": {
+    "description": "Imperio ASI SA (IMP) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji IMP, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "IMS": {
+    "description": "IMS SA (IMS) to polska spółka giełdowa z sektora Media. Przedsiębiorstwo działa w segmencie mediów, reklamy, wydawnictw lub rozrywki cyfrowej, monetyzując zasięgi reklamowe, subskrypcje oraz produkcję treści. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji IMS, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Media",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "INK": {
+    "description": "Instal Kraków (INK) to polska spółka giełdowa z sektora Budownictwo. Przedsiębiorstwo realizuje kontrakty budowlane, infrastrukturalne lub przemysłowe na rynku polskim i europejskim; kondycję spółki odzwierciedla portfel zamówień, rentowność kontraktów oraz dyscyplina kosztowa. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji INK, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Budownictwo",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "INP": {
+    "description": "Inpro SA (INP) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji INP, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "IPE": {
+    "description": "IPOPEMA Securities (IPE) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji IPE, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "IPO": {
+    "description": "Intersport Polska SA (IPO) to polska spółka giełdowa z sektora Handel. Przedsiębiorstwo prowadzi działalność w handlu detalicznym lub hurtowym, rozwijając sieć sprzedaży stacjonarnej oraz kanały omnichannel; kluczowymi parametrami są sprzedaż LFL, marża brutto oraz koszty najmu i wynagrodzeń. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji IPO, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Handel",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ITB": {
+    "description": "Interbud-Lublin SA (ITB) to polska spółka giełdowa z sektora Budownictwo. Przedsiębiorstwo realizuje kontrakty budowlane, infrastrukturalne lub przemysłowe na rynku polskim i europejskim; kondycję spółki odzwierciedla portfel zamówień, rentowność kontraktów oraz dyscyplina kosztowa. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ITB, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Budownictwo",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "JWW": {
+    "description": "JWW Invest SA (JWW) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji JWW, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "KCH": {
+    "description": "Krakchemia SA (KCH) to polska spółka giełdowa z sektora Chemia. Przedsiębiorstwo produkuje wyroby chemiczne, nawozy, tworzywa lub półprodukty dla rolnictwa i przemysłu; rentowność zależy od cen gazu ziemnego, surowców chemicznych i popytu europejskiego. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji KCH, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Chemia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "KGL": {
+    "description": "KGL SA (KGL) to polska spółka giełdowa z sektora Chemia. Przedsiębiorstwo produkuje wyroby chemiczne, nawozy, tworzywa lub półprodukty dla rolnictwa i przemysłu; rentowność zależy od cen gazu ziemnego, surowców chemicznych i popytu europejskiego. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji KGL, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Chemia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "KMP": {
+    "description": "Kompap SA (KMP) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji KMP, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "KOM": {
+    "description": "Komputronik SA (KOM) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji KOM, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "KPD": {
+    "description": "KPPD SA (KPD) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji KPD, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "KSG": {
+    "description": "KSG Agro SA (KSG) to polska spółka giełdowa z sektora Rolnictwo. Przedsiębiorstwo działa w sektorze Rolnictwo, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji KSG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Rolnictwo",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "KVT": {
+    "description": "Krynica Vitamin (KVT) to polska spółka giełdowa z sektora Spożywczy. Przedsiębiorstwo zajmuje się produkcją, przetwórstwem lub dystrybucją artykułów spożywczych i napojów; na marże wpływają ceny surowców rolnych, koszty energii oraz siła marek własnych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji KVT, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Spożywczy",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "LGL": {
+    "description": "Luna Global SA (LGL) to polska spółka giełdowa z sektora Motoryzacja. Przedsiębiorstwo dostarcza części, komponenty lub usługi dla sektora motoryzacyjnego i transportowego; popyt jest powiązany z koniunkturą przemysłową w strefie euro. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji LGL, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Motoryzacja",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "LMU": {
+    "description": "Lumina Metals (LMU) to polska spółka giełdowa z sektora Surowce. Przedsiębiorstwo prowadzi wydobycie, przetwórstwo lub obrót surowcami przemysłowymi i energetycznymi; wycena spółki jest silnie skorelowana z globalnymi notowaniami surowców oraz kursem USD/PLN. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji LMU, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Surowce",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "MBW": {
+    "description": "Marie Brizard Wine & Spirits (MBW) to polska spółka giełdowa z sektora Spożywczy. Przedsiębiorstwo zajmuje się produkcją, przetwórstwem lub dystrybucją artykułów spożywczych i napojów; na marże wpływają ceny surowców rolnych, koszty energii oraz siła marek własnych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji MBW, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Spożywczy",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "MDI": {
+    "description": "MDI Energia SA (MDI) to polska spółka giełdowa z sektora Energetyka. Przedsiębiorstwo funkcjonuje w sektorze energetycznym i paliwowym, uczestnicząc w wytwarzaniu, dystrybucji lub obrocie energią i surowcami; wyniki są wrażliwe na ceny surowców, regulacje taryfowe oraz nakłady na transformację OZE. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji MDI, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Energetyka",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "MEG": {
+    "description": "Megaron SA (MEG) to polska spółka giełdowa z sektora Surowce. Przedsiębiorstwo prowadzi wydobycie, przetwórstwo lub obrót surowcami przemysłowymi i energetycznymi; wycena spółki jest silnie skorelowana z globalnymi notowaniami surowców oraz kursem USD/PLN. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji MEG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Surowce",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "MGT": {
+    "description": "Mangata Holding (MGT) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji MGT, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "MLK": {
+    "description": "Milkiland NV (MLK) to polska spółka giełdowa z sektora Rolnictwo. Przedsiębiorstwo działa w sektorze Rolnictwo, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji MLK, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Rolnictwo",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "MOL": {
+    "description": "MOL Group (MOL) to polska spółka giełdowa z sektora Energetyka. Przedsiębiorstwo funkcjonuje w sektorze energetycznym i paliwowym, uczestnicząc w wytwarzaniu, dystrybucji lub obrocie energią i surowcami; wyniki są wrażliwe na ceny surowców, regulacje taryfowe oraz nakłady na transformację OZE. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji MOL, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Energetyka",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "MOV": {
+    "description": "Movie Games SA (MOV) to polska spółka giełdowa z sektora Gry. Przedsiębiorstwo działa w sektorze Gry, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji MOV, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Gry",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "MQR": {
+    "description": "MultiQure SA (MQR) to polska spółka giełdowa z sektora Biotechnologia. Przedsiębiorstwo działa w sektorze Biotechnologia, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji MQR, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Biotechnologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "MSP": {
+    "description": "Mostostal Plock SA (MSP) to polska spółka giełdowa z sektora Budownictwo. Przedsiębiorstwo realizuje kontrakty budowlane, infrastrukturalne lub przemysłowe na rynku polskim i europejskim; kondycję spółki odzwierciedla portfel zamówień, rentowność kontraktów oraz dyscyplina kosztowa. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji MSP, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Budownictwo",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "MXC": {
+    "description": "Maxcom SA (MXC) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji MXC, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "MZA": {
+    "description": "Muza SA (MZA) to polska spółka giełdowa z sektora Media. Przedsiębiorstwo działa w segmencie mediów, reklamy, wydawnictw lub rozrywki cyfrowej, monetyzując zasięgi reklamowe, subskrypcje oraz produkcję treści. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji MZA, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Media",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "NNG": {
+    "description": "NanoGroup SA (NNG) to polska spółka giełdowa z sektora Biotechnologia. Przedsiębiorstwo działa w sektorze Biotechnologia, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji NNG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Biotechnologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "NTC": {
+    "description": "New Tech Capital SA (NTC) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji NTC, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "NTU": {
+    "description": "Novaturas AB (NTU) to polska spółka giełdowa z sektora Turystyka. Przedsiębiorstwo działa w sektorze Turystyka, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji NTU, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Turystyka",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "NVA": {
+    "description": "P.A. Nova SA (NVA) to polska spółka giełdowa z sektora Budownictwo. Przedsiębiorstwo realizuje kontrakty budowlane, infrastrukturalne lub przemysłowe na rynku polskim i europejskim; kondycję spółki odzwierciedla portfel zamówień, rentowność kontraktów oraz dyscyplina kosztowa. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji NVA, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Budownictwo",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "NVG": {
+    "description": "Novavis Group SA (NVG) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji NVG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "NVT": {
+    "description": "Novita SA (NVT) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji NVT, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "NWA": {
+    "description": "NWAI Dom Maklerski SA (NWA) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji NWA, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "NXG": {
+    "description": "Nexity Global SA (NXG) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji NXG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ODL": {
+    "description": "Odlewnie Polskie (ODL) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ODL, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "OML": {
+    "description": "One More Level SA (OML) to polska spółka giełdowa z sektora Gry. Przedsiębiorstwo działa w sektorze Gry, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji OML, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Gry",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ONO": {
+    "description": "Onesano SA (ONO) to polska spółka giełdowa z sektora Spożywczy. Przedsiębiorstwo zajmuje się produkcją, przetwórstwem lub dystrybucją artykułów spożywczych i napojów; na marże wpływają ceny surowców rolnych, koszty energii oraz siła marek własnych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ONO, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Spożywczy",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "OPG": {
+    "description": "CPI FIM (OPG) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji OPG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "OPM": {
+    "description": "OPTeam SA (OPM) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji OPM, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "PCX": {
+    "description": "PCC Exol (PCX) to polska spółka giełdowa z sektora Chemia. Przedsiębiorstwo produkuje wyroby chemiczne, nawozy, tworzywa lub półprodukty dla rolnictwa i przemysłu; rentowność zależy od cen gazu ziemnego, surowców chemicznych i popytu europejskiego. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji PCX, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Chemia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "PLZ": {
+    "description": "Plaza Centers N.V. (PLZ) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji PLZ, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "PRI": {
+    "description": "NPL Nova SA (PRI) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji PRI, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "PRM": {
+    "description": "Prochem SA (PRM) to polska spółka giełdowa z sektora Budownictwo. Przedsiębiorstwo realizuje kontrakty budowlane, infrastrukturalne lub przemysłowe na rynku polskim i europejskim; kondycję spółki odzwierciedla portfel zamówień, rentowność kontraktów oraz dyscyplina kosztowa. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji PRM, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Budownictwo",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "PRT": {
+    "description": "Protektor SA (PRT) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji PRT, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "PTW": {
+    "description": "PTWP SA (PTW) to polska spółka giełdowa z sektora Media. Przedsiębiorstwo działa w segmencie mediów, reklamy, wydawnictw lub rozrywki cyfrowej, monetyzując zasięgi reklamowe, subskrypcje oraz produkcję treści. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji PTW, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Media",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "PWX": {
+    "description": "Polwax SA (PWX) to polska spółka giełdowa z sektora Chemia. Przedsiębiorstwo produkuje wyroby chemiczne, nawozy, tworzywa lub półprodukty dla rolnictwa i przemysłu; rentowność zależy od cen gazu ziemnego, surowców chemicznych i popytu europejskiego. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji PWX, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Chemia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "QNT": {
+    "description": "Quantum software SA (QNT) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji QNT, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "RHD": {
+    "description": "Reinhold Europe (RHD) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji RHD, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "RLP": {
+    "description": "Relpol SA (RLP) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji RLP, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "RMK": {
+    "description": "Remak-Energomontaż SA (RMK) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji RMK, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "RNC": {
+    "description": "REINO Capital (RNC) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji RNC, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "RND": {
+    "description": "Render Cube SA (RND) to polska spółka giełdowa z sektora Gry. Przedsiębiorstwo działa w sektorze Gry, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji RND, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Gry",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "RPC": {
+    "description": "ZM Ropczyce (RPC) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji RPC, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "RWL": {
+    "description": "Rawlplug SA (RWL) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji RWL, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "SAN": {
+    "description": "Banco Santander (SAN) to polska spółka giełdowa z sektora Banki. Przedsiębiorstwo działa w sektorze bankowym, świadcząc usługi finansowe, kredytowe oraz depozytowe dla klientów indywidualnych i korporacyjnych; na wycenę spółki wpływają stopy procentowe NBP, jakość portfela kredytowego oraz polityka dywidendowa. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SAN, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Banki",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "SCW": {
+    "description": "Scanway SA (SCW) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SCW, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "SFG": {
+    "description": "Silvano Fashion Group (SFG) to polska spółka giełdowa z sektora Handel. Przedsiębiorstwo prowadzi działalność w handlu detalicznym lub hurtowym, rozwijając sieć sprzedaży stacjonarnej oraz kanały omnichannel; kluczowymi parametrami są sprzedaż LFL, marża brutto oraz koszty najmu i wynagrodzeń. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SFG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Handel",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "SFS": {
+    "description": "Sfinks Polska SA (SFS) to polska spółka giełdowa z sektora Restauracje. Przedsiębiorstwo działa w sektorze Restauracje, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SFS, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Restauracje",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "SHD": {
+    "description": "Soho Development SA (SHD) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SHD, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "SHG": {
+    "description": "Starhedge SA (SHG) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SHG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "SIM": {
+    "description": "SimFabric SA (SIM) to polska spółka giełdowa z sektora Gry. Przedsiębiorstwo działa w sektorze Gry, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SIM, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Gry",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "SKL": {
+    "description": "Skyline Investment SA (SKL) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SKL, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "SNW": {
+    "description": "Sanwil Holding (SNW) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SNW, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "SON": {
+    "description": "Sonel SA (SON) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SON, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "SPH": {
+    "description": "Sopharma AD (SPH) to polska spółka giełdowa z sektora Farmacja. Przedsiębiorstwo działa w sektorze Farmacja, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SPH, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Farmacja",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "STS": {
+    "description": "Satis Group (STS) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji STS, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "SVRS": {
+    "description": "Silvair Inc. (SVRS) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SVRS, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "SWG": {
+    "description": "Seco/Warwick SA (SWG) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji SWG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "TBL": {
+    "description": "T-Bull SA (TBL) to polska spółka giełdowa z sektora Gry. Przedsiębiorstwo działa w sektorze Gry, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji TBL, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Gry",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "THG": {
+    "description": "TenderHut SA (THG) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji THG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "TMR": {
+    "description": "Tatry Mountain Resorts (TMR) to polska spółka giełdowa z sektora Turystyka. Przedsiębiorstwo działa w sektorze Turystyka, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji TMR, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Turystyka",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "TRI": {
+    "description": "Triton Development SA (TRI) to polska spółka giełdowa z sektora Handel. Przedsiębiorstwo prowadzi działalność w handlu detalicznym lub hurtowym, rozwijając sieć sprzedaży stacjonarnej oraz kanały omnichannel; kluczowymi parametrami są sprzedaż LFL, marża brutto oraz koszty najmu i wynagrodzeń. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji TRI, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Handel",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "TRR": {
+    "description": "Termo-Rex SA (TRR) to polska spółka giełdowa z sektora Energetyka. Przedsiębiorstwo funkcjonuje w sektorze energetycznym i paliwowym, uczestnicząc w wytwarzaniu, dystrybucji lub obrocie energią i surowcami; wyniki są wrażliwe na ceny surowców, regulacje taryfowe oraz nakłady na transformację OZE. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji TRR, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Energetyka",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "UCG": {
+    "description": "UniCredit (UCG) to polska spółka giełdowa z sektora Banki. Przedsiębiorstwo działa w sektorze bankowym, świadcząc usługi finansowe, kredytowe oraz depozytowe dla klientów indywidualnych i korporacyjnych; na wycenę spółki wpływają stopy procentowe NBP, jakość portfela kredytowego oraz polityka dywidendowa. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji UCG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Banki",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ULG": {
+    "description": "Ultimate Games (ULG) to polska spółka giełdowa z sektora Gry. Przedsiębiorstwo działa w sektorze Gry, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ULG, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Gry",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "UNF": {
+    "description": "Unfold.vc ASI SA (UNF) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji UNF, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "URT": {
+    "description": "Urteste SA (URT) to polska spółka giełdowa z sektora Biotechnologia. Przedsiębiorstwo działa w sektorze Biotechnologia, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji URT, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Biotechnologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "VVD": {
+    "description": "Vivid Games SA (VVD) to polska spółka giełdowa z sektora Gry. Przedsiębiorstwo działa w sektorze Gry, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji VVD, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Gry",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "WEN": {
+    "description": "Wise Energy SA (WEN) to polska spółka giełdowa z sektora Finanse. Przedsiębiorstwo prowadzi działalność na rynku usług finansowych w Polsce, koncentrując się na rozwiązaniach kapitałowych, zarządzaniu aktywami lub pośrednictwie finansowym; kluczowe dla wyników są wolumeny transakcyjne i otoczenie stóp procentowych. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji WEN, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Finanse",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "WFI": {
+    "description": "WISE Finance SA (WFI) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji WFI, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "WPR": {
+    "description": "Woodpecker.co SA (WPR) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji WPR, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "WXF": {
+    "description": "Warimpex AG (WXF) to polska spółka giełdowa z sektora Nieruchomości. Przedsiębiorstwo działa w sektorze Nieruchomości, budując wartość dla akcjonariuszy na rynku krajowym i zagranicznym. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji WXF, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Nieruchomości",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "XPL": {
+    "description": "Xplus SA (XPL) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji XPL, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "XTP": {
+    "description": "XTPL SA (XTP) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji XTP, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "YAN": {
+    "description": "Yanosik SA (YAN) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji YAN, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "YRL": {
+    "description": "yarrl SA (YRL) to polska spółka giełdowa z sektora Technologia. Przedsiębiorstwo rozwija zaawansowane rozwiązania technologiczne, automatyzację lub produkty inżynieryjne o wysokiej wartości dodanej; o potencjale wzrostu decydują nakłady na B+R oraz skalowanie sprzedaży zagranicznej. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji YRL, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Technologia",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ZMT": {
+    "description": "Zamet SA (ZMT) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ZMT, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
+  },
+  "ZUK": {
+    "description": "ZUK Stąporków SA (ZUK) to polska spółka giełdowa z sektora Przemysł. Przedsiębiorstwo prowadzi działalność produkcyjno-przemysłową, dostarczając wyroby i komponenty dla budownictwa, motoryzacji, maszyn lub sektora B2B; kluczowe są ceny materiałów, koszty energii oraz popyt eksportowy. Jest notowana na głównym rynku Giełdy Papierów Wartościowych w Warszawie w ramach szerokiego indeksu WIG. Na WIGmarkets.pl sprawdzisz aktualny kurs akcji ZUK, wskaźniki wyceny oraz historię notowań.",
+    "sector": "Przemysł",
+    "indices": [
+      "WIG"
+    ]
   }
 }

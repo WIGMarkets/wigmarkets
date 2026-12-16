@@ -41,6 +41,43 @@ const LazyAnalysesListPage = lazy(() => import("./pages/AnalysesListPage.jsx"));
 const LazyTaxCalculatorPage = lazy(() => import("./pages/TaxCalculatorPage.jsx"));
 const LazySessionsArchivePage = lazy(() => import("./pages/SessionsArchivePage.jsx"));
 const LazySessionDetailPage = lazy(() => import("./pages/SessionDetailPage.jsx"));
+const LazyNotFoundPage = lazy(() => import("./pages/NotFoundPage.jsx"));
+const LazyAboutPage = lazy(() => import("./pages/AboutPage.jsx"));
+const LazyEditorialPage = lazy(() => import("./pages/EditorialPage.jsx"));
+const LazyMethodologyPage = lazy(() => import("./pages/MethodologyPage.jsx"));
+const LazyLegalPage = lazy(() => import("./pages/LegalPage.jsx"));
+const LazyStockSubPage = lazy(() => import("./pages/StockSubPage.jsx"));
+const LazySectorsPage = lazy(() => import("./pages/SectorsPage.jsx"));
+const LazySectorDetailPage = lazy(() => import("./pages/SectorDetailPage.jsx"));
+const LazyCompareStocksPage = lazy(() => import("./pages/CompareStocksPage.jsx"));
+const LazyCurrenciesPage = lazy(() => import("./pages/CurrenciesPage.jsx"));
+const LazyCurrencyDetailPage = lazy(() => import("./pages/CurrencyDetailPage.jsx"));
+const LazyCommoditiesPage = lazy(() => import("./pages/CommoditiesPage.jsx"));
+const LazyCommodityDetailPage = lazy(() => import("./pages/CommodityDetailPage.jsx"));
+const LazyScreenerPage = lazy(() => import("./pages/ScreenerPage.jsx"));
+const LazyEspiPage = lazy(() => import("./pages/EspiPage.jsx"));
+const LazyNewsArticlePage = lazy(() => import("./pages/NewsArticlePage.jsx"));
+const LazyEtfListPage = lazy(() => import("./pages/EtfListPage.jsx"));
+const LazyEtfDetailPage = lazy(() => import("./pages/EtfDetailPage.jsx"));
+const LazyUsStocksPage = lazy(() => import("./pages/UsStocksPage.jsx"));
+const LazyUsStockDetailPage = lazy(() => import("./pages/UsStockDetailPage.jsx"));
+const LazyBondsPage = lazy(() => import("./pages/BondsPage.jsx"));
+const LazyBondDetailPage = lazy(() => import("./pages/BondDetailPage.jsx"));
+const LazyPersonalFinancePage = lazy(() => import("./pages/PersonalFinancePage.jsx"));
+const LazyCalculatorsHubPage = lazy(() => import("./pages/CalculatorsHubPage.jsx"));
+const LazyBondsCalcPage = lazy(() => import("./pages/calculators/BondsCalculatorPage.jsx"));
+const LazyCompoundCalcPage = lazy(() => import("./pages/calculators/CompoundInterestPage.jsx"));
+const LazyBelkaCalcPage = lazy(() => import("./pages/calculators/BelkaTaxPage.jsx"));
+const LazyMortgageCalcPage = lazy(() => import("./pages/calculators/MortgageCalculatorPage.jsx"));
+const LazyDividendCalcPage = lazy(() => import("./pages/calculators/DividendCalcPage.jsx"));
+const LazyDepositVsBondsPage = lazy(() => import("./pages/calculators/DepositVsBondsPage.jsx"));
+const LazyInflationCalcPage = lazy(() => import("./pages/calculators/InflationCalculatorPage.jsx"));
+const LazyEarningsCalPage = lazy(() => import("./pages/EarningsCalendarPage.jsx"));
+const LazyMacroCalPage = lazy(() => import("./pages/MacroCalendarPage.jsx"));
+const LazyIpoCalPage = lazy(() => import("./pages/IpoCalendarPage.jsx"));
+const LazyEmbedWidgetPage = lazy(() => import("./pages/EmbedWidgetPage.jsx"));
+const LazyWidgetsPage = lazy(() => import("./pages/WidgetsPage.jsx"));
+const LazyReportsPage = lazy(() => import("./pages/ReportsPage.jsx"));
 
 function PageFallback() {
   return (
@@ -272,6 +309,20 @@ export default function App() {
     navigate(`/spolka/${stock.ticker}`);
   }, [navigate]);
 
+  const isEmbed = location.pathname.startsWith("/embed/");
+
+  if (isEmbed) {
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <Routes>
+          <Route path="/embed/fear-greed" element={<LazyEmbedWidgetPage type="fear-greed" />} />
+          <Route path="/embed/heatmapa" element={<LazyEmbedWidgetPage type="heatmapa" />} />
+          <Route path="*" element={<LazyNotFoundPage theme={theme} />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Navbar
@@ -292,6 +343,7 @@ export default function App() {
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/spolka/:ticker/analiza" element={<LazyStockAnalysisPage theme={theme} />} />
+            <Route path="/spolka/:ticker/:subtab" element={<LazyStockSubPage theme={theme} prices={prices} changes={changes} liveStocks={liveStocks} />} />
             <Route path="/analizy" element={<LazyAnalysesListPage theme={theme} />} />
             <Route path="/stock/:ticker" element={<StockRedirect />} />
             <Route path="/spolka/:ticker" element={
@@ -300,16 +352,60 @@ export default function App() {
                 liveStocks={liveStocks} allInstruments={allInstruments} />
             } />
             <Route path="/dywidendy" element={<LazyDividendPage theme={theme} />} />
+            <Route path="/dywidendy/:year" element={<LazyDividendPage theme={theme} />} />
             <Route path="/fear-greed" element={<ErrorBoundary><LazyFearGreedPage theme={theme} /></ErrorBoundary>} />
             <Route path="/indeksy" element={<LazyIndeksyPage theme={theme} indices={indices} worldIndices={worldIndices} />} />
             <Route path="/indeksy/:slug" element={<LazyIndexDetailPage theme={theme} liveStocks={liveStocks} prices={prices} changes={changes} />} />
             <Route path="/indeks" element={<Navigate to="/fear-greed" replace />} />
             <Route path="/wiadomosci" element={<LazyNewsPage theme={theme} />} />
+            <Route path="/wiadomosci/:slug" element={<LazyNewsArticlePage theme={theme} />} />
+            <Route path="/espi" element={<LazyEspiPage theme={theme} />} />
+            <Route path="/espi/:slug" element={<LazyEspiPage theme={theme} />} />
             <Route path="/portfolio" element={<LazyPortfolioPage theme={theme} prices={prices} allInstruments={allInstruments} />} />
             <Route path="/rankingi" element={<LazyRankingsPage theme={theme} liveStocks={liveStocks} prices={prices} changes={changes} />} />
             <Route path="/rankingi/:slug" element={<LazyRankingDetailPage theme={theme} liveStocks={liveStocks} prices={prices} changes={changes} />} />
             <Route path="/heatmapa" element={<LazyHeatmapPage theme={theme} liveStocks={liveStocks} prices={prices} changes={changes} setPrices={setPrices} setChanges={setChanges} />} />
+            <Route path="/sektory" element={<LazySectorsPage theme={theme} liveStocks={liveStocks} changes={changes} />} />
+            <Route path="/sektory/:slug" element={<LazySectorDetailPage theme={theme} liveStocks={liveStocks} prices={prices} changes={changes} />} />
+            <Route path="/porownaj" element={<LazyCompareStocksPage theme={theme} liveStocks={liveStocks} prices={prices} changes={changes} />} />
+            <Route path="/porownaj/:pair" element={<LazyCompareStocksPage theme={theme} liveStocks={liveStocks} prices={prices} changes={changes} />} />
+            <Route path="/screener" element={<LazyScreenerPage theme={theme} liveStocks={liveStocks} prices={prices} changes={changes} />} />
+            <Route path="/waluty" element={<LazyCurrenciesPage theme={theme} mode="hub" />} />
+            <Route path="/waluty/kursy-nbp" element={<LazyCurrenciesPage theme={theme} mode="nbp" />} />
+            <Route path="/waluty/kalkulator-walutowy" element={<LazyCurrenciesPage theme={theme} mode="calc" />} />
+            <Route path="/waluty/przelicznik/:amountSlug" element={<LazyCurrencyDetailPage theme={theme} isConversion={true} />} />
+            <Route path="/waluty/:slug" element={<LazyCurrencyDetailPage theme={theme} isConversion={false} />} />
+            <Route path="/surowce" element={<LazyCommoditiesPage theme={theme} />} />
+            <Route path="/surowce/:slug" element={<LazyCommodityDetailPage theme={theme} />} />
+            <Route path="/etf" element={<LazyEtfListPage theme={theme} />} />
+            <Route path="/etf/:slug" element={<LazyEtfDetailPage theme={theme} />} />
+            <Route path="/akcje-usa" element={<LazyUsStocksPage theme={theme} />} />
+            <Route path="/akcje-usa/:ticker" element={<LazyUsStockDetailPage theme={theme} />} />
+            <Route path="/obligacje" element={<LazyBondsPage theme={theme} />} />
+            <Route path="/obligacje/:series" element={<LazyBondDetailPage theme={theme} />} />
+            <Route path="/finanse-osobiste" element={<LazyPersonalFinancePage theme={theme} />} />
             <Route path="/kalkulator-ike-ikze-oki" element={<LazyTaxCalculatorPage theme={theme} />} />
+            <Route path="/kalkulatory" element={<LazyCalculatorsHubPage theme={theme} />} />
+            <Route path="/kalkulatory/obligacje-skarbowe" element={<LazyBondsCalcPage theme={theme} />} />
+            <Route path="/kalkulatory/procent-skladany" element={<LazyCompoundCalcPage theme={theme} />} />
+            <Route path="/kalkulatory/podatek-belki-pit-38" element={<LazyBelkaCalcPage theme={theme} />} />
+            <Route path="/kalkulatory/kredyt-hipoteczny" element={<LazyMortgageCalcPage theme={theme} />} />
+            <Route path="/kalkulatory/dywidendowy" element={<LazyDividendCalcPage theme={theme} />} />
+            <Route path="/kalkulatory/lokata-vs-obligacje" element={<LazyDepositVsBondsPage theme={theme} />} />
+            <Route path="/kalkulatory/inflacja" element={<LazyInflationCalcPage theme={theme} />} />
+            <Route path="/kalendarz-wynikow" element={<LazyEarningsCalPage theme={theme} />} />
+            <Route path="/kalendarz-makro" element={<LazyMacroCalPage theme={theme} />} />
+            <Route path="/ipo" element={<LazyIpoCalPage theme={theme} />} />
+            <Route path="/widgety" element={<LazyWidgetsPage theme={theme} />} />
+            <Route path="/raporty" element={<LazyReportsPage theme={theme} />} />
+            <Route path="/raporty/:slug" element={<LazyReportsPage theme={theme} />} />
+            <Route path="/o-nas" element={<LazyAboutPage theme={theme} />} />
+            <Route path="/redakcja" element={<LazyEditorialPage theme={theme} />} />
+            <Route path="/autor/:slug" element={<LazyEditorialPage theme={theme} />} />
+            <Route path="/metodologia" element={<LazyMethodologyPage theme={theme} />} />
+            <Route path="/kontakt" element={<LazyLegalPage theme={theme} pageKey="kontakt" />} />
+            <Route path="/polityka-prywatnosci" element={<LazyLegalPage theme={theme} pageKey="polityka-prywatnosci" />} />
+            <Route path="/regulamin" element={<LazyLegalPage theme={theme} pageKey="regulamin" />} />
             <Route path="/podsumowanie-sesji" element={<LazySessionsArchivePage theme={theme} />} />
             <Route path="/podsumowanie-sesji/:date" element={<LazySessionDetailPage theme={theme} />} />
             <Route path="/edukacja" element={<LazyEdukacjaHome theme={theme} />} />
@@ -327,7 +423,7 @@ export default function App() {
                 tab={tab} setTab={setTab} viewMode={viewMode} setViewMode={setViewMode}
               />
             } />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<LazyNotFoundPage theme={theme} />} />
           </Routes>
         </Suspense>
       </div>

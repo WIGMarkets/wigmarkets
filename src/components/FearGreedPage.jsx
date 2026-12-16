@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { fetchFearGreed } from "../lib/api.js";
 import { useSEO, DEFAULT_OG_IMAGE } from "../lib/seo.js";
@@ -317,7 +317,8 @@ export default function FearGreedPage({ theme }) {
                 </div>
               )}
               <p style={{ fontSize: 14, color: theme.textSecondary, margin: 0, lineHeight: 1.5 }}>
-                Wskaźnik sentymentu rynku Giełdy Papierów Wartościowych
+                Wskaźnik sentymentu rynku Giełdy Papierów Wartościowych ·{" "}
+                <Link to="/widgety" style={{ color: theme.accent, textDecoration: "none", fontWeight: 600 }}>Osadź widget</Link>
               </p>
             </div>
 

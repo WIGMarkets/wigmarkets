@@ -35,11 +35,14 @@ const YAHOO_MAP = {
 };
 
 const FOREX_RE = /^[a-z]{6}$/;
+const EU_SUFFIX_RE = /\.(de|l|as|pa|mi|wa)$/i;
 
 export function toYahoo(stooq) {
   const s = stooq.toLowerCase();
   if (YAHOO_MAP[s]) return YAHOO_MAP[s];
   if (FOREX_RE.test(s)) return s.toUpperCase() + "=X";
+  if (s.endsWith(".us")) return s.slice(0, -3).toUpperCase();
+  if (EU_SUFFIX_RE.test(s)) return s.toUpperCase();
   return s.toUpperCase() + ".WA";
 }
 

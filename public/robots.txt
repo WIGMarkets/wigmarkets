@@ -1,8 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /_seo/
+Disallow: /embed/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /_seo/
+Disallow: /embed/
 
 User-agent: GPTBot
 Allow: /
@@ -20,3 +24,4 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://wigmarkets.pl/sitemap.xml
+Sitemap: https://wigmarkets.pl/sitemap-news.xml

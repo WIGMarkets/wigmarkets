@@ -268,7 +268,7 @@ export default function HomePage({
       <div style={{ maxWidth: 1400, margin: "0 auto", padding: isMobile ? "12px 12px 0" : "18px 24px 0" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
           <h1 style={{ fontSize: isMobile ? 16 : 18, fontWeight: 700, color: theme.textBright, margin: 0, letterSpacing: "-0.01em", fontFamily: "var(--font-ui)" }}>
-            Przegląd rynku GPW
+            Notowania GPW — przegląd rynku akcji
           </h1>
           <span style={{ fontSize: 12, color: theme.textSecondary, fontFamily: "var(--font-ui)", fontVariantNumeric: "tabular-nums" }}>
             Warszawa · {liveStocks.length} spółek notowanych

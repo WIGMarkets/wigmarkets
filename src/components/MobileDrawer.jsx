@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { Link } from "react-router-dom";
 import Icon from "./edukacja/Icon.jsx";
 import WIGMarketsLogo from "./WIGMarketsLogo.jsx";
 
@@ -6,30 +7,44 @@ const MENU = [
   {
     icon: "trending-up", label: "Rynki",
     children: [
-      { icon: "building", label: "Akcje GPW", tab: "akcje" },
+      { icon: "building", label: "Akcje GPW", href: "/" },
       { icon: "flame", label: "Popularne", tab: "popularne" },
-      { icon: "diamond", label: "Surowce", tab: "surowce" },
-      { icon: "dollar-sign", label: "Forex", tab: "forex" },
       { icon: "list", label: "Indeksy", href: "/indeksy" },
+      { icon: "grid", label: "Sektory GPW", href: "/sektory" },
+      { icon: "dollar-sign", label: "Waluty i kursy NBP", href: "/waluty" },
+      { icon: "diamond", label: "Surowce", href: "/surowce" },
+      { icon: "globe", label: "Fundusze ETF", href: "/etf" },
+      { icon: "trending-up", label: "Akcje USA i EU", href: "/akcje-usa" },
+      { icon: "coins", label: "Obligacje skarbowe", href: "/obligacje" },
+      { icon: "wallet", label: "Finanse osobiste", href: "/finanse-osobiste" },
     ],
   },
   {
     icon: "sliders", label: "Narzędzia",
     children: [
-      { icon: "search", label: "Screener", tab: "screener" },
+      { icon: "search", label: "Screener GPW", href: "/screener" },
+      { icon: "sliders", label: "Porównywarka spółek", href: "/porownaj" },
       { icon: "grid", label: "Heatmapa rynku", href: "/heatmapa" },
+      { icon: "calculator", label: "Wszystkie kalkulatory", href: "/kalkulatory" },
       { icon: "calculator", label: "Kalkulator IKE / IKZE / OKI", href: "/kalkulator-ike-ikze-oki" },
-      { icon: "calculator", label: "Kalkulator dywidend", href: "/dywidendy" },
+      { icon: "calculator", label: "Kalkulator obligacji", href: "/kalkulatory/obligacje-skarbowe" },
+      { icon: "calculator", label: "Kalkulator hipoteczny", href: "/kalkulatory/kredyt-hipoteczny" },
+      { icon: "share-2", label: "Widgety na stronę", href: "/widgety" },
     ],
   },
   {
-    icon: "newspaper", label: "Informacje",
+    icon: "newspaper", label: "Informacje i Kalendarze",
     children: [
       { icon: "file-text", label: "Podsumowanie sesji", href: "/podsumowanie-sesji" },
+      { icon: "file-text", label: "Komunikaty ESPI / EBI", href: "/espi" },
       { icon: "newspaper", label: "Wiadomości", href: "/wiadomosci" },
       { icon: "calendar", label: "Kalendarz dywidend", href: "/dywidendy" },
+      { icon: "calendar", label: "Kalendarz wyników", href: "/kalendarz-wynikow" },
+      { icon: "calendar", label: "Kalendarz makro", href: "/kalendarz-makro" },
+      { icon: "rocket", label: "Kalendarz IPO", href: "/ipo" },
       { icon: "activity", label: "Indeks Fear & Greed", href: "/fear-greed" },
       { icon: "trophy", label: "Rankingi GPW", href: "/rankingi" },
+      { icon: "clipboard-list", label: "Raporty rynkowe", href: "/raporty" },
     ],
   },
   {
@@ -43,10 +58,12 @@ const MENU = [
     ],
   },
   {
-    icon: "user", label: "Moje",
+    icon: "user", label: "Moje i O portalu",
     children: [
       { icon: "briefcase", label: "Portfolio", href: "/portfolio" },
       { icon: "star", label: "Obserwowane", tab: "watchlist" },
+      { icon: "info-circle", label: "O nas / Redakcja", href: "/o-nas" },
+      { icon: "clipboard-list", label: "Metodologia", href: "/metodologia" },
     ],
   },
 ];
@@ -109,26 +126,39 @@ export default function MobileDrawer({ open, onClose, theme, darkMode, setDarkMo
     }
   };
 
-  const menuItem = (iconName, label, onClick, hasChevron = false, active = false) => (
-    <div
-      onClick={onClick}
-      style={{
-        display: "flex", alignItems: "center", gap: 12,
-        padding: "16px 20px",
-        fontSize: 16, fontWeight: 500,
-        color: active ? theme.accent : theme.textBright,
-        borderBottom: `1px solid ${theme.border}`,
-        cursor: "pointer",
-        transition: "background 0.15s",
-        background: active ? theme.accentBg : "transparent",
-        borderLeft: active ? `3px solid ${theme.accent}` : "3px solid transparent",
-      }}
-    >
-      <Icon name={iconName} size={20} />
-      <span style={{ flex: 1, fontFamily: "var(--font-ui)" }}>{label}</span>
-      {hasChevron && <Icon name="chevron-right" size={16} style={{ color: theme.textMuted }} />}
-    </div>
-  );
+  const menuItem = (iconName, label, onClick, hasChevron = false, active = false, href = null) => {
+    const style = {
+      display: "flex", alignItems: "center", gap: 12,
+      padding: "16px 20px",
+      fontSize: 16, fontWeight: 500,
+      color: active ? theme.accent : theme.textBright,
+      borderBottom: `1px solid ${theme.border}`,
+      cursor: "pointer",
+      transition: "background 0.15s",
+      background: active ? theme.accentBg : "transparent",
+      borderLeft: active ? `3px solid ${theme.accent}` : "3px solid transparent",
+      textDecoration: "none",
+    };
+    const inner = (
+      <>
+        <Icon name={iconName} size={20} />
+        <span style={{ flex: 1, fontFamily: "var(--font-ui)" }}>{label}</span>
+        {hasChevron && <Icon name="chevron-right" size={16} style={{ color: theme.textMuted }} />}
+      </>
+    );
+    if (href) {
+      return (
+        <Link to={href} onClick={onClose} style={style}>
+          {inner}
+        </Link>
+      );
+    }
+    return (
+      <div onClick={onClick} style={style}>
+        {inner}
+      </div>
+    );
+  };
 
   const activeCategory = submenu !== null ? MENU[submenu] : null;
 
@@ -244,7 +274,7 @@ export default function MobileDrawer({ open, onClose, theme, darkMode, setDarkMo
                     : item.label;
                   return (
                     <div key={item.label}>
-                      {menuItem(item.icon, label, () => handleItemClick(item), false, isActive)}
+                      {menuItem(item.icon, label, () => handleItemClick(item), false, isActive, item.href || null)}
                     </div>
                   );
                 })}

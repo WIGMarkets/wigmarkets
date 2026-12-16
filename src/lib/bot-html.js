@@ -1,5 +1,18 @@
 export const SITE_URL = "https://wigmarkets.pl";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/api/og?type=fear-greed`;
+export const DEFAULT_ROBOTS = "index, follow, max-image-preview:large";
+
+export function getArticleOgImage(article) {
+  if (!article) return DEFAULT_OG_IMAGE;
+  if (article.featuredImage && !article.featuredImage.startsWith("/images/edukacja/")) {
+    return article.featuredImage.startsWith("http")
+      ? article.featuredImage
+      : `${SITE_URL}${article.featuredImage}`;
+  }
+  const title = article.title || "Edukacja inwestycyjna GPW";
+  const category = article.category || "edukacja";
+  return `${SITE_URL}/api/og?type=article&title=${encodeURIComponent(title)}&category=${encodeURIComponent(category)}`;
+}
 
 export function escapeHtml(str) {
   if (str == null) return "";
@@ -63,10 +76,17 @@ const NAV_LINKS = [
   { href: `${SITE_URL}/`, label: "Notowania GPW" },
   { href: `${SITE_URL}/heatmapa`, label: "Heatmapa" },
   { href: `${SITE_URL}/indeksy`, label: "Indeksy" },
+  { href: `${SITE_URL}/sektory`, label: "Sektory" },
+  { href: `${SITE_URL}/waluty`, label: "Waluty NBP" },
+  { href: `${SITE_URL}/surowce`, label: "Surowce" },
+  { href: `${SITE_URL}/etf`, label: "ETF-y" },
+  { href: `${SITE_URL}/akcje-usa`, label: "Akcje USA" },
+  { href: `${SITE_URL}/obligacje`, label: "Obligacje" },
   { href: `${SITE_URL}/rankingi`, label: "Rankingi" },
   { href: `${SITE_URL}/dywidendy`, label: "Dywidendy" },
-  { href: `${SITE_URL}/kalkulator-ike-ikze-oki`, label: "Kalkulator IKE/IKZE/OKI" },
+  { href: `${SITE_URL}/kalkulatory`, label: "Kalkulatory" },
   { href: `${SITE_URL}/analizy`, label: "Analizy" },
+  { href: `${SITE_URL}/espi`, label: "ESPI/EBI" },
   { href: `${SITE_URL}/podsumowanie-sesji`, label: "Podsumowanie sesji" },
   { href: `${SITE_URL}/fear-greed`, label: "Fear & Greed" },
   { href: `${SITE_URL}/wiadomosci`, label: "Wiadomości" },
@@ -80,6 +100,7 @@ export function renderBotHtml({
   url,
   image = DEFAULT_OG_IMAGE,
   type = "website",
+  robots = DEFAULT_ROBOTS,
   jsonLd,
   bodyHtml,
 }) {
@@ -108,6 +129,7 @@ export function renderBotHtml({
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${t}</title>
   <meta name="description" content="${d}" />
+  <meta name="robots" content="${escapeHtml(robots || DEFAULT_ROBOTS)}" />
   <meta property="og:title" content="${t}" />
   <meta property="og:description" content="${d}" />
 ${imgTags}
@@ -145,7 +167,7 @@ ${bodyHtml}
   </main>
   <footer>
     <p>WIGmarkets.pl — dane giełdowe i treści edukacyjne mają charakter wyłącznie informacyjny i nie stanowią rekomendacji inwestycyjnej w rozumieniu przepisów prawa.</p>
-    <p><a href="${SITE_URL}/edukacja">Edukacja</a> · <a href="${SITE_URL}/analizy">Analizy</a> · <a href="${SITE_URL}/edukacja/slowniczek">Słowniczek</a> · <a href="${SITE_URL}/sitemap.xml">Mapa strony</a> · <a href="${SITE_URL}/llms.txt">llms.txt</a></p>
+    <p><a href="${SITE_URL}/o-nas">O nas</a> · <a href="${SITE_URL}/redakcja">Redakcja</a> · <a href="${SITE_URL}/metodologia">Metodologia</a> · <a href="${SITE_URL}/edukacja">Edukacja</a> · <a href="${SITE_URL}/analizy">Analizy</a> · <a href="${SITE_URL}/raporty">Raporty</a> · <a href="${SITE_URL}/edukacja/slowniczek">Słowniczek</a> · <a href="${SITE_URL}/sitemap.xml">Mapa strony</a> · <a href="${SITE_URL}/llms.txt">llms.txt</a></p>
   </footer>
 </body>
 </html>`;

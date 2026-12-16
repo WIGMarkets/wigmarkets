@@ -172,7 +172,7 @@ async function handleHome(reqUrl) {
   const html = renderBotHtml({
     title: "WIGmarkets - Notowania GPW",
     description:
-      "Kompleksowy portal giełdowy z notowaniami 226 spółek GPW, screenerem, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.",
+      `Kompleksowy portal giełdowy z notowaniami ${companies?.length || 391} spółek GPW, screenerem, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.`,
     url: `${SITE_URL}/`,
     jsonLd: {
       "@context": "https://schema.org",
@@ -184,7 +184,7 @@ async function handleHome(reqUrl) {
           url: `${SITE_URL}/`,
           logo: `${SITE_URL}/icon.svg`,
           description:
-            "Polski portal giełdowy z notowaniami 226 spółek GPW, screenerem, heatmapą rynku, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.",
+            `Polski portal giełdowy z notowaniami ${companies?.length || 391} spółek GPW, screenerem, heatmapą rynku, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.`,
         },
         {
           "@type": "WebSite",
@@ -197,8 +197,8 @@ async function handleHome(reqUrl) {
       ],
     },
     bodyHtml: `
-      <h1>WIGmarkets.pl — Notowania GPW, analiza spółek i narzędzia inwestora</h1>
-      <p>Kompleksowy portal giełdowy dla inwestorów na Giełdzie Papierów Wartościowych w Warszawie (GPW): bieżące kursy ${companies?.length || 226} spółek, indeksy WIG20, WIG, mWIG40 i sWIG80, wskaźniki fundamentalne, heatmapa rynku, kalendarz dywidend oraz baza edukacyjna.</p>
+      <h1>Notowania GPW — przegląd rynku akcji</h1>
+      <p>Kompleksowy portal giełdowy dla inwestorów na Giełdzie Papierów Wartościowych w Warszawie (GPW): bieżące kursy ${companies?.length || 391} spółek, indeksy WIG20, WIG, mWIG40 i sWIG80, wskaźniki fundamentalne, heatmapa rynku, kalendarz dywidend oraz baza edukacyjna.</p>
 
       <section>
         <h2>Główne indeksy GPW</h2>
@@ -246,7 +246,7 @@ async function handleHome(reqUrl) {
       <section>
         <h2>Działy i narzędzia WIGmarkets.pl</h2>
         <ul>
-          <li><a href="${SITE_URL}/heatmapa">Heatmapa GPW</a> — interaktywna mapa rynku 226 spółek według kapitalizacji i sektorów</li>
+          <li><a href="${SITE_URL}/heatmapa">Heatmapa GPW</a> — interaktywna mapa rynku ${companies?.length || 391} spółek według kapitalizacji i sektorów</li>
           <li><a href="${SITE_URL}/indeksy">Indeksy giełdowe</a> — notowania WIG20, WIG, mWIG40, sWIG80 oraz indeksów światowych</li>
           <li><a href="${SITE_URL}/podsumowanie-sesji">Podsumowanie sesji GPW</a> — codzienne raporty z zamknięcia rynku, liderzy wzrostów, spadków i obrotów</li>
           <li><a href="${SITE_URL}/rankingi">Rankingi GPW</a> — największe wzrosty, spadki, najwyższe dywidendy i najniższe P/E</li>
@@ -916,6 +916,54 @@ async function handleNews(reqUrl) {
   return botResponse(html);
 }
 
+async function handleStockSubPage(reqUrl, ticker, subtab) {
+  const stockMeta = await fetchSeoJson(reqUrl, `/_seo/data/stocks/${ticker}.json`);
+  if (!stockMeta) return null;
+
+  const titles = {
+    dywidenda: `${stockMeta.name} (${ticker}) dywidenda 2026 — stopa, historia wypłat — WIGmarkets.pl`,
+    "wyniki-finansowe": `${stockMeta.name} (${ticker}) wyniki finansowe — przychody, zysk, EBITDA — WIGmarkets.pl`,
+    "analiza-techniczna": `${stockMeta.name} (${ticker}) analiza techniczna — RSI, SMA50, SMA200, MACD — WIGmarkets.pl`,
+    wiadomosci: `${stockMeta.name} (${ticker}) wiadomości i komunikaty ESPI/EBI — WIGmarkets.pl`,
+  };
+  const h1s = {
+    dywidenda: `${stockMeta.name} (${ticker}) — dywidenda i historia wypłat`,
+    "wyniki-finansowe": `${stockMeta.name} (${ticker}) — wyniki finansowe`,
+    "analiza-techniczna": `${stockMeta.name} (${ticker}) — analiza techniczna`,
+    wiadomosci: `${stockMeta.name} (${ticker}) — wiadomości i komunikaty ESPI`,
+  };
+  const pageUrl = `${SITE_URL}/spolka/${ticker}/${subtab}`;
+
+  const html = renderBotHtml({
+    title: titles[subtab] || `${stockMeta.name} (${ticker}) — WIGmarkets.pl`,
+    description: `${h1s[subtab] || stockMeta.name}. ${truncateDesc(stockMeta.description, 100)}`,
+    url: pageUrl,
+    image: `${SITE_URL}/api/og?type=stock&ticker=${ticker}`,
+    bodyHtml: `
+      <p><a href="${SITE_URL}/">Notowania GPW</a> &rsaquo; <a href="${SITE_URL}/spolka/${escapeHtml(ticker)}">${escapeHtml(stockMeta.name)} (${escapeHtml(ticker)})</a> &rsaquo; ${escapeHtml(subtab)}</p>
+      <h1>${escapeHtml(h1s[subtab] || stockMeta.name)}</h1>
+      <p>${escapeHtml(stockMeta.description)}</p>
+      ${stockMeta.dividend ? `<p>Ostatnia dywidenda: ${fmtNum(stockMeta.dividend.divPerShare, 2)} zł/akcję (${fmtNum(stockMeta.dividend.divYield, 1)}%), dzień dywidendy: ${escapeHtml(stockMeta.dividend.exDate)}.</p>` : ""}
+      <p><a href="${SITE_URL}/spolka/${escapeHtml(ticker)}">Przegląd i notowania ${escapeHtml(ticker)}</a></p>
+    `,
+  });
+  return botResponse(html);
+}
+
+function notFoundBotResponse(reqUrl) {
+  const html = renderBotHtml({
+    title: "404 — Strona nie znaleziona | WIGmarkets.pl",
+    description: "Nie znaleziono strony o podanym adresie.",
+    url: reqUrl,
+    robots: "noindex, follow",
+    bodyHtml: `<h1>404 — Strona nie znaleziona</h1><p>Sprawdź adres URL lub wróć na <a href="${SITE_URL}/">stronę główną WIGmarkets.pl</a>.</p>`,
+  });
+  return new Response(html, {
+    status: 404,
+    headers: { "Content-Type": "text/html; charset=utf-8", Vary: "User-Agent" },
+  });
+}
+
 export default async function middleware(req) {
   const url = new URL(req.url);
   const path = url.pathname;
@@ -1000,11 +1048,79 @@ export default async function middleware(req) {
     if (html) return botResponse(html);
   }
 
+  const stockSubMatch = path.match(/^\/spolka\/([A-Za-z0-9]+)\/(dywidenda|wyniki-finansowe|analiza-techniczna|wiadomosci)\/?$/);
+  if (stockSubMatch) {
+    const res = await handleStockSubPage(req.url, stockSubMatch[1].toUpperCase(), stockSubMatch[2].toLowerCase());
+    if (res) return res;
+  }
+
+  // 2b. Expansion static routes from dist/_seo/
+  const staticExactRoutes = {
+    "/o-nas": "/_seo/o-nas/index.html",
+    "/redakcja": "/_seo/redakcja/index.html",
+    "/metodologia": "/_seo/metodologia/index.html",
+    "/kontakt": "/_seo/kontakt/index.html",
+    "/polityka-prywatnosci": "/_seo/polityka-prywatnosci/index.html",
+    "/regulamin": "/_seo/regulamin/index.html",
+    "/sektory": "/_seo/sektory/index.html",
+    "/porownaj": "/_seo/porownaj/index.html",
+    "/waluty": "/_seo/waluty/index.html",
+    "/waluty/kursy-nbp": "/_seo/waluty/kursy-nbp.html",
+    "/waluty/kalkulator-walutowy": "/_seo/waluty/kalkulator-walutowy.html",
+    "/surowce": "/_seo/surowce/index.html",
+    "/screener": "/_seo/screener/index.html",
+    "/espi": "/_seo/espi/index.html",
+    "/etf": "/_seo/etf/index.html",
+    "/akcje-usa": "/_seo/akcje-usa/index.html",
+    "/obligacje": "/_seo/obligacje/index.html",
+    "/finanse-osobiste": "/_seo/finanse-osobiste/index.html",
+    "/kalkulatory": "/_seo/kalkulatory/index.html",
+    "/kalendarz-wynikow": "/_seo/kalendarz-wynikow/index.html",
+    "/kalendarz-makro": "/_seo/kalendarz-makro/index.html",
+    "/ipo": "/_seo/ipo/index.html",
+    "/widgety": "/_seo/widgety/index.html",
+    "/raporty": "/_seo/raporty/index.html",
+  };
+  const cleanPath = path.length > 1 ? path.replace(/\/+$/, "") : path;
+  if (staticExactRoutes[cleanPath]) {
+    const html = await fetchSeoHtml(req.url, staticExactRoutes[cleanPath]);
+    if (html) return botResponse(html);
+  }
+
+  const divYearMatch = cleanPath.match(/^\/dywidendy\/(2025|2026|2027)$/);
+  if (divYearMatch) {
+    const html = await fetchSeoHtml(req.url, `/_seo/dywidendy/${divYearMatch[1]}.html`);
+    if (html) return botResponse(html);
+  }
+
+  const prefixMap = [
+    [/^\/autor\/([a-z0-9-]+)$/, (m) => `/_seo/autor/${m[1]}.html`],
+    [/^\/sektory\/([a-z0-9-]+)$/, (m) => `/_seo/sektory/${m[1]}.html`],
+    [/^\/porownaj\/([a-z0-9-]+)$/, (m) => `/_seo/porownaj/${m[1]}.html`],
+    [/^\/waluty\/przelicznik\/([a-z0-9-]+)$/, (m) => `/_seo/waluty/przelicznik/${m[1]}.html`],
+    [/^\/waluty\/([a-z0-9-]+)$/, (m) => `/_seo/waluty/${m[1]}.html`],
+    [/^\/surowce\/([a-z0-9-]+)$/, (m) => `/_seo/surowce/${m[1]}.html`],
+    [/^\/wiadomosci\/([a-z0-9-]+)$/, (m) => `/_seo/wiadomosci/${m[1]}.html`],
+    [/^\/etf\/([a-z0-9-]+)$/, (m) => `/_seo/etf/${m[1]}.html`],
+    [/^\/akcje-usa\/([A-Za-z0-9-]+)$/, (m) => `/_seo/akcje-usa/${m[1].toUpperCase()}.html`],
+    [/^\/obligacje\/([a-z0-9-]+)$/, (m) => `/_seo/obligacje/${m[1].toLowerCase()}.html`],
+    [/^\/kalkulatory\/([a-z0-9-]+)$/, (m) => `/_seo/kalkulatory/${m[1]}.html`],
+    [/^\/raporty\/([a-z0-9-]+)$/, (m) => `/_seo/raporty/${m[1]}.html`],
+  ];
+  for (const [re, toPath] of prefixMap) {
+    const m = cleanPath.match(re);
+    if (m) {
+      const html = await fetchSeoHtml(req.url, toPath(m));
+      if (html) return botResponse(html);
+    }
+  }
+
   // 3. Dynamic bot routes (live API + lightweight metadata + fast fallback)
   const stockMatch = path.match(/^\/spolka\/([A-Za-z0-9]+)\/?$/);
   if (stockMatch) {
     const res = await handleStockDetail(req.url, stockMatch[1].toUpperCase());
     if (res) return res;
+    return notFoundBotResponse(req.url);
   }
 
   if (path === "/rankingi" || path === "/rankingi/") {
@@ -1015,6 +1131,7 @@ export default async function middleware(req) {
   if (rankingMatch) {
     const res = await handleRankingDetail(req.url, rankingMatch[1]);
     if (res) return res;
+    return notFoundBotResponse(req.url);
   }
 
   if (path === "/indeksy" || path === "/indeksy/") {
@@ -1025,6 +1142,7 @@ export default async function middleware(req) {
   if (indexMatch) {
     const res = await handleIndexDetail(req.url, indexMatch[1]);
     if (res) return res;
+    return notFoundBotResponse(req.url);
   }
 
   if (path === "/heatmapa" || path === "/heatmapa/") {
@@ -1038,6 +1156,8 @@ export default async function middleware(req) {
   if (path === "/wiadomosci" || path === "/wiadomosci/") {
     return await handleNews(req.url);
   }
+
+  return notFoundBotResponse(req.url);
 }
 
 export const config = {
@@ -1048,13 +1168,48 @@ export const config = {
     "/spolka/:path*",
     "/analizy",
     "/dywidendy",
+    "/dywidendy/:path*",
     "/wiadomosci",
+    "/wiadomosci/:path*",
+    "/espi",
+    "/espi/:path*",
     "/portfolio",
+    "/screener",
     "/kalkulator-ike-ikze-oki",
+    "/kalkulatory",
+    "/kalkulatory/:path*",
     "/podsumowanie-sesji",
     "/podsumowanie-sesji/:path*",
     "/indeksy",
     "/indeksy/:path*",
+    "/sektory",
+    "/sektory/:path*",
+    "/porownaj",
+    "/porownaj/:path*",
+    "/waluty",
+    "/waluty/:path*",
+    "/surowce",
+    "/surowce/:path*",
+    "/etf",
+    "/etf/:path*",
+    "/akcje-usa",
+    "/akcje-usa/:path*",
+    "/obligacje",
+    "/obligacje/:path*",
+    "/finanse-osobiste",
+    "/kalendarz-wynikow",
+    "/kalendarz-makro",
+    "/ipo",
+    "/widgety",
+    "/raporty",
+    "/raporty/:path*",
+    "/o-nas",
+    "/redakcja",
+    "/autor/:path*",
+    "/metodologia",
+    "/kontakt",
+    "/polityka-prywatnosci",
+    "/regulamin",
     "/edukacja",
     "/edukacja/:path*",
     "/slowniczek",

@@ -197,7 +197,8 @@ export default function HeatmapPage({ theme, liveStocks, prices, changes, setPri
           Heatmapa GPW
         </h1>
         <div style={{ fontSize: 14, color: theme.textMuted, marginTop: 4 }}>
-          Mapa rynku w czasie rzeczywistym
+          Mapa rynku w czasie rzeczywistym ·{" "}
+          <Link to="/widgety" style={{ color: theme.accent, textDecoration: "none", fontWeight: 600 }}>Osadź widget</Link>
         </div>
         <div style={{ fontSize: 12, color: theme.textMuted, marginTop: 4 }}>
           Ostatnia aktualizacja: {updateTime}

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import RecommendationBadge from "./RecommendationBadge.jsx";
 import StockLogo from "../StockLogo.jsx";
+import { getAuthorForAnalysis } from "../../config/editorial.js";
 
 function formatDate(dateStr) {
   try {
@@ -10,7 +11,8 @@ function formatDate(dateStr) {
 }
 
 export default function AnalysisHeader({ analysis, theme }) {
-  const { ticker, name, title, author, publishedAt, updatedAt, recommendation, targetPrice, summary } = analysis;
+  const { ticker, name, title, publishedAt, updatedAt, recommendation, targetPrice, summary } = analysis;
+  const authorObj = getAuthorForAnalysis();
 
   return (
     <header>
@@ -50,14 +52,14 @@ export default function AnalysisHeader({ analysis, theme }) {
       {/* Meta row */}
       <div style={{
         display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12,
-        marginBottom: 20,
+        marginBottom: 16,
       }}>
         <RecommendationBadge recommendation={recommendation} size="lg" />
         {targetPrice && (
           <span style={{
             fontSize: 13, color: theme.textSecondary, fontFamily: "var(--font-ui)",
           }}>
-            Cena docelowa: <strong style={{ color: theme.textBright, fontFamily: "var(--font-mono)" }}>{targetPrice} zł</strong>
+            Wycena modelowa (orientacyjna): <strong style={{ color: theme.textBright, fontFamily: "var(--font-mono)" }}>{targetPrice} zł</strong>
           </span>
         )}
       </div>
@@ -67,11 +69,16 @@ export default function AnalysisHeader({ analysis, theme }) {
         display: "flex", flexWrap: "wrap", gap: 16, fontSize: 12,
         color: theme.textMuted, fontFamily: "var(--font-ui)", marginBottom: 20,
       }}>
-        <span>{author}</span>
+        <Link to={`/autor/${authorObj.slug}`} style={{ color: theme.textBright, textDecoration: "none", fontWeight: 600 }}>
+          Autor: {authorObj.name} ({authorObj.role})
+        </Link>
         <span>Opublikowano: {formatDate(publishedAt)}</span>
         {updatedAt && updatedAt !== publishedAt && (
           <span>Aktualizacja: {formatDate(updatedAt)}</span>
         )}
+        <Link to="/metodologia" style={{ color: theme.accent, textDecoration: "none" }}>
+          Metodologia wyceny
+        </Link>
       </div>
 
       {/* Summary */}

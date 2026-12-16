@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { fetchMarketNews } from "../lib/api.js";
+import { EDITORIAL_NEWS } from "../data/editorial-news.js";
 import { useSEO } from "../lib/seo.js";
 
 const SOURCES = [
@@ -424,6 +426,46 @@ export default function NewsPage({ theme }) {
             )}
           </div>
         </div>
+
+        {/* Editorial dispatches & ESPI hub */}
+        <section style={{ marginBottom: 24 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: 0 }}>
+              Depesze i analizy WIGmarkets.pl
+            </h2>
+            <Link
+              to="/espi"
+              style={{
+                fontSize: 12.5, fontWeight: 600, color: theme.accent, textDecoration: "none",
+                padding: "5px 10px", border: `1px solid ${theme.border}`, borderRadius: 4, background: theme.bgCard,
+              }}
+            >
+              Komunikaty ESPI / EBI GPW →
+            </Link>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(2, minmax(0, 1fr))", gap: 10 }}>
+            {EDITORIAL_NEWS.slice(0, 4).map(art => (
+              <Link
+                key={art.slug}
+                to={`/wiadomosci/${art.slug}`}
+                style={{
+                  display: "block", padding: 14, background: theme.bgCard,
+                  border: `1px solid ${theme.border}`, borderRadius: 4, textDecoration: "none", color: "inherit",
+                }}
+              >
+                <div style={{ fontSize: 11, fontWeight: 700, color: theme.accent, textTransform: "uppercase", marginBottom: 4 }}>
+                  {art.category}
+                </div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: theme.textBright, lineHeight: 1.35, marginBottom: 4 }}>
+                  {art.title}
+                </div>
+                <div style={{ fontSize: 12, color: theme.textSecondary, lineHeight: 1.45 }}>
+                  {art.summary.slice(0, 110)}…
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* Time filter */}
         <div style={{ display: "flex", gap: 8, marginBottom: 12, flexWrap: "wrap" }}>

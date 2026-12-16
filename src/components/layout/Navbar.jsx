@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import WIGMarketsLogo from "../WIGMarketsLogo.jsx";
 import DesktopNavMenu from "../DesktopNavMenu.jsx";
@@ -64,9 +64,13 @@ export default function Navbar({
               <Icon name="menu" size={20} />
             </button>
           )}
-          <div onClick={() => { if (setTab) setTab("akcje"); if (setViewMode) setViewMode("table"); navigate("/"); }} style={{ display: "flex", alignItems: "center", cursor: "pointer" }}>
+          <Link
+            to="/"
+            onClick={() => { if (setTab) setTab("akcje"); if (setViewMode) setViewMode("table"); }}
+            style={{ display: "flex", alignItems: "center", cursor: "pointer", textDecoration: "none" }}
+          >
             <WIGMarketsLogo size={isMobile ? "small" : "default"} theme={theme} />
-          </div>
+          </Link>
 
           {/* Desktop: mega menu nav */}
           {!isMobile && (

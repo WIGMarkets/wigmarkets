@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import { getArticleBySlug, getArticlesBySlug, loadFullArticle } from "../../content/edukacja/articles.js";
-import { SITE_URL, setPageSEO } from "../../lib/seo.js";
+import { SITE_URL, setPageSEO, getArticleOgImage } from "../../lib/seo.js";
+import { getAuthorForCategory } from "../../config/editorial.js";
 import Breadcrumbs from "./Breadcrumbs.jsx";
 import TOC, { buildTOC } from "./TOC.jsx";
 import SectionRenderer from "./SectionRenderer.jsx";
@@ -29,12 +30,13 @@ function injectSchema(article) {
     document.head.appendChild(s);
   };
 
+  const authorObj = getAuthorForCategory(article.category);
   addScript("article-schema", {
     "@context": "https://schema.org", "@type": "Article",
     headline: article.title, description: article.metaDescription,
-    image: article.featuredImage ? `${baseUrl}${article.featuredImage}` : undefined,
+    image: getArticleOgImage(article),
     url: articleUrl, datePublished: article.publishDate, dateModified: article.updatedDate,
-    author: { "@type": "Organization", name: article.author },
+    author: { "@type": "Person", name: authorObj.name, jobTitle: authorObj.role, url: `${baseUrl}/autor/${authorObj.slug}` },
     publisher: { "@type": "Organization", name: "WIGmarkets.pl", url: baseUrl },
     mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
   });
@@ -89,7 +91,7 @@ export default function ArticlePage({ theme }) {
         : `${meta.metaTitle || meta.title} | WIGmarkets.pl`,
       description: meta.metaDescription,
       type: "article",
-      image: meta.featuredImage ? `${SITE_URL}${meta.featuredImage}` : undefined,
+      image: getArticleOgImage(meta),
     });
     window.scrollTo(0, 0);
   }, [meta]);
@@ -114,6 +116,7 @@ export default function ArticlePage({ theme }) {
 
   const catColor = CATEGORY_COLORS[meta.category] || "#3b82f6";
   const catLabel = CATEGORY_LABELS[meta.category] || meta.category;
+  const authorObj = getAuthorForCategory(meta.category);
   const tocItems = buildTOC(fullArticle?.sections || []);
   const relatedArticles = getArticlesBySlug(meta.relatedSlugs || []);
 
@@ -165,7 +168,9 @@ export default function ArticlePage({ theme }) {
 
             {/* Meta info */}
             <div style={{ display: "flex", flexWrap: "wrap", gap: isMobile ? 8 : 16, marginBottom: 24, paddingBottom: 16, borderBottom: `1px solid ${theme.border}`, fontSize: 13, color: theme.textSecondary }}>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><Icon name="user" size={14} /> {meta.author}</span>
+              <Link to={`/autor/${authorObj.slug}`} style={{ display: "inline-flex", alignItems: "center", gap: 4, color: theme.textBright, textDecoration: "none", fontWeight: 600 }}>
+                <Icon name="user" size={14} /> {authorObj.name}
+              </Link>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><Icon name="calendar" size={14} /> {meta.publishDate}</span>
               {meta.updatedDate && meta.updatedDate !== meta.publishDate && <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><Icon name="refresh-cw" size={14} /> {meta.updatedDate}</span>}
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><Icon name="clock" size={14} /> {meta.readingTime} min</span>

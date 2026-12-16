@@ -29,7 +29,7 @@ export default function AnalysesListPage({ theme }) {
   useSEO({
     path: "/analizy",
     title: "Analizy fundamentalne spółek GPW — WIGmarkets.pl",
-    description: "Kompleksowe analizy fundamentalne największych spółek GPW: wyniki finansowe, wycena, dywidendy, ryzyka i rekomendacje inwestycyjne.",
+    description: "Kompleksowe analizy fundamentalne największych spółek GPW: wyniki finansowe, wycena modelowa, dywidendy oraz czynniki ryzyka.",
   });
 
   const buyCount = analyses.filter(a => a.recommendation === "Kupuj").length;
@@ -59,8 +59,8 @@ export default function AnalysesListPage({ theme }) {
           {analyses.length > 0 && (
             <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
               <StatChip label="Analizy" value={analyses.length} theme={theme} />
-              <StatChip label="Kupuj" value={buyCount} color="#10b981" theme={theme} />
-              <StatChip label="Trzymaj" value={holdCount} color="#3b82f6" theme={theme} />
+              <StatChip label="Ocena pozytywna (eduk.)" value={buyCount} color={theme.green} theme={theme} />
+              <StatChip label="Ocena neutralna" value={holdCount} color={theme.accent} theme={theme} />
             </div>
           )}
         </div>

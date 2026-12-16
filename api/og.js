@@ -174,8 +174,41 @@ async function stockImage(req, res, ticker) {
   res.send(buffer);
 }
 
+// --- Article / Page OG image ---
+async function editorialImage(res, title, subtitle) {
+  const safeTitle = String(title || "WIGmarkets.pl — Polski Portal Giełdowy").slice(0, 110);
+  const safeSub = String(subtitle || "Notowania GPW · Analizy · Edukacja").slice(0, 70);
+
+  const imageResponse = new ImageResponse(
+    h("div", { style: { width: "1200px", height: "630px", display: "flex", flexDirection: "column", justifyContent: "space-between", backgroundColor: "#0C0C0E", padding: "56px 64px", fontFamily: "sans-serif", position: "relative" } },
+      h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" } },
+        h("div", { style: { display: "flex", alignItems: "center", gap: "4px", fontSize: "26px" } },
+          h("span", { style: { color: "#F5F5F7", fontWeight: 700 } }, "WIG"),
+          h("span", { style: { color: "#22C55E", fontWeight: 700 } }, "markets"),
+          h("span", { style: { color: "#858590", fontSize: "20px" } }, ".pl")
+        ),
+        h("div", { style: { fontSize: "16px", color: "#8BAAD0", border: "1px solid #28282E", backgroundColor: "#151518", padding: "6px 14px", borderRadius: "4px", textTransform: "uppercase", letterSpacing: "0.08em" } }, safeSub)
+      ),
+      h("div", { style: { display: "flex", flexDirection: "column", gap: "18px", maxWidth: "1020px" } },
+        h("div", { style: { width: "64px", height: "4px", backgroundColor: "#22C55E", borderRadius: "2px" } }),
+        h("div", { style: { fontSize: safeTitle.length > 65 ? "44px" : "54px", fontWeight: 700, color: "#F5F5F7", lineHeight: "1.18" } }, safeTitle)
+      ),
+      h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #28282E", paddingTop: "20px", fontSize: "16px", color: "#A8A8B2" } },
+        h("span", null, "wigmarkets.pl — Dane GPW, NBP, ETF, USA i narzędzia inwestora"),
+        h("span", { style: { color: "#858590" } }, "Portal informacyjno-edukacyjny")
+      )
+    ),
+    { width: 1200, height: 630 }
+  );
+
+  const buffer = Buffer.from(await imageResponse.arrayBuffer());
+  res.setHeader("Content-Type", "image/png");
+  res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=3600");
+  res.send(buffer);
+}
+
 // --- Main handler ---
-// Usage: /api/og?type=fear-greed  OR  /api/og?type=stock&ticker=PKN
+// Usage: /api/og?type=fear-greed  OR  /api/og?type=stock&ticker=PKN  OR  /api/og?type=article&title=...
 export default async function handler(req, res) {
   const type = req.query?.type || "fear-greed";
 
@@ -186,6 +219,12 @@ export default async function handler(req, res) {
       return;
     }
     return stockImage(req, res, ticker);
+  }
+
+  if (type === "article" || type === "page") {
+    const title = req.query?.title || "WIGmarkets.pl";
+    const sub = req.query?.category || req.query?.subtitle || "Edukacja i Analizy";
+    return editorialImage(res, title, sub);
   }
 
   return fearGreedImage(req, res);

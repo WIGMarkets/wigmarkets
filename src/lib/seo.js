@@ -2,6 +2,19 @@ import { useEffect } from "react";
 
 export const SITE_URL = "https://wigmarkets.pl";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/api/og?type=fear-greed`;
+export const DEFAULT_ROBOTS = "index, follow, max-image-preview:large";
+
+export function getArticleOgImage(article) {
+  if (!article) return DEFAULT_OG_IMAGE;
+  if (article.featuredImage && !article.featuredImage.startsWith("/images/edukacja/")) {
+    return article.featuredImage.startsWith("http")
+      ? article.featuredImage
+      : `${SITE_URL}${article.featuredImage}`;
+  }
+  const title = article.title || "Edukacja inwestycyjna GPW";
+  const category = article.category || "edukacja";
+  return `${SITE_URL}/api/og?type=article&title=${encodeURIComponent(title)}&category=${encodeURIComponent(category)}`;
+}
 
 function upsertMeta(attr, key, content) {
   let el = document.querySelector(`meta[${attr}="${key}"]`);
@@ -17,7 +30,7 @@ function upsertMeta(attr, key, content) {
  * Updates document title, canonical link, and Open Graph / Twitter metadata
  * using the canonical https://wigmarkets.pl origin.
  */
-export function setPageSEO({ title, description, path = "/", image = DEFAULT_OG_IMAGE, type = "website" }) {
+export function setPageSEO({ title, description, path = "/", image = DEFAULT_OG_IMAGE, type = "website", robots = DEFAULT_ROBOTS }) {
   if (typeof document === "undefined" || !title) return;
 
   const normalizedPath = path === "/"
@@ -27,6 +40,7 @@ export function setPageSEO({ title, description, path = "/", image = DEFAULT_OG_
   const ogImage = image || DEFAULT_OG_IMAGE;
 
   document.title = title;
+  upsertMeta("name", "robots", robots || DEFAULT_ROBOTS);
 
   if (description) {
     upsertMeta("name", "description", description);
@@ -60,9 +74,10 @@ export function useSEO(config) {
   const path = config?.path;
   const image = config?.image;
   const type = config?.type;
+  const robots = config?.robots;
 
   useEffect(() => {
     if (!title) return;
-    setPageSEO({ title, description, path, image, type });
-  }, [title, description, path, image, type]);
+    setPageSEO({ title, description, path, image, type, robots });
+  }, [title, description, path, image, type, robots]);
 }

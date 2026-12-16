@@ -15,16 +15,51 @@
       "source": "/stock/(.*)",
       "destination": "/spolka/$1",
       "statusCode": 301
+    },
+    {
+      "source": "/spolka/CCC",
+      "destination": "/spolka/MDV",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/SPL",
+      "destination": "/spolka/EBP",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/SPL/analiza",
+      "destination": "/spolka/EBP/analiza",
+      "statusCode": 301
+    },
+    {
+      "source": "/slowniczek",
+      "destination": "/edukacja/slowniczek",
+      "statusCode": 301
+    },
+    {
+      "source": "/slowniczek/(.*)",
+      "destination": "/edukacja/slowniczek/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/indeks",
+      "destination": "/fear-greed",
+      "statusCode": 301
     }
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/spolka/(.*)", "destination": "/index.html" },
     { "source": "/dywidendy", "destination": "/index.html" },
+    { "source": "/dywidendy/(.*)", "destination": "/index.html" },
     { "source": "/fear-greed", "destination": "/index.html" },
     { "source": "/indeks", "destination": "/index.html" },
     { "source": "/wiadomosci", "destination": "/index.html" },
+    { "source": "/wiadomosci/(.*)", "destination": "/index.html" },
+    { "source": "/espi", "destination": "/index.html" },
+    { "source": "/espi/(.*)", "destination": "/index.html" },
     { "source": "/portfolio", "destination": "/index.html" },
+    { "source": "/screener", "destination": "/index.html" },
     { "source": "/edukacja", "destination": "/index.html" },
     { "source": "/edukacja/(.*)", "destination": "/index.html" },
     { "source": "/rankingi", "destination": "/index.html" },
@@ -33,7 +68,38 @@
     { "source": "/indeksy", "destination": "/index.html" },
     { "source": "/indeksy/(.*)", "destination": "/index.html" },
     { "source": "/heatmapa", "destination": "/index.html" },
+    { "source": "/sektory", "destination": "/index.html" },
+    { "source": "/sektory/(.*)", "destination": "/index.html" },
+    { "source": "/porownaj", "destination": "/index.html" },
+    { "source": "/porownaj/(.*)", "destination": "/index.html" },
+    { "source": "/waluty", "destination": "/index.html" },
+    { "source": "/waluty/(.*)", "destination": "/index.html" },
+    { "source": "/surowce", "destination": "/index.html" },
+    { "source": "/surowce/(.*)", "destination": "/index.html" },
+    { "source": "/etf", "destination": "/index.html" },
+    { "source": "/etf/(.*)", "destination": "/index.html" },
+    { "source": "/akcje-usa", "destination": "/index.html" },
+    { "source": "/akcje-usa/(.*)", "destination": "/index.html" },
+    { "source": "/obligacje", "destination": "/index.html" },
+    { "source": "/obligacje/(.*)", "destination": "/index.html" },
+    { "source": "/finanse-osobiste", "destination": "/index.html" },
     { "source": "/kalkulator-ike-ikze-oki", "destination": "/index.html" },
+    { "source": "/kalkulatory", "destination": "/index.html" },
+    { "source": "/kalkulatory/(.*)", "destination": "/index.html" },
+    { "source": "/kalendarz-wynikow", "destination": "/index.html" },
+    { "source": "/kalendarz-makro", "destination": "/index.html" },
+    { "source": "/ipo", "destination": "/index.html" },
+    { "source": "/widgety", "destination": "/index.html" },
+    { "source": "/embed/(.*)", "destination": "/index.html" },
+    { "source": "/raporty", "destination": "/index.html" },
+    { "source": "/raporty/(.*)", "destination": "/index.html" },
+    { "source": "/o-nas", "destination": "/index.html" },
+    { "source": "/redakcja", "destination": "/index.html" },
+    { "source": "/autor/(.*)", "destination": "/index.html" },
+    { "source": "/metodologia", "destination": "/index.html" },
+    { "source": "/kontakt", "destination": "/index.html" },
+    { "source": "/polityka-prywatnosci", "destination": "/index.html" },
+    { "source": "/regulamin", "destination": "/index.html" },
     { "source": "/podsumowanie-sesji", "destination": "/index.html" },
     { "source": "/podsumowanie-sesji/(.*)", "destination": "/index.html" }
   ],
@@ -43,6 +109,12 @@
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=3600" }
+      ]
+    },
+    {
+      "source": "/embed/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, follow" }
       ]
     }
   ]
