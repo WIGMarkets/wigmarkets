@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { useSEO, SITE_URL } from "../lib/seo.js";
 import { getUsStockByTicker, US_STOCKS } from "../data/us-stocks.js";
-import { fetchStooq, fetchHistory, fetchFundamentals } from "../lib/api.js";
+import { fetchStooq, fetchFundamentals } from "../lib/api.js";
 import { fmt, changeFmt, changeColor } from "../lib/formatters.js";
-import LargeChart from "../components/LargeChart.jsx";
+import InteractiveChartCard from "../components/InteractiveChartCard.jsx";
 import CommunityPulse from "../components/CommunityPulse.jsx";
 
 export default function UsStockDetailPage({ theme }) {
@@ -13,7 +13,6 @@ export default function UsStockDetailPage({ theme }) {
 
   const [quote, setQuote] = useState(null);
   const [usdPln, setUsdPln] = useState(null);
-  const [history, setHistory] = useState(null);
   const [fundamentals, setFundamentals] = useState(null);
 
   useSEO(stock ? {
@@ -28,13 +27,11 @@ export default function UsStockDetailPage({ theme }) {
     Promise.all([
       fetchStooq(stock.stooq),
       fetchStooq("usdpln"),
-      fetchHistory(stock.stooq),
       fetchFundamentals(stock.stooq),
-    ]).then(([q, fx, h, f]) => {
+    ]).then(([q, fx, f]) => {
       if (!cancelled) {
         setQuote(q);
         setUsdPln(fx?.close ?? null);
-        setHistory(h?.prices || []);
         setFundamentals(f);
       }
     });
@@ -113,16 +110,19 @@ export default function UsStockDetailPage({ theme }) {
         </div>
       </div>
 
-      <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 18, marginBottom: 20 }}>
-        <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: "0 0 12px" }}>Wykres kursu {stock.ticker} (USD)</h2>
-        {history && history.length > 1 ? (
-          <LargeChart data={history.slice(-90)} color={quote?.change24h >= 0 ? theme.green : theme.red} theme={theme} unit="USD" />
-        ) : (
-          <div style={{ height: 220, display: "flex", alignItems: "center", justifyContent: "center", color: theme.textMuted, fontSize: 13 }}>
-            Ładowanie wykresu…
-          </div>
-        )}
-      </div>
+      <InteractiveChartCard
+        symbol={stock.stooq}
+        title={`Wykres kursu ${stock.ticker} (USD)`}
+        assetLabel={stock.ticker}
+        unit="USD"
+        theme={theme}
+        defaultRange="1R"
+        enableBenchmark
+        benchmarkSymbol="sp500"
+        benchmarkLabel="S&P 500"
+        fallbackChange24h={quote?.change24h}
+        cardStyle={{ marginBottom: 20 }}
+      />
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
         {US_STOCKS.filter((x) => x.ticker !== stock.ticker).slice(0, 10).map((x) => (

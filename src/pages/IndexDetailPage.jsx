@@ -1,11 +1,11 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { fetchHistory, fetchIndices, fetchStooq } from "../lib/api.js";
+import { fetchIndices, fetchStooq } from "../lib/api.js";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { setPageSEO } from "../lib/seo.js";
 import { INDICES_BY_SLUG, INDEX_SLUGS_ORDERED, PL_INDEX_NAMES } from "../data/indices-meta.js";
 import { GPW_COMPANIES } from "../data/gpw-companies.js";
-import LargeChart from "../components/LargeChart.jsx";
+import InteractiveChartCard from "../components/InteractiveChartCard.jsx";
 
 // ── Formatters ─────────────────────────────────────────────────────
 
@@ -50,17 +50,6 @@ function LiveBadge() {
   );
 }
 
-// ── Period buttons for chart ───────────────────────────────────────
-
-const PERIODS = [
-  { label: "1D", interval: "intraday", stooqInterval: undefined },
-  { label: "5D", interval: "1h", stooqInterval: "1h" },
-  { label: "1M", interval: "1d", range: 30 },
-  { label: "3M", interval: "1d", range: 90 },
-  { label: "6M", interval: "1d", range: 180 },
-  { label: "1R", interval: "1d", range: 365 },
-];
-
 // ── Key data row ───────────────────────────────────────────────────
 
 function DataRow({ label, value, theme }) {
@@ -83,9 +72,6 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
   const meta = INDICES_BY_SLUG[slug];
 
   const [indexData, setIndexData] = useState(null);
-  const [chartData, setChartData] = useState(null);
-  const [period, setPeriod] = useState("1R");
-  const [loading, setLoading] = useState(true);
   const [lastUpdate, setLastUpdate] = useState("");
 
   const isMobile = useIsMobile();
@@ -134,48 +120,12 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
     }
   }, [meta]);
 
-  // Load chart data
-  const loadChart = useCallback(async () => {
-    if (!meta) return;
-    setLoading(true);
-
-    const p = PERIODS.find(p => p.label === period);
-    let data;
-
-    if (p.interval === "intraday") {
-      // Use intraday endpoint
-      try {
-        const res = await fetch(`/api/intraday?symbol=${meta.stooq}`);
-        const json = await res.json();
-        data = json?.prices;
-      } catch { data = null; }
-    } else if (p.interval === "1h") {
-      try {
-        const res = await fetch(`/api/history?symbol=${meta.stooq}&interval=1h`);
-        const json = await res.json();
-        data = json?.prices;
-      } catch { data = null; }
-    } else {
-      const result = await fetchHistory(meta.stooq);
-      if (result?.prices && p.range) {
-        data = result.prices.slice(-p.range);
-      } else {
-        data = result?.prices;
-      }
-    }
-
-    setChartData(data || null);
-    setLoading(false);
-  }, [meta, period]);
-
   // On mount + auto-refresh
   useEffect(() => {
     loadCurrentData();
     const interval = setInterval(loadCurrentData, 60_000);
     return () => clearInterval(interval);
   }, [loadCurrentData]);
-
-  useEffect(() => { loadChart(); }, [loadChart]);
 
   // SEO
   useEffect(() => {
@@ -200,7 +150,6 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
 
   const ch24 = indexData?.change24h;
   const c24 = ch24 == null ? theme.textSecondary : ch24 >= 0 ? theme.green : theme.red;
-  const chartColor = ch24 == null ? theme.accent : ch24 >= 0 ? theme.green : theme.red;
 
   return (
     <div style={{ maxWidth: 1200, margin: "0 auto", padding: isMobile ? "16px 12px 40px" : "24px 24px 64px" }}>
@@ -264,46 +213,24 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
           </div>
 
           {/* Chart */}
-          <div style={{
-            background: theme.bgCard, border: `1px solid ${theme.border}`,
-            borderRadius: 4, padding: isMobile ? "14px 10px" : "22px 24px",
-          }}>
-            {/* Period buttons */}
-            <div style={{ display: "inline-flex", gap: 2, marginBottom: 14, flexWrap: "wrap", background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
-              {PERIODS.map(p => (
-                <button
-                  key={p.label}
-                  onClick={() => setPeriod(p.label)}
-                  style={{
-                    background: period === p.label ? theme.accentSolid : "transparent",
-                    border: "none",
-                    color: period === p.label ? theme.accentText : theme.textSecondary,
-                    borderRadius: 3, padding: "5px 11px",
-                    fontSize: 12, fontWeight: period === p.label ? 700 : 500, cursor: "pointer",
-                    fontFamily: "var(--font-mono)", transition: "all 0.15s",
-                  }}
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-
-            {loading || !chartData ? (
-              <div style={{ height: 300, display: "flex", alignItems: "center", justifyContent: "center", color: theme.textSecondary, fontSize: 13 }}>
-                {loading ? "Ładowanie wykresu..." : "Brak danych dla wybranego okresu"}
-              </div>
-            ) : (
-              <div style={{ minHeight: 300 }}>
-                <LargeChart data={chartData} color={chartColor} theme={theme} type="line" unit="pkt" />
-              </div>
-            )}
-          </div>
+          <InteractiveChartCard
+            symbol={meta.stooq}
+            title={`Wykres ${meta.name}`}
+            assetLabel={meta.name}
+            unit="pkt"
+            theme={theme}
+            defaultRange="1R"
+            enableBenchmark={meta.stooq !== "sp500"}
+            benchmarkSymbol={meta.region === "Polska" && meta.stooq !== "wig20" ? "wig20" : "sp500"}
+            benchmarkLabel={meta.region === "Polska" && meta.stooq !== "wig20" ? "WIG20" : "S&P 500"}
+            fallbackChange24h={ch24}
+          />
         </div>
 
         {/* Right sidebar: Key data */}
         <div style={{
           background: theme.bgCard, border: `1px solid ${theme.border}`,
-          borderRadius: 12, padding: isMobile ? "16px" : "24px",
+          borderRadius: 4, padding: isMobile ? "16px" : "24px",
           alignSelf: "start", marginTop: isMobile ? 24 : 0,
         }}>
           <div style={{

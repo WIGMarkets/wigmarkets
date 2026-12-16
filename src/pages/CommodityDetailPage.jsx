@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { useSEO } from "../lib/seo.js";
 import { getCommodityBySlug, COMMODITY_PAGES } from "../data/commodities-meta.js";
-import { fetchStooq, fetchHistory } from "../lib/api.js";
+import { fetchStooq } from "../lib/api.js";
 import { fmt, changeFmt, changeColor } from "../lib/formatters.js";
-import LargeChart from "../components/LargeChart.jsx";
+import InteractiveChartCard from "../components/InteractiveChartCard.jsx";
 
 export default function CommodityDetailPage({ theme }) {
   const { slug } = useParams();
@@ -12,7 +12,6 @@ export default function CommodityDetailPage({ theme }) {
 
   const [quote, setQuote] = useState(null);
   const [usdPln, setUsdPln] = useState(null);
-  const [history, setHistory] = useState(null);
 
   useSEO(item ? {
     path: `/surowce/${item.slug}`,
@@ -23,11 +22,10 @@ export default function CommodityDetailPage({ theme }) {
   useEffect(() => {
     if (!item) return;
     let cancelled = false;
-    Promise.all([fetchStooq(item.stooq), fetchStooq("usdpln"), fetchHistory(item.stooq)]).then(([q, fx, h]) => {
+    Promise.all([fetchStooq(item.stooq), fetchStooq("usdpln")]).then(([q, fx]) => {
       if (!cancelled) {
         setQuote(q);
         setUsdPln(fx?.close ?? null);
-        setHistory(h?.prices || []);
       }
     });
     return () => { cancelled = true; };
@@ -71,16 +69,16 @@ export default function CommodityDetailPage({ theme }) {
         </div>
       </div>
 
-      <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 18, marginBottom: 20 }}>
-        <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: "0 0 12px" }}>Wykres notowań (90 dni)</h2>
-        {history && history.length > 1 ? (
-          <LargeChart data={history.slice(-90)} color={quote?.change24h >= 0 ? theme.green : theme.red} theme={theme} unit={item.unit} />
-        ) : (
-          <div style={{ height: 220, display: "flex", alignItems: "center", justifyContent: "center", color: theme.textMuted, fontSize: 13 }}>
-            Ładowanie wykresu…
-          </div>
-        )}
-      </div>
+      <InteractiveChartCard
+        symbol={item.stooq}
+        title={`Wykres notowań ${item.name}`}
+        assetLabel={item.ticker}
+        unit={item.unit}
+        theme={theme}
+        defaultRange="3M"
+        fallbackChange24h={quote?.change24h}
+        cardStyle={{ marginBottom: 20 }}
+      />
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
         {COMMODITY_PAGES.filter((c) => c.slug !== item.slug).map((c) => (

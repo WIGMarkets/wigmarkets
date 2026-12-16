@@ -1,9 +1,10 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { fetchHistory, fetchHourly, fetchFundamentals, fetchIntraday } from "../lib/api.js";
+import { fetchHistory, fetchFundamentals } from "../lib/api.js";
 import { ANALYSES } from "../data/analyses.js";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { fmt, changeFmt, changeColor, calculateRSI, calculateSMA, calculateMACD, isForex, isCommodity } from "../lib/formatters.js";
+import { compute52wStats, filterBarsByRange } from "../lib/chartUtils.js";
 import { SITE_URL, setPageSEO } from "../lib/seo.js";
 import { SECTOR_AVERAGES } from "../data/constants.js";
 import { DIVIDENDS } from "../data/dividends.js";
@@ -16,7 +17,7 @@ const getCompanyDescriptions = () => {
   }
   return _companyDescsCache;
 };
-import LargeChart from "./LargeChart.jsx";
+import InteractiveChartCard from "./InteractiveChartCard.jsx";
 import FinancialBarChart from "./FinancialBarChart.jsx";
 import StockLogo from "./StockLogo.jsx";
 import CompanyMonogram from "./CompanyMonogram.jsx";
@@ -95,20 +96,12 @@ function MiniSparkline({ data, color, width = 60, height = 24 }) {
 export default function StockPage({ stock, prices, changes, theme, watchlist, toggleWatch, liveStocks }) {
   const navigate = useNavigate();
   const [history, setHistory] = useState(null);
-  const [hourly, setHourly] = useState(null);
-  const [intraday, setIntraday] = useState(null);
-  const [range, setRange] = useState("3M");
-  const [chartType, setChartType] = useState("line");
   const [fundamentals, setFundamentals] = useState(null);
   const [companyDescs, setCompanyDescs] = useState(null);
   const [fundLoading, setFundLoading] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [showCalc, setShowCalc] = useState(false);
-  const [showSma50, setShowSma50] = useState(false);
-  const [showSma200, setShowSma200] = useState(false);
-  const [showWig20, setShowWig20] = useState(false);
-  const [wig20History, setWig20History] = useState(null);
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const isMobile = useIsMobile();
 
@@ -117,15 +110,6 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    if (!showWig20 || wig20History) return;
-    let cancelled = false;
-    fetchHistory("wig20").then(d => {
-      if (!cancelled && d?.prices) setWig20History(d.prices);
-    });
-    return () => { cancelled = true; };
-  }, [showWig20, wig20History]);
 
   const currentPrice = prices[stock.ticker];
   const c24h = changes[stock.ticker]?.change24h ?? 0;
@@ -148,11 +132,9 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
   useEffect(() => {
     let cancelled = false;
     setHistory(null);
-    setHourly(null);
-    setIntraday(null);
     setFundamentals(null);
     setFundLoading(true);
-    fetchHistory(sym).then(d => { if (!cancelled) setHistory(d?.prices || null); });
+    fetchHistory(sym, "1y").then(d => { if (!cancelled) setHistory(d?.prices || null); });
     if (isStock) {
       fetchFundamentals(sym)
         .then(d => { if (!cancelled) { setFundamentals(d); setFundLoading(false); } })
@@ -162,22 +144,6 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
     }
     return () => { cancelled = true; };
   }, [stock.ticker, stock.stooq, sym, isStock]);
-
-  useEffect(() => {
-    if (range !== "1W") return;
-    let cancelled = false;
-    setHourly(null);
-    fetchHourly(sym).then(d => { if (!cancelled) setHourly(d?.prices || []); });
-    return () => { cancelled = true; };
-  }, [range, sym]);
-
-  useEffect(() => {
-    if (range !== "1D") return;
-    let cancelled = false;
-    setIntraday(null);
-    fetchIntraday(sym).then(d => { if (!cancelled) setIntraday(d?.prices || []); });
-    return () => { cancelled = true; };
-  }, [range, sym]);
 
   useEffect(() => {
     const kind = isForex(stock) ? "kurs walutowy" : isCommodity(stock) ? "notowania" : "kurs akcji GPW";
@@ -218,54 +184,6 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
     };
   }, [stock, stockName, isStock, companyDescs]);
 
-  // ─── Chart data ──────────────────────────────────────
-  const filteredHistory = useMemo(() => {
-    if (!history) return [];
-    const now = new Date();
-    const days = { "1W": 7, "1M": 30, "3M": 90, "1R": 365, "MAX": 9999 };
-    if (range === "YTD") {
-      const yearStart = `${now.getFullYear()}-01-01`;
-      return history.filter(d => d.date >= yearStart);
-    }
-    return history.slice(-(days[range] || 90));
-  }, [history, range]);
-
-  const chartData = range === "1D" ? (intraday ?? []) : range === "1W" ? (hourly ?? filteredHistory) : filteredHistory;
-  const isIntraday = range === "1D" || range === "1W";
-
-  const periodReturnPct = useMemo(() => {
-    if (!chartData || chartData.length < 2) return null;
-    const first = chartData[0]?.close;
-    const last = chartData[chartData.length - 1]?.close;
-    if (!first || !last) return null;
-    return parseFloat((((last - first) / first) * 100).toFixed(2));
-  }, [chartData]);
-
-  const chartColor = (periodReturnPct != null ? periodReturnPct >= 0 : c24h >= 0) ? theme.green : theme.red;
-
-  const computeSmaSeries = useCallback((period) => {
-    if (!history || history.length < period || isIntraday || !filteredHistory.length) return null;
-    const startDate = filteredHistory[0]?.date;
-    const out = [];
-    let sum = 0;
-    for (let i = 0; i < history.length; i++) {
-      sum += Number(history[i].close) || 0;
-      if (i >= period) sum -= Number(history[i - period].close) || 0;
-      if (i >= period - 1 && history[i].date >= startDate) {
-        out.push({ date: history[i].date, value: sum / period });
-      }
-    }
-    return out;
-  }, [history, isIntraday, filteredHistory]);
-
-  const sma50Series = useMemo(() => (showSma50 ? computeSmaSeries(50) : null), [showSma50, computeSmaSeries]);
-  const sma200Series = useMemo(() => (showSma200 ? computeSmaSeries(200) : null), [showSma200, computeSmaSeries]);
-  const wig20Benchmark = useMemo(() => {
-    if (!showWig20 || !wig20History || isIntraday || !filteredHistory.length) return null;
-    const startDate = filteredHistory[0]?.date;
-    return wig20History.filter(d => d.date >= startDate);
-  }, [showWig20, wig20History, isIntraday, filteredHistory]);
-
   // ─── Technical indicators ────────────────────────────
   const rsi = useMemo(() => calculateRSI(history), [history]);
   const closes = useMemo(() => history ? history.map(p => p.close) : [], [history]);
@@ -273,13 +191,8 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
   const sma200 = useMemo(() => calculateSMA(closes, 200), [closes]);
   const macd = useMemo(() => calculateMACD(history), [history]);
 
-  // ─── Computed stats ──────────────────────────────────
-  const stats52w = useMemo(() => {
-    if (!history || history.length < 10) return { high: null, low: null };
-    const all = history.map(p => p.close).filter(v => v != null);
-    if (all.length === 0) return { high: null, low: null };
-    return { high: Math.max(...all), low: Math.min(...all) };
-  }, [history]);
+  // ─── Computed stats (strictly 365 calendar days for 52w) ──
+  const stats52w = useMemo(() => compute52wStats(history), [history]);
 
   const avgVolume30d = useMemo(() => {
     if (!history || history.length < 5) return null;
@@ -300,8 +213,9 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
   }, [history]);
 
   const change1M = useMemo(() => {
-    if (!history || history.length < 22 || !currentPrice) return null;
-    const old = history[history.length - 22]?.close;
+    if (!history || history.length < 2 || !currentPrice) return null;
+    const slice1m = filterBarsByRange(history, "1M");
+    const old = slice1m[0]?.close;
     return old ? parseFloat(((currentPrice - old) / old * 100).toFixed(2)) : null;
   }, [history, currentPrice]);
 
@@ -607,110 +521,19 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
           alignItems: "stretch",
           marginBottom: isMobile ? 20 : 24,
         }}>
-          {card(
-            <>
-              {isMobile ? (
-                <div style={{ paddingBottom: 10, marginBottom: 10, borderBottom: `1px solid ${theme.border}` }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                    <div style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, fontFamily: "var(--font-ui)" }}>
-                      Wykres notowań
-                    </div>
-                    <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
-                      {[{ key: "line", label: "Linia" }, { key: "candle", label: "Świece" }].map(({ key, label }) => (
-                        <button key={key} onClick={() => setChartType(key)} style={{
-                          padding: "4px 9px", borderRadius: 3, border: "none",
-                          background: chartType === key ? theme.accentSolid : "transparent",
-                          color: chartType === key ? theme.accentText : theme.textSecondary,
-                          fontSize: 11, cursor: "pointer", fontFamily: "inherit", fontWeight: chartType === key ? 700 : 500,
-                        }}>{label}</button>
-                      ))}
-                    </div>
-                  </div>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
-                    {["1D", "1W", "1M", "3M", "1R", "YTD", "MAX"].map(r => (
-                      <button key={r} onClick={() => setRange(r)} style={{
-                        padding: "5px 2px", borderRadius: 3, border: "none",
-                        background: range === r ? theme.accentSolid : "transparent",
-                        color: range === r ? theme.accentText : theme.textSecondary,
-                        fontSize: 11, cursor: "pointer", fontFamily: "var(--font-mono)", fontWeight: range === r ? 700 : 500,
-                      }}>{r}</button>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, marginBottom: 12, borderBottom: `1px solid ${theme.border}`, flexWrap: "wrap", gap: 8 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <span style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, fontFamily: "var(--font-ui)" }}>
-                      Wykres notowań
-                    </span>
-                    {periodReturnPct != null && (
-                      <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 700, color: chartColor, fontVariantNumeric: "tabular-nums" }}>
-                        {range}: {changeFmt(periodReturnPct)}
-                      </span>
-                    )}
-                  </div>
-                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
-                    {!isIntraday && (
-                      <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
-                        {[
-                          { key: "sma50", label: "SMA 50", active: showSma50, toggle: () => setShowSma50(v => !v) },
-                          { key: "sma200", label: "SMA 200", active: showSma200, toggle: () => setShowSma200(v => !v) },
-                          ...(isStock ? [{ key: "wig20", label: "vs WIG20", active: showWig20, toggle: () => setShowWig20(v => !v) }] : []),
-                        ].map(ov => (
-                          <button key={ov.key} type="button" onClick={ov.toggle} style={{
-                            padding: "4px 8px", borderRadius: 3, border: "none",
-                            background: ov.active ? theme.accentSolid : "transparent",
-                            color: ov.active ? theme.accentText : theme.textSecondary,
-                            fontSize: 11, cursor: "pointer", fontFamily: "var(--font-mono)", fontWeight: ov.active ? 700 : 500,
-                          }}>{ov.label}</button>
-                        ))}
-                      </div>
-                    )}
-                    <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
-                      {["1D", "1W", "1M", "3M", "1R", "YTD", "MAX"].map(r => (
-                        <button key={r} onClick={() => setRange(r)} style={{
-                          padding: "4px 9px", borderRadius: 3, border: "none",
-                          background: range === r ? theme.accentSolid : "transparent",
-                          color: range === r ? theme.accentText : theme.textSecondary,
-                          fontSize: 11, cursor: "pointer", fontFamily: "var(--font-mono)", fontWeight: range === r ? 700 : 500, transition: "all 0.15s",
-                        }}>{r}</button>
-                      ))}
-                    </div>
-                    <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
-                      {[{ key: "line", label: "Linia" }, { key: "candle", label: "Świece" }].map(({ key, label }) => (
-                        <button key={key} onClick={() => setChartType(key)} style={{
-                          padding: "4px 9px", borderRadius: 3, border: "none",
-                          background: chartType === key ? theme.accentSolid : "transparent",
-                          color: chartType === key ? theme.accentText : theme.textSecondary,
-                          fontSize: 11, cursor: "pointer", fontFamily: "inherit", fontWeight: chartType === key ? 700 : 500, transition: "all 0.15s",
-                        }}>{label}</button>
-                      ))}
-                    </div>
-                    <button onClick={() => setFullscreen(f => !f)} title={fullscreen ? "Zamknij pełny ekran" : "Pełny ekran"} style={{
-                      padding: "5px 9px", borderRadius: 4, border: `1px solid ${theme.borderInput}`, background: "transparent",
-                      color: theme.textSecondary, fontSize: 13, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s",
-                    }}>
-                      <Icon name={fullscreen ? "x" : "grid"} size={14} />
-                    </button>
-                  </div>
-                </div>
-              )}
-              <LargeChart
-                data={chartData}
-                color={chartColor}
-                theme={theme}
-                type={chartType}
-                isIntraday={isIntraday}
-                unit={stock.unit || "zł"}
-                sma50Series={sma50Series}
-                sma200Series={sma200Series}
-                benchmarkData={wig20Benchmark}
-                benchmarkLabel="WIG20"
-                height={fullscreen ? 520 : undefined}
-              />
-            </>,
-            fullscreen ? { position: "fixed", inset: 0, zIndex: 5000, borderRadius: 0, overflow: "auto", marginBottom: 0 } : {}
-          )}
+          <InteractiveChartCard
+            symbol={sym}
+            title="Wykres notowań"
+            assetLabel={stock.ticker}
+            unit={stock.unit || "zł"}
+            theme={theme}
+            defaultRange="3M"
+            enableBenchmark={isStock}
+            benchmarkSymbol="wig20"
+            benchmarkLabel="WIG20"
+            fallbackChange24h={c24h}
+            onFullscreenChange={setFullscreen}
+          />
 
           {/* Right column: Compact Key Metrics */}
           {card(

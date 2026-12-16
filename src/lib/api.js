@@ -103,12 +103,57 @@ export async function fetchBulk(symbols) {
   );
 }
 
-export async function fetchHistory(symbol) {
-  try {
-    const res = await fetch(`/api/history?symbol=${symbol}`);
-    const data = await res.json();
-    return data;
-  } catch { return null; }
+// ── In-memory cache with TTL (for heavy chart series, avoids localStorage quota) ─
+
+const memCache = new Map();
+
+function memGet(key, maxAgeMs) {
+  const hit = memCache.get(key);
+  if (!hit) return null;
+  if (Date.now() - hit.ts > maxAgeMs) {
+    memCache.delete(key);
+    return null;
+  }
+  return hit.data;
+}
+
+function memSet(key, data) {
+  if (memCache.size > 160) {
+    const oldestKey = memCache.keys().next().value;
+    if (oldestKey) memCache.delete(oldestKey);
+  }
+  memCache.set(key, { ts: Date.now(), data });
+}
+
+const TTL_HIST_1Y  = 5 * 60 * 1000;   // 5 min
+const TTL_HIST_MAX = 15 * 60 * 1000;  // 15 min
+const TTL_INTRADAY = 60 * 1000;       // 60 s
+
+export async function fetchHistory(symbol, range = "1y", interval = "1d") {
+  if (!symbol) return null;
+  const normSym = String(symbol).toLowerCase();
+  const normRange = range === "max" ? "max" : range === "5y" ? "5y" : "1y";
+  const normInt = interval === "1wk" ? "1wk" : "1d";
+  const key = `hist_${normSym}_${normRange}_${normInt}`;
+  const ttl = normRange === "1y" ? TTL_HIST_1Y : TTL_HIST_MAX;
+
+  const cached = memGet(key, ttl);
+  if (cached) return cached;
+
+  return dedup(key, async () => {
+    try {
+      const params = new URLSearchParams({ symbol: normSym, range: normRange });
+      if (normInt !== "1d") params.set("interval", normInt);
+      const res = await fetch(`/api/history?${params.toString()}`);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data?.prices?.length >= 2) {
+        memSet(key, data);
+        return data;
+      }
+      return null;
+    } catch { return null; }
+  });
 }
 
 const TTL_RSI = 60 * 60 * 1000; // 1 hour — matches server s-maxage
@@ -127,18 +172,45 @@ export async function fetchRSIBulk() {
 }
 
 export async function fetchHourly(symbol) {
-  try {
-    const res = await fetch(`/api/history?symbol=${symbol}&interval=1h`);
-    return await res.json();
-  } catch { return null; }
+  if (!symbol) return null;
+  const normSym = String(symbol).toLowerCase();
+  const key = `hourly_${normSym}`;
+  const cached = memGet(key, TTL_INTRADAY);
+  if (cached) return cached;
+
+  return dedup(key, async () => {
+    try {
+      const res = await fetch(`/api/history?symbol=${encodeURIComponent(normSym)}&interval=1h`);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data?.prices?.length >= 2) {
+        memSet(key, data);
+        return data;
+      }
+      return null;
+    } catch { return null; }
+  });
 }
 
 export async function fetchIntraday(symbol) {
-  try {
-    const res = await fetch(`/api/intraday?symbol=${symbol}`);
-    const data = await res.json();
-    return data;
-  } catch { return null; }
+  if (!symbol) return null;
+  const normSym = String(symbol).toLowerCase();
+  const key = `intraday_${normSym}`;
+  const cached = memGet(key, TTL_INTRADAY);
+  if (cached) return cached;
+
+  return dedup(key, async () => {
+    try {
+      const res = await fetch(`/api/intraday?symbol=${encodeURIComponent(normSym)}`);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data?.prices?.length >= 2) {
+        memSet(key, data);
+        return data;
+      }
+      return null;
+    } catch { return null; }
+  });
 }
 
 export async function fetchIndices() {

@@ -7,7 +7,47 @@ let CACHE = { indices: [], history: {} };
 try { CACHE = require2("../data/indices-cache.json"); } catch {}
 
 const INDEX_STOOQ_SYMBOLS = new Set(["wig20", "wig", "mwig40", "swig80"]);
+const STOOQ_ALIAS = {
+  sp500: "^spx",
+  nasdaq: "^ndq",
+  djia: "^dji",
+  dax: "^dax",
+  ftse: "^ukx",
+  cac40: "^cac",
+  nikkei: "^nkx",
+  hsi: "^hsi",
+};
 const FETCH_TIMEOUT_MS = 8_000;
+
+const WARSAW_DTF = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Warsaw",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+function toWarsawParts(unixSec) {
+  const parts = WARSAW_DTF.formatToParts(new Date(unixSec * 1000));
+  const map = {};
+  for (const p of parts) map[p.type] = p.value;
+  return {
+    date: `${map.year}-${map.month}-${map.day}`,
+    time: `${map.hour}:${map.minute}`,
+  };
+}
+
+function isStooqErrorBody(csv) {
+  if (!csv || csv.length < 20) return true;
+  return /limit|<!doctype|<html|brak danych|exceeded/i.test(csv.slice(0, 240));
+}
+
+function toStooqSymbol(symbol) {
+  const s = String(symbol).toLowerCase();
+  return STOOQ_ALIAS[s] || s;
+}
 
 export default async function handler(req, res) {
   const { symbol } = req.query;
@@ -17,150 +57,200 @@ export default async function handler(req, res) {
 
   // ── Strategy 1: Stooq.pl 5-min bars (primary) ─────────
   try {
-    const stooqPrices = await fetchStooqIntraday(symbol);
-    if (stooqPrices && stooqPrices.length >= 2) {
-      return res.status(200).json({ prices: stooqPrices });
+    const stooq = await fetchStooqIntraday(symbol);
+    if (stooq && stooq.prices.length >= 2) {
+      return res.status(200).json({
+        prices: stooq.prices,
+        previousClose: stooq.previousClose,
+        sessionDate: stooq.sessionDate,
+        isDailyFallback: false,
+        source: "stooq",
+      });
     }
   } catch {
     // Stooq failed, fall through to Yahoo
   }
 
-  // ── Strategy 2: Yahoo Finance (fallback) ───────────────
+  // ── Strategy 2: Yahoo Finance (query1 -> query2) ──────
   try {
-    const yahooSymbol = toYahoo(symbol);
-    // Use range=5d to ensure we get data even outside market hours / on weekends.
-    // We filter down to the last trading day's bars below.
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=5m&range=5d`;
-    const ctrl = new AbortController();
-    const timeout = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
-    const response = await fetch(url, { signal: ctrl.signal, headers: YF_HEADERS });
-    clearTimeout(timeout);
-    const json = await response.json();
-
-    const result = json?.chart?.result?.[0];
-    if (result) {
-      const timestamps = result.timestamp || [];
-      const quote = result.indicators?.quote?.[0] || {};
-      const rawOpens  = quote.open  || [];
-      const rawHighs  = quote.high  || [];
-      const rawLows   = quote.low   || [];
-      const rawCloses = quote.close || [];
-      const rawVolumes = quote.volume || [];
-
-      if (timestamps.length >= 2) {
-        // Build all bars with date info for grouping by day
-        const allBars = timestamps
-          .map((ts, i) => {
-            const d = new Date(ts * 1000);
-            return {
-              dateKey: d.toLocaleDateString("pl-PL", { timeZone: "Europe/Warsaw" }),
-              time: d.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Warsaw" }),
-              open:  rawOpens[i],
-              high:  rawHighs[i],
-              low:   rawLows[i],
-              close: rawCloses[i],
-              volume: rawVolumes[i] ?? null,
-            };
-          })
-          .filter(p => p.close !== null && !isNaN(p.close));
-
-        if (allBars.length) {
-          // Get the last trading day's data
-          const lastDate = allBars[allBars.length - 1].dateKey;
-          const prices = allBars
-            .filter(b => b.dateKey === lastDate)
-            .map(({ dateKey, ...rest }) => rest);
-
-          if (prices.length >= 2) {
-            return res.status(200).json({ prices });
-          }
-        }
-      }
+    const yahoo = await fetchYahooIntraday(symbol);
+    if (yahoo && yahoo.prices.length >= 2) {
+      return res.status(200).json({
+        prices: yahoo.prices,
+        previousClose: yahoo.previousClose,
+        sessionDate: yahoo.sessionDate,
+        isDailyFallback: false,
+        source: "yahoo",
+      });
     }
   } catch {
     // Yahoo also failed
   }
 
-  // ── Strategy 3: Daily data fallback (GPW indices) ─────────
-  // Stooq/Yahoo don't serve 5-min bars for GPW indices (^WIG, ^WIG20 etc.)
-  // Fall back to recent daily bars so the chart shows *something* useful.
-  if (INDEX_STOOQ_SYMBOLS.has(symbol.toLowerCase())) {
+  // ── Strategy 3: Daily data fallback (GPW indices) ─────
+  // Stooq/Yahoo don't always serve 5-min bars for GPW indices.
+  // Explicitly mark isDailyFallback: true so the chart renders daily dates cleanly.
+  const symLower = String(symbol).toLowerCase();
+  if (INDEX_STOOQ_SYMBOLS.has(symLower)) {
     try {
       const dailyPrices = await fetchStooqDaily(symbol);
       if (dailyPrices && dailyPrices.length >= 2) {
-        return res.status(200).json({ prices: dailyPrices });
+        return res.status(200).json({
+          prices: dailyPrices,
+          previousClose: dailyPrices[dailyPrices.length - 2]?.close ?? null,
+          sessionDate: dailyPrices[dailyPrices.length - 1]?.date ?? null,
+          isDailyFallback: true,
+          source: "stooq-daily",
+        });
       }
     } catch {}
 
-    // Bundled cache as last resort
-    const cached = CACHE.history?.[symbol.toLowerCase()];
+    const cached = CACHE.history?.[symLower];
     if (Array.isArray(cached) && cached.length >= 2) {
-      return res.status(200).json({ prices: cached.slice(-5) });
+      const recent = cached.slice(-5);
+      return res.status(200).json({
+        prices: recent,
+        previousClose: recent[recent.length - 2]?.close ?? null,
+        sessionDate: recent[recent.length - 1]?.date ?? null,
+        isDailyFallback: true,
+        source: "cache-daily",
+      });
     }
   }
 
-  res.status(404).json({ error: "No data" });
+  return res.status(404).json({ error: "No data" });
 }
 
-// ─── Stooq daily bars (fallback for indices) ────────────────
+// ─── Yahoo Finance 5-min intraday ───────────────────────────
 
-async function fetchStooqDaily(stooqSymbol) {
+async function fetchYahooIntraday(symbol) {
+  const yahooSymbol = toYahoo(symbol);
+  const hosts = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"];
+
+  for (const host of hosts) {
+    const ctrl = new AbortController();
+    const timeout = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+    try {
+      const url = `https://${host}/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=5m&range=5d`;
+      const response = await fetch(url, { signal: ctrl.signal, headers: YF_HEADERS });
+      if (!response.ok) continue;
+      const json = await response.json();
+      const result = json?.chart?.result?.[0];
+      if (!result?.timestamp?.length) continue;
+
+      const timestamps = result.timestamp;
+      const quote = result.indicators?.quote?.[0] || {};
+      const rawOpens = quote.open || [];
+      const rawHighs = quote.high || [];
+      const rawLows = quote.low || [];
+      const rawCloses = quote.close || [];
+      const rawVolumes = quote.volume || [];
+
+      const allBars = [];
+      for (let i = 0; i < timestamps.length; i++) {
+        const close = rawCloses[i];
+        if (close == null || Number.isNaN(close) || close <= 0) continue;
+        const { date, time } = toWarsawParts(timestamps[i]);
+        const open = rawOpens[i];
+        const high = rawHighs[i];
+        const low = rawLows[i];
+        allBars.push({
+          date,
+          time,
+          open: open != null && !Number.isNaN(open) && open > 0 ? open : close,
+          high: high != null && !Number.isNaN(high) && high > 0 ? high : Math.max(open || close, close),
+          low: low != null && !Number.isNaN(low) && low > 0 ? low : Math.min(open || close, close),
+          close,
+          volume: rawVolumes[i] ?? 0,
+        });
+      }
+
+      if (allBars.length < 2) continue;
+      const lastDate = allBars[allBars.length - 1].date;
+      const prices = allBars.filter(b => b.date === lastDate);
+      const prevBars = allBars.filter(b => b.date < lastDate);
+      const prevDayClose = prevBars.length ? prevBars[prevBars.length - 1].close : null;
+      const metaPrev = result.meta?.regularMarketPreviousClose ?? result.meta?.previousClose ?? result.meta?.chartPreviousClose ?? null;
+
+      if (prices.length >= 2) {
+        return {
+          prices,
+          previousClose: prevDayClose ?? metaPrev,
+          sessionDate: lastDate,
+        };
+      }
+    } catch {
+      // try next Yahoo host
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  return null;
+}
+
+// ─── Stooq daily bars (fallback for GPW indices) ────────────
+
+async function fetchStooqDaily(symbol) {
+  const stooqSym = toStooqSymbol(symbol);
   const end = new Date();
   const start = new Date(end);
   start.setDate(start.getDate() - 10);
-  const d1 = fmtDate(start);
-  const d2 = fmtDate(end);
-  const url = `https://stooq.pl/q/d/l/?s=${stooqSymbol.toLowerCase()}&d1=${d1}&d2=${d2}&i=d`;
+  const url = `https://stooq.pl/q/d/l/?s=${encodeURIComponent(stooqSym)}&d1=${fmtDate(start)}&d2=${fmtDate(end)}&i=d`;
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
-  const res = await fetch(url, {
-    signal: controller.signal,
-    headers: {
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-      Accept: "text/csv, text/plain, */*",
-    },
-  });
-  clearTimeout(timeout);
-  if (!res.ok) return null;
-
-  const csv = await res.text();
-  const lines = csv.trim().split("\n");
-  if (lines.length < 3) return null;
-
-  const prices = [];
-  for (let i = 1; i < lines.length; i++) {
-    const cols = lines[i].split(",");
-    if (cols.length < 5) continue;
-    const close = parseFloat(cols[4]);
-    if (isNaN(close) || close <= 0) continue;
-    prices.push({
-      date: cols[0].trim(),
-      open: parseFloat(cols[1]) || close,
-      high: parseFloat(cols[2]) || close,
-      low: parseFloat(cols[3]) || close,
-      close,
-      volume: parseInt(cols[5]) || 0,
+  const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  try {
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        Accept: "text/csv, text/plain, */*",
+      },
     });
+    if (!res.ok) return null;
+
+    const csv = await res.text();
+    if (isStooqErrorBody(csv)) return null;
+    const lines = csv.trim().split(/\r?\n/);
+    if (lines.length < 3) return null;
+
+    const prices = [];
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(",");
+      if (cols.length < 5) continue;
+      const dateCol = cols[0].trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateCol)) continue;
+      const close = parseFloat(cols[4]);
+      if (Number.isNaN(close) || close <= 0) continue;
+      prices.push({
+        date: dateCol,
+        open: parseFloat(cols[1]) || close,
+        high: parseFloat(cols[2]) || close,
+        low: parseFloat(cols[3]) || close,
+        close,
+        volume: parseInt(cols[5], 10) || 0,
+      });
+    }
+    return prices.length >= 2 ? prices : null;
+  } finally {
+    clearTimeout(timeout);
   }
-  return prices.length >= 2 ? prices : null;
 }
 
 // ─── Stooq 5-min intraday CSV ──────────────────────────────
 
-async function fetchStooqIntraday(stooqSymbol) {
+async function fetchStooqIntraday(symbol) {
+  const stooqSym = toStooqSymbol(symbol);
   const end = new Date();
   const start = new Date(end);
-  start.setDate(start.getDate() - 5); // 5 days to cover weekends
+  start.setDate(start.getDate() - 6); // 6 days covers long weekends / Polish holidays
 
-  const d1 = fmtDate(start);
-  const d2 = fmtDate(end);
-  const url = `https://stooq.pl/q/d/l/?s=${stooqSymbol.toLowerCase()}&d1=${d1}&d2=${d2}&i=5`;
+  const url = `https://stooq.pl/q/d/l/?s=${encodeURIComponent(stooqSym)}&d1=${fmtDate(start)}&d2=${fmtDate(end)}&i=5`;
 
   for (let attempt = 0; attempt <= 1; attempt++) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
     try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 8000);
       const res = await fetch(url, {
         signal: controller.signal,
         headers: {
@@ -168,52 +258,54 @@ async function fetchStooqIntraday(stooqSymbol) {
           Accept: "text/csv, text/plain, */*",
         },
       });
-      clearTimeout(timeout);
-
       if (!res.ok) {
-        if (attempt < 1) { await new Promise(r => setTimeout(r, 300)); continue; }
+        if (attempt < 1) { await new Promise(r => setTimeout(r, 250)); continue; }
         return null;
       }
 
       const csv = await res.text();
-      const lines = csv.trim().split("\n");
+      if (isStooqErrorBody(csv)) return null;
+      const lines = csv.trim().split(/\r?\n/);
       if (lines.length < 3) return null;
 
-      // Intraday CSV: Date,Time,Open,High,Low,Close,Volume (7 cols)
-      // or: Data,Czas,Otwarcie,Najwyzszy,Najnizszy,Zamkniecie,Wolumen
       const allBars = [];
       for (let i = 1; i < lines.length; i++) {
         const cols = lines[i].split(",");
         if (cols.length < 6) continue;
 
         const dateCol = cols[0].trim();
-        const timeCol = cols[1].trim();
+        const timeCol = cols[1].trim().slice(0, 5);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateCol) || !/^\d{2}:\d{2}$/.test(timeCol)) continue;
         const close = parseFloat(cols[5]);
-        if (isNaN(close) || close <= 0) continue;
+        if (Number.isNaN(close) || close <= 0) continue;
 
         allBars.push({
-          dateKey: dateCol,
-          time: timeCol.slice(0, 5), // "HH:MM"
-          open:  parseFloat(cols[2]) || close,
-          high:  parseFloat(cols[3]) || close,
-          low:   parseFloat(cols[4]) || close,
+          date: dateCol,
+          time: timeCol,
+          open: parseFloat(cols[2]) || close,
+          high: parseFloat(cols[3]) || close,
+          low: parseFloat(cols[4]) || close,
           close,
-          volume: parseInt(cols[6]) || 0,
+          volume: parseInt(cols[6], 10) || 0,
         });
       }
 
       if (allBars.length < 2) return null;
 
-      // Get last trading day's bars
-      const lastDate = allBars[allBars.length - 1].dateKey;
-      const prices = allBars
-        .filter(b => b.dateKey === lastDate)
-        .map(({ dateKey, ...rest }) => rest);
+      const lastDate = allBars[allBars.length - 1].date;
+      const prices = allBars.filter(b => b.date === lastDate);
+      const prevBars = allBars.filter(b => b.date < lastDate);
+      const previousClose = prevBars.length ? prevBars[prevBars.length - 1].close : null;
 
-      return prices.length >= 2 ? prices : null;
-    } catch {
-      if (attempt < 1) { await new Promise(r => setTimeout(r, 300)); continue; }
+      if (prices.length >= 2) {
+        return { prices, previousClose, sessionDate: lastDate };
+      }
       return null;
+    } catch {
+      if (attempt < 1) { await new Promise(r => setTimeout(r, 250)); continue; }
+      return null;
+    } finally {
+      clearTimeout(timeout);
     }
   }
   return null;

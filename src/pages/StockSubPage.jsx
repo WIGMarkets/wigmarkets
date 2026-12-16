@@ -8,6 +8,7 @@ import { fmt, changeFmt, changeColor, calculateRSI, calculateSMA, calculateMACD 
 import StockSubNav from "../components/stock/StockSubNav.jsx";
 import StockLogo from "../components/StockLogo.jsx";
 import FinancialBarChart from "../components/FinancialBarChart.jsx";
+import InteractiveChartCard from "../components/InteractiveChartCard.jsx";
 
 const VALID_TABS = new Set(["dywidenda", "wyniki-finansowe", "analiza-techniczna", "wiadomosci"]);
 
@@ -276,45 +277,61 @@ export default function StockSubPage({ theme, prices = {}, changes = {}, liveSto
       )}
 
       {tab === "analiza-techniczna" && (
-        <div style={cardStyle}>
-          <h2 style={{ fontSize: 17, fontWeight: 700, color: theme.textBright, margin: "0 0 14px" }}>
-            Wskaźniki analizy technicznej (interwał dzienny)
-          </h2>
-          {loading ? (
-            <p style={{ fontSize: 14, color: theme.textMuted }}>Obliczanie wskaźników technicznych…</p>
-          ) : (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
-              <MetricBox
-                label="RSI (14)"
-                value={rsi != null ? fmt(rsi, 1) : "b.d."}
-                sub={rsi != null ? (rsi > 70 ? "Wykupienie" : rsi < 30 ? "Wyprzedanie" : "Strefa neutralna") : ""}
-                theme={theme}
-              />
-              <MetricBox
-                label="SMA 50"
-                value={sma50 != null ? `${fmt(sma50)} zł` : "b.d."}
-                sub={price && sma50 ? (price >= sma50 ? "Kurs powyżej SMA50" : "Kurs poniżej SMA50") : ""}
-                theme={theme}
-              />
-              <MetricBox
-                label="SMA 200"
-                value={sma200 != null ? `${fmt(sma200)} zł` : "b.d."}
-                sub={price && sma200 ? (price >= sma200 ? "Trend długoterminowy wzrostowy" : "Kurs poniżej SMA200") : ""}
-                theme={theme}
-              />
-              <MetricBox
-                label="MACD (12, 26, 9)"
-                value={macd?.histogram != null ? fmt(macd.histogram, 2) : "b.d."}
-                sub={macd?.histogram != null ? (macd.histogram >= 0 ? "Histogram dodatni" : "Histogram ujemny") : ""}
-                theme={theme}
-              />
-            </div>
-          )}
-          <p style={{ fontSize: 12, color: theme.textMuted, marginTop: 16, marginBottom: 0 }}>
-            Wskaźniki obliczane na podstawie historycznych cen zamknięcia. Nie stanowią rekomendacji inwestycyjnej.{" "}
-            <Link to="/metodologia" style={{ color: theme.accent }}>Zobacz metodologię</Link>.
-          </p>
-        </div>
+        <>
+          <InteractiveChartCard
+            symbol={sym}
+            title={`Wykres techniczny ${upper}`}
+            assetLabel={upper}
+            unit="zł"
+            theme={theme}
+            defaultRange="1R"
+            defaultIndicators={{ ema20: true, sma50: true, rsi: true }}
+            enableBenchmark
+            benchmarkSymbol="wig20"
+            benchmarkLabel="WIG20"
+            fallbackChange24h={c24h}
+            cardStyle={{ marginBottom: 18 }}
+          />
+          <div style={cardStyle}>
+            <h2 style={{ fontSize: 17, fontWeight: 700, color: theme.textBright, margin: "0 0 14px" }}>
+              Wskaźniki analizy technicznej (interwał dzienny)
+            </h2>
+            {loading ? (
+              <p style={{ fontSize: 14, color: theme.textMuted }}>Obliczanie wskaźników technicznych…</p>
+            ) : (
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
+                <MetricBox
+                  label="RSI (14)"
+                  value={rsi != null ? fmt(rsi, 1) : "b.d."}
+                  sub={rsi != null ? (rsi > 70 ? "Wykupienie" : rsi < 30 ? "Wyprzedanie" : "Strefa neutralna") : ""}
+                  theme={theme}
+                />
+                <MetricBox
+                  label="SMA 50"
+                  value={sma50 != null ? `${fmt(sma50)} zł` : "b.d."}
+                  sub={price && sma50 ? (price >= sma50 ? "Kurs powyżej SMA50" : "Kurs poniżej SMA50") : ""}
+                  theme={theme}
+                />
+                <MetricBox
+                  label="SMA 200"
+                  value={sma200 != null ? `${fmt(sma200)} zł` : "b.d."}
+                  sub={price && sma200 ? (price >= sma200 ? "Trend długoterminowy wzrostowy" : "Kurs poniżej SMA200") : ""}
+                  theme={theme}
+                />
+                <MetricBox
+                  label="MACD (12, 26, 9)"
+                  value={macd?.histogram != null ? fmt(macd.histogram, 2) : "b.d."}
+                  sub={macd?.histogram != null ? (macd.histogram >= 0 ? "Histogram dodatni" : "Histogram ujemny") : ""}
+                  theme={theme}
+                />
+              </div>
+            )}
+            <p style={{ fontSize: 12, color: theme.textMuted, marginTop: 16, marginBottom: 0 }}>
+              Wskaźniki obliczane na podstawie historycznych cen zamknięcia. Nie stanowią rekomendacji inwestycyjnej.{" "}
+              <Link to="/metodologia" style={{ color: theme.accent }}>Zobacz metodologię</Link>.
+            </p>
+          </div>
+        </>
       )}
 
       {tab === "wiadomosci" && (

@@ -2,9 +2,9 @@ import { useEffect, useState, useMemo } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { useSEO, SITE_URL } from "../lib/seo.js";
 import { getCurrencyBySlug, getConversionBySlug, CURRENCY_PAGES } from "../data/currencies-meta.js";
-import { fetchHistory, fetchNbpRates, fetchStooq } from "../lib/api.js";
+import { fetchNbpRates, fetchStooq } from "../lib/api.js";
 import { fmt, changeFmt, changeColor } from "../lib/formatters.js";
-import LargeChart from "../components/LargeChart.jsx";
+import InteractiveChartCard from "../components/InteractiveChartCard.jsx";
 
 export default function CurrencyDetailPage({ theme, isConversion = false }) {
   const { slug, amountSlug } = useParams();
@@ -14,7 +14,6 @@ export default function CurrencyDetailPage({ theme, isConversion = false }) {
     : getCurrencyBySlug(slug);
 
   const [quote, setQuote] = useState(null);
-  const [history, setHistory] = useState(null);
   const [nbp, setNbp] = useState(null);
   const [calcAmount, setCalcAmount] = useState(conv?.amount || 100);
 
@@ -24,12 +23,10 @@ export default function CurrencyDetailPage({ theme, isConversion = false }) {
     setCalcAmount(conv?.amount || 100);
     Promise.all([
       fetchStooq(currency.stooq),
-      fetchHistory(currency.stooq),
       fetchNbpRates(),
-    ]).then(([q, h, n]) => {
+    ]).then(([q, n]) => {
       if (!cancelled) {
         setQuote(q);
-        setHistory(h?.prices || []);
         setNbp(n);
       }
     });
@@ -120,16 +117,16 @@ export default function CurrencyDetailPage({ theme, isConversion = false }) {
         </div>
       </div>
 
-      <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 18, marginBottom: 20 }}>
-        <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: "0 0 12px" }}>Wykres kursu {currency.pairName}</h2>
-        {history && history.length > 1 ? (
-          <LargeChart data={history.slice(-90)} color={quote?.change24h >= 0 ? theme.green : theme.red} theme={theme} unit="" />
-        ) : (
-          <div style={{ height: 220, display: "flex", alignItems: "center", justifyContent: "center", color: theme.textMuted, fontSize: 13 }}>
-            Ładowanie wykresu historycznego…
-          </div>
-        )}
-      </div>
+      <InteractiveChartCard
+        symbol={currency.stooq}
+        title={`Wykres kursu ${currency.pairName}`}
+        assetLabel={currency.pairName}
+        unit=""
+        theme={theme}
+        defaultRange="3M"
+        fallbackChange24h={quote?.change24h}
+        cardStyle={{ marginBottom: 20 }}
+      />
 
       <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 18, marginBottom: 20 }}>
         <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: "0 0 12px" }}>

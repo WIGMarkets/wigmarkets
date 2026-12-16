@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { fetchHistory, fetchHourly, fetchIntraday } from "../lib/api.js";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { fmt, changeFmt, changeColor, isForex, isCommodity } from "../lib/formatters.js";
+import { filterBarsByRange } from "../lib/chartUtils.js";
 import MiniChart from "./MiniChart.jsx";
 import Icon from "./edukacja/Icon.jsx";
 import CompanyMonogram from "./CompanyMonogram.jsx";
@@ -47,14 +48,13 @@ export default function StockModal({ stock, price, change24h, change7d, onClose,
 
   const filteredHistory = useMemo(() => {
     if (!history) return [];
-    const days = { "1W": 7, "1M": 30, "3M": 90, "1R": 365 };
-    return history.slice(-(days[range] || 30));
+    return filterBarsByRange(history, range);
   }, [history, range]);
 
-  const chartData   = range === "1D" ? (intraday ?? [])
-                    : range === "1W" ? (hourly ?? filteredHistory)
+  const chartData   = range === "1D" ? (intraday?.length >= 2 ? intraday : filteredHistory)
+                    : range === "1W" ? (hourly?.length >= 2 ? hourly : filteredHistory)
                     : filteredHistory;
-  const isIntraday  = range === "1D" || range === "1W";
+  const isIntraday  = (range === "1D" && intraday?.length >= 2) || (range === "1W" && hourly?.length >= 2);
 
   return (
     <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.85)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: isMobile ? 8 : 24 }} onClick={onClose}>

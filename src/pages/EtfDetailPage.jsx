@@ -2,16 +2,15 @@ import { useEffect, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { useSEO, SITE_URL } from "../lib/seo.js";
 import { getEtfBySlug, ETFS } from "../data/etfs.js";
-import { fetchStooq, fetchHistory } from "../lib/api.js";
+import { fetchStooq } from "../lib/api.js";
 import { fmt, changeFmt, changeColor } from "../lib/formatters.js";
-import LargeChart from "../components/LargeChart.jsx";
+import InteractiveChartCard from "../components/InteractiveChartCard.jsx";
 
 export default function EtfDetailPage({ theme }) {
   const { slug } = useParams();
   const etf = getEtfBySlug(slug);
 
   const [quote, setQuote] = useState(null);
-  const [history, setHistory] = useState(null);
 
   useSEO(etf ? {
     path: `/etf/${etf.slug}`,
@@ -22,11 +21,8 @@ export default function EtfDetailPage({ theme }) {
   useEffect(() => {
     if (!etf) return;
     let cancelled = false;
-    Promise.all([fetchStooq(etf.stooq), fetchHistory(etf.stooq)]).then(([q, h]) => {
-      if (!cancelled) {
-        setQuote(q);
-        setHistory(h?.prices || []);
-      }
+    fetchStooq(etf.stooq).then((q) => {
+      if (!cancelled) setQuote(q);
     });
     return () => { cancelled = true; };
   }, [etf]);
@@ -92,16 +88,19 @@ export default function EtfDetailPage({ theme }) {
         ))}
       </div>
 
-      <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 18, marginBottom: 20 }}>
-        <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: "0 0 12px" }}>Wykres notowań {etf.ticker}</h2>
-        {history && history.length > 1 ? (
-          <LargeChart data={history.slice(-90)} color={quote?.change24h >= 0 ? theme.green : theme.red} theme={theme} unit={etf.currency} />
-        ) : (
-          <div style={{ height: 220, display: "flex", alignItems: "center", justifyContent: "center", color: theme.textMuted, fontSize: 13 }}>
-            Ładowanie wykresu…
-          </div>
-        )}
-      </div>
+      <InteractiveChartCard
+        symbol={etf.stooq}
+        title={`Wykres notowań ${etf.ticker}`}
+        assetLabel={etf.ticker}
+        unit={etf.currency}
+        theme={theme}
+        defaultRange="1R"
+        enableBenchmark
+        benchmarkSymbol="sp500"
+        benchmarkLabel="S&P 500"
+        fallbackChange24h={quote?.change24h}
+        cardStyle={{ marginBottom: 20 }}
+      />
 
       <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 18, marginBottom: 20 }}>
         <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: "0 0 10px" }}>Gdzie kupić {etf.ticker} w Polsce?</h2>
