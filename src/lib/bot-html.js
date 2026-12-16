@@ -1,7 +1,7 @@
 export const SITE_URL = "https://wigmarkets.pl";
 export const PUBLISHER_LOGO = `${SITE_URL}/logo-publisher.png`;
 export const FEAR_GREED_OG_IMAGE = `${SITE_URL}/api/og?type=fear-greed`;
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/api/og?type=page&title=${encodeURIComponent("WIGmarkets.pl — Notowania GPW na żywo")}&subtitle=${encodeURIComponent("Akcje GPW · WIG20 · Analizy · Kalkulatory")}`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/api/og?type=page&title=${encodeURIComponent("WIGmarkets.pl — Notowania GPW i Edukacja")}&subtitle=${encodeURIComponent("Akcje GPW · WIG20 · Kalkulatory · Edukacja")}`;
 export const DEFAULT_ROBOTS = "index, follow, max-image-preview:large";
 
 export function getPageOgImage(title, subtitle = "Notowania GPW · Analizy · Narzędzia") {

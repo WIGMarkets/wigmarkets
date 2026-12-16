@@ -99,7 +99,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Dokładnie sprawdź następujące pozycje w PIT-38: przychód z odpłatnego zbycia papierów wartościowych (pole C.20), koszty uzyskania przychodu (pole C.21) oraz dochód lub stratę (pole C.22). Jeśli korzystałeś z kilku brokerów, upewnij się, że dane ze wszystkich PIT-8C zostały uwzględnione. Jeśli w poprzednich latach poniosłeś straty, które chcesz odliczyć, uzupełnij odpowiednie pozycje w części D formularza. Po sprawdzeniu wszystkich danych system wyliczy kwotę podatku do zapłacenia lub nadpłatę do zwrotu."
+      "text": "Dokładnie sprawdź następujące pozycje w PIT-38: przychód z odpłatnego zbycia papierów wartościowych wykazany na PIT-8C (pole C.20), koszty uzyskania przychodu z PIT-8C (pole C.21), ewentualne inne przychody i koszty — np. od brokerów zagranicznych (pola C.22 i C.23) — oraz wynikowy dochód lub stratę (pola C.26 i C.27). Jeśli korzystałeś z kilku brokerów, upewnij się, że dane ze wszystkich PIT-8C zostały uwzględnione. Jeśli w poprzednich latach poniosłeś straty, które chcesz odliczyć, uzupełnij odpowiednie pozycje w części D formularza. Po sprawdzeniu wszystkich danych system wyliczy kwotę podatku do zapłacenia."
     },
     {
       "type": "heading",
@@ -125,7 +125,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Co jednak, jeśli Twoja łączna strata w danym roku przewyższa zyski? W takiej sytuacji możesz rozliczyć poniesioną stratę w ciągu pięciu kolejnych lat podatkowych. Oznacza to, że strata z 2025 roku może obniżyć Twój podatek od zysków giełdowych w latach 2026-2030. Istnieją dwa warianty odliczania strat: tradycyjny — maksymalnie 50% straty w jednym roku podatkowym (rozłożenie na minimum 2 lata), oraz przyśpieszony — jednorazowe odliczenie do 5 000 000 zł straty w jednym roku. W praktyce zdecydowana większość inwestorów indywidualnych korzysta z tradycyjnego wariantu, ponieważ ich straty nie przekraczają tego limitu. Kluczowe jest, żeby zawsze składać PIT-38, nawet gdy ponosisz straty — jeśli nie wykażesz straty w zeznaniu, nie będziesz mógł jej później odliczyć."
+      "text": "Co jednak, jeśli Twoja łączna strata w danym roku przewyższa zyski? Zgodnie z art. 9 ust. 3 ustawy o PIT możesz rozliczyć poniesioną stratę w ciągu pięciu kolejnych lat podatkowych (np. stratę z 2025 roku w latach 2026–2030). Do wyboru masz dwa warianty: klasyczny — odliczenie maksymalnie 50% straty w jednym roku podatkowym (rozłożenie na minimum 2 lata), oraz jednorazowy (wprowadzony od 2019 r.) — odliczenie nawet 100% straty w jednym z 5 kolejnych lat, do limitu 5 000 000 zł (nieodliczoną nadwyżkę ponad 5 mln zł rozlicza się w pozostałych latach, do 50% rocznie). W praktyce większość inwestorów indywidualnych może więc odliczyć całą stratę za jednym razem, o ile osiągnie odpowiednio wysoki dochód kapitałowy. Kluczowe jest złożenie PIT-38 za rok ze stratą — bez wykazania straty nie będziesz mógł jej później odliczyć."
     },
     {
       "type": "info",
@@ -172,7 +172,7 @@
     },
     {
       "type": "paragraph",
-      "text": "W przypadku dywidend od spółek zagranicznych sytuacja jest bardziej złożona ze względu na zjawisko podwójnego opodatkowania. Na przykład, dywidenda od spółki amerykańskiej podlega 15% podatkowi u źródła w USA (po złożeniu formularza W-8BEN) oraz teoretycznie 19% podatkowi w Polsce. Dzięki umowie o unikaniu podwójnego opodatkowania między Polską a USA, podatek zapłacony w USA możesz odliczyć od polskiego zobowiązania podatkowego. W praktyce oznacza to, że dopłacisz w Polsce jedynie różnicę: 19% - 15% = 4% od kwoty dywidendy. Jeśli nie złożyłeś formularza W-8BEN, amerykański podatek u źródła wynosi 30% — w takiej sytuacji w Polsce nie dopłacasz nic, ale efektywnie tracisz więcej (30% zamiast 19%). Koniecznie upewnij się, że formularz W-8BEN został złożony u Twojego brokera — to kilka minut formalności, które mogą zaoszczędzić Ci znaczącą kwotę."
+      "text": "W przypadku dywidend od spółek zagranicznych sytuacja wymaga szczególnej uwagi ze względu na podatek u źródła (WHT) oraz umowy o unikaniu podwójnego opodatkowania (UPO). Dywidenda od spółki amerykańskiej po złożeniu formularza W-8BEN podlega w USA 15% podatkowi u źródła — w Polsce zgodnie z art. 30a ust. 9 ustawy o PIT odliczasz te 15% i dopłacasz w PIT-38 brakujące 4% (łącznie 19%). Uwaga: jeśli NIE złożyłeś formularza W-8BEN, broker pobierze w USA 30% podatku, ale polski urząd skarbowy pozwala odliczyć maksymalnie stawkę wynikającą z umowy UPO (15%)! Oznacza to, że nadal musisz dopłacić 4% podatku w Polsce, a efektywne obciążenie sięga aż 34% (zwrotu nadpłaconych 15% można dochodzić wyłącznie bezpośrednio od amerykańskiego IRS). Dlatego złożenie aktualnego formularza W-8BEN u brokera ma kluczowe znaczenie."
     },
     {
       "type": "warning",
@@ -182,7 +182,7 @@
       "type": "interactive",
       "component": "Calculator",
       "props": {
-        "title": "Kalkulator podatku od zysków giełdowych",
+        "title": "Symulator wzrostu kapitału (procent składany przed podatkiem)",
         "type": "compound"
       }
     },
@@ -193,11 +193,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Oprócz korzystania z rachunków IKE i IKZE istnieje kilka legalnych strategii, które mogą pomóc w optymalizacji obciążeń podatkowych z tytułu inwestycji giełdowych. Po pierwsze, rozważ realizację strat podatkowych (ang. tax-loss harvesting) pod koniec roku — jeśli masz w portfelu spółki na stracie i jednocześnie zrealizowałeś zyski, sprzedaż stratnych pozycji przed końcem roku pozwoli skompensować zyski ze stratami i obniżyć podatek. Sprzedane akcje możesz odkupić po kilku dniach, zachowując ekspozycję na daną spółkę. Po drugie, prowizje maklerskie stanowią koszt uzyskania przychodu — im wyższe prowizje, tym niższa podstawa opodatkowania (choć oczywiście lepiej płacić niższe prowizje niż \"oszczędzać\" na podatkach przez wyższe koszty). Po trzecie, jeśli planujesz długoterminowe inwestycje, maksymalizuj wpłaty na IKE i IKZE co roku — nawet jeśli nie wykorzystujesz pełnego limitu, każda złotówka zainwestowana na tych rachunkach pracuje na Ciebie bez obciążenia podatkowego."
+      "text": "Oprócz korzystania z rachunków IKE, IKZE i wchodzącego w 2027 r. OKI inwestorzy zwracają uwagę na planowanie rozliczeń podatkowych, np. [kalkulator podatku Belki](/kalkulatory/podatek-belki-pit-38) pozwala oszacować zobowiązanie PIT-38. Przy ewentualnym zamykaniu stratnych pozycji pod koniec roku (tzw. tax-loss harvesting) w celu kompensacji z zyskami warto pamiętać o klauzuli przeciwko unikaniu opodatkowania (GAAR, art. 119a Ordynacji podatkowej) — sztuczna sprzedaż i natychmiastowy odkup tych samych akcji wyłącznie dla osiągnięcia korzyści podatkowej może zostać zakwestionowana przez organy skarbowe. Po drugie, prowizje maklerskie stanowią koszt uzyskania przychodu i obniżają podstawę opodatkowania. Po trzecie, w przypadku inwestycji długoterminowych warto rozważyć wykorzystanie ustawowych limitów IKE, IKZE oraz OKI."
     },
     {
       "type": "paragraph",
-      "text": "Pamiętaj również o dokumentowaniu wszystkich transakcji i kosztów związanych z inwestowaniem. Oprócz prowizji maklerskich kosztem uzyskania przychodu mogą być również: opłaty za transfer papierów wartościowych między rachunkami, koszty przewalutowania (przy transakcjach w walutach obcych) oraz opłaty za dostęp do danych rynkowych, jeśli są niezbędne do prowadzenia inwestycji. Każdy prawidłowo udokumentowany koszt obniża Twoją podstawę opodatkowania i pozwala zapłacić mniejszy podatek. Zachowuj potwierdzenia transakcji i wyciągi z rachunków maklerskich przez co najmniej pięć lat — tyle wynosi okres przedawnienia zobowiązań podatkowych."
+      "text": "Pamiętaj również o dokumentowaniu wszystkich transakcji i kosztów bezpośrednio związanych z nabyciem lub zbyciem papierów wartościowych (art. 23 ust. 1 pkt 38 ustawy o PIT). Do kosztów uzyskania przychodu zalicza się przede wszystkim cenę nabycia papierów oraz prowizje maklerskie (a w ujęciu orzeczniczym również bezpośrednio związane opłaty za prowadzenie rachunku czy transfer papierów). Uwaga: zgodnie z utrwaloną linią interpretacyjną Dyrektora KIS i sądów administracyjnych wydatki o charakterze pośrednim — takie jak abonamenty na serwisy giełdowe, dostęp do notowań, literatura czy szkolenia — co do zasady NIE stanowią kosztów uzyskania przychodu w PIT-38. W razie wątpliwości skonsultuj się z doradcą podatkowym. Potwierdzenia transakcji i wyciągi zachowuj przez co najmniej 5 lat licząc od końca roku, w którym upłynął termin płatności podatku."
     },
     {
       "type": "info",
@@ -211,7 +211,7 @@
     },
     {
       "question": "Co jeśli miałem stratę?",
-      "answer": "Jeśli w danym roku podatkowym poniosłeś stratę na transakcjach giełdowych, nadal musisz złożyć PIT-38 — wykazujesz w nim stratę zamiast dochodu. Poniesioną stratę możesz odliczyć od zysków giełdowych w ciągu pięciu kolejnych lat podatkowych, obniżając w ten sposób przyszły podatek. W jednym roku możesz odliczyć maksymalnie 50% poniesionej straty. Jeśli nie złożysz PIT-38 i nie wykażesz straty, stracisz prawo do jej odliczenia w przyszłości."
+      "answer": "Jeśli w danym roku podatkowym poniosłeś stratę na transakcjach giełdowych, nadal musisz złożyć PIT-38 — wykazujesz w nim stratę zamiast dochodu. Zgodnie z art. 9 ust. 3 ustawy o PIT poniesioną stratę możesz odliczyć od zysków giełdowych w ciągu 5 kolejnych lat: albo do 50% jej wysokości rocznie, albo jednorazowo w jednym roku aż do 100% straty (maksymalnie do 5 000 000 zł). Jeśli nie złożysz PIT-38 i nie wykażesz straty, utracisz możliwość jej odliczenia."
     },
     {
       "question": "Kiedy składam PIT-38?",

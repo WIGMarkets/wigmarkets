@@ -41,7 +41,9 @@ export default function EarningsCalendarPage({ theme }) {
         Kalendarz wyników finansowych GPW i USA
       </h1>
       <p style={{ fontSize: 14, color: theme.textSecondary, margin: "0 0 20px", lineHeight: 1.6 }}>
-        Zestawienie planowanych terminów publikacji sprawozdań okresowych największych spółek z GPW oraz amerykańskiego rynku technologicznego.
+        Orientacyjne zestawienie spodziewanych terminów publikacji sprawozdań okresowych wybranych spółek z GPW oraz rynku amerykańskiego. Oficjalne i wiążące harmonogramy publikacji raportów emitenci ogłaszają w systemie{" "}
+        <a href="https://espi.knf.gov.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>ESPI KNF</a>{" "}
+        oraz na stronach relacji inwestorskich.
       </p>
 
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 18 }}>

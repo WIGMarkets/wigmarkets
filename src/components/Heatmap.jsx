@@ -21,7 +21,11 @@ const HeatmapTile = memo(function HeatmapTile({ r, onClick, onShowTooltip, onMov
 
   return (
     <div
+      role="button"
+      tabIndex={0}
+      aria-label={`${r.ticker} ${r.name || ""} ${r.c24h > 0 ? "+" : ""}${r.c24h.toFixed(2)}%`}
       onClick={() => onClick(r)}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(r); } }}
       onMouseEnter={(e) => onShowTooltip(r, e)}
       onMouseMove={onMoveTooltip}
       onMouseLeave={onHideTooltip}

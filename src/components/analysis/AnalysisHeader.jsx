@@ -11,7 +11,7 @@ function formatDate(dateStr) {
 }
 
 export default function AnalysisHeader({ analysis, theme }) {
-  const { ticker, name, title, publishedAt, updatedAt, recommendation, targetPrice, summary } = analysis;
+  const { ticker, name, title, publishedAt, updatedAt, summary } = analysis;
   const authorObj = getAuthorForAnalysis();
 
   return (
@@ -54,14 +54,12 @@ export default function AnalysisHeader({ analysis, theme }) {
         display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12,
         marginBottom: 16,
       }}>
-        <RecommendationBadge recommendation={recommendation} size="lg" />
-        {targetPrice && (
-          <span style={{
-            fontSize: 13, color: theme.textSecondary, fontFamily: "var(--font-ui)",
-          }}>
-            Wycena modelowa (orientacyjna): <strong style={{ color: theme.textBright, fontFamily: "var(--font-mono)" }}>{targetPrice} zł</strong>
-          </span>
-        )}
+        <RecommendationBadge label="Opracowanie informacyjno-edukacyjne" size="lg" />
+        <span style={{
+          fontSize: 12, color: theme.textMuted, fontFamily: "var(--font-ui)",
+        }}>
+          Materiał opisowy — bez rekomendacji ani ceny docelowej (MAR)
+        </span>
       </div>
 
       {/* Author & date */}
@@ -77,7 +75,7 @@ export default function AnalysisHeader({ analysis, theme }) {
           <span>Aktualizacja: {formatDate(updatedAt)}</span>
         )}
         <Link to="/metodologia" style={{ color: theme.accent, textDecoration: "none" }}>
-          Metodologia wyceny
+          Metodologia danych
         </Link>
       </div>
 

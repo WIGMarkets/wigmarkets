@@ -1336,7 +1336,7 @@ export default function TaxCalculatorPage({ theme }) {
           <Icon name="alert-triangle" size={16} color={theme.warning} style={{ marginTop: 2 }} />
           <div>
             <strong>Zastrzeżenie:</strong> Wyliczenia mają charakter wyłącznie poglądowy i edukacyjny (parametry aktualne na dzień{" "}
-            <span style={{ fontFamily: "var(--font-mono)" }}>{TAX_CONFIG.lastUpdated}</span>). Symulacja zakłada stałą roczną stopę zwrotu, utrzymanie obecnych stawek podatkowych oraz brak zmian w przepisach w całym horyzoncie inwestycji. Treść nie stanowi porady podatkowej ani rekomendacji inwestycyjnej.
+            <span style={{ fontFamily: "var(--font-mono)" }}>{TAX_CONFIG.lastUpdated}</span>). Symulacja zakłada stałą roczną stopę zwrotu, część inwestycyjną OKI (dla gotówki, lokat i obligacji detalicznych obowiązuje podlimit 25 000 zł), utrzymanie stawki podatku od nadwyżki OKI z 2027 r. (0,85% — od 2028 r. stawka wynosi 19% stopy referencyjnej NBP z 31 października roku poprzedniego, min. 0,1%) oraz brak zmian w przepisach. Treść nie stanowi porady podatkowej, prawnej ani rekomendacji inwestycyjnej.
           </div>
         </aside>
       </div>

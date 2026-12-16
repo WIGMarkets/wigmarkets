@@ -52,7 +52,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Aplikacja xStation wyróżnia się funkcjami, które nie mają odpowiednika u konkurencji. Wbudowany skaner rynku pozwala filtrować spółki po wskaźnikach fundamentalnych, sektorze czy regionie geograficznym. Interaktywne wykresy z pełnym zestawem narzędzi analizy technicznej działają płynnie nawet na starszych smartfonach. XTB oferuje również plany inwestycyjne — automatyczne, regularne inwestowanie w wybrane ETF-y, co jest idealne dla osób preferujących strategię DCA (Dollar Cost Averaging). Do tego dochodzą materiały edukacyjne, webinary na żywo i dedykowany opiekun klienta. XTB posiada licencję KNF (Komisji Nadzoru Finansowego), co gwarantuje pełne bezpieczeństwo regulacyjne i ochronę środków klientów. XTB oferuje również rachunki [IKE i IKZE](/kalkulator-ike-ikze-oki) — jedynym ograniczeniem jest to, że konta emerytalne XTB dają dostęp wyłącznie do instrumentów notowanych na GPW, bez rynków zagranicznych."
+      "text": "Aplikacja xStation oferuje wbudowany skaner rynku, wykresy z narzędziami analizy technicznej oraz Plany Inwestycyjne oparte na ETF-ach (ułatwiające regularne wpłaty w strategii DCA). Dostępne są także materiały edukacyjne i webinary. XTB S.A. podlega nadzorowi Komisji Nadzoru Finansowego (KNF) i uczestniczy w systemie rekompensat KDPW. Broker oferuje również rachunki [IKE i IKZE](/kalkulator-ike-ikze-oki) — przed ich otwarciem warto zweryfikować aktualną listę rynków oraz Tabelę Opłat i Prowizji (TOiP) bezpośrednio na stronie brokera."
     },
     {
       "type": "paragraph",
@@ -82,7 +82,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Dom Maklerski Banku Ochrony Środowiska (DM BOŚ) to jeden z najbardziej doświadczonych brokerów na polskim rynku, obecny na GPW od początku jej istnienia. Aplikacja BossaMobile oraz platforma webowa bossafx.pl to narzędzia stworzone z myślą o aktywnych inwestorach, którzy potrzebują zaawansowanych funkcji analitycznych, szybkiego składania zleceń i szerokiego wyboru typów zleceń. DM BOŚ oferuje pełen dostęp do GPW, NewConnect, Catalyst, a także rynku Forex i instrumentów pochodnych. Co wyróżnia Bossę na tle konkurencji, to doskonała obsługa zleceń warunkowych, [stop-loss](/edukacja/stop-loss-take-profit) i take-profit, a także API pozwalające na budowanie własnych strategii automatycznych."
+      "text": "Dom Maklerski Banku Ochrony Środowiska (DM BOŚ) jest jednym z najdłużej działających domów maklerskich na GPW. Aplikacja bossaMobile oraz platformy webowe bossaWeb i NOL3 oferują dostęp do GPW, NewConnect, Catalyst oraz wybranych rynków zagranicznych, obsługę zleceń warunkowych ([stop-loss](/edukacja/stop-loss-take-profit), take-profit), a także podgląd arkusza zleceń."
     },
     {
       "type": "paragraph",
@@ -103,11 +103,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Należy jednak jasno powiedzieć o ograniczeniach Revoluta jako platformy inwestycyjnej. Po pierwsze, Revolut nie oferuje dostępu do GPW — nie kupisz przez niego akcji polskich spółek, co jest istotnym brakiem dla inwestorów zainteresowanych rynkiem krajowym. Po drugie, w planie Standard liczba bezprowizyjnych transakcji jest ograniczona (zazwyczaj do 3-5 transakcji miesięcznie), a po przekroczeniu limitu obowiązuje prowizja. Po trzecie, Revolut działa na zasadzie nominee account — akcje są formalnie w posiadaniu pośrednika, a nie bezpośrednio na Twoim rachunku maklerskim, co budzi pytania o bezpieczeństwo w skrajnych scenariuszach. Ponadto Revolut nie oferuje IKE, IKZE ani zaawansowanych typów zleceń. Jest to narzędzie do prostego, okazjonalnego inwestowania na rynkach zachodnich, a nie pełnoprawna platforma maklerska."
+      "text": "Należy jednak znać specyfikę Revoluta jako platformy inwestycyjnej. Po pierwsze, Revolut nie oferuje dostępu do GPW ani rachunków IKE/IKZE. Po drugie, w podstawowych planach liczba bezprowizyjnych zleceń w miesiącu jest limitowana, a po przekroczeniu limitu pobierana jest prowizja zgodnie z TOiP. Po trzecie, usługi inwestycyjne dla rezydentów EOG świadczy Revolut Securities Europe UAB (nadzorowany przez Bank Litwy; ochrona inwestorów do 22 000 EUR w litewskim systemie rekompensat), a instrumenty są przechowywane w strukturze rachunku zbiorczego (omnibus / nominee), co różni się od indywidualnego rachunku w KDPW. Ponadto rozliczenie podatku PIT-38 wymaga samodzielnego przeliczenia transakcji bez polskiego formularza PIT-8C."
     },
     {
       "type": "warning",
-      "text": "Revolut nie daje dostępu do GPW i nie oferuje rachunków IKE/IKZE. Akcje są przechowywane w modelu nominee account, a nie na imiennym rachunku maklerskim. Dla poważnego inwestowania na polskim rynku lepszym wyborem będzie XTB, mBank lub DM BOŚ."
+      "text": "Revolut nie daje dostępu do GPW, nie oferuje rachunków IKE/IKZE i nie wystawia polskiego PIT-8C. Usługi inwestycyjne świadczy Revolut Securities Europe UAB (pod nadzorem Banku Litwy) w strukturze rachunku zbiorczego (omnibus)."
     },
     {
       "type": "heading",
@@ -120,11 +120,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Trzeba jednak wyraźnie podkreślić, że eToro działa przede wszystkim jako platforma CFD (Contract for Difference) i w wielu aspektach różni się od tradycyjnego domu maklerskiego. Przy zakupie akcji bez dźwigni na eToro nabywasz rzeczywiste akcje, ale w przypadku użycia dźwigni finansowej lub handlu na krótko otwierasz pozycję CFD, co wiąże się z zupełnie innym profilem ryzyka. Według oficjalnych statystyk eToro, około 77% rachunków inwestorów detalicznych traci pieniądze podczas handlu instrumentami CFD na tej platformie. eToro nie posiada licencji KNF — jest regulowane przez CySEC (Cypr), FCA (Wielka Brytania) i ASIC (Australia). Nie oferuje również dostępu do GPW, IKE ani IKZE. Wpłaty i wypłaty są denominowane w USD, co oznacza dodatkowe koszty przewalutowania dla polskich inwestorów."
+      "text": "Trzeba wyraźnie podkreślić, że eToro oprócz akcji bez dźwigni oferuje także kontrakty CFD (Contract for Difference), które są złożonymi instrumentami wiążącymi się z dużym ryzykiem szybkiej utraty środków pieniężnych z powodu dźwigni finansowej — aktualny kwartalny odsetek rachunków detalicznych odnotowujących straty na CFD należy sprawdzać bezpośrednio na stronie brokera (wymóg ESMA). Podmiot eToro (Europe) Ltd jest regulowany przez cypryjski CySEC i działa w Polsce na zasadzie unijnego paszportu (notyfikacja w KNF), nie oferuje dostępu do GPW, IKE ani IKZE oraz nie wystawia formularza PIT-8C."
     },
     {
       "type": "warning",
-      "text": "eToro to przede wszystkim platforma CFD. Około 77% rachunków inwestorów detalicznych traci pieniądze na CFD u tego dostawcy. Platforma nie posiada licencji KNF, nie daje dostępu do GPW i nie oferuje IKE/IKZE. Korzystaj z niej świadomie i unikaj instrumentów z dźwignią, jeśli nie masz doświadczenia."
+      "text": "Ostrzeżenie o ryzyku (ESMA): Kontrakty CFD (dostępne m.in. w XTB i eToro) są złożonymi instrumentami i wiążą się z dużym ryzykiem szybkiej utraty środków pieniężnych z powodu dźwigni finansowej. Przed rozpoczęciem handlu sprawdź aktualny kwartalny odsetek rachunków detalicznych odnotowujących straty bezpośrednio u danego brokera i upewnij się, czy rozumiesz zasady działania CFD."
     },
     {
       "type": "paragraph",
@@ -137,7 +137,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Nie istnieje jedna najlepsza aplikacja do inwestowania — wybór zależy od Twojego profilu inwestora, doświadczenia i celów. Poniżej przedstawiamy nasze rekomendacje dla konkretnych scenariuszy, oparte na analizie funkcjonalności, kosztów i bezpieczeństwa poszczególnych platform."
+      "text": "Nie istnieje jedna uniwersalna aplikacja do inwestowania — wybór zależy od profilu inwestora, preferowanych rynków i struktury opłat. Poniżej przedstawiamy zestawienie edukacyjne dopasowania wybranych cech platform do typowych potrzeb (materiał nie stanowi rekomendacji)."
     },
     {
       "type": "list",
@@ -191,7 +191,7 @@
     },
     {
       "question": "Czy aplikacje do inwestowania są bezpieczne?",
-      "answer": "Aplikacje regulowanych domów maklerskich są bezpieczne. W Polsce kluczowe jest, aby broker posiadał licencję KNF — posiadają ją XTB, mBank i DM BOŚ. Środki klientów są przechowywane na odrębnych rachunkach i objęte systemem rekompensat KDPW (do 100% środków do 3 000 EUR i 90% nadwyżki do 22 000 EUR). Brokerzy zagraniczni (Revolut, eToro) podlegają regulacjom swoich krajów macierzystych, co zapewnia bezpieczeństwo, ale na innych zasadach. Zawsze korzystaj z dwuskładnikowej autoryzacji (2FA) i silnych haseł."
+      "answer": "Regulowane domy maklerskie działają pod nadzorem organów finansowych. W Polsce licencję KNF posiadają m.in. XTB, BM mBanku i DM BOŚ — środki klientów podlegają segregacji i ochronie systemu rekompensat KDPW (100% do 3 000 EUR oraz 90% nadwyżki do 22 000 EUR, czyli maksymalnie 20 100 EUR). Podmioty zagraniczne działające na zasadzie paszportu UE (np. Revolut Securities Europe UAB — Bank Litwy, eToro (Europe) Ltd — CySEC) podlegają systemom rekompensat swoich państw macierzystych. Zawsze korzystaj z 2FA i sprawdzaj rejestr KNF."
     }
   ]
 }

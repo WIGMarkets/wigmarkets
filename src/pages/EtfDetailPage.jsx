@@ -32,11 +32,10 @@ export default function EtfDetailPage({ theme }) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "FinancialProduct",
-    name: etf.name,
+    "@type": "WebPage",
+    name: `${etf.name} (${etf.ticker})`,
     description: etf.description,
     url: `${SITE_URL}/etf/${etf.slug}`,
-    category: etf.category,
   };
 
   return (
@@ -105,8 +104,11 @@ export default function EtfDetailPage({ theme }) {
 
       <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 18, marginBottom: 20 }}>
         <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: "0 0 10px" }}>Gdzie kupić {etf.ticker} w Polsce?</h2>
-        <p style={{ fontSize: 13.5, color: theme.textSecondary, margin: "0 0 10px" }}>
-          Popularne domy maklerskie udostępniające ten fundusz: <strong>{etf.brokersPL.join(", ")}</strong>.
+        <p style={{ fontSize: 13.5, color: theme.textSecondary, margin: "0 0 10px", lineHeight: 1.6 }}>
+          Przykładowe domy maklerskie udostępniające ten fundusz (zestawienie przykładowe, niewyczerpujące): <strong>{etf.brokersPL.join(", ")}</strong>. Przed zawarciem transakcji zweryfikuj aktualną ofertę brokera oraz oficjalny dokument KID (Key Information Document) emitenta.
+        </p>
+        <p style={{ fontSize: 11.5, color: theme.textMuted, margin: "0 0 10px", lineHeight: 1.5 }}>
+          Parametry funduszu (TER, ISIN, replikacja) mają charakter orientacyjny, a notowania mogą być opóźnione o min. 15 minut. Materiał nie stanowi rekomendacji inwestycyjnej ani oferty w rozumieniu art. 66 KC.
         </p>
         <Link to="/kalkulator-ike-ikze-oki" style={{ fontSize: 13, fontWeight: 600, color: theme.accent, textDecoration: "none" }}>
           Oblicz oszczędność podatkową na IKE / IKZE / OKI →

@@ -1,6 +1,7 @@
 import { createRequire } from "module";
 import { toYahoo, YF_HEADERS } from "./_yahoo-map.js";
 import { marketCacheHeader } from "./_cache.js";
+import { singleParam, isAllowedSymbol } from "./_validate.js";
 
 // ─── Bundled cache data (guaranteed available on Vercel) ─────────
 const require = createRequire(import.meta.url);
@@ -8,12 +9,6 @@ let CACHE = { indices: [], history: {} };
 try { CACHE = require("../data/indices-cache.json"); } catch {}
 
 const INDEX_STOOQ_SYMBOLS = new Set(["wig20", "wig", "mwig40", "swig80"]);
-const BANKIER_INDEX_MAP = {
-  wig20: "WIG20",
-  wig: "WIG",
-  mwig40: "MWIG40",
-  swig80: "SWIG80",
-};
 const STOOQ_ALIAS = {
   sp500: "^spx",
   nasdaq: "^ndq",
@@ -96,34 +91,39 @@ function aggregateToWeekly(dailyBars) {
 // ─── Handler ─────────────────────────────────────────────────────
 
 export default async function handler(req, res) {
-  const { symbol, interval: reqInterval, range: reqRange } = req.query;
-  if (!symbol) return res.status(400).json({ error: "Symbol is required" });
+  const symbol = singleParam(req.query?.symbol);
+  const reqInterval = singleParam(req.query?.interval);
+  const reqRange = singleParam(req.query?.range);
+  if (!symbol || !isAllowedSymbol(symbol)) {
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(400).json({ error: "Invalid or unsupported symbol parameter" });
+  }
 
   const interval = reqInterval === "1h" ? "1h" : reqInterval === "1wk" ? "1wk" : "1d";
   const range = interval === "1h"
     ? "10d"
     : (reqRange === "max" ? "max" : reqRange === "5y" ? "5y" : "1y");
 
-  res.setHeader("Cache-Control", marketCacheHeader(
+  const cacheHdr = marketCacheHeader(
     interval === "1h"
       ? { openMaxAge: 30, openSMaxAge: 60, openSwr: 300, closedMaxAge: 300, closedSMaxAge: 3600, closedSwr: 86400 }
       : range === "1y"
         ? { openMaxAge: 120, openSMaxAge: 600, openSwr: 3600, closedMaxAge: 600, closedSMaxAge: 3600, closedSwr: 86400 }
         : { openMaxAge: 300, openSMaxAge: 1800, openSwr: 7200, closedMaxAge: 900, closedSMaxAge: 7200, closedSwr: 86400 }
-  ));
+  );
 
-  // ── Strategy 1: Yahoo Finance (primary — fast, reliable; 60m->1d for GPW indices) ──
-  const symLower = String(symbol).toLowerCase();
+  // ── Strategy 1: Yahoo Finance ──
+  const symLower = symbol.toLowerCase();
   let yahooResult = null;
   try {
     yahooResult = await fetchYahooHistory(symbol, range, interval);
-    // For GPW indices on 5y/max, stitch Bankier (1991+) + Yahoo 60m->1d (last 2y)
     const needsGpwEnrichment =
       INDEX_STOOQ_SYMBOLS.has(symLower) &&
       interval !== "1h" &&
       (range === "max" || range === "5y" || !yahooResult || yahooResult.prices.length < 200);
 
     if (yahooResult && yahooResult.prices.length >= 2 && !needsGpwEnrichment) {
+      res.setHeader("Cache-Control", cacheHdr);
       return res.status(200).json(buildPayload(yahooResult.prices, {
         range,
         barInterval: yahooResult.barInterval,
@@ -135,10 +135,11 @@ export default async function handler(req, res) {
     // Yahoo failed
   }
 
-  // ── Strategy 2: Multi-decade GPW Index merge (Bankier 1991+ + Cache + Yahoo 2y daily) ──
+  // ── Strategy 2: Bundled GPW Index Cache + Yahoo daily merge (Bankier scraping removed) ──
   if (INDEX_STOOQ_SYMBOLS.has(symLower)) {
     const merged = await fetchGpwIndexFallback(symLower, range, interval, yahooResult);
     if (merged && merged.prices.length >= 2) {
+      res.setHeader("Cache-Control", cacheHdr);
       return res.status(200).json(buildPayload(merged.prices, {
         range,
         barInterval: merged.barInterval,
@@ -152,6 +153,7 @@ export default async function handler(req, res) {
   try {
     const stooqResult = await fetchStooqHistory(symbol, range, interval);
     if (stooqResult && stooqResult.prices.length >= 2) {
+      res.setHeader("Cache-Control", cacheHdr);
       return res.status(200).json(buildPayload(stooqResult.prices, {
         range,
         barInterval: stooqResult.barInterval,
@@ -163,6 +165,7 @@ export default async function handler(req, res) {
   }
 
   if (yahooResult && yahooResult.prices.length >= 2) {
+    res.setHeader("Cache-Control", cacheHdr);
     return res.status(200).json(buildPayload(yahooResult.prices, {
       range,
       barInterval: yahooResult.barInterval,
@@ -171,6 +174,7 @@ export default async function handler(req, res) {
     }));
   }
 
+  res.setHeader("Cache-Control", "no-store");
   return res.status(404).json({ error: "No data" });
 }
 
@@ -466,75 +470,12 @@ async function fetchYahooHistory(symbol, range = "1y", interval = "1d") {
     : null;
 }
 
-// ─── Multi-decade GPW Index fallback (Bankier + Cache + Yahoo) ──
-
-async function fetchBankierIndexHistory(symLower) {
-  const bankierSym = BANKIER_INDEX_MAP[symLower];
-  if (!bankierSym) return null;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-  try {
-    const url = `https://www.bankier.pl/new-charts/get-data?symbol=${encodeURIComponent(bankierSym)}&intraday=false&type=candlestick&max_period=true`;
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
-        Accept: "application/json, text/plain, */*",
-      },
-    });
-    if (!res.ok) return null;
-    const json = await res.json();
-    const main = json?.main;
-    if (!Array.isArray(main) || main.length < 2) return null;
-
-    const volMap = new Map();
-    if (Array.isArray(json?.volume)) {
-      for (const v of json.volume) {
-        if (Array.isArray(v) && v.length >= 2) volMap.set(v[0], Number(v[1]) || 0);
-      }
-    }
-
-    const bars = [];
-    for (const row of main) {
-      if (!Array.isArray(row) || row.length < 2) continue;
-      const tsMs = Number(row[0]);
-      if (!Number.isFinite(tsMs)) continue;
-      const { date } = toWarsawParts(Math.floor(tsMs / 1000));
-      let open, high, low, close;
-      if (row.length >= 5) {
-        open = Number(row[1]);
-        high = Number(row[2]);
-        low = Number(row[3]);
-        close = Number(row[4]);
-      } else {
-        close = Number(row[1]);
-        open = high = low = close;
-      }
-      if (!Number.isFinite(close) || close <= 0) continue;
-      bars.push({
-        date,
-        open: Number.isFinite(open) && open > 0 ? open : close,
-        high: Number.isFinite(high) && high > 0 ? high : close,
-        low: Number.isFinite(low) && low > 0 ? low : close,
-        close,
-        volume: volMap.get(tsMs) || 0,
-      });
-    }
-    return bars.length >= 2 ? bars : null;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timeout);
-  }
-}
+// ─── GPW Index fallback (Bundled Cache + Yahoo — undocumented Bankier.pl scraping removed) ──
 
 async function fetchGpwIndexFallback(symLower, range, interval, yahooResult) {
   const cached = Array.isArray(CACHE.history?.[symLower]) ? CACHE.history[symLower] : [];
-  const bankier = interval === "1h" ? null : await fetchBankierIndexHistory(symLower);
 
-  // Stitch Bankier (1991/1994+) -> bundled cache -> Yahoo daily (if daily)
   const byDate = new Map();
-  for (const b of bankier || []) byDate.set(b.date, b);
   for (const b of cached) byDate.set(b.date, b);
   if (yahooResult?.prices?.length && yahooResult.barInterval === "1d") {
     for (const b of yahooResult.prices) byDate.set(b.date, b);
@@ -555,7 +496,7 @@ async function fetchGpwIndexFallback(symLower, range, interval, yahooResult) {
     return {
       prices: sliced.length >= 2 ? sliced : combined.slice(-400),
       barInterval: "1d",
-      source: bankier ? "bankier+cache" : "cache",
+      source: "cache",
     };
   }
 
@@ -567,14 +508,12 @@ async function fetchGpwIndexFallback(symLower, range, interval, yahooResult) {
     return {
       prices: sliced.length >= 2 ? sliced : combined,
       barInterval: "1d",
-      source: bankier ? "bankier+cache" : "cache",
+      source: "cache",
     };
   }
 
-  // MAX: aggregate multi-decade daily history cleanly to weekly OHLCV
   if (combined.length > MAX_DAILY_BARS_BEFORE_WEEKLY) {
     let weekly = aggregateToWeekly(combined);
-    // If Yahoo provided continuous weekly bars newer than cache (e.g. WIG.WA), stitch seamlessly
     if (yahooResult?.prices?.length >= 10 && yahooResult.barInterval === "1wk") {
       const lastW = weekly[weekly.length - 1]?.date || "";
       const newer = yahooResult.prices.filter((b) => b.date > lastW);
@@ -583,13 +522,13 @@ async function fetchGpwIndexFallback(symLower, range, interval, yahooResult) {
     return {
       prices: weekly,
       barInterval: "1wk",
-      source: bankier ? "bankier+cache" : "cache",
+      source: "cache",
     };
   }
   return {
     prices: combined,
     barInterval: "1d",
-    source: bankier ? "bankier+cache" : "cache",
+    source: "cache",
   };
 }
 

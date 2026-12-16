@@ -130,14 +130,21 @@ function ListSkeleton({ theme, count = 5 }) {
 
 // --- Hero article card ---
 
+function safeHttpUrl(raw) {
+  try {
+    const u = new URL(String(raw || "").trim());
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : "#";
+  } catch {
+    return "#";
+  }
+}
+
 function HeroArticleCard({ article, theme, isMobile }) {
   const [hovered, setHovered] = useState(false);
-  const [imgError, setImgError] = useState(false);
-  const hasImage = article.image && !imgError;
 
   return (
     <a
-      href={article.link}
+      href={safeHttpUrl(article.link)}
       target="_blank"
       rel="noopener noreferrer"
       onMouseEnter={() => setHovered(true)}
@@ -152,28 +159,10 @@ function HeroArticleCard({ article, theme, isMobile }) {
         transition: "all 200ms ease",
       }}
     >
-      {hasImage && (
-        <div style={{ overflow: "hidden" }}>
-          <img
-            src={article.image}
-            alt=""
-            loading="lazy"
-            onError={() => setImgError(true)}
-            style={{
-              width: "100%",
-              aspectRatio: "16/9",
-              objectFit: "cover",
-              display: "block",
-              transform: hovered ? "scale(1.03)" : "scale(1)",
-              transition: "transform 300ms ease",
-            }}
-          />
-        </div>
-      )}
       <div style={{
         padding: isMobile ? "16px 18px" : "20px 24px",
         display: "flex", flexDirection: "column", gap: 10,
-        ...(hasImage ? {} : { borderLeft: `3px solid ${article.sourceColor || theme.accent}` }),
+        borderLeft: `3px solid ${article.sourceColor || theme.accent}`,
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <span style={{
@@ -194,14 +183,6 @@ function HeroArticleCard({ article, theme, isMobile }) {
         }}>
           {article.title}
         </h3>
-        {article.description && (
-          <p style={{
-            fontSize: 13, lineHeight: 1.5, color: theme.textSecondary, margin: 0,
-            display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden",
-          }}>
-            {article.description}
-          </p>
-        )}
         <div style={{
           display: "flex", alignItems: "center", justifyContent: "space-between",
           marginTop: "auto", paddingTop: 4,
@@ -225,7 +206,7 @@ function ArticleRow({ article, theme }) {
 
   return (
     <a
-      href={article.link}
+      href={safeHttpUrl(article.link)}
       target="_blank"
       rel="noopener noreferrer"
       onMouseEnter={() => setHovered(true)}

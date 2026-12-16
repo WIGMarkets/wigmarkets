@@ -311,7 +311,9 @@ function RankingView({ theme, isMobile, onSelectStock }) {
               return (
                 <tr
                   key={d.ticker}
+                  tabIndex={0}
                   onClick={() => onSelectStock && onSelectStock(d)}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelectStock && onSelectStock(d); } }}
                   style={{ background: i % 2 === 0 ? "transparent" : theme.bgCardAlt, cursor: "pointer", transition: "background 0.15s" }}
                   onMouseEnter={e => { e.currentTarget.style.background = `${theme.accent}10`; }}
                   onMouseLeave={e => { e.currentTarget.style.background = i % 2 === 0 ? "transparent" : theme.bgCardAlt; }}
@@ -653,8 +655,8 @@ export default function DividendPage({ theme }) {
         "@type": "WebPage",
         name: "Dywidendy GPW — Kalendarz dywidend i ranking spółek",
         description: "Kalendarz dywidend spółek notowanych na GPW, ranking najlepszych spółek dywidendowych, kalkulator zwrotu z dywidend.",
-        url: "https://wigmarkets.com/dywidendy",
-        publisher: { "@type": "Organization", name: "WIGmarkets" },
+        url: "https://wigmarkets.pl/dywidendy",
+        publisher: { "@type": "Organization", name: "WIGmarkets.pl" },
       }) }} />
     </div>
   );

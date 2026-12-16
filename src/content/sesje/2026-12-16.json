@@ -364,14 +364,14 @@
   ],
   "totalTurnoverPln": 295906971,
   "commentary": [
-    "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 16 grudnia 2026 przyniosła zrównoważony układ sił na głównym parkiecie. Indeks WIG20 zniżkował o 0,35% i zamknął notowania na poziomie 3957,00 pkt (-13,86 pkt). Szeroki indeks WIG osiągnął 151 979,22 pkt (-0,51%), mWIG40 wyniósł 10 690,02 pkt (-1,18%), a sWIG80 zamknął się na poziomie 29 623,70 pkt (-0,37%).",
+    "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 16 grudnia 2026 przyniosła zrównoważony układ sił na głównym parkiecie. Indeks WIG20 zniżkował o 0,35% i notowany był (stan na 10:10 CET) na poziomie 3957,00 pkt (-13,86 pkt). Szeroki indeks WIG osiągnął 151 979,22 pkt (-0,51%), mWIG40 wyniósł 10 690,02 pkt (-1,18%), a sWIG80 wynosił (stan na 10:10 CET) 29 623,70 pkt (-0,37%).",
     "Szerokość rynku wśród 333 aktywnych spółek GPW wyniosła 118 spółek rosnących (35,4%) wobec 157 spółek spadkowych (47,1%) oraz 58 bez zmian kursu. W ujęciu branżowym najlepiej poradził sobie sektor Farmacja ze średnią zmianą +1,06%, natomiast najsłabiej wypadł sektor Turystyka (-3,95%). Łączna wartość obrotów na monitorowanych spółkach wyniosła 295,9 mln zł.",
     "Liderem wzrostów wśród analizowanych walorów był Unfold.vc ASI SA (UNF), którego kurs wzrósł o +16,44% do 1,70 zł. Na przeciwnym biegunie znalazł się Investment Friends Capital SE (IFC), tracąc 11,76% przy zamknięciu na 2,10 zł. Największą aktywność inwestorów przyciągnął PKO Bank Polski (PKO) z obrotem 46,8 mln zł i zmianą -0,63%."
   ],
   "faq": [
     {
       "question": "Jak zakończyła się sesja GPW w dniu 16 grudnia 2026?",
-      "answer": "W dniu 16 grudnia 2026 indeks WIG20 zamknął się na poziomie 3957,00 pkt (-0,35%), szeroki WIG osiągnął 151 979,22 pkt (-0,51%), mWIG40 wyniósł 10 690,02 pkt (-1,18%), a sWIG80 29 623,70 pkt (-0,37%)."
+      "answer": "W dniu 16 grudnia 2026 indeks WIG20 wynosił (stan na 10:10 CET) 3957,00 pkt (-0,35%), szeroki WIG osiągnął 151 979,22 pkt (-0,51%), mWIG40 wyniósł 10 690,02 pkt (-1,18%), a sWIG80 29 623,70 pkt (-0,37%)."
     },
     {
       "question": "Które spółki GPW najbardziej wzrosły i spadły na dzisiejszej sesji?",
@@ -386,5 +386,7 @@
       "answer": "Spośród 333 aktywnych spółek GPW na plusie zakończyło 118 (35,4%), spadło 157 (47,1%), a 58 nie zmieniło kursu. Najsilniejszym sektorem był Farmacja (+1,06%), a najsłabszym Turystyka (-3,95%)."
     }
   ],
-  "socialPost": "GPW 16.12.2026: WIG20 -0,35% (3957 pkt), mWIG40 -1,18%, sWIG80 -0,37%. Szerokość: 118↑ / 157↓. Lider: $UNF +16,44%, spadek: $IFC -11,76%. Obrót: $PKO (46,8 mln zł). Pełny raport: https://wigmarkets.pl/podsumowanie-sesji/2026-12-16"
+  "socialPost": "GPW 16.12.2026: WIG20 -0,35% (3957 pkt), mWIG40 -1,18%, sWIG80 -0,37%. Szerokość: 118↑ / 157↓. Lider: $UNF +16,44%, spadek: $IFC -11,76%. Obrót: $PKO (46,8 mln zł). Pełny raport: https://wigmarkets.pl/podsumowanie-sesji/2026-12-16",
+  "isIntradaySnapshot": true,
+  "snapshotTimeCET": "10:10 CET"
 }

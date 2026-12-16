@@ -111,6 +111,9 @@ export default function MortgageCalculatorPage({ theme }) {
             <strong style={{ color: theme.green }}>{sim.monthsSaved} miesięcy</strong> ({fmt(sim.monthsSaved / 12, 1)} lat) i spłacisz kredyt w{" "}
             <strong style={{ color: theme.textBright }}>{sim.withExtra.actualMonths} mies.</strong>
           </div>
+          <div style={{ marginTop: 12, padding: "10px 12px", background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, fontSize: 11.5, color: theme.textSecondary, lineHeight: 1.55 }}>
+            <strong style={{ color: theme.textBright }}>Informacja (ustawa o kredycie hipotecznym):</strong> Wyliczenia są wyłącznie symulacją matematyczną i nie stanowią oferty kredytowej (art. 66 KC), reprezentatywnego przykładu ani kalkulacji RRSO w rozumieniu ustawy z dnia 23 marca 2017 r. o kredycie hipotecznym. Kalkulator nie uwzględnia prowizji za udzielenie, kosztów ubezpieczeń i wyceny nieruchomości, zmienności stóp procentowych (WIBOR / WIRON / POLSTR) oraz ewentualnej rekompensaty za przedterminową spłatę (art. 40 ustawy — przy zmiennym oprocentowaniu możliwa w pierwszych 3 latach do 3% spłacanej kwoty; przy okresowo stałym w całym okresie obowiązywania stałej stopy).
+          </div>
         </div>
       </div>
     </CalculatorShell>

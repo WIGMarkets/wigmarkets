@@ -160,7 +160,7 @@ export default function EditorialPage({ theme }) {
       </nav>
 
       <h1 style={{ fontSize: 28, fontWeight: 700, color: theme.textBright, margin: "0 0 10px" }}>
-        Redakcja i zespoły merytoryczne WIGmarkets.pl
+        Zespół merytoryczny WIGmarkets.pl
       </h1>
       <p style={{ fontSize: 14, color: theme.textSecondary, lineHeight: 1.65, margin: "0 0 24px" }}>
         {PUBLISHER.editorialPolicy}

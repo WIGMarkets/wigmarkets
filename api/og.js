@@ -1,4 +1,11 @@
 import { ImageResponse } from "@vercel/og";
+import { readFileSync } from "fs";
+import path from "path";
+import { GPW_COMPANIES } from "../src/data/gpw-companies.js";
+import { singleParam } from "./_validate.js";
+
+const CANONICAL_ORIGIN = "https://wigmarkets.pl";
+const GPW_BY_TICKER = new Map(GPW_COMPANIES.map((c) => [c.ticker, c]));
 
 // Hyperscript helper — replaces JSX which isn't supported in Node.js serverless runtime
 function h(type, props, ...children) {
@@ -13,7 +20,7 @@ function h(type, props, ...children) {
   };
 }
 
-// --- Polish-capable IBM Plex Sans font loader (cached per serverless instance) ---
+// --- Polish-capable IBM Plex Sans font loader (server-side only, cached per serverless instance) ---
 let _cachedFontsPromise = null;
 async function loadBrandFonts() {
   if (_cachedFontsPromise) return _cachedFontsPromise;
@@ -23,12 +30,15 @@ async function loadBrandFonts() {
         "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&subset=latin-ext&display=swap",
         {
           headers: {
-            // Request TTF/WOFF (supported by Satori; WOFF2 is not supported by older Satori)
+            // Request TTF/WOFF supported by Satori
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/50.0.2661.102 Safari/537.36",
           },
         }
       );
-      if (!cssResp.ok) return [];
+      if (!cssResp.ok) {
+        _cachedFontsPromise = null;
+        return [];
+      }
       const css = await cssResp.text();
       const fontBlocks = [...css.matchAll(/@font-face\s*\{([^}]+)\}/g)];
       const targets = [];
@@ -55,15 +65,18 @@ async function loadBrandFonts() {
           };
         })
       );
-      return loaded.filter(Boolean);
+      const valid = loaded.filter(Boolean);
+      if (valid.length === 0) _cachedFontsPromise = null;
+      return valid;
     } catch {
+      _cachedFontsPromise = null;
       return [];
     }
   })();
   return _cachedFontsPromise;
 }
 
-// --- Fear & Greed helpers ---
+// --- Sentiment Index helpers ---
 function fgColor(value) {
   if (value <= 24) return "#ef4444";
   if (value <= 44) return "#f97316";
@@ -77,8 +90,26 @@ function fgLabel(value) {
   if (s <= 24) return "Skrajna panika";
   if (s <= 44) return "Strach";
   if (s <= 55) return "Neutralny";
-  if (s <= 74) return "Chciwość";
-  return "Skrajna chciwość";
+  if (s <= 74) return "Optymizm";
+  return "Skrajny optymizm";
+}
+
+function readLatestSentimentFromDisk() {
+  try {
+    const filePath = path.join(process.cwd(), "data", "fear-greed-history.json");
+    const arr = JSON.parse(readFileSync(filePath, "utf8"));
+    if (Array.isArray(arr) && arr.length > 0) {
+      return arr[arr.length - 1];
+    }
+  } catch {}
+  return null;
+}
+
+function formatPolishIsoDate(iso) {
+  if (!iso || typeof iso !== "string") return "";
+  const d = new Date(`${iso}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("pl-PL", { day: "numeric", month: "short", year: "numeric" });
 }
 
 // --- Stock helpers ---
@@ -87,42 +118,17 @@ function formatPrice(v) {
   return v.toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " zł";
 }
 
-// --- Shared ---
-function baseUrl(req) {
-  const proto = req.headers["x-forwarded-proto"] || "https";
-  const host = req.headers["x-forwarded-host"] || req.headers.host;
-  return `${proto}://${host}`;
-}
-
-// --- Fear & Greed OG image ---
-async function fearGreedImage(req, res) {
-  const [fonts, data] = await Promise.all([
-    loadBrandFonts(),
-    (async () => {
-      try {
-        const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 8000);
-        const resp = await fetch(`${baseUrl(req)}/api/fear-greed`, {
-          signal: ctrl.signal,
-          headers: { "User-Agent": "WIGmarkets-OG-Generator" },
-        });
-        clearTimeout(t);
-        if (resp.ok) {
-          const json = await resp.json();
-          if (json?.current?.value != null) return json;
-        }
-      } catch {}
-      return null;
-    })(),
-  ]);
+// --- Sentiment Index OG image (no SSRF loopback — reads bundled JSON directly) ---
+async function fearGreedImage(res) {
+  const fonts = await loadBrandFonts();
+  const latest = readLatestSentimentFromDisk();
 
   const fontFamily = fonts.length ? '"IBM Plex Sans", sans-serif' : "sans-serif";
-  const value = data?.current?.value ?? 50;
-  const label = data?.current?.label ?? fgLabel(value);
+  const value = typeof latest?.value === "number" ? latest.value : 50;
+  const label = latest?.label ?? fgLabel(value);
   const color = fgColor(value);
-  const date = new Date().toLocaleDateString("pl-PL", { day: "numeric", month: "short", year: "numeric" });
+  const dateStr = latest?.date ? `Sesja: ${formatPolishIsoDate(latest.date)}` : "Odczyt po zamknięciu sesji";
 
-  // Needle indicator position
   const cx = 140, cy = 140, r = 110;
   const angle = Math.PI + (value / 100) * Math.PI;
   const dx = cx + r * Math.cos(angle);
@@ -131,12 +137,11 @@ async function fearGreedImage(req, res) {
   const imageResponse = new ImageResponse(
     h("div", { style: { width: "1200px", height: "630px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", backgroundColor: "#09090b", fontFamily, position: "relative" } },
       h("div", { style: { position: "absolute", top: "0", left: "0", right: "0", bottom: "0", display: "flex", background: `radial-gradient(ellipse at center, ${color}15 0%, transparent 65%)` } }),
-      h("div", { style: { display: "flex", alignItems: "center", gap: "4px", fontSize: "22px", marginBottom: "8px" } },
-        h("span", { style: { color: "#f4f4f5", fontWeight: 700 } }, "WIG"),
-        h("span", { style: { color: "#10b981", fontWeight: 700 } }, "markets"),
+      h("div", { style: { display: "flex", alignItems: "center", fontSize: "22px", marginBottom: "8px" } },
+        h("span", { style: { color: "#f4f4f5", fontWeight: 700 } }, "WIGmarkets"),
         h("span", { style: { color: "#63636e", fontSize: "18px" } }, ".pl")
       ),
-      h("div", { style: { fontSize: "18px", color: "#71717a", marginBottom: "36px", letterSpacing: "0.12em", textTransform: "uppercase" } }, "GPW Fear & Greed Index"),
+      h("div", { style: { fontSize: "18px", color: "#71717a", marginBottom: "36px", letterSpacing: "0.10em", textTransform: "uppercase" } }, "Indeks Nastrojów Rynku Akcji"),
       h("div", { style: { display: "flex", marginBottom: "12px" } },
         h("svg", { width: "280", height: "160", viewBox: "0 0 280 160" },
           h("path", { d: "M 20 140 A 110 110 0 0 1 260 140", fill: "none", stroke: "#222228", "stroke-width": "18", "stroke-linecap": "round" }),
@@ -152,11 +157,11 @@ async function fearGreedImage(req, res) {
       ),
       h("div", { style: { fontSize: "96px", fontWeight: 700, color: color, lineHeight: "1", marginBottom: "6px" } }, String(value)),
       h("div", { style: { fontSize: "30px", fontWeight: 700, color: color, marginBottom: "28px" } }, label),
-      h("div", { style: { fontSize: "15px", color: "#52525b" } }, date),
+      h("div", { style: { fontSize: "15px", color: "#52525b" } }, dateStr),
       h("div", { style: { position: "absolute", bottom: "36px", display: "flex", gap: "8px", alignItems: "center" } },
         h("span", { style: { color: "#ef4444", fontSize: "12px" } }, "Skrajna panika"),
         h("div", { style: { width: "280px", height: "6px", borderRadius: "3px", display: "flex", background: "linear-gradient(to right, #ef4444, #f97316, #eab308, #22c55e, #10b981)" } }),
-        h("span", { style: { color: "#10b981", fontSize: "12px" } }, "Skrajna chciwość")
+        h("span", { style: { color: "#10b981", fontSize: "12px" } }, "Skrajny optymizm")
       )
     ),
     { width: 1200, height: 630, ...(fonts.length ? { fonts } : {}) }
@@ -168,15 +173,20 @@ async function fearGreedImage(req, res) {
   res.send(buffer);
 }
 
-// --- Stock OG image ---
-async function stockImage(req, res, ticker) {
+// --- Stock OG image (strict GPW allowlist + hardcoded canonical origin, zero SSRF) ---
+async function stockImage(res, company) {
+  const ticker = company.ticker;
+  const stooqSym = company.stooq || ticker.toLowerCase();
   const [fonts, stockData] = await Promise.all([
     loadBrandFonts(),
     (async () => {
       try {
         const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 8000);
-        const resp = await fetch(`${baseUrl(req)}/api/stooq?symbol=${ticker.toLowerCase()}`, { signal: ctrl.signal });
+        const t = setTimeout(() => ctrl.abort(), 5000);
+        const resp = await fetch(`${CANONICAL_ORIGIN}/api/stooq?symbol=${encodeURIComponent(stooqSym)}`, {
+          signal: ctrl.signal,
+          headers: { "User-Agent": "WIGmarkets-OG-Generator/1.0" },
+        });
         clearTimeout(t);
         if (resp.ok) return await resp.json();
       } catch {}
@@ -193,23 +203,22 @@ async function stockImage(req, res, ticker) {
 
   const imageResponse = new ImageResponse(
     h("div", { style: { width: "1200px", height: "630px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", backgroundColor: "#09090b", fontFamily, position: "relative" } },
-      h("div", { style: { position: "absolute", top: "32px", left: "40px", display: "flex", alignItems: "center", gap: "4px", fontSize: "20px" } },
-        h("span", { style: { color: "#f4f4f5", fontWeight: 700 } }, "WIG"),
-        h("span", { style: { color: "#10b981", fontWeight: 700 } }, "markets"),
+      h("div", { style: { position: "absolute", top: "32px", left: "40px", display: "flex", alignItems: "center", fontSize: "20px" } },
+        h("span", { style: { color: "#f4f4f5", fontWeight: 700 } }, "WIGmarkets"),
         h("span", { style: { color: "#63636e", fontSize: "16px" } }, ".pl")
       ),
       h("div", { style: { position: "absolute", top: "0", left: "0", right: "0", height: "300px", display: "flex", background: `radial-gradient(ellipse at center top, ${changeColor}10 0%, transparent 70%)` } }),
-      h("div", { style: { fontSize: "16px", color: "#52525b", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "16px" } }, "Giełda Papierów Wartościowych"),
+      h("div", { style: { fontSize: "16px", color: "#52525b", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "10px" } }, company.name),
       h("div", { style: { fontSize: "72px", fontWeight: 700, color: "#f4f4f5", lineHeight: "1", marginBottom: "20px", letterSpacing: "-1px" } }, ticker),
       h("div", { style: { fontSize: "56px", fontWeight: 700, color: "#e4e4e7", lineHeight: "1", marginBottom: "20px" } }, price != null ? formatPrice(price) : "\u2014"),
       h("div", { style: { display: "flex", alignItems: "center", gap: "8px", padding: "8px 24px", borderRadius: "12px", background: changeBg } },
         h("span", { style: { fontSize: "28px", fontWeight: 700, color: changeColor } }, changeStr),
-        h("span", { style: { fontSize: "16px", color: "#71717a" } }, "24h")
+        h("span", { style: { fontSize: "16px", color: "#71717a" } }, "24h (opóźnione 15 min)")
       ),
       h("div", { style: { position: "absolute", bottom: "32px", display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", color: "#52525b" } },
         h("span", null, `wigmarkets.pl/spolka/${ticker}`),
         h("span", { style: { color: "#3f3f46" } }, "\u2022"),
-        h("span", null, "Notowania GPW")
+        h("span", null, "Dane informacyjne (opóźnione min. 15 min)")
       )
     ),
     { width: 1200, height: 630, ...(fonts.length ? { fonts } : {}) }
@@ -221,19 +230,26 @@ async function stockImage(req, res, ticker) {
   res.send(buffer);
 }
 
+// Sanitize editorial OG titles against phishing/spoofing (block URLs, emails, phone numbers)
+function sanitizeEditorialText(raw, fallback, maxLen) {
+  const s = String(raw || "").replace(/[\r\n\t]+/g, " ").trim();
+  if (!s) return fallback;
+  if (/https?:\/\/|www\.|@|\+?\d[\d\s-]{7,}/i.test(s)) return fallback;
+  return s.slice(0, maxLen);
+}
+
 // --- Article / Page OG image ---
 async function editorialImage(res, title, subtitle) {
   const fonts = await loadBrandFonts();
   const fontFamily = fonts.length ? '"IBM Plex Sans", sans-serif' : "sans-serif";
-  const safeTitle = String(title || "WIGmarkets.pl — Polski Portal Giełdowy").slice(0, 110);
-  const safeSub = String(subtitle || "Notowania GPW · Analizy · Edukacja").slice(0, 70);
+  const safeTitle = sanitizeEditorialText(title, "WIGmarkets.pl — Portal Giełdowy i Finansowy", 100);
+  const safeSub = sanitizeEditorialText(subtitle, "Akcje GPW · WIG20 · Kalkulatory · Edukacja", 65);
 
   const imageResponse = new ImageResponse(
     h("div", { style: { width: "1200px", height: "630px", display: "flex", flexDirection: "column", justifyContent: "space-between", backgroundColor: "#0C0C0E", padding: "56px 64px", fontFamily, position: "relative" } },
       h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" } },
-        h("div", { style: { display: "flex", alignItems: "center", gap: "4px", fontSize: "26px" } },
-          h("span", { style: { color: "#F5F5F7", fontWeight: 700 } }, "WIG"),
-          h("span", { style: { color: "#22C55E", fontWeight: 700 } }, "markets"),
+        h("div", { style: { display: "flex", alignItems: "center", fontSize: "26px" } },
+          h("span", { style: { color: "#F5F5F7", fontWeight: 700 } }, "WIGmarkets"),
           h("span", { style: { color: "#858590", fontSize: "20px" } }, ".pl")
         ),
         h("div", { style: { fontSize: "16px", color: "#8BAAD0", border: "1px solid #28282E", backgroundColor: "#151518", padding: "6px 14px", borderRadius: "4px", textTransform: "uppercase", letterSpacing: "0.08em" } }, safeSub)
@@ -243,7 +259,7 @@ async function editorialImage(res, title, subtitle) {
         h("div", { style: { fontSize: safeTitle.length > 65 ? "44px" : "54px", fontWeight: 700, color: "#F5F5F7", lineHeight: "1.18" } }, safeTitle)
       ),
       h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #28282E", paddingTop: "20px", fontSize: "16px", color: "#A8A8B2" } },
-        h("span", null, "wigmarkets.pl — Dane GPW, NBP, ETF, USA i narzędzia inwestora"),
+        h("span", null, "wigmarkets.pl — Dane GPW (opóźnione), NBP, ETF i edukacja"),
         h("span", { style: { color: "#858590" } }, "Portal informacyjno-edukacyjny")
       )
     ),
@@ -257,24 +273,25 @@ async function editorialImage(res, title, subtitle) {
 }
 
 // --- Main handler ---
-// Usage: /api/og?type=fear-greed  OR  /api/og?type=stock&ticker=PKN  OR  /api/og?type=article&title=...
 export default async function handler(req, res) {
-  const type = req.query?.type || "page";
+  const type = singleParam(req.query?.type) || "page";
 
   if (type === "stock") {
-    const ticker = (req.query?.ticker || "").toUpperCase();
-    if (!ticker) {
-      res.status(400).json({ error: "Missing ticker parameter" });
+    const ticker = singleParam(req.query?.ticker).toUpperCase();
+    const company = GPW_BY_TICKER.get(ticker);
+    if (!company) {
+      res.setHeader("Cache-Control", "no-store");
+      res.status(400).json({ error: "Invalid or unknown ticker parameter" });
       return;
     }
-    return stockImage(req, res, ticker);
+    return stockImage(res, company);
   }
 
   if (type === "fear-greed") {
-    return fearGreedImage(req, res);
+    return fearGreedImage(res);
   }
 
-  const title = req.query?.title || "WIGmarkets.pl — Notowania GPW na żywo";
-  const sub = req.query?.category || req.query?.subtitle || "Akcje GPW · WIG20 · Analizy · Kalkulatory";
+  const title = singleParam(req.query?.title) || "WIGmarkets.pl — Notowania GPW i edukacja finansowa";
+  const sub = singleParam(req.query?.category) || singleParam(req.query?.subtitle) || "Akcje GPW · WIG20 · Kalkulatory · Edukacja";
   return editorialImage(res, title, sub);
 }

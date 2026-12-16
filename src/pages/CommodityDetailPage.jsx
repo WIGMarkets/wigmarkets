@@ -49,7 +49,7 @@ export default function CommodityDetailPage({ theme }) {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>
         <div>
           <h1 style={{ fontSize: 26, fontWeight: 700, color: theme.textBright, margin: "0 0 6px" }}>
-            {item.name} ({item.ticker}) — cena i wykres na żywo
+            {item.name} ({item.ticker}) — cena i wykres (dane opóźnione)
           </h1>
           <p style={{ fontSize: 14, color: theme.textSecondary, margin: 0, maxWidth: 720, lineHeight: 1.55 }}>
             {item.description}

@@ -408,6 +408,7 @@ export default function App() {
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      <a href="#main-content" className="skip-link">Przejdź do głównej treści</a>
       <Navbar
         theme={theme} darkMode={darkMode} setDarkMode={setDarkMode}
         watchlist={watchlist} alerts={alerts} setAlerts={setAlerts}
@@ -425,7 +426,7 @@ export default function App() {
         theme={theme}
       />
       <Breadcrumbs theme={theme} allInstruments={allInstruments} />
-      <div style={{ flex: 1 }}>
+      <main id="main-content" tabIndex={-1} style={{ flex: 1 }}>
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/spolki" element={<LazyStocksDirectoryPage theme={theme} />} />
@@ -514,7 +515,7 @@ export default function App() {
             <Route path="*" element={<LazyNotFoundPage theme={theme} />} />
           </Routes>
         </Suspense>
-      </div>
+      </main>
       <Footer theme={theme} />
       {isMobile && (
         <Suspense fallback={null}>

@@ -1,4 +1,5 @@
 import { toYahoo, YF_HEADERS } from "./_yahoo-map.js";
+import { singleParam, isAllowedSymbol } from "./_validate.js";
 import { marketCacheHeader } from "./_cache.js";
 import { fetchStooqBatch } from "./_stooq-fallback.js";
 import { getYahooCrumb } from "./_yahoo-crumb.js";
@@ -88,10 +89,23 @@ async function fetchYahooSymbol(yahooSymbol, retries = 2) {
 }
 
 export default async function handler(req, res) {
-  const { symbols } = req.query;
-  if (!symbols) return res.status(400).json({ error: "symbols parameter required (comma-separated)" });
+  const symbols = singleParam(req.query?.symbols);
+  if (!symbols) {
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(400).json({ error: "symbols parameter required (comma-separated)" });
+  }
 
-  const list = symbols.split(",").map(s => s.trim().toLowerCase()).filter(Boolean).slice(0, 500);
+  const list = [...new Set(
+    symbols
+      .split(",")
+      .map(s => s.trim().toLowerCase())
+      .filter(s => isAllowedSymbol(s))
+  )].slice(0, 150);
+
+  if (list.length === 0) {
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(400).json({ error: "No valid supported symbols requested" });
+  }
   const entries = list.map(s => ({ stooq: s, yahoo: toYahoo(s) }));
   const data = {};
 

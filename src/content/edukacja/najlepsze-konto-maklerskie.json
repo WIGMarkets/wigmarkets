@@ -80,7 +80,7 @@
     },
     {
       "type": "paragraph",
-      "text": "[PKO Bank Polski](/spolka/PKO) (Biuro Maklerskie), Pekao (Biuro Maklerskie Pekao) i Santander (Biuro Maklerskie Santander) oferują konta maklerskie zintegrowane z bankowością. Prowizje są zbliżone do rynkowych (0,19–0,20% na GPW), a zaletą jest wygoda — jedno środowisko bankowe i maklerskie. Biura maklerskie banków często oferują IKE i IKZE. Wadą bywa mniej nowoczesna platforma i ograniczony dostęp do rynków zagranicznych. To dobry wybór dla osób, które cenią wygodę i są już klientami danego banku, ale aktywnych traderów może rozczarować ubóstwo narzędzi analitycznych."
+      "text": "[PKO Bank Polski](/spolka/PKO) (Biuro Maklerskie), [Bank Pekao](/spolka/PEO) (Biuro Maklerskie Pekao) i BM Santander oferują konta maklerskie zintegrowane z bankowością internetową. Standardowe prowizje online na GPW wynoszą zwykle ok. 0,38–0,39% (min. 5 zł; w promocjach lub dla wyższych obrotów stawki bywają niższe — zawsze sprawdzaj aktualną TOiP). Bankowe biura maklerskie oferują również rachunki IKE i IKZE."
     },
     {
       "type": "heading",
@@ -128,7 +128,7 @@
     },
     {
       "type": "warning",
-      "text": "Uważaj na brokerów oferujących bardzo wysokie dźwignie finansowe (CFD, forex). Produkty lewarowane są odpowiednie tylko dla doświadczonych inwestorów — statystyki ESMA pokazują, że ponad 70% klientów traci pieniądze handlując CFD."
+      "text": "Ostrzeżenie o ryzyku (ESMA): Część domów maklerskich oferuje również kontrakty CFD. Kontrakty CFD są złożonymi instrumentami i wiążą się z dużym ryzykiem szybkiej utraty środków pieniężnych z powodu dźwigni finansowej. Przed podjęciem decyzji sprawdź aktualny kwartalny odsetek rachunków detalicznych odnotowujących straty bezpośrednio na stronie danego brokera."
     }
   ],
   "faq": [
@@ -146,11 +146,11 @@
     },
     {
       "question": "Czy moje środki są bezpieczne u brokera?",
-      "answer": "Konta maklerskie w Polsce objęte są ochroną KDPW (Krajowy Depozyt Papierów Wartościowych) do 22 000 EUR, a biura maklerskie działające przy bankach są dodatkowo chronione przez BFG. Środki pieniężne na rachunku maklerskim są oddzielone od aktywów brokera."
+      "answer": "Polskie domy i biura maklerskie podlegają nadzorowi KNF i uczestniczą w systemie rekompensat KDPW (100% wartości środków do 3 000 EUR oraz 90% nadwyżki ponad tę kwotę do limitu 22 000 EUR, czyli maksymalnie 20 100 EUR). Papiery wartościowe są zapisywane odrębnie od majątku domu maklerskiego. Uwaga: papiery wartościowe na rachunku maklerskim NIE są objęte gwarancją BFG — BFG chroni wyłącznie depozyty bankowe (np. na rachunku osobistym) do równowartości 100 000 EUR."
     },
     {
       "question": "Co to jest prowizja minimalna i jak wpływa na małe inwestycje?",
-      "answer": "Prowizja minimalna to minimalny koszt jednej transakcji, niezależnie od jej wartości. Przy prowizji 3 zł i inwestycji 100 zł to 3% kosztu, przy 1000 zł to 0,3%. Dlatego przy małych kwotach lepiej wykonywać rzadziej, większe transakcje, aby minimalizować wpływ prowizji."
+      "answer": "Prowizja minimalna to minimalny koszt jednej transakcji, niezależnie od jej wartości. Przy prowizji minimalnej 5 zł i inwestycji 100 zł stanowi ona aż 5% kosztu, natomiast przy inwestycji 1 000 zł to 0,5%. Dlatego przy mniejszych kwotach warto uwzględniać relację prowizji minimalnej do wielkości zlecenia."
     }
   ]
 }

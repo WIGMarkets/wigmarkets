@@ -76,18 +76,12 @@ function LiveBadge() {
   return (
     <span style={{
       display: "inline-flex", alignItems: "center", gap: 6,
-      fontSize: 11, fontWeight: 700, color: "#22c55e",
-      background: "rgba(34,197,94,0.1)", padding: "3px 10px",
-      borderRadius: 6, fontFamily: "var(--font-mono)",
-      letterSpacing: "0.06em", textTransform: "uppercase",
+      fontSize: 11, fontWeight: 600, color: "#64748B",
+      background: "rgba(100,116,139,0.10)", padding: "3px 10px",
+      borderRadius: 4, fontFamily: "var(--font-mono)",
+      letterSpacing: "0.04em", textTransform: "uppercase",
     }}>
-      <span style={{
-        width: 7, height: 7, borderRadius: "50%",
-        background: "#22c55e",
-        boxShadow: "0 0 6px #22c55e",
-        animation: "livePulse 1.5s ease-in-out infinite",
-      }} />
-      LIVE
+      OPÓŹNIONE 15 MIN
     </span>
   );
 }
@@ -193,7 +187,7 @@ export default function IndeksyPage({ theme, indices: propIndices, worldIndices:
   useSEO({
     path: "/indeksy",
     title: "Indeksy giełdowe — GPW i światowe — WIGmarkets.pl",
-    description: "Notowania indeksów giełdowych w czasie rzeczywistym: WIG20, WIG, mWIG40, sWIG80, S&P 500, DAX, NASDAQ i więcej.",
+    description: "Notowania indeksów giełdowych (opóźnione min. 15 min): WIG20, WIG, mWIG40, sWIG80, S&P 500, DAX, NASDAQ i więcej.",
   });
 
   const isMobile = useIsMobile();
@@ -292,7 +286,7 @@ export default function IndeksyPage({ theme, indices: propIndices, worldIndices:
           <LiveBadge />
         </div>
         <p style={{ fontSize: 13, color: theme.textSecondary, margin: "6px 0 0", fontFamily: "var(--font-ui)" }}>
-          Notowania indeksów GPW i rynków światowych w czasie rzeczywistym · Ostatnia aktualizacja: {lastUpdate}
+          Orientacyjne notowania indeksów GPW i rynków światowych (opóźnione min. 15 min) · Odświeżenie: {lastUpdate}
         </p>
       </div>
 
@@ -334,7 +328,7 @@ export default function IndeksyPage({ theme, indices: propIndices, worldIndices:
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": "Indeksy giełdowe — GPW i światowe",
-            "description": "Notowania indeksów giełdowych w czasie rzeczywistym: WIG20, WIG, mWIG40, sWIG80, S&P 500, DAX, NASDAQ.",
+            "description": "Orientacyjne notowania indeksów giełdowych (opóźnione min. 15 min): WIG20, WIG, mWIG40, sWIG80, S&P 500, DAX, NASDAQ.",
             "url": "https://wigmarkets.pl/indeksy",
           }),
         }}

@@ -149,7 +149,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
     const kind = isForex(stock) ? "kurs walutowy" : isCommodity(stock) ? "notowania" : "kurs akcji GPW";
     const descData = companyDescs?.[stock.ticker];
     const rawDesc = descData?.description ||
-      `Aktualny ${kind} ${stockName} (${stock.ticker}). Wykres, analiza techniczna i fundamentalna. Dane na żywo GPW.`;
+      `Orientacyjny ${kind} ${stockName} (${stock.ticker}). Wykres, wskaźniki techniczne i profil fundamentalny. Notowania opóźnione o min. 15 minut.`;
     const shortDesc = rawDesc.length > 155
       ? rawDesc.slice(0, rawDesc.lastIndexOf(" ", 153) || 152) + "…"
       : rawDesc;
@@ -170,7 +170,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
     if (isStock) {
       const descData = companyDescs?.[stock.ticker];
       const rawDesc = descData?.description ||
-        `Aktualny kurs akcji GPW ${stockName} (${stock.ticker}). Wykres, analiza techniczna i fundamentalna. Dane na żywo GPW.`;
+        `Orientacyjny kurs akcji GPW ${stockName} (${stock.ticker}). Wykres, wskaźniki techniczne i profil fundamentalny. Notowania opóźnione min. 15 min.`;
       const shortDesc = rawDesc.length > 155
         ? rawDesc.slice(0, rawDesc.lastIndexOf(" ", 153) || 152) + "…"
         : rawDesc;
@@ -184,19 +184,18 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
         ...(descData?.founded ? { foundingDate: descData.founded } : {}),
         ...(descData?.headquarters ? { location: { "@type": "Place", name: descData.headquarters } } : {}),
       };
-      const productNode = {
-        "@type": "FinancialProduct",
-        name: `Akcje ${stockName} (${stock.ticker})`,
+      const pageNode = {
+        "@type": "WebPage",
+        name: `${stockName} (${stock.ticker}) — profil spółki i notowania`,
         url: pageUrl,
-        category: stockSector,
-        provider: { "@type": "Organization", name: "WIGmarkets.pl", url: SITE_URL },
-        ...(currentPrice != null ? { offers: { "@type": "Offer", price: Number(currentPrice).toFixed(2), priceCurrency: "PLN" } } : {}),
+        about: { "@id": `${pageUrl}#corporation` },
       };
+      corpNode["@id"] = `${pageUrl}#corporation`;
       const script = document.createElement("script");
       script.id = "schema-org-stock";
       script.type = "application/ld+json";
       script.textContent = JSON.stringify([
-        { "@context": "https://schema.org", "@graph": [corpNode, productNode] },
+        { "@context": "https://schema.org", "@graph": [corpNode, pageNode] },
         {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
@@ -323,17 +322,12 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
   const pe = stock.pe > 0 ? stock.pe : null;
   const divYield = stock.div > 0 ? stock.div : null;
 
-  const valStatus = (value, sectorVal, higherIsBad) => {
+  const valStatus = (value, sectorVal) => {
     if (!value || !sectorVal) return null;
     const r = value / sectorVal;
-    if (higherIsBad) {
-      if (r < 0.8) return { label: "Tania", color: theme.green };
-      if (r > 1.2) return { label: "Droga", color: theme.red };
-      return { label: "Neutralna", color: theme.warning };
-    }
-    if (r > 1.2) return { label: "Wysoka", color: theme.green };
-    if (r < 0.8) return { label: "Niska", color: theme.red };
-    return { label: "Średnia", color: theme.warning };
+    if (r < 0.8) return { label: "Poniżej śr. sektora", color: theme.textSecondary };
+    if (r > 1.2) return { label: "Powyżej śr. sektora", color: theme.textSecondary };
+    return { label: "Zbliżony do sektora", color: theme.textSecondary };
   };
 
   const valuations = [
@@ -717,7 +711,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                       <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, borderRadius: 4, width: `${Math.min(Math.max(rsi, 0), 100)}%`, background: `linear-gradient(90deg, ${theme.green}, ${theme.warning}, ${theme.red})`, transition: "width 0.6s ease" }} />
                     </div>
                     <div style={{ fontSize: 11, color: theme.textMuted, marginTop: 6, fontStyle: "italic" }}>
-                      {rsi > 70 ? "Wykupiony — potencjalne ryzyko korekty" : rsi < 30 ? "Wyprzedany — potencjalna okazja" : "Strefa neutralna — brak wyraźnego sygnału"}
+                      {rsi > 70 ? "Strefa podwyższona (>70, wykupienie statystyczne)" : rsi < 30 ? "Strefa obniżona (<30, wyprzedanie statystyczne)" : "Strefa neutralna (30–70)"}
                     </div>
                   </div>
                 )}
@@ -793,7 +787,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                   <span style={{ fontSize: 11, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, color: theme.textSecondary, borderRadius: 4, padding: "2px 8px", fontWeight: 600 }}>{stock.sector}</span>
                 )}
                 <div style={{ fontSize: 11, color: theme.textMuted, marginBottom: 16, marginTop: -8 }}>
-                  Porównanie do średniej sektorowej GPW
+                  Orientacyjne zestawienie mnożników na tle historycznej średniej sektorowej (wyłącznie informacyjnie, nie stanowi wyceny ani rekomendacji)
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: isMobile ? 8 : 12 }}>
                   {valuations.map(({ label, value, unit, sectorVal, higherIsBad, desc }) => {
@@ -903,8 +897,8 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
               <>
                 {sectionTitle("Dywidendy")}
                 {stockDividends.length === 0 ? (
-                  <div style={{ fontSize: 12, color: theme.textMuted, padding: "12px 0" }}>
-                    Ta spółka nie wypłacała dywidend w ostatnich 5 latach.
+                  <div style={{ fontSize: 12, color: theme.textMuted, padding: "12px 0", lineHeight: 1.5 }}>
+                    Brak danych dywidendowych dla tej spółki w naszej bazie. Aktualne uchwały WZA sprawdzisz w oficjalnym systemie ESPI KNF.
                   </div>
                 ) : (
                   <>

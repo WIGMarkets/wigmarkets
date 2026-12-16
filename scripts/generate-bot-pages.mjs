@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { execSync } from "child_process";
+import { execFileSync } from "child_process";
 import { GPW_COMPANIES } from "../src/data/gpw-companies.js";
 import { FOREX } from "../src/data/stocks.js";
 import { ANALYSES } from "../src/data/analyses.js";
@@ -31,6 +31,7 @@ import {
   renderBotHtml,
 } from "../src/lib/bot-html.js";
 import {
+  OPERATOR,
   PUBLISHER,
   AUTHORS,
   getAuthorBySlug,
@@ -60,7 +61,7 @@ function gitLastMod(relPath, fallback = "2026-12-10") {
   if (_gitDateCache.has(relPath)) return _gitDateCache.get(relPath);
   let out = fallback;
   try {
-    const raw = execSync(`git log -1 --format=%cs -- "${relPath}"`, { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] })
+    const raw = execFileSync("git", ["log", "-1", "--format=%cs", "--", relPath], { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] })
       .toString()
       .trim();
     if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) out = raw;
@@ -601,13 +602,13 @@ const analysesListHtml = renderBotHtml({
     ]),
   ],
   bodyHtml: `
-    <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; Analizy fundamentalne</p>
-    <h1>Analizy fundamentalne spółek GPW</h1>
-    <p>Szczegółowe analizy fundamentalne ${ANALYSES.length} największych spółek z Giełdy Papierów Wartościowych w Warszawie: profil biznesowy, wyniki finansowe, wycena, polityka dywidendowa oraz czynniki ryzyka.</p>
+    <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; Profile fundamentalne</p>
+    <h1>Profile fundamentalne spółek GPW</h1>
+    <p>Opisowe profile fundamentalne ${ANALYSES.length} największych spółek z Giełdy Papierów Wartościowych w Warszawie: model biznesowy, dane historyczne, polityka dywidendowa oraz czynniki ryzyka. Materiały wyłącznie informacyjne (bez rekomendacji MAR).</p>
     <table>
       <thead>
         <tr>
-          <th>Spółka</th><th>Ticker</th><th>Ocena</th><th>Wycena modelowa</th><th>P/E</th><th>P/B</th><th>ROE</th><th>Dywidenda</th><th>Aktualizacja</th>
+          <th>Spółka</th><th>Ticker</th><th>P/E</th><th>P/B</th><th>ROE</th><th>Dywidenda</th><th>Aktualizacja</th>
         </tr>
       </thead>
       <tbody>
@@ -615,8 +616,6 @@ const analysesListHtml = renderBotHtml({
           (a) => `<tr>
             <td><a href="${SITE_URL}/spolka/${escapeHtml(a.ticker)}/analiza">${escapeHtml(a.name)}</a></td>
             <td><a href="${SITE_URL}/spolka/${escapeHtml(a.ticker)}">${escapeHtml(a.ticker)}</a></td>
-            <td>${escapeHtml(a.recommendation)}</td>
-            <td>${a.targetPrice != null ? `${fmtNum(a.targetPrice, 0)} zł` : "b.d."}</td>
             <td>${a.currentMetrics?.pe != null ? `${fmtNum(a.currentMetrics.pe, 1)}x` : "b.d."}</td>
             <td>${a.currentMetrics?.pb != null ? `${fmtNum(a.currentMetrics.pb, 2)}x` : "b.d."}</td>
             <td>${a.currentMetrics?.roe != null ? `${fmtNum(a.currentMetrics.roe, 1)}%` : "b.d."}</td>
@@ -672,7 +671,7 @@ for (const a of ANALYSES) {
         <h1>${escapeHtml(a.title)}</h1>
         <p><strong>Opracowanie:</strong> <a href="${SITE_URL}/autor/${escapeHtml(analysisAuthor.slug)}">${escapeHtml(analysisAuthor.name)}</a> · <strong>Opublikowano:</strong> ${escapeHtml(a.publishedAt)} · <strong>Aktualizacja:</strong> ${escapeHtml(a.updatedAt || a.publishedAt)}</p>
         <p>${escapeHtml(a.summary)}</p>
-        <p><strong>Ocena modelowa:</strong> ${escapeHtml(a.recommendation)} · <strong>Wycena orientacyjna:</strong> ${a.targetPrice != null ? `${fmtNum(a.targetPrice, 0)} zł` : "b.d."} (charakter wyłącznie informacyjno-edukacyjny).</p>
+        <p><strong>Charakter opracowania:</strong> materiał wyłącznie informacyjno-edukacyjny i opisowy (bez rekomendacji inwestycyjnej ani ceny docelowej w rozumieniu rozporządzenia MAR).</p>
         <table>
           <thead><tr><th>Wskaźnik</th><th>Wartość</th></tr></thead>
           <tbody>
@@ -759,7 +758,7 @@ writeOut("dywidendy/index.html", dividendsHtml);
 const portfolioHtml = renderBotHtml({
   title: "Portfel akcji GPW — śledzenie zysków | WIGmarkets.pl",
   description:
-    "Darmowy tracker portfela akcji GPW, surowców i walut w czasie rzeczywistym bez zakładania konta. Monitoruj wycenę pozycji, zysk i zwrot procentowy.",
+    "Darmowy, lokalny tracker portfela akcji GPW, surowców i walut (dane opóźnione min. 15 min) bez zakładania konta. Monitoruj wycenę pozycji, zysk i zwrot procentowy.",
   url: `${SITE_URL}/portfolio`,
   jsonLd: [
     {
@@ -779,7 +778,7 @@ const portfolioHtml = renderBotHtml({
   ],
   bodyHtml: `
     <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; Portfel inwestycyjny GPW</p>
-    <h1>Portfel inwestycyjny GPW — śledzenie zysków na żywo</h1>
+    <h1>Portfel inwestycyjny GPW — lokalne śledzenie wyników</h1>
     <p>Darmowe narzędzie do monitorowania własnego portfela akcji GPW (${GPW_COMPANIES.length} spółek), surowców i par walutowych bez rejestracji i podawania danych osobowych.</p>
     <section>
       <h2>Możliwości trackera portfela WIGmarkets.pl</h2>
@@ -1383,7 +1382,7 @@ for (const a of AUTHORS) {
 
 writeSeoPage("metodologia/index.html", {
   title: "Metodologia danych i wskaźników | WIGmarkets.pl",
-  description: "Źródła danych GPW, NBP, GUS oraz wzory wskaźników P/E, P/B, ROE, RSI(14), SMA50/200, MACD i GPW Fear & Greed Index.",
+  description: "Źródła danych rynkowych (opóźnionych min. 15 min), NBP, GUS oraz wzory wskaźników P/E, P/B, ROE, RSI(14), SMA50/200, MACD i Indeksu Nastrojów Rynku Akcji.",
   url: `${SITE_URL}/metodologia`,
   jsonLd: breadcrumbSchema([
     { name: "Strona główna", item: SITE_URL },
@@ -1392,7 +1391,7 @@ writeSeoPage("metodologia/index.html", {
   bodyHtml: `
     <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; Metodologia</p>
     <h1>Metodologia danych i wskaźników WIGmarkets.pl</h1>
-    <p>Przejrzyste zestawienie źródeł danych rynkowych oraz wzorów matematycznych wykorzystywanych w screenerze, analizie technicznej, kalkulatorach i indeksie GPW Fear &amp; Greed.</p>
+    <p>Przejrzyste zestawienie źródeł danych rynkowych (opóźnionych min. 15 min) oraz wzorów matematycznych wykorzystywanych w screenerze, wskaźnikach technicznych, kalkulatorach i Indeksie Nastrojów Rynku Akcji.</p>
     <section>
       <h2>Źródła danych rynkowych</h2>
       <ul>${PUBLISHER.dataSources.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
@@ -1408,40 +1407,42 @@ writeSeoPage("metodologia/index.html", {
           <tr><td>RSI (14)</td><td>Oscylator siły względnej wyliczany metodą Wildera z 14 ostatnich sesji zamknięcia (skala 0–100)</td></tr>
           <tr><td>SMA 50 / SMA 200</td><td>Prosta średnia arytmetyczna cen zamknięcia z odpowiednio 50 oraz 200 ostatnich sesji</td></tr>
           <tr><td>MACD (12, 26, 9)</td><td>Różnica wykładniczych średnich EMA(12) i EMA(26) wraz z 9-okresową linią sygnału</td></tr>
-          <tr><td>GPW Fear &amp; Greed Index</td><td>Ważona agregacja 7 składowych rynku GPW w skali 0–100 (momentum WIG20, szerokość rynku, zmienność, nowe szczyty/dołki 52W, wolumen, sWIG80 vs WIG20, bezpieczne aktywa)</td></tr>
+          <tr><td>Indeks Nastrojów Rynku Akcji</td><td>Niezależna, ważona agregacja 7 składowych statystycznych w skali 0–100 obliczana po zamknięciu sesji (nie jest oficjalnym indeksem GPW S.A. ani CNN)</td></tr>
         </tbody>
       </table>
     </section>
-    <p>Zastrzeżenie: prezentowane dane i wyliczenia mają charakter wyłącznie informacyjno-edukacyjny i nie stanowią rekomendacji inwestycyjnej w rozumieniu rozporządzenia MAR.</p>
+    <p>Zastrzeżenie: prezentowane dane (opóźnione min. 15 min) i wyliczenia mają charakter wyłącznie informacyjno-edukacyjny i nie stanowią rekomendacji inwestycyjnej w rozumieniu rozporządzenia MAR.</p>
   `,
 });
 
 for (const [slug, title, paragraphs] of [
   [
     "kontakt",
-    "Kontakt z redakcją | WIGmarkets.pl",
+    "Kontakt i dane usługodawcy | WIGmarkets.pl",
     [
-      `W sprawach redakcyjnych, zgłoszeń korekt danych rynkowych, propozycji współpracy medialnej lub integracji widgetów skontaktuj się pod adresem: ${PUBLISHER.email}.`,
-      "Zgłoszenia dotyczące błędów w notowaniach, dywidendach lub parametrach kalkulatorów podatkowych weryfikujemy priorytetowo — w wiadomości podaj ticker spółki lub dokładny adres URL podstrony.",
-      PUBLISHER.correctionPolicy,
+      `Usługodawca i administrator serwisu (art. 5 UŚUDE / art. 13 RODO): ${OPERATOR.name}, adres: ${OPERATOR.address}, dane rejestrowe: ${OPERATOR.taxAndRegistry}, e-mail: ${OPERATOR.email}, kontakt telefoniczny: ${OPERATOR.phone}.`,
+      `Pojedynczy punkt kontaktowy DSA (art. 11–12 rozporządzenia UE 2022/2065): ${OPERATOR.email} (język polski i angielski).`,
+      "Reklamacje dotyczące usług świadczonych drogą elektroniczną rozpatrujemy w terminie 14 dni kalendarzowych (art. 7a ustawy o prawach konsumenta). Zgłoszenia błędów w danych rynkowych prosimy kierować z podaniem tickera i URL podstrony.",
     ],
   ],
   [
     "polityka-prywatnosci",
-    "Polityka prywatności | WIGmarkets.pl",
+    "Polityka prywatności i cookies (RODO / PKE) | WIGmarkets.pl",
     [
-      "WIGmarkets.pl nie wymaga zakładania konta ani podawania danych osobowych do korzystania z notowań GPW, kalkulatorów, portfela i list obserwowanych.",
-      "Listy obserwowanych spółek, pozycje portfela, alerty cenowe oraz preferencja motywu (jasny/ciemny) zapisywane są wyłącznie lokalnie w pamięci przeglądarki użytkownika (localStorage).",
-      "Serwis korzysta z anonimowej analityki ruchu (Vercel Analytics) w celu poprawy wydajności oraz jakości publikowanych narzędzi.",
+      `Administrator danych osobowych (art. 13 RODO): ${OPERATOR.name}, adres: ${OPERATOR.address}, kontakt: ${OPERATOR.email}. Serwis nie wymaga rejestracji ani logowania.`,
+      "Podstawy przetwarzania (art. 6 RODO): utrzymanie i bezpieczeństwo serwisu (logi IP, art. 6 ust. 1 lit. f), obsługa korespondencji/reklamacji/DSA (lit. f oraz lit. c) oraz bezciasteczkowa zagregowana analityka wydajności (Vercel Web Analytics). Czcionki (IBM Plex Sans, Noto Sans Mono) są hostowane lokalnie bez przesyłania danych do Google.",
+      "Transfer poza EOG: dostawcą infrastruktury jest Vercel Inc. (USA) — transfer opiera się na EU–U.S. Data Privacy Framework (DPF) / Standardowych Klauzulach Umownych (SCC). Użytkownikowi przysługują prawa z art. 15–22 RODO oraz skarga do Prezesa UODO (uodo.gov.pl).",
+      "Pamięć lokalna przeglądarki (art. 399 PKE): klucze theme, watchlist, portfolio_v1, price_alerts_v1, wm_community_notes_v1, wm_cache_* (localStorage) oraz wm_vite_preload_reload (sessionStorage) służą wyłącznie funkcjom żądanym przez użytkownika i nie opuszczają jego urządzenia.",
     ],
   ],
   [
     "regulamin",
-    "Regulamin i zastrzeżenia prawne | WIGmarkets.pl",
+    "Regulamin serwisu i noty prawne | WIGmarkets.pl",
     [
-      "Serwis WIGmarkets.pl udostępnia notowania giełdowe, wskaźniki finansowe, kalkulatory oraz materiały edukacyjne wyłącznie w celach informacyjnych i edukacyjnych.",
-      "Żadna treść publikowana w serwisie — w tym oceny modelowe, wskaźniki analizy technicznej czy kalkulatory podatkowe — nie stanowi rekomendacji inwestycyjnej ani porady prawnej lub podatkowej w rozumieniu przepisów prawa (rozporządzenie MAR / KNF).",
-      "Mimo dokładania należytej staranności w weryfikacji danych ze źródeł publicznych, serwis nie ponosi odpowiedzialności za decyzje inwestycyjne podjęte na podstawie udostępnianych informacji.",
+      `Regulamin nieodpłatnego świadczenia usług drogą elektroniczną (art. 8 UŚUDE) przez ${OPERATOR.name} (${OPERATOR.address}, ${OPERATOR.taxAndRegistry}, e-mail: ${OPERATOR.email}). Reklamacje rozpatrywane są w terminie 14 dni; spory konsumenckie mogą być rozstrzygane pozasądowo (polubowne.uokik.gov.pl).`,
+      "Zastrzeżenie MAR / MiFID II / ESMA / RRSO: Wszystkie notowania (opóźnione min. 15 min), kalkulatory, profile spółek oraz Indeks Nastrojów Rynku Akcji mają charakter wyłącznie informacyjno-edukacyjny i nie stanowią rekomendacji inwestycyjnej (UE 596/2014), doradztwa podatkowego ani oferty (art. 66 KC).",
+      "Znaki towarowe: WIGmarkets.pl jest serwisem niezależnym i nie jest powiązany z GPW S.A., GPW Benchmark S.A., KNF, NBP ani CNN. Nazwy indeksów (WIG, WIG20, mWIG40, sWIG80, WIBOR, POLSTR, S&P 500, NASDAQ, DAX) należą do ich właścicieli i są używane wyłącznie informacyjnie (art. 156 PWP).",
+      "AI Act (art. 50 UE 2024/1689) i Open Source: Wybrane opracowania wspomagane są narzędziami automatyzacji/AI pod kontrolą człowieka. Wykresy wykorzystują TradingView Lightweight Charts (Apache License 2.0, tradingview.com), ikony oparte są na Lucide/Feather (ISC/MIT), a czcionki na Fontsource (SIL OFL 1.1).",
     ],
   ],
 ]) {
@@ -1612,7 +1613,7 @@ for (const pair of COMPARE_PAIRS) {
       bodyHtml: `
         <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; <a href="${SITE_URL}/porownaj">Porównywarka spółek</a> &rsaquo; ${cA.ticker} vs ${cB.ticker}</p>
         <h1>${escapeHtml(cA.name)} (${cA.ticker}) vs ${escapeHtml(cB.name)} (${cB.ticker}) — porównanie GPW</h1>
-        <p>Bezpośrednie zestawienie dwóch spółek notowanych na Giełdzie Papierów Wartościowych w Warszawie. Pełne bieżące notowania, wskaźniki P/E i stopy zwrotu 24h/7d ładowane są na żywo w interaktywnej porównywarce.</p>
+        <p>Bezpośrednie zestawienie dwóch spółek notowanych na Giełdzie Papierów Wartościowych w Warszawie. Orientacyjne notowania (opóźnione min. 15 min), wskaźniki P/E i stopy zwrotu 24h/7d prezentowane są w interaktywnej porównywarce.</p>
         <table>
           <thead><tr><th>Parametr</th><th><a href="${SITE_URL}/spolka/${cA.ticker}">${escapeHtml(cA.name)} (${cA.ticker})</a></th><th><a href="${SITE_URL}/spolka/${cB.ticker}">${escapeHtml(cB.name)} (${cB.ticker})</a></th></tr></thead>
           <tbody>
@@ -1632,7 +1633,7 @@ for (const pair of COMPARE_PAIRS) {
 // Currencies, Commodities, Screener
 writeSeoPage("waluty/index.html", {
   title: "Kursy walut NBP i Forex — EUR, USD, CHF, GBP | WIGmarkets.pl",
-  description: "Aktualne kursy walut w Polsce: oficjalna tabela A i C NBP, notowania Forex na żywo oraz kalkulator walutowy PLN.",
+  description: "Kursy walut w Polsce: oficjalna tabela A i C NBP, orientacyjne notowania Forex (opóźnione) oraz kalkulator walutowy PLN.",
   url: `${SITE_URL}/waluty`,
   jsonLd: breadcrumbSchema([
     { name: "Strona główna", item: SITE_URL },
@@ -1724,7 +1725,7 @@ for (const c of CURRENCY_PAGES) {
     ]),
     bodyHtml: `
       <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; <a href="${SITE_URL}/waluty">Waluty</a> &rsaquo; ${escapeHtml(c.pairName)}</p>
-      <h1>${escapeHtml(c.name)} (${escapeHtml(c.pairName)}) — kurs na żywo i NBP</h1>
+      <h1>${escapeHtml(c.name)} (${escapeHtml(c.pairName)}) — kurs i tabela NBP</h1>
       <p>${escapeHtml(c.description)}</p>
       <section>
         <h2>Jak śledzić kurs ${escapeHtml(c.pairName)}?</h2>
@@ -1771,7 +1772,7 @@ writeSeoPage("surowce/index.html", {
   ]),
   bodyHtml: `
     <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; Surowce</p>
-    <h1>Notowania surowców na żywo</h1>
+    <h1>Notowania surowców (dane opóźnione)</h1>
     <p>Ceny metali szlachetnych, surowców energetycznych, miedzi oraz surowców rolnych w USD i orientacyjnym przeliczeniu na PLN.</p>
     <table>
       <thead><tr><th>Surowiec</th><th>Symbol</th><th>Kategoria</th><th>Jednostka</th></tr></thead>
@@ -1804,7 +1805,7 @@ for (const c of COMMODITY_PAGES) {
     ],
     bodyHtml: `
       <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; <a href="${SITE_URL}/surowce">Surowce</a> &rsaquo; ${escapeHtml(c.name)}</p>
-      <h1>${escapeHtml(c.name)} (${c.ticker}) — cena i wykres na żywo</h1>
+      <h1>${escapeHtml(c.name)} (${c.ticker}) — cena i wykres</h1>
       <p>${escapeHtml(c.description)}</p>
       <table>
         <thead><tr><th>Parametr</th><th>Wartość</th></tr></thead>
@@ -1869,14 +1870,14 @@ writeSeoPage("screener/index.html", {
 
 // ESPI & Editorial News
 writeSeoPage("espi/index.html", {
-  title: "Komunikaty ESPI i EBI GPW — raporty bieżące | WIGmarkets.pl",
-  description: "Oficjalne komunikaty ESPI i EBI spółek notowanych na GPW w Warszawie: szacunki wyników, rekomendacje dywidendowe, zmiany akcjonariatu i raporty bieżące.",
+  title: "Przegląd nagłówków ESPI i EBI GPW | WIGmarkets.pl",
+  description: "Agregacja nagłówków komunikatów ESPI i EBI spółek notowanych na GPW w Warszawie. Wiążącym źródłem raportów bieżących jest oficjalny system ESPI KNF i GPW.",
   url: `${SITE_URL}/espi`,
   jsonLd: [
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: "Komunikaty ESPI i EBI GPW",
+      name: "Przegląd nagłówków ESPI i EBI GPW",
       url: `${SITE_URL}/espi`,
     },
     breadcrumbSchema([
@@ -1886,51 +1887,18 @@ writeSeoPage("espi/index.html", {
   ],
   bodyHtml: `
     <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; Komunikaty ESPI / EBI</p>
-    <h1>Komunikaty ESPI / EBI — raporty bieżące GPW</h1>
-    <p>Bieżący strumień raportów spółek notowanych na GPW w Warszawie z kategoryzacją na wyniki finansowe, dywidendy, akcjonariat oraz raporty bieżące.</p>
+    <h1>Przegląd nagłówków ESPI / EBI — raporty spółek GPW</h1>
+    <p>Ta sekcja agreguje wyłącznie nagłówki z zewnętrznych kanałów RSS w celach informacyjnych — nie publikuje ani nie fabrykuje treści raportów bieżących. Oficjalnym, wiążącym źródłem raportów emitentów notowanych na Giełdzie Papierów Wartościowych w Warszawie jest <a href="https://espi.knf.gov.pl/" rel="noopener noreferrer">Elektroniczny System Przekazywania Informacji (ESPI KNF)</a> oraz serwis komunikatów <a href="https://www.gpw.pl/komunikaty" rel="noopener noreferrer">GPW.pl</a>.</p>
     <section>
-      <h2>Wybrane komunikaty ESPI</h2>
+      <h2>Czym różnią się systemy ESPI i EBI?</h2>
       <ul>
-        ${ESPI_SEED.map(
-          (item) => `<li><a href="${SITE_URL}/espi/${escapeHtml(item.slug)}"><strong>${escapeHtml(item.title)}</strong></a> (${escapeHtml(item.category)} · ${escapeHtml(item.dateFormatted)}) — ${escapeHtml(item.description)} [<a href="${SITE_URL}/spolka/${escapeHtml(item.ticker)}">${escapeHtml(item.ticker)}</a>]</li>`
-        ).join("\n")}
+        <li><strong>ESPI (Elektroniczny System Przekazywania Informacji)</strong> — oficjalny system prowadzony przez Komisję Nadzoru Finansowego (KNF), służący m.in. do publikacji informacji poufnych na podstawie art. 17 rozporządzenia MAR (UE 596/2014), raportów okresowych oraz informacji o znaczących pakietach akcji.</li>
+        <li><strong>EBI (Elektroniczna Baza Informacji)</strong> — system prowadzony przez GPW S.A., wykorzystywany głównie do raportowania ładu korporacyjnego oraz obowiązków informacyjnych na rynku alternatywnym NewConnect i rynku obligacji Catalyst.</li>
       </ul>
     </section>
-    <p><a href="${SITE_URL}/wiadomosci/jak-czytac-komunikaty-espi-i-ebi-przewodnik-inwestora">Poradnik: jak czytać komunikaty ESPI i EBI na GPW</a></p>
+    <p><a href="${SITE_URL}/wiadomosci/jak-czytac-komunikaty-espi-i-ebi-przewodnik-inwestora">Poradnik: jak czytać komunikaty ESPI i EBI na GPW</a> · <a href="${SITE_URL}/spolki">Katalog spółek GPW</a> · <a href="${SITE_URL}/dywidendy">Kalendarz dywidend</a></p>
   `,
 });
-
-for (const item of ESPI_SEED) {
-  const comp = companyByTicker.get(item.ticker);
-  const compDesc = companyDescriptions[item.ticker]?.description || "";
-  writeSeoPage(`espi/${item.slug}.html`, {
-    title: `${truncateDesc(item.title, 46)} | WIGmarkets.pl`,
-    description: item.description,
-    url: `${SITE_URL}/espi/${item.slug}`,
-    type: "article",
-    publishedTime: item.dateISO,
-    modifiedTime: item.dateISO,
-    jsonLd: breadcrumbSchema([
-      { name: "Strona główna", item: SITE_URL },
-      { name: "ESPI / EBI", item: `${SITE_URL}/espi` },
-      { name: item.title, item: `${SITE_URL}/espi/${item.slug}` },
-    ]),
-    bodyHtml: `
-      <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; <a href="${SITE_URL}/espi">Komunikaty ESPI/EBI</a> &rsaquo; Raport</p>
-      <article>
-        <h1>${escapeHtml(item.title)}</h1>
-        <p><strong>Kategoria:</strong> ${escapeHtml(item.category)} · <strong>Data publikacji:</strong> ${escapeHtml(item.dateFormatted)} · <strong>Emitent:</strong> <a href="${SITE_URL}/spolka/${escapeHtml(item.ticker)}">${escapeHtml(comp?.name || item.ticker)} (${escapeHtml(item.ticker)})</a>${comp?.sector ? ` · <strong>Sektor:</strong> ${escapeHtml(comp.sector)}` : ""}</p>
-        <p>${escapeHtml(item.description)}</p>
-        ${compDesc ? `<section><h2>Profil emitenta — ${escapeHtml(comp?.name || item.ticker)}</h2><p>${escapeHtml(compDesc)}</p></section>` : ""}
-        <section>
-          <h2>Znaczenie komunikatów ESPI i EBI na GPW</h2>
-          <p>System ESPI (Elektroniczny System Przekazywania Informacji) służy emitentom z GPW w Warszawie do publikacji raportów bieżących, informacji poufnych (MAR) oraz raportów okresowych. Raporty mają charakter wyłącznie informacyjny i nie stanowią rekomendacji inwestycyjnej.</p>
-          <p><a href="${SITE_URL}/spolka/${escapeHtml(item.ticker)}">Notowania i wykres ${escapeHtml(item.ticker)}</a> · <a href="${SITE_URL}/spolka/${escapeHtml(item.ticker)}/wyniki-finansowe">Wyniki finansowe ${escapeHtml(item.ticker)}</a> · <a href="${SITE_URL}/spolka/${escapeHtml(item.ticker)}/wiadomosci">Wiadomości ${escapeHtml(item.ticker)}</a> · <a href="${SITE_URL}/espi">Wszystkie komunikaty ESPI/EBI</a> · <a href="${SITE_URL}/wiadomosci/jak-czytac-komunikaty-espi-i-ebi-przewodnik-inwestora">Jak czytać raporty ESPI?</a></p>
-        </section>
-      </article>
-    `,
-  });
-}
 
 for (const art of EDITORIAL_NEWS) {
   const author = getAuthorBySlug(art.authorSlug);
@@ -2394,29 +2362,28 @@ for (const yr of ["2025", "2026", "2027"]) {
 
 // Widgets & Digital PR Reports
 writeSeoPage("widgety/index.html", {
-  title: "Darmowe widgety giełdowe GPW na stronę | WIGmarkets.pl",
-  description: "Osadź bezpłatny, lekki widget GPW Fear & Greed Index lub Heatmapy GPW na swoim blogu finansowym lub portalu za pomocą prostego kodu iframe.",
+  title: "Widget Indeksu Nastrojów Rynku Akcji na stronę | WIGmarkets.pl",
+  description: "Osadź bezpłatny widget Indeksu Nastrojów Rynku Akcji (0–100) WIGmarkets.pl na swoim blogu finansowym lub portalu edukacyjnym.",
   url: `${SITE_URL}/widgety`,
   jsonLd: breadcrumbSchema([
     { name: "Strona główna", item: SITE_URL },
-    { name: "Widgety GPW", item: `${SITE_URL}/widgety` },
+    { name: "Widgety", item: `${SITE_URL}/widgety` },
   ]),
   bodyHtml: `
     <p><a href="${SITE_URL}/">Strona główna</a> &rsaquo; Widgety na stronę</p>
-    <h1>Darmowe widgety giełdowe GPW dla blogów i portali</h1>
-    <p>Udostępnij czytelnikom bieżące dane z polskiego rynku kapitałowego bez opłat i bez rejestracji. Wybierz motyw (jasny lub ciemny) i wklej gotowy kod HTML <code>&lt;iframe&gt;</code>.</p>
+    <h1>Widget Indeksu Nastrojów Rynku Akcji</h1>
+    <p>Udostępnij czytelnikom dzienny odczyt niezależnego Indeksu Nastrojów Rynku Akcji (0–100, aktualizowany raz dziennie po zamknięciu sesji). Nie udostępniamy sub-redystrybucji notowań giełdowych w iframe.</p>
     <ul>
-      <li><strong>Widget GPW Fear &amp; Greed Index</strong> — aktualny poziom nastrojów polskiego rynku akcji (0–100) z automatyczną aktualizacją.</li>
-      <li><strong>Widget Heatmapa GPW</strong> — interaktywny podgląd zmian kursów największych spółek GPW.</li>
+      <li><strong>Widget Indeksu Nastrojów Rynku Akcji</strong> — dzienny poziom nastrojów polskiego rynku akcji (0–100, charakter wyłącznie informacyjny).</li>
     </ul>
-    <p><a href="${SITE_URL}/fear-greed">Zobacz pełny GPW Fear &amp; Greed Index</a> · <a href="${SITE_URL}/heatmapa">Pełnoekranowa Heatmapa GPW</a> · <a href="${SITE_URL}/raporty">Raporty rynkowe do cytowania</a></p>
+    <p><a href="${SITE_URL}/fear-greed">Zobacz pełny Indeks Nastrojów Rynku Akcji</a> · <a href="${SITE_URL}/raporty">Zestawienia statystyczne</a></p>
   `,
 });
 
 const reportsList = getReports();
 writeSeoPage("raporty/index.html", {
-  title: "Raporty rynkowe GPW — dane i statystyki | WIGmarkets.pl",
-  description: "Autorskie raporty statystyczne z polskiego rynku akcji: raport dywidendowy GPW, barometr nastrojów Fear & Greed i mapa sektorowa 391 spółek.",
+  title: "Zestawienia statystyczne rynku GPW | WIGmarkets.pl",
+  description: "Statystyczne opracowania z polskiego rynku akcji: zestawienie historycznych dywidend, barometr Indeksu Nastrojów Rynku Akcji i mapa sektorowa 391 spółek.",
   url: `${SITE_URL}/raporty`,
   jsonLd: breadcrumbSchema([
     { name: "Strona główna", item: SITE_URL },

@@ -1,57 +1,7 @@
-export const ESPI_SEED = [
-  {
-    id: "seed-1",
-    slug: "seed-1-pko-bp-rekomendacja-dywidendy",
-    ticker: "PKO",
-    category: "Dywidenda",
-    title: "PKO BP S.A. — Informacja o stanowisku KNF w sprawie polityki dywidendowej banku",
-    description: "Zarząd PKO Banku Polskiego S.A. informuje o otrzymaniu indywidualnego zalecenia KNF dotyczącego spełniania kryteriów do wypłaty dywidendy z zysku netto.",
-    dateISO: "2026-12-15T15:10:00+01:00",
-    dateFormatted: "15.12.2026, 15:10",
-    link: "",
-  },
-  {
-    id: "seed-2",
-    slug: "seed-2-pkn-orlen-szacunkowe-wyniki-operacyjne",
-    ticker: "PKN",
-    category: "Wyniki",
-    title: "ORLEN S.A. — Szacunkowe wybrane dane operacyjne i marże rafineryjne",
-    description: "Spółka publikuje zestawienie kwartalnych marż rafineryjnych, petrochemicznych oraz wolumenów sprzedaży detalicznej i hurtowej.",
-    dateISO: "2026-12-14T17:05:00+01:00",
-    dateFormatted: "14.12.2026, 17:05",
-    link: "",
-  },
-  {
-    id: "seed-3",
-    slug: "seed-3-cd-projekt-harmonogram-prac-produkcyjnych",
-    ticker: "CDR",
-    category: "Raport bieżący",
-    title: "CD PROJEKT S.A. — Aktualizacja informacji o głównych projektach deweloperskich",
-    description: "Zarząd spółki przekazuje informacje na temat postępów prac w kluczowych zespołach produkcyjnych oraz wielkości zatrudnienia.",
-    dateISO: "2026-12-13T16:30:00+01:00",
-    dateFormatted: "13.12.2026, 16:30",
-    link: "",
-  },
-  {
-    id: "seed-4",
-    slug: "seed-4-dino-polska-liczba-nowych-marketow",
-    ticker: "DNP",
-    category: "Raport bieżący",
-    title: "Dino Polska S.A. — Informacja o liczbie nowo otwartych sklepów sieci Dino",
-    description: "Spółka informuje o aktualnej liczbie marketów działających w sieci oraz łącznej powierzchni sprzedaży na terenie Polski.",
-    dateISO: "2026-12-12T08:30:00+01:00",
-    dateFormatted: "12.12.2026, 08:30",
-    link: "",
-  },
-  {
-    id: "seed-5",
-    slug: "seed-5-kghm-wstepne-dane-produkcyjne",
-    ticker: "KGH",
-    category: "Wyniki",
-    title: "KGHM Polska Miedź S.A. — Wstępne wyniki produkcyjne i sprzedażowe Grupy Kapitałowej",
-    description: "Publikacja miesięcznych danych dotyczących produkcji miedzi płatnej, srebra oraz sprzedaży podstawowych produktów górniczych.",
-    dateISO: "2026-12-11T16:45:00+01:00",
-    dateFormatted: "11.12.2026, 16:45",
-    link: "",
-  },
-];
+/**
+ * UWAGA PRAWNA (MAR art. 12 ust. 1 lit. c / art. 15 / art. 183 Ustawy o obrocie):
+ * ZABRONIONE jest wpisywanie tutaj fikcyjnych lub przykładowych komunikatów ESPI/EBI
+ * przypisywanych realnym spółkom giełdowym. Strumień ESPI musi pochodzić wyłącznie
+ * z bieżącego kanału informacyjnego lub wyświetlać pusty stan z odnośnikiem do KNF/GPW.
+ */
+export const ESPI_SEED = [];

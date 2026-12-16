@@ -1,5 +1,16 @@
+/**
+ * Agregacja nagłówków prasowych z kanałów RSS.
+ *
+ * UWAGA PRAWNA (Art. 99^7 PrAut / Art. 15 dyrektywy DSM oraz Art. 1 & 79 PrAut):
+ * - ZABRONIONE jest kopiowanie/hotlinkowanie zdjęć wydawców (og:image, enclosure, media:content, <img>).
+ * - ZABRONIONE jest kopiowanie leadów/opisów artykułów (description zawsze puste "").
+ * - Zapisujemy WYŁĄCZNIE nagłówek (title), nazwę źródła, datę i zweryfikowany link https:// do wydawcy.
+ */
+
 import { writeFileSync, existsSync, mkdirSync } from 'fs';
 import { parseStringPromise } from 'xml2js';
+
+const MAX_XML_BYTES = 1_500_000;
 
 const SPAM_KEYWORDS = [
   'premii', 'premia', 'promocja', 'konto za 0 zł', 'pożyczka',
@@ -46,6 +57,15 @@ const RSS_FEEDS = [
   },
 ];
 
+function safeHttpUrl(raw) {
+  try {
+    const u = new URL(String(raw || '').trim());
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
+  } catch {
+    return '';
+  }
+}
+
 async function fetchFeed(feed) {
   try {
     const controller = new AbortController();
@@ -62,12 +82,11 @@ async function fetchFeed(feed) {
       return [];
     }
 
-    const xml = await res.text();
+    const xml = (await res.text()).slice(0, MAX_XML_BYTES);
     let parsed;
     try {
       parsed = await parseStringPromise(xml, { explicitArray: false });
     } catch {
-      // Try Atom format fallback
       console.warn(`[SKIP] ${feed.name}: could not parse XML`);
       return [];
     }
@@ -75,20 +94,25 @@ async function fetchFeed(feed) {
     // RSS 2.0 format
     const channel = parsed?.rss?.channel;
     if (!channel?.item) {
-      // Try Atom format
+      // Atom format fallback
       const feed_data = parsed?.feed;
       if (feed_data?.entry) {
         const entries = Array.isArray(feed_data.entry) ? feed_data.entry : [feed_data.entry];
-        return entries.map(entry => ({
-          title: cleanText(typeof entry.title === 'string' ? entry.title : entry.title?._ || ''),
-          link: typeof entry.link === 'string' ? entry.link : (entry.link?.$ ? entry.link.$.href : (Array.isArray(entry.link) ? (entry.link.find(l => l.$?.rel === 'alternate')?.$.href || entry.link[0]?.$.href || '') : '')),
-          description: cleanText((typeof entry.summary === 'string' ? entry.summary : entry.summary?._ || entry.content?._ || '')).slice(0, 300),
-          pubDate: entry.published || entry.updated || '',
-          source: feed.name,
-          sourceColor: feed.color,
-          category: feed.category,
-          image: extractImageFromAtom(entry),
-        })).filter(item => item.title && item.link);
+        return entries.map(entry => {
+          const rawLink = typeof entry.link === 'string'
+            ? entry.link
+            : (entry.link?.$ ? entry.link.$.href : (Array.isArray(entry.link) ? (entry.link.find(l => l.$?.rel === 'alternate')?.$.href || entry.link[0]?.$.href || '') : ''));
+          return {
+            title: cleanText(typeof entry.title === 'string' ? entry.title : entry.title?._ || ''),
+            link: safeHttpUrl(rawLink),
+            description: '',
+            pubDate: entry.published || entry.updated || '',
+            source: feed.name,
+            sourceColor: feed.color,
+            category: feed.category,
+            image: null,
+          };
+        }).filter(item => item.title && item.link);
       }
       console.warn(`[SKIP] ${feed.name}: no items found in RSS`);
       return [];
@@ -98,13 +122,13 @@ async function fetchFeed(feed) {
 
     return items.map(item => ({
       title: cleanText(item.title || ''),
-      link: item.link || '',
-      description: cleanText(item.description || '').slice(0, 300),
+      link: safeHttpUrl(item.link || ''),
+      description: '',
       pubDate: item.pubDate || item['dc:date'] || '',
       source: feed.name,
       sourceColor: feed.color,
       category: feed.category,
-      image: extractImageFromRSS(item),
+      image: null,
     })).filter(item => item.title && item.link);
 
   } catch (err) {
@@ -113,38 +137,8 @@ async function fetchFeed(feed) {
   }
 }
 
-function extractImageFromRSS(item) {
-  // 1. <enclosure> tag
-  if (item.enclosure?.$?.url) return item.enclosure.$.url;
-  if (typeof item.enclosure === 'string') return null;
-
-  // 2. <media:content> or <media:thumbnail>
-  const media = item['media:content'] || item['media:thumbnail'];
-  if (media?.$?.url) return media.$.url;
-  if (Array.isArray(media) && media[0]?.$?.url) return media[0].$.url;
-
-  // 3. Image in <description> HTML
-  const descHtml = item.description || '';
-  const imgMatch = descHtml.match(/<img[^>]+src=["']([^"']+)["']/);
-  if (imgMatch) return imgMatch[1];
-
-  return null;
-}
-
-function extractImageFromAtom(entry) {
-  const media = entry['media:content'] || entry['media:thumbnail'];
-  if (media?.$?.url) return media.$.url;
-  if (Array.isArray(media) && media[0]?.$?.url) return media[0].$.url;
-
-  const content = entry.content?._ || entry.summary?._ || '';
-  const imgMatch = content.match(/<img[^>]+src=["']([^"']+)["']/);
-  if (imgMatch) return imgMatch[1];
-
-  return null;
-}
-
 function cleanText(text) {
-  return text
+  return String(text || '')
     .replace(/<!\[CDATA\[|\]\]>/g, '')
     .replace(/<[^>]*>/g, '')
     .replace(/&amp;/g, '&')
@@ -157,47 +151,6 @@ function cleanText(text) {
     .trim();
 }
 
-async function fetchOGImage(url) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5000);
-
-  try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: { 'User-Agent': 'WIGmarkets/1.0 RSS Reader' },
-      redirect: 'follow',
-    });
-    clearTimeout(timeout);
-
-    if (!res.ok) return null;
-
-    const reader = res.body.getReader();
-    let html = '';
-    while (html.length < 20000) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      html += new TextDecoder().decode(value);
-    }
-    reader.cancel();
-
-    const ogMatch = html.match(
-      /<meta[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i
-    ) || html.match(
-      /<meta[^>]*content=["']([^"']+)["'][^>]*property=["']og:image["']/i
-    );
-
-    if (ogMatch && ogMatch[1]) {
-      const imgUrl = ogMatch[1];
-      if (imgUrl.startsWith('http')) return imgUrl;
-    }
-
-    return null;
-  } catch {
-    clearTimeout(timeout);
-    return null;
-  }
-}
-
 function formatPolishDate(date) {
   if (isNaN(date.getTime())) return '';
   const months = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca',
@@ -206,7 +159,7 @@ function formatPolishDate(date) {
 }
 
 async function main() {
-  console.log(`Fetching news from ${RSS_FEEDS.length} feeds...`);
+  console.log(`Fetching news headlines from ${RSS_FEEDS.length} feeds...`);
 
   const results = await Promise.allSettled(
     RSS_FEEDS.map(feed => fetchFeed(feed))
@@ -217,34 +170,25 @@ async function main() {
     const r = results[i];
     const feed = RSS_FEEDS[i];
     if (r.status === 'fulfilled') {
-      console.log(`  [OK] ${feed.name} (${feed.category}): ${r.value.length} articles`);
+      console.log(`  [OK] ${feed.name} (${feed.category}): ${r.value.length} headlines`);
       allArticles.push(...r.value);
     } else {
       console.log(`  [FAIL] ${feed.name} (${feed.category}): ${r.reason?.message || 'unknown error'}`);
     }
   }
 
-  console.log(`Fetched ${allArticles.length} articles total`);
-
-  // Filter out articles older than 30 days
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - 30);
-  const beforeFilter = allArticles.length;
   allArticles = allArticles.filter(article => {
     const d = new Date(article.pubDate);
     return !isNaN(d.getTime()) && d >= cutoff;
   });
-  console.log(`Filtered out ${beforeFilter - allArticles.length} articles older than 30 days`);
 
-  // Filter out spam/ads
-  const beforeSpam = allArticles.length;
   allArticles = allArticles.filter(article => {
-    const text = `${article.title} ${article.description}`.toLowerCase();
+    const text = `${article.title}`.toLowerCase();
     return !SPAM_KEYWORDS.some(kw => text.includes(kw));
   });
-  console.log(`Filtered out ${beforeSpam - allArticles.length} spam/ad articles`);
 
-  // Deduplicate by URL
   const seen = new Set();
   allArticles = allArticles.filter(article => {
     const key = article.link.replace(/[?#].*$/, '');
@@ -253,48 +197,17 @@ async function main() {
     return true;
   });
 
-  // Sort by date (newest first)
-  allArticles.sort((a, b) => {
-    const dateA = new Date(a.pubDate);
-    const dateB = new Date(b.pubDate);
-    return dateB - dateA;
-  });
-
-  // Keep top 100
+  allArticles.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
   allArticles = allArticles.slice(0, 100);
 
-  // Fetch OG images for top 20 articles without images
-  console.log('Fetching OG images for top 20 articles without images...');
-
-  const articlesNeedingImages = allArticles
-    .slice(0, 20)
-    .filter(a => !a.image);
-
-  for (let i = 0; i < articlesNeedingImages.length; i += 5) {
-    const batch = articlesNeedingImages.slice(i, i + 5);
-    await Promise.allSettled(
-      batch.map(async (article) => {
-        try {
-          const ogImage = await fetchOGImage(article.link);
-          if (ogImage) article.image = ogImage;
-        } catch {
-          // no image is fine
-        }
-      })
-    );
-  }
-
-  const withImages = allArticles.filter(a => a.image).length;
-  console.log(`Articles with images: ${withImages}/${allArticles.length}`);
-
-  // Add parsed dates
   allArticles = allArticles.map(article => ({
     ...article,
+    description: '',
+    image: null,
     dateISO: new Date(article.pubDate).toISOString(),
     dateFormatted: formatPolishDate(new Date(article.pubDate)),
   }));
 
-  // Ensure data/ directory exists
   if (!existsSync('data')) {
     mkdirSync('data', { recursive: true });
   }
@@ -304,20 +217,8 @@ async function main() {
     updatedAt: new Date().toISOString(),
   };
 
-  writeFileSync(
-    'data/news.json',
-    JSON.stringify(output, null, 2),
-    'utf-8'
-  );
-
-  console.log(`Saved ${allArticles.length} articles to data/news.json`);
-
-  // Summary per source
-  const bySource = {};
-  allArticles.forEach(a => {
-    bySource[a.source] = (bySource[a.source] || 0) + 1;
-  });
-  console.log('Per source:', bySource);
+  writeFileSync('data/news.json', JSON.stringify(output, null, 2), 'utf-8');
+  console.log(`Saved ${allArticles.length} headline links (0 copied descriptions, 0 hotlinked images) to data/news.json`);
 }
 
 main();

@@ -179,7 +179,6 @@ export default function GlossaryCalculator({ slug, theme }) {
                 fontFamily: "var(--font-mono)",
                 fontVariantNumeric: "tabular-nums",
                 textAlign: "right",
-                outline: "none",
                 transition: "border-color 0.15s",
               }}
               onFocus={e => { e.currentTarget.style.borderColor = theme.accent; }}

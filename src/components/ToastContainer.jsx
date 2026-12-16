@@ -27,7 +27,12 @@ export default function ToastContainer({ theme }) {
   };
 
   return (
-    <div style={{ position: "fixed", bottom: 24, right: 24, zIndex: 9000, display: "flex", flexDirection: "column", gap: 10, maxWidth: 340 }}>
+    <div
+      role="status"
+      aria-live="polite"
+      aria-atomic="false"
+      style={{ position: "fixed", bottom: 24, right: 24, zIndex: 9000, display: "flex", flexDirection: "column", gap: 10, maxWidth: 340 }}
+    >
       {toasts.map(t => {
         const c = colors[t.type] || colors.info;
         return (

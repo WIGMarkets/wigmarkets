@@ -190,6 +190,23 @@ export default function ArticlePage({ theme }) {
 
                 {/* FAQ */}
                 <FAQSection items={fullArticle.faq} theme={theme} isMobile={isMobile} />
+
+                {/* Legal / educational disclaimer */}
+                <aside
+                  role="note"
+                  style={{
+                    marginTop: 28,
+                    padding: "12px 16px",
+                    borderRadius: 4,
+                    background: theme.bgCardAlt,
+                    border: `1px solid ${theme.border}`,
+                    fontSize: 12,
+                    color: theme.textSecondary,
+                    lineHeight: 1.6,
+                  }}
+                >
+                  <strong style={{ color: theme.textBright }}>Nota prawna:</strong> Artykuł ma charakter wyłącznie edukacyjny i informacyjny. Nie stanowi rekomendacji inwestycyjnej w rozumieniu rozporządzenia MAR (UE 596/2014), doradztwa inwestycyjnego, podatkowego ani prawnego. Inwestowanie na rynkach finansowych wiąże się z ryzykiem utraty części lub całości kapitału. Przed podjęciem decyzji zweryfikuj aktualne przepisy, tabele opłat i prowizji (TOiP) oraz dokumenty informacyjne (KID) u uprawnionych podmiotów.
+                </aside>
               </>
             )}
 

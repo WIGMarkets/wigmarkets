@@ -1,9 +1,9 @@
 import { GPW_COMPANIES } from "./gpw-companies.js";
 import { DIVIDENDS } from "./dividends.js";
-import { FEAR_HISTORY_YEAR } from "./constants.js";
+import fearGreedHistory from "../../data/fear-greed-history.json" with { type: "json" };
 
 function buildDividendStats() {
-  const active = DIVIDENDS.filter((d) => d.divPerShare > 0 && d.divYield > 0);
+  const active = DIVIDENDS.filter((d) => d.divPerShare > 0 && d.divYield > 0 && !String(d.status || "").startsWith("Prognoza"));
   const topYield = [...active].sort((a, b) => b.divYield - a.divYield).slice(0, 10);
   const aristocrats = [...active]
     .filter((d) => (d.streak || 0) >= 10)
@@ -21,27 +21,44 @@ function buildSectorStats() {
   return [...counts.entries()].sort((a, b) => b[1] - a[1]);
 }
 
+function buildSentimentStats() {
+  const valid = (Array.isArray(fearGreedHistory) ? fearGreedHistory : [])
+    .filter((x) => x && typeof x.value === "number" && Number.isFinite(x.value) && x.date);
+  const vals = valid.map((x) => x.value);
+  const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  const min = vals.length ? Math.min(...vals) : null;
+  const max = vals.length ? Math.max(...vals) : null;
+  const recent = valid.slice(-10).reverse();
+  const lastDate = valid.length ? valid[valid.length - 1].date : "2026-12-16";
+  return { count: valid.length, avg, min, max, recent, lastDate };
+}
+
+function sentimentLabel(v) {
+  if (v < 25) return "Skrajna panika";
+  if (v < 45) return "Strach";
+  if (v <= 55) return "Neutralny";
+  if (v <= 75) return "Optymizm";
+  return "Skrajny optymizm";
+}
+
 export function getReports() {
   const div = buildDividendStats();
   const sectors = buildSectorStats();
-  const fgValues = FEAR_HISTORY_YEAR.map((x) => x.v);
-  const fgAvg = fgValues.length ? fgValues.reduce((a, b) => a + b, 0) / fgValues.length : 50;
-  const fgMin = fgValues.length ? Math.min(...fgValues) : 0;
-  const fgMax = fgValues.length ? Math.max(...fgValues) : 100;
+  const fg = buildSentimentStats();
 
   return [
     {
       slug: "raport-dywidendowy-gpw-2026",
-      title: "Raport Dywidendowy GPW 2026: liderzy stopy wypłaty i arystokraci dywidendowi",
-      summary: `Analiza ${div.count} wypłat dywidend na GPW: średnia stopa dywidendy wynosi ${div.avgYield.toFixed(2)}%, a najdłuższe nieprzerwane serie wypłat przekraczają 15–20 lat.`,
+      title: "Zestawienie dywidendowe GPW: przegląd historycznych wypłat",
+      summary: `Orientacyjne zestawienie ${div.count} historycznych wypłat dywidend w bazie WIGmarkets.pl (średnia stopa dywidendy: ${div.avgYield.toFixed(2)}%). Wiążące uchwały WZA publikowane są w systemie ESPI KNF.`,
       publishedAt: "2026-12-10",
       authorSlug: "zespol-analiz-fundamentalnych",
       highlights: [
-        `Przeanalizowano ${div.count} ogłoszonych i wypłaconych dywidend spółek z GPW.`,
-        `Średnia stopa dywidendy w zestawieniu: ${div.avgYield.toFixed(2)}%.`,
-        `Liderem serii wypłat wśród analizowanych spółek jest ${div.aristocrats[0]?.name || "Kęty"} (${div.aristocrats[0]?.streak || 20} lat z rzędu).`,
+        `Zestawienie obejmuje ${div.count} historycznych wypłat dywidend ujętych w bazie portalu (bez niepotwierdzonych prognoz).`,
+        `Średnia historyczna stopa dywidendy w badanej próbie: ${div.avgYield.toFixed(2)}%.`,
+        `Jedną z najdłuższych serii wypłat w zestawieniu posiada ${div.aristocrats[0]?.name || "Grupa Kęty"} (${div.aristocrats[0]?.streak || 20} lat).`,
       ],
-      tableTitle: "Top 10 spółek o najwyższej stopie dywidendy",
+      tableTitle: "Wybrane spółki o najwyższej historycznej stopie dywidendy w bazie",
       tableHeaders: ["Spółka", "Sektor", "Dywidenda / akcję", "Stopa dywidendy", "Seria (lata)"],
       tableRows: div.topYield.map((d) => [
         `${d.name} (${d.ticker})`,
@@ -53,21 +70,25 @@ export function getReports() {
     },
     {
       slug: "barometr-nastrojow-gpw-fear-greed",
-      title: "Barometr nastrojów GPW: roczna analiza GPW Fear & Greed Index",
-      summary: `Przegląd rocznych wahań autorskiego indeksu sentymentu GPW Fear & Greed: średni odczyt ${fgAvg.toFixed(1)} pkt w przedziale od ${fgMin} do ${fgMax} pkt.`,
-      publishedAt: "2026-12-08",
+      title: "Barometr nastrojów rynku akcji: analiza Indeksu Nastrojów Rynku Akcji",
+      summary: fg.avg != null
+        ? `Przegląd ${fg.count} sesyjnych odczytów Indeksu Nastrojów Rynku Akcji (0–100): średni odczyt ${fg.avg.toFixed(1)} pkt w przedziale od ${fg.min} do ${fg.max} pkt (stan na ${fg.lastDate}).`
+        : "Przegląd historycznych odczytów Indeksu Nastrojów Rynku Akcji WIGmarkets.pl.",
+      publishedAt: fg.lastDate,
       authorSlug: "redakcja-gpw",
-      highlights: [
-        `Średni poziom sentymentu na GPW w badanym okresie: ${fgAvg.toFixed(1)} / 100 pkt.`,
-        `Ekstremum strachu wyniosło ${fgMin} pkt, a szczyt chciwości osiągnął ${fgMax} pkt.`,
-        "Historycznie odczyty poniżej 25 pkt (Skrajna panika) często zbiegały się z lokalnymi dołkami WIG20.",
+      highlights: fg.avg != null ? [
+        `Badana próba obejmuje ${fg.count} rzeczywistych sesyjnych odczytów wyliczonych po zamknięciu sesji (stan na ${fg.lastDate}).`,
+        `Średni poziom Indeksu Nastrojów Rynku Akcji w badanym okresie wyniósł ${fg.avg.toFixed(1)} / 100 pkt.`,
+        `Zakres wahań indeksu wyniósł od ${fg.min} pkt (minimum) do ${fg.max} pkt (maksimum). Wskaźnik ma charakter wyłącznie statystyczno-informacyjny.`,
+      ] : [
+        "Indeks Nastrojów Rynku Akcji wyliczany jest dziennie po zamknięciu sesji na podstawie 7 wskaźników ilościowych.",
       ],
-      tableTitle: "Ostatnie punkty pomiarowe GPW Fear & Greed",
-      tableHeaders: ["Okres", "Wartość (0–100)", "Strefa sentymentu"],
-      tableRows: FEAR_HISTORY_YEAR.slice(-10).map((p) => [
-        p.d,
-        String(p.v),
-        p.v < 25 ? "Skrajna panika" : p.v < 45 ? "Strach" : p.v <= 55 ? "Neutralny" : p.v <= 75 ? "Chciwość" : "Skrajna chciwość",
+      tableTitle: "Ostatnie 10 sesyjnych odczytów Indeksu Nastrojów Rynku Akcji",
+      tableHeaders: ["Data sesji", "Wartość (0–100)", "Strefa nastroju"],
+      tableRows: fg.recent.map((p) => [
+        p.date,
+        String(p.value),
+        p.label || sentimentLabel(p.value),
       ]),
     },
     {
@@ -77,7 +98,7 @@ export function getReports() {
       publishedAt: "2026-12-05",
       authorSlug: "redakcja-gpw",
       highlights: [
-        `Monitorowana baza obejmuje ${GPW_COMPANIES.length} aktywnych spółek z WIG20, mWIG40, sWIG80 oraz szerokiego WIG.`,
+        `Monitorowana baza obejmuje ${GPW_COMPANIES.length} spółek z głównego rynku GPW (WIG20, mWIG40, sWIG80 oraz szeroki WIG).`,
         `Najliczniej reprezentowanym sektorem pod względem liczby emitentów jest ${sectors[0]?.[0]} (${sectors[0]?.[1]} spółek).`,
         "Sektor bankowy i energetyczny odpowiadają za największą wagę w indeksie WIG20.",
       ],

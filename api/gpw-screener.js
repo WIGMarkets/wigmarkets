@@ -109,10 +109,10 @@ async function fetchChart(yahoo, retries = 2) {
 // ── Handler ─────────────────────────────────────────────────────────
 
 export default async function handler(req, res) {
-  res.setHeader("Cache-Control", marketCacheHeader({
+  const cacheHdr = marketCacheHeader({
     openMaxAge: 120, openSMaxAge: 900, openSwr: 3600,
     closedMaxAge: 600, closedSMaxAge: 3600, closedSwr: 86400,
-  }));
+  });
 
   try {
     const quotes = {};
@@ -256,6 +256,7 @@ export default async function handler(req, res) {
       }
     }
 
+    res.setHeader("Cache-Control", cacheHdr);
     return res.status(200).json({
       ok: true,
       stocks,
@@ -264,6 +265,7 @@ export default async function handler(req, res) {
     });
   } catch (err) {
     console.error("[gpw-screener]", err.message);
-    return res.status(200).json({ ok: false, error: err.message });
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(503).json({ ok: false, error: "Market screener temporarily unavailable" });
   }
 }

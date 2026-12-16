@@ -28,12 +28,9 @@ export default function AnalysesListPage({ theme }) {
 
   useSEO({
     path: "/analizy",
-    title: "Analizy fundamentalne spółek GPW — WIGmarkets.pl",
-    description: "Kompleksowe analizy fundamentalne największych spółek GPW: wyniki finansowe, wycena modelowa, dywidendy oraz czynniki ryzyka.",
+    title: "Profile fundamentalne spółek GPW — WIGmarkets.pl",
+    description: "Opisowe opracowania fundamentalne największych spółek GPW: profil biznesowy, dane historyczne, polityka dywidendowa oraz czynniki ryzyka. Materiały wyłącznie informacyjne.",
   });
-
-  const buyCount = analyses.filter(a => a.recommendation === "Kupuj").length;
-  const holdCount = analyses.filter(a => a.recommendation === "Trzymaj").length;
 
   return (
     <>
@@ -45,22 +42,21 @@ export default function AnalysesListPage({ theme }) {
             fontSize: 28, fontWeight: 700, color: theme.textBright,
             fontFamily: "var(--font-ui)", margin: "0 0 8px",
           }}>
-            Analizy fundamentalne
+            Profile fundamentalne spółek GPW
           </h1>
           <p style={{
             fontSize: 14, color: theme.textSecondary, fontFamily: "var(--font-ui)",
             margin: "0 0 16px", lineHeight: 1.5,
           }}>
-            Dogłębne analizy największych spółek notowanych na Giełdzie Papierów Wartościowych w Warszawie.
-            Każda analiza zawiera profil spółki, wyniki finansowe, wycenę, politykę dywidendową i czynniki ryzyka.
+            Przekrojowe opracowania opisowe największych spółek notowanych na Giełdzie Papierów Wartościowych w Warszawie:
+            model biznesowy, dane historyczne, polityka dywidendowa oraz główne czynniki ryzyka.
           </p>
 
           {/* Stats */}
           {analyses.length > 0 && (
             <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-              <StatChip label="Analizy" value={analyses.length} theme={theme} />
-              <StatChip label="Ocena pozytywna (eduk.)" value={buyCount} color={theme.green} theme={theme} />
-              <StatChip label="Ocena neutralna" value={holdCount} color={theme.accent} theme={theme} />
+              <StatChip label="Opracowania opisowe" value={analyses.length} theme={theme} />
+              <StatChip label="Charakter" value="Informacyjno-edukacyjny (bez rekomendacji)" color={theme.accent} theme={theme} />
             </div>
           )}
         </div>

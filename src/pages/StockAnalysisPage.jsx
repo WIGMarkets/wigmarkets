@@ -108,6 +108,19 @@ export default function StockAnalysisPage({ theme }) {
             {analysis.sections.map(section => (
               <AnalysisSection key={section.id} section={section} theme={theme} />
             ))}
+            <div style={{
+              marginTop: 28,
+              padding: "14px 16px",
+              background: theme.bgCardAlt || theme.bgElevated,
+              border: `1px solid ${theme.border}`,
+              borderRadius: 4,
+              fontSize: 12,
+              lineHeight: 1.6,
+              color: theme.textMuted,
+              fontFamily: "var(--font-ui)",
+            }}>
+              <strong style={{ color: theme.textSecondary }}>Zastrzeżenie prawne:</strong> Powyższy materiał ma charakter wyłącznie informacyjno-edukacyjny i opisowy (dane historyczne oraz orientacyjne wskaźniki aktualne na dzień publikacji opracowania: {analysis.updatedAt || analysis.publishedAt}). Nie zawiera rekomendacji inwestycyjnej, oceny wartości godziwej ani porady inwestycyjnej w rozumieniu rozporządzenia MAR (UE) nr 596/2014 ani Ustawy o obrocie instrumentami finansowymi. Przed podjęciem decyzji inwestycyjnej zweryfikuj aktualne raporty okresowe i bieżące emitenta w systemie ESPI KNF.
+            </div>
           </div>
 
           {/* Sidebar */}

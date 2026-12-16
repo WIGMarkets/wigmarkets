@@ -106,7 +106,6 @@ export default function GlossaryList({ theme }) {
             border: `1px solid ${theme.border}`,
             borderRadius: 10, fontSize: 15,
             color: theme.textBright,
-            outline: "none",
             fontFamily: "var(--font-ui)",
             transition: "border-color 0.15s",
           }}

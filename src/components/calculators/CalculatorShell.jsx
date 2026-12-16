@@ -67,6 +67,22 @@ export default function CalculatorShell({ slug, theme, children }) {
 
       {children}
 
+      <aside
+        role="note"
+        style={{
+          marginTop: 20,
+          padding: "12px 16px",
+          background: theme.bgCardAlt,
+          border: `1px solid ${theme.border}`,
+          borderRadius: 4,
+          fontSize: 12,
+          color: theme.textSecondary,
+          lineHeight: 1.6,
+        }}
+      >
+        <strong style={{ color: theme.textBright }}>Zastrzeżenie:</strong> Wyniki kalkulatora mają charakter wyłącznie orientacyjny i edukacyjny. Nie stanowią porady inwestycyjnej, doradztwa podatkowego ani prawnego, ani oferty zawarcia umowy w rozumieniu art. 66 Kodeksu cywilnego. Przed podjęciem decyzji finansowych lub złożeniem deklaracji podatkowej zweryfikuj aktualne przepisy, tabele opłat i prowizji oraz dane w oficjalnych źródłach (MF, NBP, GUS, KNF).
+      </aside>
+
       {meta?.faq?.length > 0 && (
         <section style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 20, marginTop: 24 }}>
           <h2 style={{ fontSize: 17, fontWeight: 700, color: theme.textBright, margin: "0 0 12px" }}>Najczęstsze pytania (FAQ)</h2>

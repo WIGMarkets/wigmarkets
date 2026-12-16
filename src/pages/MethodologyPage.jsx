@@ -5,38 +5,39 @@ export default function MethodologyPage({ theme }) {
   useSEO({
     path: "/metodologia",
     title: "Metodologia danych i wskaźników — WIGmarkets.pl",
-    description: "Jak WIGmarkets.pl pobiera i oblicza notowania GPW, kursy średnie NBP, wskaźniki P/E, P/B, ROE, RSI, SMA, MACD oraz GPW Fear & Greed Index.",
+    description: "Jak WIGmarkets.pl pobiera i oblicza notowania (opóźnione min. 15 min), kursy średnie NBP, wskaźniki P/E, P/B, ROE, RSI, SMA, MACD oraz Indeks Nastrojów Rynku Akcji.",
   });
 
   const sections = [
     {
-      title: "1. Źródła notowań i częstotliwość aktualizacji",
+      title: "1. Źródła danych, opóźnienie notowań i cache",
       items: [
-        "Akcje GPW (391 spółek), indeksy oraz akcje USA/ETF: dane rynkowe pozyskiwane przez proxy serwerowe z Yahoo Finance oraz źródeł zapasowych, cachowane brzegowo (od 30s dla indeksów i tablicy bieżącej do 24h dla pełnego screenera).",
-        "Kursy walut NBP: oficjalne tabele kursów średnich A oraz kupna/sprzedaży C pobierane bezpośrednio z publicznego API Narodowego Banku Polskiego (api.nbp.pl).",
-        "Komunikaty ESPI / EBI oraz wiadomości: agregacja oficjalnych kanałów informacyjnych spółek giełdowych i mediów ekonomicznych.",
-        "Dane podatkowe (IKE, IKZE, OKI, PIT-38) i parametry obligacji skarbowych: aktualizowane na podstawie obwieszczeń Ministerstwa Finansów i list emisyjnych obligacji detalicznych.",
+        "Akcje GPW (391 spółek), indeksy oraz akcje USA/ETF: dane rynkowe mają charakter wyłącznie orientacyjny i są opóźnione o co najmniej 15 minut względem notowań giełdowych. Cache brzegowy (CDN) w godzinach sesji wynosi od 60 sekund (indeksy i pojedyncze notowania) do 15 minut (screener) oraz do 60 minut–24 godzin poza sesją.",
+        "Kursy walut NBP: oficjalne tabele kursów średnich A oraz kupna/sprzedaży C pobierane bezpośrednio z publicznego API Narodowego Banku Polskiego (api.nbp.pl) — aktualizowane raz dziennie w dni robocze.",
+        "Nagłówki ESPI / EBI i prasy rynkowej: agregacja wyłącznie nagłówków oraz bezpośrednich linków do wydawców z kanałów RSS (nie kopiujemy treści artykułów ani zdjęć). Wiążącym, oficjalnym źródłem raportów bieżących jest system ESPI KNF (espi.knf.gov.pl) oraz GPW.pl.",
+        "Dane podatkowe (IKE, IKZE, OKI 2027, PIT-38) i parametry obligacji skarbowych: opracowywane na podstawie obwieszczeń MRPiPS, ustaw podatkowych i listów emisyjnych Ministerstwa Finansów (ze wskazaniem daty aktualizacji).",
       ],
     },
     {
       title: "2. Wskaźniki fundamentalne i techniczne",
       items: [
-        "C/Z (P/E): relacja bieżącej kapitalizacji rynkowej (lub kursu) do zysku netto za ostatnie 12 miesięcy (TTM). Spółki ze stratą oznaczamy jako b.d. lub wykluczamy z rankingów najniższego P/E.",
-        "C/WK (P/B) i ROE: stosunek ceny do wartości księgowej na akcję oraz zwrot z kapitału własnego na bazie ostatnich dostępnych sprawozdań.",
-        "RSI (14): klasyczny oscylator siły względnej z 14 sesji. Wartości powyżej 70 sygnalizują wykupienie, poniżej 30 wyprzedanie.",
-        "SMA50 / SMA200 i MACD (12, 26, 9): proste średnie kroczące z zamknięć sesyjnych oraz dywergencja średnich wykładniczych. Ocena techniczna ma charakter statystyczny i nie jest rekomendacją.",
+        "C/Z (P/E): relacja bieżącej kapitalizacji rynkowej (lub kursu) do zysku netto za ostatnie 12 miesięcy (TTM). Spółki ze stratą oznaczamy jako b.d. lub wykluczamy z zestawień P/E.",
+        "C/WK (P/B) i ROE: stosunek ceny do wartości księgowej na akcję oraz zwrot z kapitału własnego na bazie dostępnych danych sprawozdawczych.",
+        "RSI (14): klasyczny oscylator siły względnej z 14 sesji. Wartości powyżej 70 oznaczają strefę podwyższoną, poniżej 30 obniżoną — są to miary statystyczne, nie sygnały transakcyjne.",
+        "SMA50 / SMA200 i MACD (12, 26, 9): średnie kroczące z historycznych kursów zamknięcia oraz dywergencja średnich wykładniczych. Wskaźniki techniczne mają charakter wyłącznie opisowy i nie stanowią rekomendacji.",
       ],
     },
     {
-      title: "3. GPW Fear & Greed Index (0–100)",
+      title: "3. Indeks Nastrojów Rynku Akcji (0–100)",
       items: [
-        "Autorski indeks sentymentu polskiego rynku akcji wyliczany codziennie po zamknięciu sesji GPW z 7 składowych (skala 0–100): momentum WIG20TR (ETFBW20TR) vs SMA125 (20%), szerokość rynku WIG140 powyżej SMA50 (20%), zmienność 20d vs roczna w skali logarytmicznej z korektą kierunku (15%), nowe 52-tygodniowe szczyty vs dołki (15%), udział wartości obrotu w PLN w sesjach wzrostowych (10%), relacja małych do dużych spółek sWIG80TR vs WIG20TR (10%) oraz popyt na bezpieczne aktywa (WIG20TR vs koszyk 50% polskie obligacje skarbowe TBSP + 50% złoto w PLN, 10%).",
+        "Niezależny wskaźnik statystyczny WIGmarkets.pl (niebędący oficjalnym indeksem GPW S.A., GPW Benchmark S.A. ani CNN) wyliczany raz dziennie po zamknięciu sesji GPW (po 17:15 CET) z 7 składowych (skala 0–100): momentum WIG20TR (ETFBW20TR) vs SMA125 (20%), szerokość rynku WIG140 powyżej SMA50 (20%), zmienność 20d vs roczna w skali logarytmicznej (15%), nowe 52-tygodniowe szczyty vs dołki (15%), udział wartości obrotu w PLN w sesjach wzrostowych (10%), relacja sWIG80TR vs WIG20TR (10%) oraz relacja WIG20TR vs koszyk 50% obligacje skarbowe TBSP + 50% złoto w PLN (10%).",
       ],
     },
     {
-      title: "4. Charakter informacyjno-edukacyjny",
+      title: "4. Automatyzacja, przejrzystość AI oraz brak rekomendacji (MAR)",
       items: [
-        "Wszystkie opracowania analityczne, wyceny modelowe oraz kalkulatory służą wyłącznie celom informacyjnym i edukacyjnym. Nie stanowią doradztwa inwestycyjnego ani rekomendacji w rozumieniu rozporządzenia MAR (UE) nr 596/2014.",
+        "Podsumowania sesji giełdowych generowane są deterministycznie na podstawie algorytmu statystycznego z danych po zamknięciu sesji; materiały edukacyjne przechodzą redakcyjną weryfikację merytoryczną zgodnie ze standardami przejrzystości (art. 50 Rozporządzenia UE 2024/1689 — AI Act).",
+        "Żadna treść publikowana w serwisie — w tym profile fundamentalne, wskaźniki, zestawienia i kalkulatory — nie stanowi rekomendacji inwestycyjnej, oceny wartości godziwej ani doradztwa inwestycyjnego w rozumieniu rozporządzenia MAR (UE) nr 596/2014 ani doradztwa podatkowego.",
       ],
     },
   ];
@@ -60,7 +61,7 @@ export default function MethodologyPage({ theme }) {
         Metodologia danych i wskaźników
       </h1>
       <p style={{ fontSize: 14, color: theme.textSecondary, lineHeight: 1.65, margin: "0 0 24px" }}>
-        Przejrzystość obliczeń i weryfikowalność źródeł to podstawa wiarygodnych narzędzi finansowych. Poniżej opisujemy dokładnie, skąd pochodzą dane w WIGmarkets.pl i jak są liczone.
+        Przejrzystość obliczeń, jawne informowanie o opóźnieniu notowań oraz wskazanie oficjalnych źródeł pierwotnych (ESPI KNF, NBP, GUS, MF) to podstawa rzetelnego serwisu informacyjnego.
       </p>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>

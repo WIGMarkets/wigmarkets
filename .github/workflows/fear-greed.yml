@@ -1,11 +1,10 @@
-name: Update Fear & Greed Index
+name: Update Sentiment Index
 
 on:
   schedule:
     # Po zamknieciu GPW (17:15 CET = 16:15 UTC zimą, 15:15 UTC latem)
-    # Uruchamiamy o 18:00 UTC (buffer na przetworzenie danych)
     - cron: '0 18 * * 1-5'
-  workflow_dispatch: # Manual trigger
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -22,31 +21,25 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Calculate Fear & Greed Index
+      - name: Calculate Sentiment Index
         run: node scripts/calculate-fear-greed.mjs
 
-      - name: Verify minimum 7/7 indicators
+      - name: Verify minimum 6/7 indicators
         run: |
           node --input-type=module -e '
             import fs from "node:fs";
             const h = JSON.parse(fs.readFileSync("data/fear-greed-history.json", "utf8"));
             const last = h[h.length - 1];
-            console.log("Latest F&G:", last.date, last.value, last.label, `${last.indicatorsUsed}/7`);
+            console.log("Latest Index:", last.date, last.value, last.label, `${last.indicatorsUsed}/7`);
             if (last.indicatorsUsed < 6) process.exit(1);
           '
 
-      - name: Check for changes
-        id: check
+      - name: Commit and push if changed
         run: |
-          if git diff --quiet data/fear-greed-history.json 2>/dev/null; then
-            echo "changed=false" >> $GITHUB_OUTPUT
-          else
-            echo "changed=true" >> $GITHUB_OUTPUT
+          if [ -n "$(git status --porcelain data/fear-greed-history.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/fear-greed-history.json
+            git commit -m "data: update sentiment index"
+            git push origin HEAD:main
           fi
-
-      - name: Commit and push
-        if: steps.check.outputs.changed == 'true'
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: 'data: update Fear & Greed Index'
-          file_pattern: 'data/fear-greed-history.json'

@@ -16,13 +16,13 @@ export const EDITORIAL_NEWS = [
   {
     slug: "oki-2027-vs-ike-ikze-co-sie-zmieni-dla-inwestorow-gpw",
     title: "OKI 2027 a IKE i IKZE — jak połączyć limity zwolnień z podatku Belki",
-    summary: "Osobiste Konto Inwestycyjne (OKI) planowane na 2027 rok wprowadza kwotę wolną od podatku do 100 000 zł. Wyjaśniamy, jak efektywnie łączyć je z IKE oraz IKZE.",
+    summary: "Ustawa z 3 lipca 2026 r. o Osobistym Koncie Inwestycyjnym (OKI, Dz.U. poz. 1098) wchodzi w życie 1 stycznia 2027 r. i wprowadza kwotę wolną od podatku do 100 000 zł. Wyjaśniamy, jak łączyć OKI z IKE oraz IKZE.",
     category: "Podatki i Prawo",
     publishedAt: "2026-12-14T11:20:00+01:00",
     authorSlug: "zespol-edukacji-i-podatkow",
-    tickers: ["XTP", "GPW"],
+    tickers: ["XTB", "GPW"],
     paragraphs: [
-      "Dla inwestorów indywidualnych na GPW i rynkach ETF nadchodzący 2027 rok przynosi istotną zmianę w architekturze oszczędzania długoterminowego. Obok sprawdzonych kont IKE oraz IKZE pojawia się projekt Osobistego Konta Inwestycyjnego (OKI) z limitem zwolnienia do 100 000 zł.",
+      "Dla inwestorów indywidualnych na GPW i rynkach ETF 1 stycznia 2027 r. wchodzi w życie Ustawa z dnia 3 lipca 2026 r. o osobistych kontach inwestycyjnych (Dz.U. z 2026 r. poz. 1098). Obok kont IKE oraz IKZE pojawia się Osobiste Konto Inwestycyjne (OKI) z limitem zwolnienia do 100 000 zł (w tym podlimit 25 000 zł na część oszczędnościową).",
       "W praktyce IKE pozostaje bezkonkurencyjne w wieloletnim horyzoncie emerytalnym dzięki całkowitemu zwolnieniu z 19% podatku Belki bez limitu wartości zgromadzonego kapitału, natomiast IKZE daje natychmiastową korzyść w rozliczeniu PIT.",
       "W naszym interaktywnym kalkulatorze IKE/IKZE/OKI możesz porównać wszystkie cztery typy rachunków na własnych parametrach wpłat i stopy zwrotu.",
     ],
@@ -34,7 +34,7 @@ export const EDITORIAL_NEWS = [
     category: "Dywidendy",
     publishedAt: "2026-12-12T09:30:00+01:00",
     authorSlug: "zespol-analiz-fundamentalnych",
-    tickers: ["PZU", "KTY", "DOM", "PKO", "PEO", "XTP"],
+    tickers: ["PZU", "KTY", "DOM", "PKO", "PEO", "XTB"],
     paragraphs: [
       "Inwestowanie dywidendowe na GPW od lat stanowi jedną z najpopularniejszych strategii wśród polskich inwestorów indywidualnych. Wiele spółek z mWIG40 i WIG20 dzieli się zyskiem nieprzerwanie od ponad dekady.",
       "Oceniając atrakcyjność dywidendy, nie należy patrzeć wyłącznie na nominalną stopę wypłaty (Dividend Yield). Równie ważne są wskaźnik wypłaty (Payout Ratio), generowane wolne przepływy pieniężne (FCF) oraz poziom zadłużenia netto.",
@@ -66,7 +66,7 @@ export const EDITORIAL_NEWS = [
     paragraphs: [
       "Cena uncji złota kwotowana jest globalnie w dolarze amerykańskim (XAU/USD). Oznacza to, że polski inwestor kupujący fizyczne złoto lub ETF na ten kruszec w praktyce posiada ekspozycję na dwa czynniki: cenę samego surowca oraz kurs USD/PLN.",
       "Gdy dolar umacnia się względem złotego, stopa zwrotu liczona w PLN rośnie szybciej niż wynikałoby to z samego wykresu dolarowego. Z kolei silny złoty potrafi skorygować część wzrostów kruszcu.",
-      "Bieżące notowania złota w USD i orientacyjne przeliczenie na PLN śledzisz na żywo w dziale Surowce oraz Waluty NBP.",
+      "Orientacyjne notowania złota w USD i przeliczenie na PLN sprawdzisz w dziale Surowce oraz Waluty NBP.",
     ],
   },
   {

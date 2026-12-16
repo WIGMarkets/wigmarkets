@@ -61,6 +61,19 @@ const args = new Set(process.argv.slice(2));
 const DRY_RUN = args.has("--dry-run");
 const USE_LATEST = args.has("--latest");
 const FORCE = args.has("--force");
+const ALLOW_INTRADAY = args.has("--allow-intraday");
+
+function getWarsawMinutesOfDay(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Warsaw",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(date);
+  const hh = Number(parts.find((p) => p.type === "hour")?.value || 0);
+  const mm = Number(parts.find((p) => p.type === "minute")?.value || 0);
+  return hh * 60 + mm;
+}
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -633,8 +646,17 @@ function writeGitHubStepSummary(recap) {
 // ── Main ─────────────────────────────────────────────────────────────────────
 
 async function main() {
-  const todayWarsaw = toWarsawDate(new Date());
-  console.log(`[daily-recap] Date (Europe/Warsaw): ${todayWarsaw} | mode: ${DRY_RUN ? "DRY-RUN" : USE_LATEST ? "LATEST" : "PROD"}`);
+  const now = new Date();
+  const todayWarsaw = toWarsawDate(now);
+  const warsawMins = getWarsawMinutesOfDay(now);
+  console.log(`[daily-recap] Date (Europe/Warsaw): ${todayWarsaw} (${String(Math.floor(warsawMins / 60)).padStart(2, "0")}:${String(warsawMins % 60).padStart(2, "0")}) | mode: ${DRY_RUN ? "DRY-RUN" : USE_LATEST ? "LATEST" : "PROD"}`);
+
+  // LEGAL/ACCURACY GUARD: GPW continuous trading closes at 17:05 Warsaw time.
+  // Never publish a "Zamknięcie GPW" report before 17:15 Warsaw time for today's session.
+  if (!DRY_RUN && !ALLOW_INTRADAY && warsawMins < 17 * 60 + 15) {
+    console.log(`[daily-recap] Refusing to generate official closing recap before 17:15 Europe/Warsaw (avoiding publishing mid-session data as GPW closing). Exiting cleanly.`);
+    process.exit(0);
+  }
 
   // Early idempotency check for today's report in normal mode
   const todayFile = join(SESSIONS_DIR, `${todayWarsaw}.json`);

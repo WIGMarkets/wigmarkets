@@ -414,7 +414,7 @@ export const COMPARISON_ROWS = [
     standard: "19% (podatek Belki)",
     ike: "0% po spełnieniu warunków",
     ikze: "0% w trakcie inwestowania",
-    oki: "0% Belki; 0,85% rocznie od nadwyżki aktywów ponad 100 000 zł",
+    oki: "0% Belki; 0,85% w 2027 r. (od 2028 r.: 19% stopy ref. NBP, min. 0,1%) od nadwyżki aktywów ponad 100 000 zł",
   },
   {
     feature: "Podatek od dywidend z GPW",
@@ -467,7 +467,7 @@ export const TAX_FAQ_ITEMS = [
   {
     question: "Jak działa OKI (Osobiste Konto Inwestycyjne) od 1 stycznia 2027 roku?",
     answer:
-      "OKI zwalnia z 19% podatku Belki wszystkie zyski kapitałowe i dywidendy do średniorocznej wartości aktywów 100 000 zł (w tym maksymalnie 25 000 zł w gotówce, lokatach i obligacjach skarbowych). Powyżej 100 000 zł w 2027 roku naliczany jest podatek od aktywów w wysokości 0,85% rocznie wyłącznie od nadwyżki ponad limit, niezależnie od wypracowanego zysku lub straty.",
+      "OKI (wprowadzone ustawą z 3 lipca 2026 r., Dz.U. poz. 1098) zwalnia z 19% podatku Belki zyski kapitałowe i dywidendy do łącznej wartości aktywów 100 000 zł (w tym maksymalnie 25 000 zł w części oszczędnościowej: gotówka, lokaty i detaliczne obligacje skarbowe). Powyżej 100 000 zł naliczany jest roczny podatek od aktywów wyłącznie od nadwyżki ponad limit: w 2027 r. wynosi 0,85%, a od 2028 r. będzie ustalany jako 19% stopy referencyjnej NBP z 31 października roku poprzedniego (min. 0,1%), niezależnie od wyniku inwestycji.",
   },
   {
     question: "Czy na IKE, IKZE i OKI płaci się podatek od dywidend ze spółek GPW?",
@@ -477,7 +477,7 @@ export const TAX_FAQ_ITEMS = [
   {
     question: "Czy można mieć jednocześnie IKE, IKZE i OKI 2027?",
     answer:
-      "Tak, wszystkie trzy konta można prowadzić równolegle i korzystać z ich limitów w tym samym roku kalendarzowym. Wyjątkiem jest posiadanie wielu kont tego samego typu — limit IKE, limit IKZE oraz kwota wolna 100 000 zł na OKI przysługują łącznie na jednego podatnika (PESEL), a małżonkowie mogą mieć osobne konta (łącznie np. 200 000 zł wolne w OKI).",
+      "Tak, wszystkie trzy typy kont można prowadzić równolegle i korzystać z ich limitów w tym samym roku kalendarzowym. W przypadku IKE i IKZE można posiadać wyłącznie po jednym koncie danego typu na osobę. Natomiast ustawa dopuszcza prowadzenie więcej niż jednego konta OKI w różnych instytucjach, jednak łączna kwota wolna 100 000 zł (w tym podlimit 25 000 zł w części oszczędnościowej) przysługuje wspólnie na jednego podatnika (PESEL). Małżonkowie rozliczają limity osobno (łącznie np. 200 000 zł wolne w OKI).",
   },
   {
     question: "Co wybrać najpierw: IKE, IKZE czy OKI — w zależności od progu PIT?",
@@ -487,7 +487,7 @@ export const TAX_FAQ_ITEMS = [
   {
     question: "Kiedy OKI powyżej 100 000 zł opłaca się bardziej niż zwykłe konto maklerskie?",
     answer:
-      "Podatek od nadwyżki w OKI wynosi 0,85% od wartości aktywów, natomiast podatek Belki to 19% od zysku. Jeśli w części ponad 100 000 zł portfel generuje średnio powyżej ok. 4,5% zysku rocznie (0,85% / 0,19 ≈ 4,47%), podatek majątkowy 0,85% jest niższy niż 19% podatku Belki. W latach słabszej koniunktury lub przy niskiej stopie zwrotu podatek od aktywów jest jednak pobierany nawet przy stracie.",
+      "Podatek od nadwyżki w OKI wynosi w 2027 r. 0,85% od wartości aktywów (a od 2028 r. 19% stopy referencyjnej NBP z 31 października roku poprzedniego, min. 0,1%), natomiast podatek Belki to 19% od zysku. Przy stawce 0,85%, jeśli w części ponad 100 000 zł portfel generuje średnio powyżej ok. 4,5% zysku rocznie (0,85% / 0,19 ≈ 4,47%), podatek od aktywów jest niższy niż 19% podatku Belki. W latach słabszej koniunktury lub straty podatek od nadwyżki jest jednak pobierany niezależnie od wyniku.",
   },
   {
     question: "Co się dzieje przy wcześniejszej wypłacie pieniędzy z IKE, IKZE i OKI?",

@@ -13,7 +13,7 @@ export default function BondsCalculatorPage({ theme }) {
   );
   const [capital, setCapital] = useState(20000);
   const [inflationPct, setInflationPct] = useState(3.5);
-  const [nbpRatePct, setNbpRatePct] = useState(5.25);
+  const [nbpRatePct, setNbpRatePct] = useState(3.75);
   const [isIke, setIsIke] = useState(false);
 
   const bond = TREASURY_BONDS.find((b) => b.series === series) || TREASURY_BONDS[0];
@@ -31,10 +31,16 @@ export default function BondsCalculatorPage({ theme }) {
 
     for (let y = 1; y <= years; y++) {
       let rate = bond.firstYearRate;
-      if (y > 1) {
+      if (series === "ror") {
+        // ROR: 1. miesiąc wg oprocentowania emisyjnego, miesiące 2–12 wg stopy referencyjnej NBP (+ 0,00%)
+        rate = (bond.firstYearRate + 11 * Math.max(0, nbp + bond.marginPct)) / 12;
+      } else if (series === "dor") {
+        // DOR: 1. miesiąc wg oprocentowania emisyjnego, kolejne miesiące wg stopy referencyjnej NBP + marża
+        rate = y === 1
+          ? (bond.firstYearRate + 11 * Math.max(0, nbp + bond.marginPct)) / 12
+          : Math.max(0, nbp + bond.marginPct);
+      } else if (y > 1) {
         if (series === "edo" || series === "coi") rate = Math.max(0, inf + bond.marginPct);
-        else if (series === "dor") rate = Math.max(0, nbp + bond.marginPct);
-        else if (series === "ror") rate = Math.max(0, nbp);
         else rate = bond.firstYearRate;
       }
 
@@ -70,23 +76,23 @@ export default function BondsCalculatorPage({ theme }) {
   const inputStyle = {
     width: "100%", padding: "8px 10px", borderRadius: 4,
     border: `1px solid ${theme.borderInput}`, background: theme.bgInput, color: theme.textBright,
-    fontFamily: "var(--font-mono)", fontSize: 14,
+    fontFamily: "var(--font-mono)", fontSize: 14, boxSizing: "border-box",
   };
 
   return (
     <CalculatorShell slug="obligacje-skarbowe" theme={theme}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 18 }}>
         <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 20 }}>
-          <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: "0 0 14px" }}>Parametry inwestycji</h2>
+          <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: "0 0 14px" }}>Parametry inwestycji (emisja grudzień 2026)</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <label style={{ fontSize: 13 }}>
               <div style={{ marginBottom: 4, color: theme.textSecondary }}>Seria obligacji</div>
               <select value={series} onChange={(e) => setSeries(e.target.value)} style={inputStyle}>
-                <option value="edo">EDO (10 lat, inflacja + 2,00%)</option>
-                <option value="coi">COI (4 lata, inflacja + 1,50%)</option>
-                <option value="tos">TOS (3 lata, stałe 5,65%)</option>
-                <option value="dor">DOR (2 lata, NBP + 0,15%)</option>
-                <option value="ror">ROR (1 rok, stopa NBP)</option>
+                <option value="edo">EDO (10 lat, 1. rok 5,35%, potem CPI + 2,00%)</option>
+                <option value="coi">COI (4 lata, 1. rok 4,75%, potem CPI + 1,50%)</option>
+                <option value="tos">TOS (3 lata, stałe 4,40%)</option>
+                <option value="dor">DOR (2 lata, 1. mies. 4,15%, potem NBP + 0,15%)</option>
+                <option value="ror">ROR (1 rok, 1. mies. 4,00%, potem stopa NBP)</option>
               </select>
             </label>
             <label style={{ fontSize: 13 }}>
@@ -94,17 +100,22 @@ export default function BondsCalculatorPage({ theme }) {
               <input type="number" min={100} step={100} value={capital} onChange={(e) => setCapital(e.target.value)} style={inputStyle} />
             </label>
             <label style={{ fontSize: 13 }}>
-              <div style={{ marginBottom: 4, color: theme.textSecondary }}>Zakładana średnia inflacja CPI (%/rok)</div>
+              <div style={{ marginBottom: 4, color: theme.textSecondary }}>Zakładana średnia inflacja CPI (%/rok — dla EDO / COI)</div>
               <input type="number" step={0.1} value={inflationPct} onChange={(e) => setInflationPct(e.target.value)} style={inputStyle} />
             </label>
             <label style={{ fontSize: 13 }}>
-              <div style={{ marginBottom: 4, color: theme.textSecondary }}>Zakładana stopa NBP (%/rok)</div>
+              <div style={{ marginBottom: 4, color: theme.textSecondary }}>Zakładana stopa referencyjna NBP (%/rok — dla ROR / DOR)</div>
               <input type="number" step={0.25} value={nbpRatePct} onChange={(e) => setNbpRatePct(e.target.value)} style={inputStyle} />
             </label>
             <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, cursor: "pointer", marginTop: 4 }}>
               <input type="checkbox" checked={isIke} onChange={(e) => setIsIke(e.target.checked)} />
-              <span>Kupuję na koncie IKE-Obligacje (0% podatku Belki)</span>
+              <span>Kupuję na koncie IKE-Obligacje (0% podatku Belki po spełnieniu warunków)</span>
             </label>
+            {isIke && Number(capital) > 28260 && (
+              <div style={{ padding: "8px 10px", borderRadius: 4, background: "rgba(245,158,11,0.10)", border: "1px solid rgba(245,158,11,0.35)", fontSize: 11.5, color: theme.textSecondary, lineHeight: 1.5 }}>
+                Uwaga: roczny limit wpłat na IKE wynosi <strong>28 260 zł w 2026 r.</strong> (30 099 zł w 2027 r.). Wyższa kwota wymaga rozłożenia wpłat na kilka lat lub nabycia nadwyżki poza IKE (z 19% podatkiem Belki).
+              </div>
+            )}
           </div>
         </div>
 

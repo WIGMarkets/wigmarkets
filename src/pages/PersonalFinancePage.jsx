@@ -65,7 +65,7 @@ export default function PersonalFinancePage({ theme }) {
 
       <section style={cardStyle}>
         <h2 style={{ fontSize: 17, fontWeight: 700, color: theme.textBright, margin: "0 0 12px" }}>
-          Porównanie bezpiecznych form lokowania kapitału
+          Porównanie wybranych form lokowania kapitału (dane orientacyjne)
         </h2>
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
@@ -74,7 +74,7 @@ export default function PersonalFinancePage({ theme }) {
                 <th style={{ textAlign: "left", padding: "10px 8px" }}>Produkt</th>
                 <th style={{ textAlign: "left", padding: "10px 8px" }}>Oprocentowanie</th>
                 <th style={{ textAlign: "left", padding: "10px 8px" }}>Podatek</th>
-                <th style={{ textAlign: "left", padding: "10px 8px" }}>Bezpieczeństwo</th>
+                <th style={{ textAlign: "left", padding: "10px 8px" }}>Charakterystyka ryzyka</th>
               </tr>
             </thead>
             <tbody>
@@ -92,6 +92,10 @@ export default function PersonalFinancePage({ theme }) {
           </table>
         </div>
       </section>
+
+      <aside style={{ padding: "12px 16px", background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, fontSize: 12, color: theme.textSecondary, lineHeight: 1.6 }}>
+        <strong style={{ color: theme.textBright }}>Źródła i zastrzeżenie:</strong> Podane wartości mają charakter wyłącznie orientacyjny i edukacyjny (stan na {PERSONAL_FINANCE_DATA.lastUpdated}). Oficjalne stopy procentowe publikuje Narodowy Bank Polski (<a href="https://nbp.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>nbp.pl</a>), a wskaźniki referencyjne WIBOR i POLSTR — GPW Benchmark S.A. (<a href="https://gpwbenchmark.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>gpwbenchmark.pl</a>). Nazwy WIBOR i POLSTR są zastrzeżonymi znakami towarowymi GPW Benchmark S.A. Treść nie stanowi rekomendacji ani oferty w rozumieniu art. 66 KC.
+      </aside>
     </div>
   );
 }

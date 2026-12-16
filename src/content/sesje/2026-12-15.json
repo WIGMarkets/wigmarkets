@@ -364,14 +364,14 @@
   ],
   "totalTurnoverPln": 1416475370,
   "commentary": [
-    "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 15 grudnia 2026 przyniosła wyraźną presję podażową na indeksie blue chipów. Indeks WIG20 stracił 1,87% i zamknął notowania na poziomie 3969,53 pkt (-75,70 pkt). Szeroki indeks WIG osiągnął 151 945,75 pkt (-1,48%), mWIG40 wyniósł 10 626,91 pkt (-0,69%), a sWIG80 zamknął się na poziomie 28 989,81 pkt (+0,17%).",
+    "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 15 grudnia 2026 przyniosła wyraźną presję podażową na indeksie blue chipów. Indeks WIG20 stracił 1,87% i notowany był (stan na 13:50 CET) na poziomie 3969,53 pkt (-75,70 pkt). Szeroki indeks WIG osiągnął 151 945,75 pkt (-1,48%), mWIG40 wyniósł 10 626,91 pkt (-0,69%), a sWIG80 wynosił (stan na 13:50 CET) 28 989,81 pkt (+0,17%).",
     "Szerokość rynku wśród 360 aktywnych spółek GPW wyniosła 118 spółek rosnących (32,8%) wobec 189 spółek spadkowych (52,5%) oraz 53 bez zmian kursu. W ujęciu branżowym najlepiej poradził sobie sektor Transport ze średnią zmianą +1,64%, natomiast najsłabiej wypadł sektor Banki (-2,48%). Łączna wartość obrotów na monitorowanych spółkach wyniosła 1,42 mld zł.",
     "Liderem wzrostów wśród analizowanych walorów był Unfold.vc ASI SA (UNF), którego kurs wzrósł o +24,79% do 1,46 zł. Na przeciwnym biegunie znalazł się Helio SA (HEL), tracąc 8,68% przy zamknięciu na 40,00 zł. Największą aktywność inwestorów przyciągnął PKO Bank Polski (PKO) z obrotem 186,2 mln zł i zmianą -4,24%."
   ],
   "faq": [
     {
       "question": "Jak zakończyła się sesja GPW w dniu 15 grudnia 2026?",
-      "answer": "W dniu 15 grudnia 2026 indeks WIG20 zamknął się na poziomie 3969,53 pkt (-1,87%), szeroki WIG osiągnął 151 945,75 pkt (-1,48%), mWIG40 wyniósł 10 626,91 pkt (-0,69%), a sWIG80 28 989,81 pkt (+0,17%)."
+      "answer": "W dniu 15 grudnia 2026 indeks WIG20 wynosił (stan na 13:50 CET) 3969,53 pkt (-1,87%), szeroki WIG osiągnął 151 945,75 pkt (-1,48%), mWIG40 wyniósł 10 626,91 pkt (-0,69%), a sWIG80 28 989,81 pkt (+0,17%)."
     },
     {
       "question": "Które spółki GPW najbardziej wzrosły i spadły na dzisiejszej sesji?",
@@ -386,5 +386,7 @@
       "answer": "Spośród 360 aktywnych spółek GPW na plusie zakończyło 118 (32,8%), spadło 189 (52,5%), a 53 nie zmieniło kursu. Najsilniejszym sektorem był Transport (+1,64%), a najsłabszym Banki (-2,48%)."
     }
   ],
-  "socialPost": "GPW 15.12.2026: WIG20 -1,87% (3970 pkt), mWIG40 -0,69%, sWIG80 +0,17%. Szerokość: 118↑ / 189↓. Lider: $UNF +24,79%, spadek: $HEL -8,68%. Obrót: $PKO (186,2 mln zł). Pełny raport: https://wigmarkets.pl/podsumowanie-sesji/2026-12-15"
+  "socialPost": "GPW 15.12.2026: WIG20 -1,87% (3970 pkt), mWIG40 -0,69%, sWIG80 +0,17%. Szerokość: 118↑ / 189↓. Lider: $UNF +24,79%, spadek: $HEL -8,68%. Obrót: $PKO (186,2 mln zł). Pełny raport: https://wigmarkets.pl/podsumowanie-sesji/2026-12-15",
+  "isIntradaySnapshot": true,
+  "snapshotTimeCET": "13:50 CET"
 }

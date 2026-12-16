@@ -2,6 +2,8 @@ import { useState, useMemo } from "react";
 import CalculatorShell from "../../components/calculators/CalculatorShell.jsx";
 import { fmt } from "../../lib/formatters.js";
 
+// Roczne wskaźniki cen towarów i usług konsumpcyjnych (CPI, średniorocznie) wg komunikatów Prezesa GUS.
+// Rok 2026: wartość szacunkowa (oficjalny komunikat roczny GUS za 2026 r. publikowany jest w styczniu 2027 r.).
 const GUS_CPI_ANNUAL = {
   2015: -0.9,
   2016: -0.6,
@@ -13,9 +15,10 @@ const GUS_CPI_ANNUAL = {
   2022: 14.4,
   2023: 11.4,
   2024: 3.6,
-  2025: 4.1,
-  2026: 3.4,
+  2025: 3.6,
+  2026: 3.2,
 };
+const ESTIMATED_YEARS = new Set([2026]);
 
 const YEARS = Object.keys(GUS_CPI_ANNUAL).map(Number);
 
@@ -63,15 +66,18 @@ export default function InflationCalculatorPage({ theme }) {
             <label style={{ fontSize: 13 }}>
               <div style={{ marginBottom: 4, color: theme.textSecondary }}>Rok bazowy</div>
               <select value={fromYear} onChange={(e) => setFromYear(Number(e.target.value))} style={inputStyle}>
-                {YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
+                {YEARS.map((y) => <option key={y} value={y}>{y}{ESTIMATED_YEARS.has(y) ? " (szacunek)" : ""}</option>)}
               </select>
             </label>
             <label style={{ fontSize: 13 }}>
               <div style={{ marginBottom: 4, color: theme.textSecondary }}>Rok końcowy</div>
               <select value={toYear} onChange={(e) => setToYear(Number(e.target.value))} style={inputStyle}>
-                {YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
+                {YEARS.map((y) => <option key={y} value={y}>{y}{ESTIMATED_YEARS.has(y) ? " (szacunek)" : ""}</option>)}
               </select>
             </label>
+            <div style={{ fontSize: 11.5, color: theme.textMuted, lineHeight: 1.5 }}>
+              Lata 2015–2025: oficjalne średnioroczne wskaźniki CPI publikowane przez Prezesa GUS (m.in. 2025: 3,6%). Rok 2026 jest wartością szacunkową (oficjalny komunikat roczny GUS za 2026 r. ukaże się w styczniu 2027 r.).
+            </div>
           </div>
         </div>
 

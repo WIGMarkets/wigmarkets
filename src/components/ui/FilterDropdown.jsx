@@ -42,7 +42,6 @@ export default function FilterDropdown({ options, value, onChange, theme, minWid
           fontSize: 12,
           cursor: "pointer",
           fontFamily: "inherit",
-          outline: "none",
           transition: "border-color 0.15s",
           textAlign: "left",
           lineHeight: 1.4,

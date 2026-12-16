@@ -1,63 +1,55 @@
 import { useIsMobile } from "../../../hooks/useIsMobile.js";
 import Icon from "../Icon.jsx";
 
-function StarRating({ value, max = 5 }) {
-  return (
-    <span style={{ display: "inline-flex", gap: 1 }}>
-      {Array.from({ length: max }, (_, i) => (
-        <Icon key={i} name={i < value ? "star-filled" : "star"} size={14} color={i < value ? "#f0883e" : "#484f58"} />
-      ))}
-    </span>
-  );
-}
-
+// Dane orientacyjne (stan na grudzień 2026) — bez arbitralnych ocen gwiazdkowych (dyrektywa Omnibus).
 const BROKER_DATA = [
-  { name: "XTB", minDeposit: "0 zł", commissionGPW: "0% (do 100k EUR/m-c)", commissionUS: "0% (do 100k EUR/m-c)", platform: "xStation 5", demo: "Tak", ikeIkze: "Nie", rating: 5 },
-  { name: "mBank eMakler", minDeposit: "0 zł", commissionGPW: "0,19% (min. 3 zł)", commissionUS: "0,29% (min. 19 zł)", platform: "eMakler", demo: "Nie", ikeIkze: "Tak (IKE)", rating: 4 },
-  { name: "DM BOŚ", minDeposit: "0 zł", commissionGPW: "0,18% (min. 3 zł)", commissionUS: "0,29% (min. 19 zł)", platform: "BossaWeb", demo: "Tak", ikeIkze: "Tak (IKE+IKZE)", rating: 4 },
-  { name: "PKO BP BM", minDeposit: "0 zł", commissionGPW: "0,20% (min. 5 zł)", commissionUS: "0,30% (min. 19 zł)", platform: "iPKO Inwestycje", demo: "Nie", ikeIkze: "Tak (IKE+IKZE)", rating: 3 },
-  { name: "Pekao BM", minDeposit: "0 zł", commissionGPW: "0,19% (min. 5 zł)", commissionUS: "0,30% (min. 19 zł)", platform: "Pekao24 Makler", demo: "Nie", ikeIkze: "Tak (IKE+IKZE)", rating: 3 },
-  { name: "Santander BM", minDeposit: "0 zł", commissionGPW: "0,19% (min. 3 zł)", commissionUS: "0,29% (min. 19 zł)", platform: "Santander Makler", demo: "Nie", ikeIkze: "Tak (IKE)", rating: 3 },
+  { name: "XTB", minDeposit: "0 zł", commissionGPW: "0% do 100 tys. EUR/m-c (powyżej 0,2%)", commissionUS: "0% do 100 tys. EUR/m-c (+ 0,5% przewalut.)", platform: "xStation 5", demo: "Tak (CFD)", ikeIkze: "Tak (IKE, IKZE)" },
+  { name: "mBank eMakler", minDeposit: "0 zł", commissionGPW: "std. 0,39% (min. 5 zł)", commissionUS: "std. 0,29% (min. 19 zł)", platform: "eMakler", demo: "Nie", ikeIkze: "Tak (IKE, IKZE)" },
+  { name: "DM BOŚ", minDeposit: "0 zł", commissionGPW: "std. 0,38% (min. 5 zł)", commissionUS: "std. 0,29% (min. 19 zł)", platform: "bossaWeb / bossaMobile", demo: "Tak", ikeIkze: "Tak (IKE, IKZE)" },
+  { name: "BM PKO BP", minDeposit: "0 zł", commissionGPW: "std. 0,39% (min. 5 zł)", commissionUS: "std. 0,29% (min. 19 zł)", platform: "iPKO Inwestycje / Supermakler", demo: "Nie", ikeIkze: "Tak (IKE, IKZE)" },
+  { name: "BM Pekao", minDeposit: "0 zł", commissionGPW: "std. 0,39% (min. 5 zł)", commissionUS: "std. 0,29% (min. 19 zł)", platform: "Pekao24Makler", demo: "Nie", ikeIkze: "Tak (IKE, IKZE)" },
+  { name: "BM Santander", minDeposit: "0 zł", commissionGPW: "std. 0,39% (min. 5 zł)", commissionUS: "std. 0,29% (min. 19 zł)", platform: "Inwestor online", demo: "Nie", ikeIkze: "Tak (IKE, IKZE)" },
 ];
 
 const ETF_DATA = [
-  { name: "Beta ETF WIG20TR", ticker: "BETAW20TR", index: "WIG20TR", ter: "0,50%", aum: "~200 mln PLN", dywidendy: "Akumulacja", provider: "AgioFunds TFI" },
-  { name: "Beta ETF mWIG40TR", ticker: "BETAM40TR", index: "mWIG40TR", ter: "0,50%", aum: "~60 mln PLN", dywidendy: "Akumulacja", provider: "AgioFunds TFI" },
-  { name: "Beta ETF S&P500 PLN", ticker: "BETASP500", index: "S&P 500", ter: "0,50%", aum: "~150 mln PLN", dywidendy: "Akumulacja", provider: "AgioFunds TFI" },
-  { name: "Beta ETF Nasdaq-100", ticker: "BETANAS100", index: "Nasdaq-100", ter: "0,55%", aum: "~80 mln PLN", dywidendy: "Akumulacja", provider: "AgioFunds TFI" },
-  { name: "Lyxor WIG20 UCITS", ticker: "LYX0YD", index: "WIG20", ter: "0,45%", aum: "~300 mln PLN", dywidendy: "Akumulacja", provider: "Lyxor/Amundi" },
-  { name: "iShares Core MSCI World", ticker: "IWDA", index: "MSCI World", ter: "0,20%", aum: ">50 mld USD", dywidendy: "Akumulacja", provider: "BlackRock iShares" },
+  { name: "Beta ETF WIG20TR", ticker: "ETFBW20TR", index: "WIG20TR", ter: "0,40%", dywidendy: "Akumulacja", provider: "AgioFunds TFI / Beta ETF" },
+  { name: "Beta ETF mWIG40TR", ticker: "ETFBM40TR", index: "mWIG40TR", ter: "0,80%", dywidendy: "Akumulacja", provider: "AgioFunds TFI / Beta ETF" },
+  { name: "Beta ETF sWIG80TR", ticker: "ETFBS80TR", index: "sWIG80TR", ter: "0,90%", dywidendy: "Akumulacja", provider: "AgioFunds TFI / Beta ETF" },
+  { name: "Beta ETF S&P 500 PLN-Hedged", ticker: "ETFBSPXPL", index: "S&P 500 (hedged PLN)", ter: "0,90%", dywidendy: "Akumulacja", provider: "AgioFunds TFI / Beta ETF" },
+  { name: "Beta ETF Nasdaq-100 PLN-Hedged", ticker: "ETFBNDXPL", index: "Nasdaq-100 (hedged PLN)", ter: "0,90%", dywidendy: "Akumulacja", provider: "AgioFunds TFI / Beta ETF" },
+  { name: "iShares Core MSCI World", ticker: "IWDA", index: "MSCI World", ter: "0,20%", dywidendy: "Akumulacja", provider: "BlackRock iShares" },
 ];
 
 const IKE_IKZE_DATA = [
   { cecha: "Pełna nazwa", ike: "Indywidualne Konto Emerytalne", ikze: "Indywidualne Konto Zabezpieczenia Emerytalnego" },
-  { cecha: "Limit wpłat 2026", ike: "~23 472 zł", ikze: "~9 388 zł (14 082 zł — samozatr.)" },
+  { cecha: "Limit wpłat 2026", ike: "28 260 zł", ikze: "11 304 zł (16 956 zł — JDG)" },
+  { cecha: "Limit wpłat 2027", ike: "30 099 zł", ikze: "12 039,60 zł (18 059,40 zł — JDG)" },
   { cecha: "Ulga przy wpłacie", ike: "Brak", ikze: "Odliczenie od dochodu (PIT)" },
-  { cecha: "Podatek przy wypłacie", ike: "0% (po 60. r.ż.)", ikze: "10% ryczałt (po 65. r.ż.)" },
-  { cecha: "Wcześniejsza wypłata", ike: "Możliwa (19% podatku)", ikze: "Możliwa (pełne opodatkowanie PIT)" },
-  { cecha: "Dostępne instrumenty", ike: "Akcje, ETF, obligacje, fundusze", ikze: "Akcje, ETF, obligacje, fundusze" },
-  { cecha: "Liczba kont", ike: "Jedno", ikze: "Jedno" },
-  { cecha: "Transfer do innej instytucji", ike: "Tak (bezpłatnie)", ikze: "Tak (bezpłatnie)" },
-  { cecha: "Dla kogo najlepsze", ike: "Oszczędzający długoterminowo", ikze: "Osoby z wyższym PIT (32%)" },
+  { cecha: "Podatek przy wypłacie", ike: "0% (po 60. r.ż. lub 55. r.ż. przy emeryturze)", ikze: "10% ryczałt od całej kwoty (po 65. r.ż.)" },
+  { cecha: "Wcześniejsza wypłata", ike: "Zwrot częściowy lub całości (19% Belki od zysku)", ikze: "Tylko zwrot całości (doliczenie do skali PIT 12%/32%)" },
+  { cecha: "Dostępne instrumenty", ike: "Akcje, ETF, obligacje, fundusze (wg oferty instytucji)", ikze: "Akcje, ETF, obligacje, fundusze (wg oferty instytucji)" },
+  { cecha: "Liczba kont na osobę", ike: "Jedno (1 PESEL)", ikze: "Jedno (1 PESEL)" },
+  { cecha: "Transfer do innej instytucji", ike: "Bezpłatny po 12 mies. od zawarcia umowy (art. 13 ust. 4)", ikze: "Bezpłatny po 12 mies. od zawarcia umowy (art. 13 ust. 4)" },
+  { cecha: "Charakterystyka podatkowa", ike: "Zwolnienie z 19% Belki przy długim horyzoncie", ikze: "Korzystne szczególnie w II progu PIT (32%)" },
 ];
 
 const OBLIGACJE_DATA = [
-  { nazwa: "OTS (3-mies.)", okres: "3 miesiące", oproc: "~3,00% stałe", typ: "Stałe", minKwota: "100 zł", wykup: "Po 3 mies.", indeksacja: "Nie" },
-  { nazwa: "ROR (1-roczne)", okres: "1 rok", oproc: "~6,00% (zm.)", typ: "Zmienne (WIBOR)", minKwota: "100 zł", wykup: "Po 1 roku", indeksacja: "Nie" },
-  { nazwa: "DOR (2-letnie)", okres: "2 lata", oproc: "~6,10% (zm.)", typ: "Zmienne (WIBOR)", minKwota: "100 zł", wykup: "Po 2 latach", indeksacja: "Nie" },
-  { nazwa: "TOS (3-letnie)", okres: "3 lata", oproc: "~6,20% (zm.)", typ: "Zmienne (WIBOR)", minKwota: "100 zł", wykup: "Po 3 latach", indeksacja: "Nie" },
-  { nazwa: "COI (4-letnie)", okres: "4 lata", oproc: "~6,55% (1. rok), potem inflacja + marża", typ: "Indeks. inflacją", minKwota: "100 zł", wykup: "Po 4 latach", indeksacja: "Tak" },
-  { nazwa: "EDO (10-letnie)", okres: "10 lat", oproc: "~6,80% (1. rok), potem inflacja + marża", typ: "Indeks. inflacją", minKwota: "100 zł", wykup: "Po 10 latach", indeksacja: "Tak" },
-  { nazwa: "ROS (rodzinne 6-l.)", okres: "6 lat", oproc: "~6,75% (1. rok), potem inflacja + marża", typ: "Indeks. inflacją", minKwota: "100 zł", wykup: "Po 6 latach", indeksacja: "Tak" },
-  { nazwa: "ROD (rodzinne 12-l.)", okres: "12 lat", oproc: "~7,05% (1. rok), potem inflacja + marża", typ: "Indeks. inflacją", minKwota: "100 zł", wykup: "Po 12 latach", indeksacja: "Tak" },
+  { nazwa: "OTS (3-mies.)", okres: "3 miesiące", oproc: "2,00% stałe", typ: "Stałe", minKwota: "100 zł", wykup: "0,00 zł (bez odsetek)", indeksacja: "Nie" },
+  { nazwa: "ROR (1-roczne)", okres: "1 rok", oproc: "4,00% (1. mies.), potem stopa ref. NBP", typ: "Zmienne (stopa ref. NBP)", minKwota: "100 zł", wykup: "0,50 zł/szt.", indeksacja: "Nie" },
+  { nazwa: "DOR (2-letnie)", okres: "2 lata", oproc: "4,15% (1. mies.), potem NBP + 0,15%", typ: "Zmienne (stopa ref. NBP)", minKwota: "100 zł", wykup: "0,70 zł/szt.", indeksacja: "Nie" },
+  { nazwa: "TOS (3-letnie)", okres: "3 lata", oproc: "4,40% stałe (kapitalizacja roczna)", typ: "Stałe", minKwota: "100 zł", wykup: "1,00 zł/szt.", indeksacja: "Nie" },
+  { nazwa: "COI (4-letnie)", okres: "4 lata", oproc: "4,75% (1. rok), potem CPI + 1,50%", typ: "Indeksowane inflacją", minKwota: "100 zł", wykup: "2,00 zł/szt.", indeksacja: "Tak" },
+  { nazwa: "EDO (10-letnie)", okres: "10 lat", oproc: "5,35% (1. rok), potem CPI + 2,00%", typ: "Indeksowane inflacją", minKwota: "100 zł", wykup: "3,00 zł/szt.", indeksacja: "Tak" },
+  { nazwa: "ROS (rodzinne 6-l.)", okres: "6 lat", oproc: "5,00% (1. rok), potem CPI + 2,00%", typ: "Indeksowane inflacją (800+)", minKwota: "100 zł", wykup: "2,00 zł/szt.", indeksacja: "Tak" },
+  { nazwa: "ROD (rodzinne 12-l.)", okres: "12 lat", oproc: "5,60% (1. rok), potem CPI + 2,50%", typ: "Indeksowane inflacją (800+)", minKwota: "100 zł", wykup: "3,00 zł/szt.", indeksacja: "Tak" },
 ];
 
 const APP_DATA = [
-  { name: "XTB xStation", gpw: "Tak", rynkiZagr: "16 giełd", prowizje: "0% (do 100k EUR)", ui: 5, minWplata: "0 zł", demo: "Tak", rating: 5 },
-  { name: "mBank eMakler", gpw: "Tak", rynkiZagr: "6 giełd", prowizje: "0,19% (min. 3 zł)", ui: 4, minWplata: "0 zł", demo: "Nie", rating: 4 },
-  { name: "Bossa Mobile", gpw: "Tak", rynkiZagr: "8 giełd", prowizje: "0,18% (min. 3 zł)", ui: 3, minWplata: "0 zł", demo: "Tak", rating: 4 },
-  { name: "Revolut", gpw: "Nie", rynkiZagr: "USA, EU", prowizje: "0% (do limitu)", ui: 5, minWplata: "0 zł", demo: "Nie", rating: 3 },
-  { name: "eToro", gpw: "Nie", rynkiZagr: "17 giełd", prowizje: "0% (akcje), spread (CFD)", ui: 4, minWplata: "200 USD", demo: "Tak", rating: 3 },
+  { name: "XTB xStation", gpw: "Tak", rynkiZagr: "Wybrane giełdy USA/EU", prowizje: "0% do 100 tys. EUR/m-c (akcje/ETF)", minWplata: "0 zł", demo: "Tak (CFD)", ikeIkze: "Tak (IKE, IKZE)" },
+  { name: "mBank eMakler", gpw: "Tak", rynkiZagr: "Wybrane giełdy USA/EU", prowizje: "std. 0,39% GPW (min. 5 zł)", minWplata: "0 zł", demo: "Nie", ikeIkze: "Tak (IKE, IKZE)" },
+  { name: "bossaMobile (DM BOŚ)", gpw: "Tak", rynkiZagr: "Wybrane giełdy USA/EU", prowizje: "std. 0,38% GPW (min. 5 zł)", minWplata: "0 zł", demo: "Tak", ikeIkze: "Tak (IKE, IKZE)" },
+  { name: "Revolut", gpw: "Nie", rynkiZagr: "USA, wybrane EU", prowizje: "Wg planu (limit darmowych zleceń)", minWplata: "wg regulaminu", demo: "Nie", ikeIkze: "Nie" },
+  { name: "eToro", gpw: "Nie", rynkiZagr: "Wybrane giełdy USA/EU", prowizje: "Wg TOiP (akcje + spread CFD)", minWplata: "od 50 USD (wg regionu)", demo: "Tak", ikeIkze: "Nie" },
 ];
 
 const ZLECENIA_DATA = [
@@ -70,42 +62,46 @@ const ZLECENIA_DATA = [
   { typ: "Trailing Stop", opis: "Stop loss podążający za ceną w górę", kiedy: "Ochrona rosnących zysków", ryzyko: "Luki cenowe", realizacja: "Dynamiczna", szybkosc: "Warunkowa" },
 ];
 
+const CFD_WARNING = "Uwaga (ESMA / KNF): Wybrane podmioty w zestawieniu oferują również kontrakty CFD. Kontrakty CFD są złożonymi instrumentami i wiążą się z dużym ryzykiem szybkiej utraty środków pieniężnych z powodu dźwigni finansowej. Przed otwarciem rachunku sprawdź aktualny kwartalny odsetek rachunków detalicznych odnotowujących straty oraz pełną Tabelę Opłat i Prowizji (TOiP) bezpośrednio u wybranego brokera. Zestawienie ma charakter wyłącznie edukacyjny i nie stanowi rekomendacji.";
+
 const TABLE_CONFIG = {
   brokerComparison: {
-    headers: ["Broker", "Min. depozyt", "Prowizja GPW", "Prowizja USA", "Platforma", "Demo", "IKE/IKZE", "Ocena"],
+    headers: ["Broker", "Min. depozyt", "Prowizja GPW (online)", "Prowizja USA", "Platforma", "Demo", "IKE/IKZE"],
     rows: BROKER_DATA,
-    getRow: (row) => [row.name, row.minDeposit, row.commissionGPW, row.commissionUS, row.platform, row.demo, row.ikeIkze, <StarRating value={row.rating} />],
-    subtitle: "Dane na luty 2026 · Zawsze sprawdzaj aktualne warunki u brokera",
+    getRow: (row) => [row.name, row.minDeposit, row.commissionGPW, row.commissionUS, row.platform, row.demo, row.ikeIkze],
+    subtitle: "Dane orientacyjne (stan na grudzień 2026) · Prowizje promocyjne mogą się różnić — zweryfikuj aktualną TOiP brokera",
+    footnote: CFD_WARNING,
   },
   etfComparison: {
-    headers: ["ETF", "Ticker", "Indeks", "TER", "AUM", "Dywidendy", "Provider"],
+    headers: ["ETF", "Ticker", "Indeks", "TER", "Dywidendy", "Dostawca"],
     rows: ETF_DATA,
-    getRow: (row) => [row.name, row.ticker, row.index, row.ter, row.aum, row.dywidendy, row.provider],
-    subtitle: "Dane na luty 2026 · Sprawdź aktualne parametry u emitenta",
+    getRow: (row) => [row.name, row.ticker, row.index, row.ter, row.dywidendy, row.provider],
+    subtitle: "Dane orientacyjne (stan na grudzień 2026) · Sprawdź aktualny dokument KID u emitenta",
   },
   ikeIkzeComparison: {
     headers: ["Cecha", "IKE", "IKZE"],
     rows: IKE_IKZE_DATA,
     getRow: (row) => [row.cecha, row.ike, row.ikze],
-    subtitle: "Dane na 2026 rok · Limity wpłat aktualizowane corocznie",
+    subtitle: "Oficjalne limity 2026 i 2027 (obwieszczenia MRPiPS) · Stan prawny na grudzień 2026",
   },
   obligacjeComparison: {
-    headers: ["Obligacja", "Okres", "Oprocentowanie", "Typ", "Min. kwota", "Wykup", "Indeksacja"],
+    headers: ["Obligacja", "Okres", "Oprocentowanie (emisja XII 2026)", "Typ", "Min. kwota", "Przedterm. wykup", "Indeksacja"],
     rows: OBLIGACJE_DATA,
     getRow: (row) => [row.nazwa, row.okres, row.oproc, row.typ, row.minKwota, row.wykup, row.indeksacja],
-    subtitle: "Dane orientacyjne na luty 2026 · Sprawdź aktualne warunki na obligacjeskarbowe.pl",
+    subtitle: "Dane orientacyjne dla emisji grudzień 2026 · Sprawdź aktualne listy emisyjne na obligacjeskarbowe.pl (PKO BP i Bank Pekao S.A.)",
   },
   appComparison: {
-    headers: ["Aplikacja", "GPW", "Rynki zagr.", "Prowizje", "UI/UX", "Min. wpłata", "Demo", "Ocena"],
+    headers: ["Aplikacja", "GPW", "Rynki zagr.", "Prowizje (orientacyjne)", "Min. wpłata", "Demo", "IKE/IKZE"],
     rows: APP_DATA,
-    getRow: (row) => [row.name, row.gpw, row.rynkiZagr, row.prowizje, <StarRating value={row.ui} />, row.minWplata, row.demo, <StarRating value={row.rating} />],
-    subtitle: "Dane na luty 2026 · Warunki mogą się zmieniać",
+    getRow: (row) => [row.name, row.gpw, row.rynkiZagr, row.prowizje, row.minWplata, row.demo, row.ikeIkze],
+    subtitle: "Dane orientacyjne (stan na grudzień 2026) · Warunki i opłaty mogą ulegać zmianie — zweryfikuj w TOiP",
+    footnote: CFD_WARNING,
   },
   zleceniaComparison: {
     headers: ["Typ zlecenia", "Opis", "Kiedy używać", "Ryzyko", "Realizacja", "Szybkość"],
     rows: ZLECENIA_DATA,
     getRow: (row) => [row.typ, row.opis, row.kiedy, row.ryzyko, row.realizacja, row.szybkosc],
-    subtitle: "Typy zleceń dostępne na GPW",
+    subtitle: "Typy zleceń dostępne na GPW (szczegóły w Szczegółowych Zasadach Obrotu Giełdowego)",
   },
 };
 
@@ -118,10 +114,10 @@ function ScrollHint({ theme }) {
   );
 }
 
-export default function ComparisonTable({ title = "Porównanie kont maklerskich 2026", data = "brokerComparison", theme }) {
+export default function ComparisonTable({ title = "Porównanie kont maklerskich", data = "brokerComparison", theme }) {
   const isMobile = useIsMobile();
   const config = TABLE_CONFIG[data] || TABLE_CONFIG.brokerComparison;
-  const { headers, rows, getRow, subtitle } = config;
+  const { headers, rows, getRow, subtitle, footnote } = config;
 
   return (
     <div style={{
@@ -156,6 +152,11 @@ export default function ComparisonTable({ title = "Porównanie kont maklerskich 
           </tbody>
         </table>
       </div>
+      {footnote && (
+        <div style={{ padding: "10px 16px", fontSize: 11, color: theme.textSecondary, lineHeight: 1.55, borderTop: `1px solid ${theme.border}` }}>
+          {footnote}
+        </div>
+      )}
     </div>
   );
 }

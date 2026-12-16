@@ -10,7 +10,7 @@ function formatDate(dateStr) {
 }
 
 export default function AnalysisCard({ analysis, theme }) {
-  const { ticker, name, title, summary, recommendation, publishedAt, currentMetrics } = analysis;
+  const { ticker, name, title, summary, publishedAt, currentMetrics } = analysis;
 
   return (
     <Link
@@ -44,7 +44,7 @@ export default function AnalysisCard({ analysis, theme }) {
               <span style={{ fontSize: 13, color: theme.textMuted, fontFamily: "var(--font-ui)" }}>{name}</span>
             </div>
           </div>
-          <RecommendationBadge recommendation={recommendation} />
+          <RecommendationBadge label="Profil spółki" />
         </div>
 
         {/* Title */}

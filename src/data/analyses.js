@@ -1,11 +1,12 @@
 /**
- * Fundamental analyses for top GPW companies.
+ * Fundamental company profiles for top GPW companies (purely descriptive, educational).
  *
- * Each analysis contains: company profile, financial results, valuation,
- * dividend policy, risks, and summary with recommendation.
+ * UWAGA PRAWNA (MAR art. 20 / Rozp. delegowane UE 2016/958):
+ * Plik NIE może zawierać rekomendacji inwestycyjnych ("Kupuj", "Trzymaj", "Sprzedaj"),
+ * cen docelowych (targetPrice), szacunków wartości godziwej ani progów wejścia/wyjścia.
  *
  * 10 companies: PKN, PKO, KGH, EBP, PEO, PZU, ING, DNP, LPP, CDR
- * Last updated: 2026-02-26
+ * Last updated: 2026-12-16
  */
 
 export const ANALYSES = [
@@ -13,13 +14,11 @@ export const ANALYSES = [
     ticker: "PKN",
     slug: "pkn-orlen",
     name: "PKN Orlen",
-    title: "Analiza fundamentalna PKN Orlen — lider transformacji energetycznej w Polsce",
-    author: "WIGmarkets Research",
+    title: "Profil fundamentalny PKN Orlen — koncern multienergetyczny w Polsce",
+    author: "Zespół Analiz WIGmarkets.pl",
     publishedAt: "2026-02-20",
-    updatedAt: "2026-02-26",
-    summary: "PKN Orlen to największy koncern paliwowo-energetyczny w Europie Środkowej po przejęciach Lotosu, PGNiG i Energi. Spółka realizuje ambitną strategię transformacji w kierunku zielonej energii, jednocześnie generując stabilne przepływy pieniężne z segmentu rafineryjnego i detalicznego.",
-    recommendation: "Trzymaj",
-    targetPrice: 72,
+    updatedAt: "2026-12-16",
+    summary: "ORLEN S.A. (PKN) to największy koncern paliwowo-energetyczny w Europie Środkowej po połączeniach z Grupą Lotos, PGNiG i Energą. Spółka realizuje strategię transformacji w kierunku energetyki odnawialnej przy zachowaniu segmentu rafineryjnego, petrochemicznego i detalicznego.",
     currentMetrics: {
       pe: 7.2,
       pb: 0.85,
@@ -49,7 +48,7 @@ export const ANALYSES = [
         title: "Wyniki finansowe",
         content: `Wyniki PKN Orlen za 2025 rok były solidne, choć niższe od rekordowego 2022 roku, co było oczekiwane po normalizacji marż rafineryjnych.
 
-**Kluczowe dane za 2025:**
+**Kluczowe dane orientacyjne za 2025 (stan na luty 2026 r., przed audytem rocznym):**
 - Przychody: ~280 mld zł (spadek o 8% r/r, głównie przez niższe ceny ropy)
 - EBITDA LIFO: ~32 mld zł (wzrost o 5% r/r dzięki poprawie w segmencie energetyki)
 - Zysk netto: ~12 mld zł (stabilnie r/r)
@@ -75,9 +74,9 @@ Marże rafineryjne w 2025 r. ustabilizowały się na poziomie ok. 10-12 USD/bbl 
 | EV/EBITDA | 4,1x | 5,8x |
 | Stopa dywidendy | 5,8% | 4,2% |
 
-**Wycena DCF:** Przy WACC 9,5% i terminalnym tempie wzrostu 1,5%, model DCF sugeruje wartość godziwą na poziomie ok. 72-78 zł na akcję.
+**Kontekst wskaźnikowy:** Historycznie spółki multienergetyczne z regionu CEE notowane były z dyskontem mnożnikowym wobec zachodnioeuropejskich odpowiedników, co odzwierciedla strukturę akcjonariatu, profil regulacyjny oraz wysokie nakłady inwestycyjne (capex).
 
-**Katalizatory wzrostu:**
+**Czynniki obserwowane przez rynek:**
 - Realizacja synergii z przejęć (cel: 3,5 mld zł rocznie do 2027)
 - Rozwój segmentu OZE (morskie farmy wiatrowe na Bałtyku)
 - Potencjalne włączenie do indeksów ESG po poprawie ratingu`,
@@ -117,42 +116,37 @@ Przy obecnej cenie akcji stopa dywidendy wynosi ok. 5,8% — atrakcyjna na tle p
       },
       {
         id: "podsumowanie",
-        title: "Podsumowanie i rekomendacja",
-        content: `PKN Orlen to stabilna spółka dywidendowa z atrakcyjną wyceną fundamentalną. P/E poniżej 8x i stopa dywidendy blisko 6% stanowią solidną podstawę inwestycyjną.
+        title: "Podsumowanie profilu spółki",
+        content: `ORLEN S.A. to zintegrowany koncern multienergetyczny łączący segmenty rafineryjny, detaliczny, wydobywczy i energetyczny.
 
-**Argumenty za (bull case):**
-- Atrakcyjna wycena z istotnym dyskontem do europejskich rówieśników
-- Stabilna i rosnąca dywidenda
-- Dywersyfikacja źródeł przychodów zmniejsza cykliczność
-- Duży portfel projektów OZE
+**Główne atuty biznesowe:**
+- Zdywersyfikowany profil przychodów (paliwa, detal, energetyka, gaz)
+- Zadeklarowana polityka regularnych wypłat dywidendy
+- Duży portfel projektów OZE i transformacji energetycznej
 
-**Argumenty przeciw (bear case):**
-- Ryzyko polityczne jako spółka z udziałem SP
-- Ogromne nakłady inwestycyjne mogą ograniczyć zwrot na kapitale
-- Normalizacja marż rafineryjnych
-- Potencjalne obciążenie ESG przez segment wydobywczy
+**Główne czynniki ryzyka:**
+- Ryzyko polityczne i regulacyjne (udział Skarbu Państwa)
+- Wysokie nakłady inwestycyjne (capex) na transformację energetyczną
+- Cykliczność marż rafineryjnych i cen ropy naftowej
+- Koszty regulacji klimatycznych (EU ETS)
 
-**Rekomendacja: Trzymaj** z ceną docelową 72 zł. Spółka jest fair wyceniona z uwzględnieniem dywidendy. Warto trzymać jako stabilny składnik portfela dywidendowego. Kupno przy spadku kursu poniżej 60 zł.
-
-*Niniejsza analiza nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa. Decyzje inwestycyjne podejmowane są na własne ryzyko.*`,
+*Materiał ma charakter wyłącznie informacyjno-edukacyjny i opisowy. Nie stanowi rekomendacji inwestycyjnej ani porady inwestycyjnej w rozumieniu przepisów prawa (rozporządzenie MAR).*`,
       },
     ],
     seo: {
-      title: "PKN Orlen (PKN) — analiza fundamentalna | WIGmarkets.pl",
-      description: "Kompleksowa analiza fundamentalna PKN Orlen: wyniki finansowe, wycena, dywidenda, ryzyka. P/E 7,2x, stopa dywidendy 5,8%. Rekomendacja: Trzymaj.",
+      title: "PKN Orlen (PKN) — profil fundamentalny | WIGmarkets.pl",
+      description: "Profil fundamentalny ORLEN S.A. (PKN): segmenty biznesowe, dane historyczne, wskaźniki sektorowe, polityka dywidendowa oraz czynniki ryzyka.",
     },
   },
   {
     ticker: "PKO",
     slug: "pko-bp",
     name: "PKO BP",
-    title: "Analiza fundamentalna PKO BP — największy bank w Polsce",
-    author: "WIGmarkets Research",
+    title: "Profil fundamentalny PKO BP — największy bank w Polsce",
+    author: "Zespół Analiz WIGmarkets.pl",
     publishedAt: "2026-02-20",
-    updatedAt: "2026-02-26",
-    summary: "PKO Bank Polski to największy bank w Polsce pod względem aktywów, depozytów i liczby klientów. Spółka konsekwentnie generuje wysokie zyski dzięki środowisku podwyższonych stóp procentowych i rosnącej marży odsetkowej.",
-    recommendation: "Kupuj",
-    targetPrice: 72,
+    updatedAt: "2026-12-16",
+    summary: "PKO Bank Polski to największy bank w Polsce pod względem aktywów, depozytów i liczby klientów. Wyniki finansowe banku są silnie powiązane z poziomem stóp procentowych NBP, dynamiką akcji kredytowej i rezerwami prawnymi.",
     currentMetrics: {
       pe: 8.5,
       pb: 1.45,
@@ -180,9 +174,9 @@ Grupa kapitałowa obejmuje m.in. PKO TFI, PKO Leasing, PKO Faktoring oraz spół
       {
         id: "wyniki",
         title: "Wyniki finansowe",
-        content: `PKO BP notuje rekordowe wyniki dzięki utrzymaniu wysokich stóp procentowych w Polsce (referencyjna 5,75%).
+        content: `Wyniki PKO BP w okresie wysokich stóp procentowych (2023–2025) wspierała podwyższona marża odsetkowa netto; późniejszy cykl obniżek stóp NBP (w 2026 r. stopa referencyjna spadła do 3,75%) stanowi istotny czynnik wrażliwości wyniku odsetkowego.
 
-**Kluczowe dane za 2025:**
+**Kluczowe dane orientacyjne za 2025 (stan na luty 2026 r.):**
 - Wynik z tytułu odsetek: ~19,5 mld zł (+3% r/r)
 - Wynik z tytułu prowizji: ~4,8 mld zł (+5% r/r)
 - Koszty działania: ~9,2 mld zł (C/I ratio ~38%)
@@ -208,9 +202,9 @@ Kluczowym ryzykiem jest potencjalne obniżenie stóp procentowych przez RPP w 20
 | ROE | 17,1% | 14,5% |
 | Stopa dywidendy | 6,2% | 5,5% |
 
-**Wycena metodą Gordona:** Przy ROE 15% (normalizowane po obniżce stóp), koszcie kapitału 11% i stopie wzrostu 3%, uzasadniony P/B = 1,5x → cena docelowa ~72 zł.
+**Kontekst wyceny banków:** Wycena wskaźnikowa banków (P/B, P/E) zależy przede wszystkim od oczekiwanej rentowności kapitału (ROE) w cyklu stóp procentowych, kosztu ryzyka oraz kosztów prawnych.
 
-**Katalizatory:** Konsolidacja sektora bankowego, rozwój bankowości cyfrowej, potencjalny program rządowego kredytu mieszkaniowego.`,
+**Czynniki obserwowane przez rynek:** Konsolidacja sektora bankowego, rozwój bankowości cyfrowej, dynamika kredytów hipotecznych i korporacyjnych.`,
       },
       {
         id: "dywidenda",
@@ -222,9 +216,7 @@ Kluczowym ryzykiem jest potencjalne obniżenie stóp procentowych przez RPP w 20
 - 2024 (za 2023): 2,80 zł/akcję
 - 2023 (za 2022): 1,75 zł/akcję (powrót po przerwie covidowej)
 
-**Polityka:** Bank dąży do wypłaty 50-75% zysku netto. Przy obecnych rekordowych zyskach przestrzeń do dywidendy jest duża. Payout ratio za 2024 rok wyniósł ok. 52%.
-
-Oczekujemy utrzymania dywidendy na poziomie co najmniej 3,50 zł/akcję w kolejnych latach, co przy obecnej cenie daje stopę dywidendy powyżej 6%.`,
+**Polityka:** Bank deklaruje możliwość wypłaty dywidendy przy spełnieniu indywidualnych kryteriów kapitałowych KNF. Szczegółowe kwoty wypłat publikowane są każdorazowo w raportach bieżących ESPI i uchwałach WZA.`,
       },
       {
         id: "ryzyka",
@@ -245,33 +237,29 @@ Skarb Państwa posiada ok. 29,4% akcji — ryzyko decyzji niezgodnych z interese
       },
       {
         id: "podsumowanie",
-        title: "Podsumowanie i rekomendacja",
-        content: `PKO BP to solidny wybór dla inwestora szukającego ekspozycji na polski sektor bankowy. Dominująca pozycja rynkowa, wysokie ROE i atrakcyjna dywidenda kompensują ryzyka regulacyjne i polityczne.
+        title: "Podsumowanie profilu spółki",
+        content: `PKO BP to największy bank uniwersalny w Polsce, łączący wysoką skalę działania w bankowości detalicznej i korporacyjnej z ekspozycją na krajowy cykl makroekonomiczny.
 
-**Bull case:** ROE powyżej 15% nawet po obniżkach stóp, rosnąca dywidenda, konsolidacja sektora
-**Bear case:** Agresywne obniżki stóp, przedłużone wakacje kredytowe, wyższe rezerwy CHF
+**Główne atuty:** skala działalności, wysoki udział w depozytach i kredytach, rozwinięta bankowość mobilna (IKO)
+**Główne czynniki ryzyka:** wrażliwość marży odsetkowej na obniżki stóp NBP, rezerwy prawne (kredyty walutowe), podatek bankowy i wymogi regulacyjne
 
-**Rekomendacja: Kupuj** z ceną docelową 72 zł. Spółka jest atrakcyjnie wyceniona przy P/E 8,5x i dywidendzie ponad 6%. Idealny komponent portfela dywidendowego.
-
-*Niniejsza analiza nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa.*`,
+*Materiał ma charakter wyłącznie informacyjno-edukacyjny i opisowy. Nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa (rozporządzenie MAR).*`,
       },
     ],
     seo: {
-      title: "PKO BP (PKO) — analiza fundamentalna | WIGmarkets.pl",
-      description: "Analiza fundamentalna PKO BP: wyniki, wycena P/E 8,5x, P/B 1,45x, ROE 17,1%, dywidenda 6,2%. Rekomendacja: Kupuj.",
+      title: "PKO BP (PKO) — profil fundamentalny | WIGmarkets.pl",
+      description: "Profil fundamentalny PKO BP: model biznesowy, dane historyczne, wskaźniki sektorowe, polityka dywidendowa oraz czynniki ryzyka.",
     },
   },
   {
     ticker: "KGH",
     slug: "kghm",
     name: "KGHM",
-    title: "Analiza fundamentalna KGHM — globalny producent miedzi i srebra",
-    author: "WIGmarkets Research",
+    title: "Profil fundamentalny KGHM — globalny producent miedzi i srebra",
+    author: "Zespół Analiz WIGmarkets.pl",
     publishedAt: "2026-02-20",
-    updatedAt: "2026-02-26",
-    summary: "KGHM Polska Miedź to jeden z największych producentów miedzi i srebra na świecie. Spółka posiada kopalnie w Polsce, Chile i Kanadzie. Wyniki są silnie skorelowane z cenami miedzi, która korzysta na megatrendzie elektryfikacji i transformacji energetycznej.",
-    recommendation: "Kupuj",
-    targetPrice: 185,
+    updatedAt: "2026-12-16",
+    summary: "KGHM Polska Miedź to jeden z największych producentów miedzi i srebra na świecie. Spółka posiada aktywa wydobywcze w Polsce, Chile, USA i Kanadzie, a jej wyniki są silnie skorelowane z cenami metali i kursem USD/PLN.",
     currentMetrics: {
       pe: 9.8,
       pb: 0.95,
@@ -290,7 +278,7 @@ Skarb Państwa posiada ok. 29,4% akcji — ryzyko decyzji niezgodnych z interese
 **Aktywa produkcyjne:**
 - **Polska (LGOM):** Trzy kopalnie podziemne w Zagłębiu Miedziowym (Lubin, Polkowice-Sieroszowice, Rudna) — rdzeń działalności, produkcja ~440 tys. ton miedzi
 - **Chile (Sierra Gorda):** Kopalnia odkrywkowa z potencjałem rozbudowy — ok. 55 tys. ton Cu
-- **Kanada (Robinson, Sudbury):** Kopalnie wspierające dywersyfikację geograficzną
+- **USA i Kanada (KGHM International):** m.in. kopalnia Robinson (Nevada, USA) oraz aktywa w Zagłębiu Sudbury (Kanada) wspierające dywersyfikację geograficzną
 
 **Produkty:** Miedź (65% przychodów), srebro (15%), złoto (8%), reszta: nikiel, platyna, selen, molibden.
 
@@ -301,7 +289,7 @@ Skarb Państwa posiada ok. 29,4% akcji — ryzyko decyzji niezgodnych z interese
         title: "Wyniki finansowe",
         content: `Wyniki KGHM za 2025 rok poprawiły się dzięki wzrostowi cen miedzi i osłabieniu PLN wobec USD.
 
-**Kluczowe dane za 2025:**
+**Kluczowe dane orientacyjne za 2025 (stan na luty 2026 r.):**
 - Przychody: ~32 mld zł (+12% r/r)
 - EBITDA: ~10 mld zł (+18% r/r)
 - Zysk netto: ~3,3 mld zł (+25% r/r)
@@ -327,24 +315,14 @@ Spółka systematycznie obniża koszty produkcji w Polsce i poprawia efektywnoś
 | P/B | 0,95x | 3,2x | 2,1x |
 | EV/EBITDA | 5,2x | 8,5x | 7,0x |
 
-**Wrażliwość na cenę miedzi:**
-- Cu = 8 500 USD/t → zysk netto ~2,2 mld zł
-- Cu = 9 500 USD/t → zysk netto ~3,3 mld zł
-- Cu = 10 500 USD/t → zysk netto ~4,5 mld zł
-
-Przy scenariuszu miedzi powyżej 10 000 USD/t (prawdopodobny w horyzoncie 2-3 lat dzięki deficytowi podażowemu), KGHM jest istotnie niedowartościowany.`,
+**Wrażliwość na cenę miedzi (ilustracyjna):** Wynik finansowy spółki charakteryzuje się wysoką dźwignią operacyjną względem notowań miedzi (LME), srebra oraz kursu USD/PLN — wzrost lub spadek cen surowca przekłada się nieproporcjonalnie silnie na zysk netto i przepływy pieniężne.`,
       },
       {
         id: "dywidenda",
         title: "Polityka dywidendowa",
         content: `Polityka dywidendowa KGHM przewiduje wypłatę do 1/3 skonsolidowanego zysku netto, z zastrzeżeniem poziomu zadłużenia i potrzeb inwestycyjnych.
 
-**Historia:**
-- 2025 (za 2024): ~5,50 zł/akcję (stopa ~3,4%)
-- 2024 (za 2023): 3,00 zł/akcję
-- 2023 (za 2022): 1,50 zł/akcję
-
-Dywidenda KGHM jest cykliczna i mocno zależy od cen surowców. W latach wysokich cen miedzi wypłaty są atrakcyjne, w dołkach cyklu mogą być pomijane. Spółka jednocześnie realizuje duży program inwestycyjny.`,
+**Uwaga:** Wypłata dywidendy przez KGHM ma charakter cykliczny i w poszczególnych latach (w tym przy wysokich nakładach inwestycyjnych lub słabszej koniunkturze surowcowej) bywa ograniczana lub pomijana — aktualne uchwały publikowane są w systemie ESPI.`,
       },
       {
         id: "ryzyka",
@@ -363,33 +341,29 @@ Dywidenda KGHM jest cykliczna i mocno zależy od cen surowców. W latach wysokic
       },
       {
         id: "podsumowanie",
-        title: "Podsumowanie i rekomendacja",
-        content: `KGHM to unikalny play na miedź na europejskim rynku. Megatrend elektryfikacji (EV, OZE, sieci energetyczne) zapewnia strukturalny wzrost popytu na miedź.
+        title: "Podsumowanie profilu spółki",
+        content: `KGHM to zintegrowany producent miedzi i srebra o istotnej ekspozycji na globalny popyt na metale przemysłowe (energetyka, sieci przesyłowe, elektromobilność).
 
-**Bull case:** Miedź powyżej 10 000 USD/t, poprawa Sierra Gorda, nowe złoża
-**Bear case:** Spadek cen miedzi, podwyżka podatku wydobywczego, problemy geologiczne
+**Główne atuty:** zintegrowany łańcuch wydobywczo-hutniczy w UE, ekspozycja na miedź i srebro, dywersyfikacja aktywów (Polska, Chile, USA, Kanada)
+**Główne czynniki ryzyka:** cykliczność cen surowców i kursu USD/PLN, podatek od wydobycia kopalin, głębokość złóż w Polsce, nakłady kapitałowe
 
-**Rekomendacja: Kupuj** z ceną docelową 185 zł. Przy obecnej wycenie P/B poniżej 1x i strukturalnym wzroście popytu na miedź, KGHM oferuje atrakcyjny stosunek ryzyka do zysku w horyzoncie 12-18 miesięcy.
-
-*Niniejsza analiza nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa.*`,
+*Materiał ma charakter wyłącznie informacyjno-edukacyjny i opisowy. Nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa (rozporządzenie MAR).*`,
       },
     ],
     seo: {
-      title: "KGHM (KGH) — analiza fundamentalna | WIGmarkets.pl",
-      description: "Analiza fundamentalna KGHM Polska Miedź: wyniki, wycena P/E 9,8x, ekspozycja na cenę miedzi, dywidenda 3,4%. Rekomendacja: Kupuj.",
+      title: "KGHM (KGH) — profil fundamentalny | WIGmarkets.pl",
+      description: "Profil fundamentalny KGHM Polska Miedź: aktywa wydobywcze, dane historyczne, wrażliwość na ceny miedzi i srebra oraz czynniki ryzyka.",
     },
   },
   {
     ticker: "EBP",
     slug: "santander-bp",
     name: "Erste Bank Polska (d. Santander BP)",
-    title: "Analiza fundamentalna Erste Bank Polska (d. Santander BP) — najefektywniejszy bank na GPW",
-    author: "WIGmarkets Research",
+    title: "Profil fundamentalny Erste Bank Polska (d. Santander BP)",
+    author: "Zespół Analiz WIGmarkets.pl",
     publishedAt: "2026-02-20",
-    updatedAt: "2026-02-26",
-    summary: "Santander Bank Polska wyróżnia się najniższym wskaźnikiem koszty/dochody wśród polskich banków i konsekwentnie wysokim ROE. Spółka korzysta z synergii grupy Santander i rosnącej bankowości cyfrowej.",
-    recommendation: "Trzymaj",
-    targetPrice: 580,
+    updatedAt: "2026-12-16",
+    summary: "Erste Bank Polska (dawniej Santander Bank Polska / BZ WBK) to jeden z największych banków uniwersalnych w Polsce, wyróżniający się historycznie wysoką efektywnością kosztową i rozwiniętą bankowością cyfrową.",
     currentMetrics: {
       pe: 9.2,
       pb: 1.65,
@@ -403,23 +377,23 @@ Dywidenda KGHM jest cykliczna i mocno zależy od cen surowców. W latach wysokic
       {
         id: "profil",
         title: "Profil spółki",
-        content: `Santander Bank Polska (dawniej BZ WBK) jest piątym co do wielkości bankiem w Polsce. Należy do globalnej Grupy Santander — jednego z największych banków na świecie. Bank obsługuje ok. 5,5 mln klientów detalicznych i ponad 24 tys. klientów korporacyjnych.
+        content: `Erste Bank Polska S.A. (dawniej Santander Bank Polska / BZ WBK) należy do czołówki banków uniwersalnych w Polsce. Po zmianie głównego akcjonariusza z Grupy Santander na austriacką Erste Group Bank AG spółka przeszła rebranding i zmianę tickera na GPW z SPL na EBP. Bank obsługuje kilka milionów klientów detalicznych oraz sektor MŚP i korporacyjny.
 
-**Przewagi konkurencyjne:**
-- Najniższy wskaźnik C/I w polskim sektorze bankowym (~34%)
+**Cechy modelu biznesowego:**
+- Historycznie niski wskaźnik koszty/dochody (C/I) na tle sektora
 - Zaawansowana bankowość cyfrowa i mobilna
-- Wsparcie grupy globalnej w technologii, procesach i zarządzaniu ryzykiem
+- Wsparcie międzynarodowej grupy bankowej w technologii i zarządzaniu ryzykiem
 - Silna pozycja w segmencie korporacyjnym i MŚP
 
 **Linie biznesowe:**
-Bankowość detaliczna, korporacyjna, inwestycyjna, leasing (Santander Leasing), faktoring, TFI, biuro maklerskie.`,
+Bankowość detaliczna, korporacyjna, inwestycyjna, leasing, faktoring, TFI, biuro maklerskie.`,
       },
       {
         id: "wyniki",
         title: "Wyniki finansowe",
-        content: `Santander BP kontynuuje trend poprawy wyników, utrzymując najwyższą efektywność kosztową w sektorze.
+        content: `Bank utrzymywał wysoką efektywność kosztową w okresie podwyższonych stóp procentowych (dane orientacyjne historyczne, przed zmianą właściciela i rebrandingiem).
 
-**Dane za 2025:**
+**Dane orientacyjne za 2025 (stan na luty 2026 r.):**
 - Wynik z odsetek: ~10,5 mld zł
 - Wynik z prowizji: ~2,8 mld zł
 - C/I ratio: ~34% (najlepszy w sektorze)
@@ -432,16 +406,16 @@ Bank wyróżnia się bardzo dobrą dyscypliną kosztową i rosnącymi przychodam
       {
         id: "wycena",
         title: "Wycena",
-        content: `Santander BP jest wyceniany z premią do sektora, co jest uzasadnione wyższym ROE i lepszą efektywnością kosztową.
+        content: `Historyczne zestawienie wskaźników spółki na tle średniej sektora bankowego (dane poglądowe na luty 2026 r.):
 
-| Wskaźnik | Santander BP | Średnia polskich banków |
+| Wskaźnik | Erste BP (d. SPL) | Średnia polskich banków |
 |---|---|---|
 | P/E | 9,2x | 7,8x |
 | P/B | 1,65x | 1,2x |
 | ROE | 18% | 14,5% |
 | C/I | 34% | 42% |
 
-Premia P/B jest uzasadniona podwyższonym ROE. Przy normalizacji stóp procentowych i spadku ROE do ~14%, fair value P/B to ~1,3x, co sugeruje obecną wycenę bliską wartości godziwej.`,
+Wskaźniki wyceny banku zależą od tempa normalizacji marży odsetkowej po obniżkach stóp procentowych, kosztów integracji operacyjnej w ramach grupy Erste oraz poziomu rezerw prawnych.`,
       },
       {
         id: "dywidenda",
@@ -460,38 +434,37 @@ Rosnące zyski pozwalają na systematyczne podwyższanie dywidendy. Bank ma komf
         title: "Czynniki ryzyka",
         content: `**Ryzyko stóp procentowych:** Podobnie jak cały sektor — obniżki stóp obniżą NIM.
 
-**Ryzyko większościowego akcjonariusza:** Grupa Santander posiada ~67% akcji. Teoretyczne ryzyko delistingu lub squeeze-outu, choć mało prawdopodobne.
+**Ryzyko akcjonariusza dominującego i integracji:** Zmiana głównego akcjonariusza (Erste Group) wiąże się z procesami rebrandingu, migracji systemów oraz potencjalnymi zmianami strategii kapitałowej i dywidendowej.
 
-**Ryzyko regulacyjne:** Podatek bankowy, potencjalne wakacje kredytowe, Basel IV.
+**Ryzyko regulacyjne:** Podatek bankowy, wymogi kapitałowe (CRR III / Basel IV), otoczenie prawne.
 
 **Konkurencja:** Rosnąca konkurencja fintechów i neobanków w segmencie detalicznym.`,
       },
       {
         id: "podsumowanie",
-        title: "Podsumowanie i rekomendacja",
-        content: `Santander BP to premium exposure na polski sektor bankowy — najefektywniejszy bank z najwyższym ROE. Wysoka jakość zarządzania i wsparcie grupy globalnej minimalizują ryzyko operacyjne.
+        title: "Podsumowanie profilu spółki",
+        content: `Erste Bank Polska (d. Santander BP) to duży bank uniwersalny o historycznie wysokiej efektywności kosztowej i rozwiniętej bankowości cyfrowej, przechodzący proces integracji z grupą Erste.
 
-**Rekomendacja: Trzymaj** z ceną docelową 580 zł. Spółka jest fair wyceniona przy obecnym poziomie. Atrakcyjna dywidenda (~5,5%) stanowi dodatkowy argument za trzymaniem pozycji.
+**Główne atuty:** wysoka efektywność operacyjna, silna pozycja w segmencie detalicznym i MŚP
+**Główne czynniki ryzyka:** wrażliwość na cykl stóp NBP, koszty rebrandingu i integracji IT, ryzyko regulacyjne
 
-*Niniejsza analiza nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa.*`,
+*Materiał ma charakter wyłącznie informacyjno-edukacyjny i opisowy. Nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa (rozporządzenie MAR).*`,
       },
     ],
     seo: {
-      title: "Erste Bank Polska (EBP) — analiza | WIGmarkets.pl",
-      description: "Analiza fundamentalna Erste Bank Polska (d. Santander BP): ROE 18%, C/I 34%, dywidenda 5,5%. Najefektywniejszy bank na GPW.",
+      title: "Erste Bank Polska (EBP) — profil fundamentalny | WIGmarkets.pl",
+      description: "Profil fundamentalny Erste Bank Polska (EBP, d. Santander BP): model biznesowy, dane historyczne, polityka dywidendowa oraz czynniki ryzyka.",
     },
   },
   {
     ticker: "PEO",
     slug: "pekao",
     name: "Bank Pekao",
-    title: "Analiza fundamentalna Bank Pekao — stabilny gracz sektora bankowego",
-    author: "WIGmarkets Research",
+    title: "Profil fundamentalny Bank Pekao — jeden z głównych banków GPW",
+    author: "Zespół Analiz WIGmarkets.pl",
     publishedAt: "2026-02-20",
-    updatedAt: "2026-02-26",
-    summary: "Bank Pekao to drugi co do wielkości bank w Polsce. Spółka poprawia efektywność operacyjną i oferuje atrakcyjną dywidendę. Kontrolowany przez PZU i Skarb Państwa.",
-    recommendation: "Trzymaj",
-    targetPrice: 185,
+    updatedAt: "2026-12-16",
+    summary: "Bank Pekao to drugi co do wielkości bank w Polsce pod względem aktywów, z silną pozycją w bankowości korporacyjnej i detalicznej oraz wieloletnią historią wypłat dywidendy.",
     currentMetrics: {
       pe: 8.8,
       pb: 1.35,
@@ -563,30 +536,29 @@ Payout ratio: 75-90%. Bank deklaruje utrzymanie polityki wysokich dywidend, co w
       },
       {
         id: "podsumowanie",
-        title: "Podsumowanie i rekomendacja",
-        content: `Pekao to klasyczna spółka dywidendowa o stabilnym, ale mało dynamicznym profilu. Atrakcyjna dywidenda powyżej 7% przy solidnych fundamentach.
+        title: "Podsumowanie profilu spółki",
+        content: `Bank Pekao to drugi pod względem skali bank uniwersalny w Polsce, charakteryzujący się konserwatywnym profilem ryzyka kredytowego i wieloletnią polityką dzielenia się zyskiem z akcjonariuszami (zależnie od zaleceń KNF).
 
-**Rekomendacja: Trzymaj** z ceną docelową 185 zł. Spółka jest odpowiednia dla konserwatywnych inwestorów szukających wysokiej stopy dywidendy. Brakuje katalizatorów do istotnego wzrostu kursu.
+**Główne atuty:** silna baza depozytowa i korporacyjna, wysoki bufor kapitałowy, niski udział kredytów walutowych
+**Główne czynniki ryzyka:** wrażliwość na obniżki stóp procentowych NBP, struktura akcjonariatu (pośredni udział Skarbu Państwa), regulacje sektorowe
 
-*Niniejsza analiza nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa.*`,
+*Materiał ma charakter wyłącznie informacyjno-edukacyjny i opisowy. Nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa (rozporządzenie MAR).*`,
       },
     ],
     seo: {
-      title: "Bank Pekao (PEO) — analiza fundamentalna | WIGmarkets.pl",
-      description: "Analiza fundamentalna Bank Pekao: P/E 8,8x, dywidenda 7,1% (najwyższa wśród banków). Stabilna spółka dywidendowa. Rekomendacja: Trzymaj.",
+      title: "Bank Pekao (PEO) — profil fundamentalny | WIGmarkets.pl",
+      description: "Profil fundamentalny Bank Pekao (PEO): model biznesowy, dane historyczne, polityka dywidendowa oraz czynniki ryzyka.",
     },
   },
   {
     ticker: "PZU",
     slug: "pzu",
     name: "PZU",
-    title: "Analiza fundamentalna PZU — lider rynku ubezpieczeń w CEE",
-    author: "WIGmarkets Research",
+    title: "Profil fundamentalny PZU — lider rynku ubezpieczeń w CEE",
+    author: "Zespół Analiz WIGmarkets.pl",
     publishedAt: "2026-02-20",
-    updatedAt: "2026-02-26",
-    summary: "PZU to największa grupa ubezpieczeniowo-finansowa w Europie Środkowo-Wschodniej. Spółka łączy działalność ubezpieczeniową z bankowością (kontroluje Bank Pekao i Alior Bank), tworząc unikalny model konglomeratu finansowego.",
-    recommendation: "Kupuj",
-    targetPrice: 55,
+    updatedAt: "2026-12-16",
+    summary: "PZU to największa grupa ubezpieczeniowo-finansowa w Europie Środkowo-Wschodniej, łącząca działalność ubezpieczeniową, zarządzanie aktywami oraz istotne udziały w Banku Pekao i Alior Banku.",
     currentMetrics: {
       pe: 8.0,
       pb: 1.75,
@@ -608,8 +580,8 @@ Payout ratio: 75-90%. Bank deklaruje utrzymanie polityki wysokich dywidend, co w
 - Operacje w krajach bałtyckich i na Ukrainie
 
 **Bankowość:**
-- Bank Pekao (20% udziału w PZU) — drugi największy bank w Polsce
-- Alior Bank (kontrola pakietowa) — bank specjalizujący się w bankowości detalicznej
+- Bank Pekao (PZU posiada ok. 20% udziałów w Banku Pekao) — drugi największy bank w Polsce
+- Alior Bank (PZU posiada pakiet ok. 31,9% akcji) — bank uniwersalny z mocną pozycją detaliczną
 
 **Zarządzanie aktywami:**
 - TFI PZU — jeden z wiodących TFI w Polsce
@@ -651,7 +623,7 @@ Combined Ratio poniżej 90% świadczy o doskonałej dyscyplinie underwritingowej
 - Złożoności konglomeratowej (ubezpieczenia + banki)
 - Ryzyka regulacyjnego w Polsce
 
-Przy ROE powyżej 20% i P/E poniżej 8x, PZU jest jednym z najatrakcyjniej wycenianych ubezpieczycieli w Europie.`,
+Historyczne różnice wskaźników P/E i P/B wobec europejskich grup ubezpieczeniowych odzwierciedlają strukturę konglomeratu oraz profil ryzyka rynku krajowego.`,
       },
       {
         id: "dywidenda",
@@ -681,33 +653,29 @@ Przy ROE powyżej 20% i P/E poniżej 8x, PZU jest jednym z najatrakcyjniej wycen
       },
       {
         id: "podsumowanie",
-        title: "Podsumowanie i rekomendacja",
-        content: `PZU to unikalna propozycja na GPW — ekspozycja na ubezpieczenia i bankowość w jednej spółce, z ROE powyżej 20% i dywidendą blisko 7%.
+        title: "Podsumowanie profilu spółki",
+        content: `Grupa PZU łączy pozycję lidera polskiego rynku ubezpieczeń majątkowych i życiowych z istotną ekspozycją na sektor bankowy (udziały w Banku Pekao i Alior Banku) oraz zarządzanie aktywami.
 
-**Bull case:** Wzrost taryf OC/AC, redukcja dyskontu konglomeratowego, rozwój na rynkach CEE
-**Bear case:** Obniżki stóp procentowych, katastroficzne zdarzenia, ingerencja polityczna
+**Główne atuty:** wysoki udział w rynku ubezpieczeń w Polsce i krajach bałtyckich, dywersyfikacja przychodów (ubezpieczenia + banki + TFI)
+**Główne czynniki ryzyka:** wrażliwość kontrybucji bankowej na stopy NBP, zdarzenia katastroficzne, zmiany regulacyjne i struktura konglomeratowa
 
-**Rekomendacja: Kupuj** z ceną docelową 55 zł. Spółka jest niedowartościowana przy P/E 8x i ROE powyżej 20%. Dywidenda blisko 7% stanowi solidny dochód pasywny.
-
-*Niniejsza analiza nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa.*`,
+*Materiał ma charakter wyłącznie informacyjno-edukacyjny i opisowy. Nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa (rozporządzenie MAR).*`,
       },
     ],
     seo: {
-      title: "PZU — analiza fundamentalna | WIGmarkets.pl",
-      description: "Analiza fundamentalna PZU: ROE 21,8%, P/E 8x, dywidenda 6,8%. Największy ubezpieczyciel w CEE. Rekomendacja: Kupuj.",
+      title: "PZU — profil fundamentalny | WIGmarkets.pl",
+      description: "Profil fundamentalny PZU S.A.: segment ubezpieczeniowy i bankowy, dane historyczne, polityka dywidendowa oraz czynniki ryzyka.",
     },
   },
   {
     ticker: "ING",
     slug: "ing-bsk",
     name: "ING BSK",
-    title: "Analiza fundamentalna ING Bank Śląski — innowator sektora bankowego",
-    author: "WIGmarkets Research",
+    title: "Profil fundamentalny ING Bank Śląski — bankowość detaliczna i cyfrowa",
+    author: "Zespół Analiz WIGmarkets.pl",
     publishedAt: "2026-02-20",
-    updatedAt: "2026-02-26",
-    summary: "ING Bank Śląski to jeden z najdynamiczniej rozwijających się banków w Polsce. Wyróżnia się innowacyjną bankowością mobilną, szybkim wzrostem portfela kredytowego i doskonałą jakością aktywów. Należy do globalnej Grupy ING.",
-    recommendation: "Trzymaj",
-    targetPrice: 310,
+    updatedAt: "2026-12-16",
+    summary: "ING Bank Śląski to jeden z największych banków w Polsce, część międzynarodowej Grupy ING, wyróżniający się bankowością mobilną, wysoką jakością aktywów oraz niską ekspozycją na kredyty walutowe.",
     currentMetrics: {
       pe: 10.5,
       pb: 1.85,
@@ -755,7 +723,7 @@ Bank rośnie szybciej niż sektor dzięki przyciąganiu nowych klientów (ok. 50
 | ROE | 17,6% | 14,5% |
 | Wzrost kredytów | +11% | +5% |
 
-Premia jest uzasadniona, ale ogranicza dalszy potencjał wzrostu kursu. Kluczem jest utrzymanie dynamiki pozyskiwania klientów.`,
+Historycznie wyższe mnożniki P/E i P/B wobec średniej sektora odzwierciedlały brak istotnego portfela CHF oraz tempo wzrostu organicznego.`,
       },
       {
         id: "dywidenda",
@@ -779,30 +747,29 @@ Payout ratio: 40-50%. Bank reinwestuje więcej niż konkurenci w celu utrzymania
       },
       {
         id: "podsumowanie",
-        title: "Podsumowanie i rekomendacja",
-        content: `ING BSK to najwyższej jakości ekspozycja na polski sektor bankowy — bez ryzyka CHF, z najszybszym wzrostem i doskonałą bankowością cyfrową. Premia wycenowa jest uzasadniona, ale ogranicza potencjał wzrostu kursu.
+        title: "Podsumowanie profilu spółki",
+        content: `ING Bank Śląski charakteryzuje się silnym zapleczem technologicznym (aplikacja Moje ING), niskim udziałem kredytów zagrożonych (NPL) oraz marginalną ekspozycją na kredyty frankowe.
 
-**Rekomendacja: Trzymaj** z ceną docelową 310 zł. Spółka jest fair wyceniona. Warto trzymać jako quality holding, ale nie dopłacać powyżej 320 zł.
+**Główne atuty:** jakość portfela kredytowego, wzrost bazy klientów detalicznych i firmowych, wsparcie Grupy ING
+**Główne czynniki ryzyka:** wrażliwość wyniku odsetkowego na obniżki stóp NBP, niski free float (75% akcji należy do Grupy ING), konkurencja w bankowości cyfrowej
 
-*Niniejsza analiza nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa.*`,
+*Materiał ma charakter wyłącznie informacyjno-edukacyjny i opisowy. Nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa (rozporządzenie MAR).*`,
       },
     ],
     seo: {
-      title: "ING Bank Śląski (ING) — analiza | WIGmarkets.pl",
-      description: "Analiza fundamentalna ING BSK: ROE 17,6%, brak CHF, najszybszy wzrost portfela. Lider bankowości mobilnej na GPW. Rekomendacja: Trzymaj.",
+      title: "ING Bank Śląski (ING) — profil fundamentalny | WIGmarkets.pl",
+      description: "Profil fundamentalny ING Bank Śląski (ING): model biznesowy, dane historyczne, wskaźniki jakości aktywów oraz czynniki ryzyka.",
     },
   },
   {
     ticker: "DNP",
     slug: "dino-polska",
     name: "Dino Polska",
-    title: "Analiza fundamentalna Dino Polska — imperium handlowe małych miast",
-    author: "WIGmarkets Research",
+    title: "Profil fundamentalny Dino Polska — sieć supermarketów proximity",
+    author: "Zespół Analiz WIGmarkets.pl",
     publishedAt: "2026-02-20",
-    updatedAt: "2026-02-26",
-    summary: "Dino Polska to najdynamiczniej rozwijająca się sieć supermarketów w Polsce. Spółka konsekwentnie otwiera 350-400 nowych sklepów rocznie, dominując w segmencie proximity retail w małych i średnich miastach.",
-    recommendation: "Kupuj",
-    targetPrice: 520,
+    updatedAt: "2026-12-16",
+    summary: "Dino Polska to ogólnopolska sieć supermarketów proximity rozwijana organicznie głównie w mniejszych i średnich miejscowościach, z własnym zapleczem logistycznym i zakładem mięsnym.",
     currentMetrics: {
       pe: 24.5,
       pb: 6.8,
@@ -858,12 +825,10 @@ Dwucyfrowy wzrost pochodzi z kombinacji nowych sklepów (~12% r/r wzrost sieci) 
 | Wzrost przychodów | +20% | +15% | +8% | +10% |
 | Marża EBITDA | 12,7% | 8% | 7% | 8% |
 
-**Uzasadnienie premii:**
-- Wzrost 20% r/r przy marży EBITDA 12-13% — rzadka kombinacja w retail
-- Runway na kolejne 5-7 lat ekspansji (cel: 4000+ sklepów)
-- Wysoki ROIC (~25%), co oznacza, że każdy zainwestowany złoty generuje atrakcyjny zwrot
-
-**Model DCF:** Przy WACC 9% i terminale growth 2%, wycena DCF daje ~520 zł/akcję.`,
+**Czynniki wpływające na mnożniki wyceny:**
+- Tempo otwarć nowych sklepów oraz dynamika sprzedaży porównywalnej (LFL)
+- Poziom marży EBITDA wobec rosnących kosztów pracy i konkurencji dyskontów
+- Zwrot z zainwestowanego kapitału (ROIC) i poziom nakładów inwestycyjnych (capex)`,
       },
       {
         id: "dywidenda",
@@ -887,33 +852,29 @@ Oczekujemy, że Dino zacznie wypłacać dywidendę dopiero po osiągnięciu nasy
       },
       {
         id: "podsumowanie",
-        title: "Podsumowanie i rekomendacja",
-        content: `Dino to najlepsza historia wzrostu na GPW. Unikalna kombinacja 20% wzrostu przychodów, 25% ROIC i przewidywalnego modelu ekspansji czyni spółkę jedną z najciekawszych propozycji inwestycyjnych w regionie CEE.
+        title: "Podsumowanie profilu spółki",
+        content: `Dino Polska jest spółką wzrostową z sektora handlu spożywczego, opartą na standaryzowanym formacie sklepów proximity, własnym zapleczu logistycznym i pełnej reinwestycji zysków w rozwój sieci.
 
-**Bull case:** Przyspieszenie ekspansji, wejście do nowych formatów, wzrost marży dzięki skali
-**Bear case:** Spowolnienie LFL, nasycenie rynku, presja kosztowa
+**Główne atuty:** skalowalny model otwarć, integracja pionowa (logistyka i zakład mięsny Agro-Rydzyna), wysoka gęstość w mniejszych miejscowościach
+**Główne czynniki ryzyka:** rosnąca konkurencja cenowa (Biedronka, Lidl, Żabka), presja na koszty wynagrodzeń, spowolnienie dynamiki LFL i ryzyko nasycenia lokalnego rynku
 
-**Rekomendacja: Kupuj** z ceną docelową 520 zł. Premium wycena jest uzasadniona tempem wzrostu i jakością modelu biznesowego. Spółka nadaje się do długoterminowego portfela growth.
-
-*Niniejsza analiza nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa.*`,
+*Materiał ma charakter wyłącznie informacyjno-edukacyjny i opisowy. Nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa (rozporządzenie MAR).*`,
       },
     ],
     seo: {
-      title: "Dino Polska (DNP) — analiza fundamentalna | WIGmarkets.pl",
-      description: "Analiza fundamentalna Dino Polska: wzrost 20% r/r, ROIC 25%, 2500+ sklepów. Najlepsza historia wzrostu na GPW. Rekomendacja: Kupuj.",
+      title: "Dino Polska (DNP) — profil fundamentalny | WIGmarkets.pl",
+      description: "Profil fundamentalny Dino Polska (DNP): model biznesowy sieci proximity, dane historyczne, dynamika otwarć oraz czynniki ryzyka.",
     },
   },
   {
     ticker: "LPP",
     slug: "lpp",
     name: "LPP",
-    title: "Analiza fundamentalna LPP — globalny lider polskiej mody",
-    author: "WIGmarkets Research",
+    title: "Profil fundamentalny LPP — polska grupa odzieżowa na rynkach międzynarodowych",
+    author: "Zespół Analiz WIGmarkets.pl",
     publishedAt: "2026-02-20",
-    updatedAt: "2026-02-26",
-    summary: "LPP to największa polska firma odzieżowa z markami Reserved, Cropp, House, Mohito i Sinsay. Spółka dynamicznie ekspanduje na rynki zagraniczne i rośnie dwucyfrowo dzięki marce Sinsay.",
-    recommendation: "Trzymaj",
-    targetPrice: 18500,
+    updatedAt: "2026-12-16",
+    summary: "LPP S.A. to największa polska grupa odzieżowa zarządzająca markami Reserved, Cropp, House, Mohito i Sinsay w kilkudziesięciu krajach Europy i świata.",
     currentMetrics: {
       pe: 18.2,
       pb: 5.4,
@@ -988,37 +949,33 @@ Dywidenda ma charakter bardziej symboliczny i stanowi niewielką część całko
       },
       {
         id: "podsumowanie",
-        title: "Podsumowanie i rekomendacja",
-        content: `LPP to polski sukces w branży odzieżowej — spółka z globalnym zasięgiem, silnymi markami i imponującym tempem wzrostu dzięki Sinsay.
+        title: "Podsumowanie profilu spółki",
+        content: `LPP S.A. to polska grupa odzieżowa rozwijająca sieć stacjonarną oraz sprzedaż omnichannel/e-commerce pod pięcioma markami, z wiodącym udziałem wzrostowym marki Sinsay.
 
-**Bull case:** Ekspansja Sinsay w Europie Zachodniej, poprawa marży Reserved, potencjał Bliskiego Wschodu
-**Bear case:** Spowolnienie konsumpcji, konkurencja ultra-fast fashion (Shein), ryzyko walutowe
+**Główne atuty:** rozpoznawalny portfel 5 marek, ekspansja zagraniczna Sinsay, rozwinięta logistyka e-commerce
+**Główne czynniki ryzyka:** cykliczność popytu konsumenckiego, silna konkurencja platform ultra-fast fashion, ryzyko walutowe (USD/CNY/EUR) oraz regulacje ESG dla branży tekstylnej
 
-**Rekomendacja: Trzymaj** z ceną docelową 18 500 zł. Spółka jest fair wyceniona z uwzględnieniem tempa wzrostu. Warto trzymać w portfelu growth, ale nie dopłacać powyżej 19 000 zł.
-
-*Niniejsza analiza nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa.*`,
+*Materiał ma charakter wyłącznie informacyjno-edukacyjny i opisowy. Nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa (rozporządzenie MAR).*`,
       },
     ],
     seo: {
-      title: "LPP — analiza fundamentalna | WIGmarkets.pl",
-      description: "Analiza fundamentalna LPP: wzrost 18% r/r, marża EBITDA 21%, ROE 30%. Reserved, Sinsay, Cropp. Rekomendacja: Trzymaj.",
+      title: "LPP — profil fundamentalny | WIGmarkets.pl",
+      description: "Profil fundamentalny LPP S.A.: portfel marek (Reserved, Sinsay, Cropp, House, Mohito), dane historyczne oraz czynniki ryzyka.",
     },
   },
   {
     ticker: "CDR",
     slug: "cd-projekt",
     name: "CD Projekt",
-    title: "Analiza fundamentalna CD Projekt — twórca Wiedźmina i Cyberpunka",
-    author: "WIGmarkets Research",
+    title: "Profil fundamentalny CD Projekt — studio gier AAA i platforma GOG",
+    author: "Zespół Analiz WIGmarkets.pl",
     publishedAt: "2026-02-20",
-    updatedAt: "2026-02-26",
-    summary: "CD Projekt to najsłynniejsza polska spółka gamingowa, twórca serii Wiedźmin i Cyberpunk 2077. Spółka pracuje nad nowym Wiedźminem (Polaris) i sequelem Cyberpunka (Orion). GOG.com to dodatkowa linia biznesowa — platforma dystrybucji gier.",
-    recommendation: "Trzymaj",
-    targetPrice: 210,
+    updatedAt: "2026-12-16",
+    summary: "CD Projekt to polska spółka gamingowa, twórca serii Wiedźmin i Cyberpunk 2077 oraz właściciel platformy dystrybucji cyfrowej GOG.com. Wyniki spółki mają silnie cykliczny charakter uzależniony od kalendarza premier gier AAA.",
     currentMetrics: {
-      pe: 42.0,
+      pe: null,
       pb: 4.5,
-      evEbitda: 35.0,
+      evEbitda: null,
       divYield: 0.5,
       roe: 10.7,
       debtToEquity: 0.02,
@@ -1062,22 +1019,17 @@ Kluczowe jest, że CD Projekt generuje zyski nawet pomiędzy premierami dzięki 
       {
         id: "wycena",
         title: "Wycena",
-        content: `CD Projekt jest wyceniany na zasadzie przyszłych premier, a nie bieżących wyników. P/E 42x jest optycznie wysokie, ale nie uwzględnia potencjału Wiedźmina 4.
+        content: `Wycena spółek tworzących gry AAA pomiędzy głównymi premierami cechuje się dużymi wahaniami mnożników (takich jak P/E czy EV/EBITDA), ponieważ bieżący zysk pochodzi głównie ze sprzedaży katalogu (back-catalog), natomiast kapitalizacja rynkowa odzwierciedla również oczekiwania wobec przyszłych premier.
 
-| Wskaźnik | CD Projekt | Ubisoft | Take-Two | EA |
+| Wskaźnik (orientacyjnie) | CD Projekt | Ubisoft | Take-Two | EA |
 |---|---|---|---|---|
-| P/E | 42x | 15x | 30x | 18x |
-| EV/Sales | 12x | 1,5x | 8x | 5x |
+| EV/Sales | ~12x | ~1,5x | ~8x | ~5x |
 
-**Wycena metodą SOTP:**
-- Polaris (Wiedźmin 4) — oczekiwane przychody z premiery: 4-6 mld zł, NPV: ~12 mld zł
-- Orion (Cyberpunk 2) — wczesna faza, NPV: ~5 mld zł
-- Katalog (istniejące gry) — DCF: ~4 mld zł
-- GOG.com — ~1,5 mld zł
-- Gotówka netto: ~1,2 mld zł
-- **SOTP fair value: ~23-24 mld zł** (~230 zł/akcję)
-
-Obecna wycena ~21 mld zł implikuje umiarkowane dyskonto do SOTP.`,
+**Kluczowe aktywa obserwowane przez rynek:**
+- Projekt Polaris (nowa gra z serii Wiedźmin na silniku Unreal Engine 5)
+- Projekt Orion (kolejna gra w uniwersum Cyberpunk)
+- Sprzedaż katalogowa (Wiedźmin 3, Cyberpunk 2077 + Phantom Liberty)
+- Platforma GOG.com oraz pozycja gotówkowa netto spółki`,
       },
       {
         id: "dywidenda",
@@ -1099,20 +1051,18 @@ Obecna wycena ~21 mld zł implikuje umiarkowane dyskonto do SOTP.`,
       },
       {
         id: "podsumowanie",
-        title: "Podsumowanie i rekomendacja",
-        content: `CD Projekt to unikalna propozycja na GPW — ekspozycja na globalny rynek gier przez jednego z najbardziej rozpoznawalnych producentów. Spółka jest zakładem na sukces Wiedźmina 4.
+        title: "Podsumowanie profilu spółki",
+        content: `CD Projekt to producent gier AAA o globalnej rozpoznawalności marek (Wiedźmin, Cyberpunk 2077), finansujący produkcję kolejnych tytułów ze środków własnych i sprzedaży katalogu.
 
-**Bull case:** Wiedźmin 4 bestsellerem (15+ mln kopii w roku premiery), wzrost GOG, nowa IP
-**Bear case:** Opóźnienie/problemy jakościowe Wiedźmina 4, odpływ talentów, erozja rynku AAA
+**Główne atuty:** silne własne marki IP, mocny bilans (gotówka netto, brak istotnego długu), przychody z katalogu pomiędzy premierami
+**Główne czynniki ryzyka:** ryzyko opóźnień i jakości technicznej w dniu premiery, wysoka koncentracja wyników na pojedynczych tytułach AAA, przejście na silnik Unreal Engine 5, rosnące budżety gier
 
-**Rekomendacja: Trzymaj** z ceną docelową 210 zł. Obecna wycena fair zakłada sukces Wiedźmina 4 — upside ograniczony do execution risk. Kupno przy ewentualnej korekcie poniżej 170 zł.
-
-*Niniejsza analiza nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa.*`,
+*Materiał ma charakter wyłącznie informacyjno-edukacyjny i opisowy. Nie stanowi rekomendacji inwestycyjnej w rozumieniu przepisów prawa (rozporządzenie MAR).*`,
       },
     ],
     seo: {
-      title: "CD Projekt (CDR) — analiza fundamentalna | WIGmarkets.pl",
-      description: "Analiza fundamentalna CD Projekt: Wiedźmin 4 w produkcji, gotówka 1,2 mld zł, P/E 42x. Twórca Wiedźmina i Cyberpunka. Rekomendacja: Trzymaj.",
+      title: "CD Projekt (CDR) — profil fundamentalny | WIGmarkets.pl",
+      description: "Profil fundamentalny CD Projekt (CDR): pipeline gier (Polaris, Orion), platforma GOG.com, dane historyczne oraz czynniki ryzyka.",
     },
   },
 ];
@@ -1129,7 +1079,7 @@ export function getAnalysisBySlug(slug) {
 
 // Helper: list all analyses (summaries only, no full sections)
 export function getAnalysesList() {
-  return ANALYSES.map(({ ticker, slug, name, title, summary, recommendation, publishedAt, updatedAt, currentMetrics, seo }) => ({
-    ticker, slug, name, title, summary, recommendation, publishedAt, updatedAt, currentMetrics, seo,
+  return ANALYSES.map(({ ticker, slug, name, title, summary, publishedAt, updatedAt, currentMetrics, seo }) => ({
+    ticker, slug, name, title, summary, publishedAt, updatedAt, currentMetrics, seo,
   }));
 }

@@ -32,10 +32,10 @@ export const CALCULATORS_CATALOG = [
     slug: "procent-skladany",
     path: "/kalkulatory/procent-skladany",
     title: "Kalkulator procentu składanego",
-    shortDesc: "Symulacja wzrostu kapitału przy regularnych dopłatach miesięcznych, z opcją 19% podatku Belki i inflacji.",
+    shortDesc: "Symulacja wzrostu kapitału przy regularnych dopłatach miesięcznych, z opcją 19% podatku Belki przy wypłacie końcowej.",
     category: "Giełda i inwestycje",
     seoTitle: "Kalkulator procentu składanego z dopłatami | WIGmarkets.pl",
-    seoDescription: "Oblicz kapitał końcowy z procentu składanego przy regularnych miesięcznych dopłatach, wybranej stopie zwrotu oraz uwzględnieniu podatku Belki i inflacji.",
+    seoDescription: "Oblicz kapitał końcowy z procentu składanego przy regularnych miesięcznych dopłatach, wybranej stopie zwrotu oraz uwzględnieniu 19% podatku Belki.",
     faq: [
       {
         question: "Jak działa procent składany na giełdzie i w ETF?",
@@ -58,7 +58,7 @@ export const CALCULATORS_CATALOG = [
       },
       {
         question: "Jak odliczyć stratę giełdową z poprzednich lat w PIT-38?",
-        answer: "Stratę z lat ubiegłych można rozliczać przez maksymalnie 5 kolejnych lat — do 50% wysokości straty rocznie (lub jednorazowo do kwoty 5 mln zł).",
+        answer: "Zgodnie z art. 9 ust. 3 ustawy o PIT stratę z danego roku podatkowego można rozliczyć w ciągu 5 kolejnych lat — do 50% jej wysokości w jednym roku albo jednorazowo do 100% straty (maksymalnie 5 mln zł w jednym roku podatkowym).",
       },
     ],
   },
@@ -102,19 +102,19 @@ export const CALCULATORS_CATALOG = [
     seoDescription: "Sprawdź co bardziej się opłaca w horyzoncie 1–10 lat: lokata bankowa czy obligacje Skarbu Państwa TOS, COI lub EDO po podatku Belki.",
     faq: [
       {
-        question: "Dlaczego obligacje EDO i TOS wygrywają z lokatą w dłuższym terminie?",
-        answer: "Na lokacie odnawianej co roku podatek Belki pobierany jest co rok od odsetek, co zmniejsza bazę do dalszego procentowania. W obligacjach TOS i EDO podatek płaci się dopiero przy wykupie.",
+        question: "Czym różni się opodatkowanie obligacji TOS i EDO od odnawianej lokaty?",
+        answer: "Na lokacie odnawianej co roku podatek Belki (19%) pobierany jest co rok od naliczonych odsetek, co zmniejsza kapitał pracujący w kolejnym roku. W obligacjach TOS i EDO podatek pobierany jest dopiero przy wykupie, jednak wcześniejszy wykup wiąże się z opłatą (1 zł/szt. dla TOS, 3 zł/szt. dla EDO).",
       },
     ],
   },
   {
     slug: "inflacja",
     path: "/kalkulatory/inflacja",
-    title: "Kalkulator inflacji GUS (2015–2026)",
-    shortDesc: "Sprawdź ile realnie warte są dziś pieniądze z poprzednich lat na podstawie historycznych wskaźników CPI GUS.",
+    title: "Kalkulator inflacji GUS (2015–2025 + szacunek 2026)",
+    shortDesc: "Sprawdź orientacyjną zmianę siły nabywczej pieniądza na podstawie historycznych wskaźników CPI GUS (2015–2025) oraz szacunku dla 2026 r.",
     category: "Oszczędności i obligacje",
     seoTitle: "Kalkulator inflacji w Polsce (GUS) | WIGmarkets.pl",
-    seoDescription: "Oblicz skumulowaną inflację w Polsce w latach 2015–2026 według danych GUS oraz spadek siły nabywczej oszczędności w czasie.",
+    seoDescription: "Oblicz skumulowaną inflację w Polsce w latach 2015–2025 według oficjalnych danych GUS (plus szacunek za 2026 r.) oraz spadek siły nabywczej oszczędności.",
     faq: [
       {
         question: "Jak liczona jest skumulowana inflacja w kalkulatorze?",

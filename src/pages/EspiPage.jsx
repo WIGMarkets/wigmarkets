@@ -2,14 +2,22 @@ import { useEffect, useState, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useSEO, SITE_URL } from "../lib/seo.js";
 import { fetchEspiFilings } from "../lib/api.js";
-import { ESPI_SEED } from "../data/espi-seed.js";
 import NotFoundPage from "./NotFoundPage.jsx";
+
+function safeHttpUrl(url) {
+  try {
+    const parsed = new URL(String(url || ""));
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
+  } catch {
+    return "";
+  }
+}
 
 const CATEGORIES = ["Wszystkie", "Wyniki", "Dywidenda", "Akcjonariat", "Raport bieżący"];
 
 export default function EspiPage({ theme }) {
   const { slug } = useParams();
-  const [items, setItems] = useState(ESPI_SEED);
+  const [items, setItems] = useState([]);
   const [category, setCategory] = useState("Wszystkie");
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
@@ -18,7 +26,12 @@ export default function EspiPage({ theme }) {
     let cancelled = false;
     fetchEspiFilings("", 40).then((d) => {
       if (!cancelled) {
-        if (d?.items?.length > 0) setItems(d.items);
+        setItems(Array.isArray(d?.items) ? d.items : []);
+        setLoading(false);
+      }
+    }).catch(() => {
+      if (!cancelled) {
+        setItems([]);
         setLoading(false);
       }
     });
@@ -26,7 +39,7 @@ export default function EspiPage({ theme }) {
   }, []);
 
   const selectedItem = useMemo(
-    () => (slug ? items.find((i) => i.slug === slug) || ESPI_SEED.find((i) => i.slug === slug) : null),
+    () => (slug ? items.find((i) => i.slug === slug) : null),
     [slug, items]
   );
 
@@ -36,10 +49,10 @@ export default function EspiPage({ theme }) {
     path: slug && selectedItem ? `/espi/${slug}` : "/espi",
     title: selectedItem
       ? `${selectedItem.title} — Komunikat ESPI/EBI | WIGmarkets.pl`
-      : "Komunikaty ESPI i EBI GPW — raporty bieżące | WIGmarkets.pl",
+      : "Komunikaty ESPI i EBI GPW — przegląd nagłówków | WIGmarkets.pl",
     description: selectedItem
       ? (selectedItem.description || selectedItem.title)
-      : "Oficjalne komunikaty ESPI i EBI spółek notowanych na GPW w Warszawie: wyniki finansowe, dywidendy, zmiany akcjonariatu i raporty bieżące.",
+      : "Agregacja nagłówków komunikatów ESPI i EBI spółek notowanych na GPW w Warszawie z linkami do źródeł. Oficjalnym źródłem raportów jest system ESPI KNF i GPW.",
   } : null);
 
   if (isMissingSlug) return <NotFoundPage theme={theme} />;
@@ -84,12 +97,12 @@ export default function EspiPage({ theme }) {
             {selectedItem.title}
           </h1>
           <p style={{ fontSize: 14.5, color: theme.textSecondary, lineHeight: 1.65, margin: "0 0 18px" }}>
-            {selectedItem.description || "Szczegóły komunikatu dostępne są w źródle raportu bieżącego."}
+            Pełna treść raportu bieżącego dostępna jest bezpośrednio u wydawcy lub w oficjalnym systemie ESPI KNF / GPW.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            {selectedItem.link && (
+            {safeHttpUrl(selectedItem.link) && (
               <a
-                href={selectedItem.link}
+                href={safeHttpUrl(selectedItem.link)}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -97,9 +110,20 @@ export default function EspiPage({ theme }) {
                   borderRadius: 4, fontSize: 13, fontWeight: 600, textDecoration: "none",
                 }}
               >
-                Źródło komunikatu
+                Przejdź do źródła komunikatu ↗
               </a>
             )}
+            <a
+              href="https://www.gpw.pl/komunikaty"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                padding: "8px 14px", background: theme.bgCardAlt, border: `1px solid ${theme.border}`,
+                color: theme.textBright, borderRadius: 4, fontSize: 13, fontWeight: 600, textDecoration: "none",
+              }}
+            >
+              Oficjalne ESPI na GPW.pl ↗
+            </a>
             <Link
               to="/espi"
               style={{
@@ -133,8 +157,16 @@ export default function EspiPage({ theme }) {
       <h1 style={{ fontSize: 28, fontWeight: 700, color: theme.textBright, margin: "0 0 8px" }}>
         Komunikaty ESPI / EBI — raporty bieżące GPW
       </h1>
-      <p style={{ fontSize: 14, color: theme.textSecondary, margin: "0 0 20px", lineHeight: 1.6 }}>
-        Strumień oficjalnych raportów bieżących i okresowych spółek giełdowych z Warszawy.
+      <p style={{ fontSize: 14, color: theme.textSecondary, margin: "0 0 12px", lineHeight: 1.6 }}>
+        Agregacja nagłówków raportów bieżących i okresowych spółek notowanych na GPW w Warszawie z zewnętrznych kanałów RSS (wyłącznie charakter poglądowy).
+        Wiążącym, oficjalnym źródłem komunikatów ESPI/EBI jest{" "}
+        <a href="https://espi.knf.gov.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>
+          system ESPI KNF
+        </a>{" "}
+        oraz{" "}
+        <a href="https://www.gpw.pl/komunikaty" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>
+          GPW.pl
+        </a>.
       </p>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", marginBottom: 18 }}>
@@ -174,36 +206,57 @@ export default function EspiPage({ theme }) {
       {loading && <div style={{ fontSize: 13, color: theme.textMuted, marginBottom: 12 }}>Odświeżanie strumienia ESPI…</div>}
 
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        {filtered.map((item) => (
-          <div key={item.id} style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 16 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 6 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                {item.ticker && (
-                  <Link
-                    to={`/spolka/${item.ticker}`}
-                    style={{
-                      fontFamily: "var(--font-mono)", fontSize: 11.5, fontWeight: 700,
-                      padding: "2px 7px", borderRadius: 4, background: theme.bgCardAlt,
-                      border: `1px solid ${theme.border}`, color: theme.textBright, textDecoration: "none",
-                    }}
-                  >
-                    {item.ticker}
-                  </Link>
-                )}
-                <span style={{ fontSize: 11.5, color: theme.accent, fontWeight: 600 }}>{item.category}</span>
-              </div>
-              <span style={{ fontSize: 12, color: theme.textMuted, fontFamily: "var(--font-mono)" }}>
-                {item.dateFormatted || item.dateISO}
-              </span>
-            </div>
-            <Link to={`/espi/${item.slug}`} style={{ fontSize: 15, fontWeight: 700, color: theme.textBright, textDecoration: "none", display: "block", marginBottom: 6 }}>
-              {item.title}
-            </Link>
-            {item.description && (
-              <p style={{ fontSize: 13, color: theme.textSecondary, margin: 0, lineHeight: 1.5 }}>{item.description}</p>
-            )}
+        {!loading && filtered.length === 0 && (
+          <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 20, fontSize: 13.5, color: theme.textSecondary, lineHeight: 1.6 }}>
+            Brak bieżących nagłówków ESPI/EBI do wyświetlenia w kanale agregacyjnym. Sprawdź oficjalne komunikaty bezpośrednio w{" "}
+            <a href="https://espi.knf.gov.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent, fontWeight: 600 }}>
+              ESPI KNF ↗
+            </a>{" "}
+            lub na{" "}
+            <a href="https://www.gpw.pl/komunikaty" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent, fontWeight: 600 }}>
+              GPW.pl ↗
+            </a>.
           </div>
-        ))}
+        )}
+        {filtered.map((item) => {
+          const safeLink = safeHttpUrl(item.link);
+          return (
+            <div key={item.id} style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 16 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 6 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  {item.ticker && (
+                    <Link
+                      to={`/spolka/${item.ticker}`}
+                      style={{
+                        fontFamily: "var(--font-mono)", fontSize: 11.5, fontWeight: 700,
+                        padding: "2px 7px", borderRadius: 4, background: theme.bgCardAlt,
+                        border: `1px solid ${theme.border}`, color: theme.textBright, textDecoration: "none",
+                      }}
+                    >
+                      {item.ticker}
+                    </Link>
+                  )}
+                  <span style={{ fontSize: 11.5, color: theme.accent, fontWeight: 600 }}>{item.category}</span>
+                </div>
+                <span style={{ fontSize: 12, color: theme.textMuted, fontFamily: "var(--font-mono)" }}>
+                  {item.dateFormatted || item.dateISO}
+                </span>
+              </div>
+              {safeLink ? (
+                <a href={safeLink} target="_blank" rel="noopener noreferrer" style={{ fontSize: 15, fontWeight: 700, color: theme.textBright, textDecoration: "none", display: "block", marginBottom: 4 }}>
+                  {item.title} <span style={{ fontSize: 12, color: theme.accent, fontWeight: 500 }}>↗</span>
+                </a>
+              ) : (
+                <div style={{ fontSize: 15, fontWeight: 700, color: theme.textBright, marginBottom: 4 }}>
+                  {item.title}
+                </div>
+              )}
+              {item.source && (
+                <div style={{ fontSize: 11.5, color: theme.textMuted }}>Źródło kanału: {item.source}</div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

@@ -202,7 +202,7 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
               {sectionTitle("Obligacje i Stopy")}
               {dropdownLink("coins", "Obligacje skarbowe", null, false, location.pathname.startsWith("/obligacje"), "/obligacje")}
               {dropdownLink("wallet", "Finanse osobiste", null, false, location.pathname === "/finanse-osobiste", "/finanse-osobiste")}
-              {dropdownLink("activity", "Fear & Greed Index", null, false, location.pathname === "/fear-greed", "/fear-greed")}
+              {dropdownLink("activity", "Indeks Nastrojów Rynku", null, false, location.pathname === "/fear-greed", "/fear-greed")}
             </div>
           </div>
         ))}

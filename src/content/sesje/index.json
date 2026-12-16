@@ -2,7 +2,7 @@
   {
     "date": "2026-12-16",
     "title": "Podsumowanie sesji GPW — 16 grudnia 2026",
-    "summary": "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 16 grudnia 2026 przyniosła zrównoważony układ sił na głównym parkiecie. Indeks WIG20 zniżkował o 0,35% i zamknął notowania na poziomie 3957,00 pkt (-13,86 pkt). Szeroki indeks WIG osiągnął 151\u00a0979,22 pkt (-0,51%), mWIG40 wyniósł 10\u00a0690,02 pkt (-1,18%), a sWIG80 zamknął się na poziomie 29\u00a0623,70 pkt (-0,37%).",
+    "summary": "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 16 grudnia 2026 przyniosła zrównoważony układ sił na głównym parkiecie. Indeks WIG20 zniżkował o 0,35% i notowany był (stan na 10:10 CET) na poziomie 3957,00 pkt (-13,86 pkt). Szeroki indeks WIG osiągnął 151 979,22 pkt (-0,51%), mWIG40 wyniósł 10 690,02 pkt (-1,18%), a sWIG80 wynosił (stan na 10:10 CET) 29 623,70 pkt (-0,37%).",
     "wig20": {
       "value": 3957,
       "changePct": -0.35
@@ -34,12 +34,13 @@
       "ticker": "IFC",
       "name": "Investment Friends Capital SE",
       "changePct": -11.76
-    }
+    },
+    "isIntradaySnapshot": true
   },
   {
     "date": "2026-12-15",
     "title": "Podsumowanie sesji GPW — 15 grudnia 2026",
-    "summary": "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 15 grudnia 2026 przyniosła wyraźną presję podażową na indeksie blue chipów. Indeks WIG20 stracił 1,87% i zamknął notowania na poziomie 3969,53 pkt (-75,70 pkt). Szeroki indeks WIG osiągnął 151\u00a0945,75 pkt (-1,48%), mWIG40 wyniósł 10\u00a0626,91 pkt (-0,69%), a sWIG80 zamknął się na poziomie 28\u00a0989,81 pkt (+0,17%).",
+    "summary": "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 15 grudnia 2026 przyniosła wyraźną presję podażową na indeksie blue chipów. Indeks WIG20 stracił 1,87% i notowany był (stan na 13:50 CET) na poziomie 3969,53 pkt (-75,70 pkt). Szeroki indeks WIG osiągnął 151 945,75 pkt (-1,48%), mWIG40 wyniósł 10 626,91 pkt (-0,69%), a sWIG80 wynosił (stan na 13:50 CET) 28 989,81 pkt (+0,17%).",
     "wig20": {
       "value": 3969.53,
       "changePct": -1.87
@@ -71,6 +72,7 @@
       "ticker": "HEL",
       "name": "Helio SA",
       "changePct": -8.68
-    }
+    },
+    "isIntradaySnapshot": true
   }
 ]

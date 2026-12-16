@@ -2,7 +2,7 @@
 
 ## Projekt
 
-WIGmarkets.pl to premium polski portal gieldowy — kompleksowe zrodlo danych o spolkach notowanych na GPW (Gielda Papierow Wartosciowych w Warszawie). Portal oferuje notowania w czasie rzeczywistym, analize fundamentalna i techniczna, Fear & Greed Index, screener, sledzenie dywidend i portfolio tracking.
+WIGmarkets.pl to niezalezny polski portal gieldowy i edukacyjny — zrodlo orientacyjnych danych o spolkach notowanych na GPW (Gielda Papierow Wartosciowych w Warszawie). Portal oferuje notowania opoznione o min. 15 minut, opisowe profile fundamentalne i wskazniki techniczne, Indeks Nastrojow Rynku Akcji, screener, zestawienie dywidend, kalkulatory i lokalny portfel.
 
 **Cel:** Stac sie najlepszym polskim narzedziem do analizy spolek GPW — czytelnym, szybkim i wizualnie na poziomie swiatowych fintech products.
 
@@ -29,10 +29,13 @@ WIGmarkets.pl to premium polski portal gieldowy — kompleksowe zrodlo danych o 
 ## Komendy deweloperskie
 
 ```bash
-npm install        # Instalacja zaleznosci
-npm run dev        # Serwer deweloperski (http://localhost:5173)
-npm run build      # Produkcyjny build (output: dist/)
-npm run preview    # Podglad produkcyjnego buildu
+npm install             # Instalacja zaleznosci
+npm run dev             # Serwer deweloperski (http://localhost:5173)
+npm run build           # Produkcyjny build + strony SEO + sitemap + RSS (output: dist/)
+npm run preview         # Podglad produkcyjnego buildu
+npm run legal:audit     # Automatyczny audyt zgodnosci prawnej (OBOWIAZKOWY przed commitem)
+npm run legal:audit:strict # Tryb pre-push (blokuje tez niewypelnione pola [UZUPELNIJ:])
+npm run seo:audit       # Audyt SEO i meta tagow
 ```
 
 ## Design System
@@ -382,18 +385,9 @@ Wiadomosci rynkowe z Google News RSS.
 }
 ```
 
-### `GET /api/reddit?tickers={tickers}`
+### `GET /api/reddit`
 
-Trendy z Reddit — wzmianki tickerow na r/inwestowanie i r/gielda.
-
-**Parametry:** `tickers` (wymagany) — tickery GPW, rozdzielone przecinkami (np. `PKN,CDR,PKO`)
-
-**Odpowiedz:**
-```json
-{ "ranked": [{ "ticker": "CDR", "mentions": 12 }, { "ticker": "PKN", "mentions": 5 }], "postsScanned": 350 }
-```
-
-**Cache:** `public, max-age=300` (5 min)
+Endpoint wylaczony ze wzgledow prawnych (zakaz nieautoryzowanego scrapingu Reddit `.json` bez licencji API). Zwraca pusta strukture `{ ranked: [], postsScanned: 0, disabled: true }`.
 
 ## Przeplyw danych
 
@@ -404,26 +398,58 @@ Wszystkie dane rynkowe pochodza z **Yahoo Finance API**, proxy'owane przez serve
 1. **Yahoo Finance v8/chart** (bez auth) — dane cenowe: close, volume, OHLC, sparkline
 2. **Yahoo Finance v7/quote** (wymaga crumb + cookie) — ceny + fundamentals (marketCap, P/E, divYield)
 3. **Yahoo Finance v10/quoteSummary** (wymaga crumb + cookie) — income statement, balance sheet, EPS
-4. **Google News RSS** — wiadomosci (parsowanie XML)
-5. **Reddit JSON API** — trendy z r/inwestowanie, r/gielda
+4. **Google News RSS** — agregacja wylacznie naglowkow (bez kopiowania leadow/zdjec) z obowiazkowymi linkami do wydawcow
+5. **Oficjalne API NBP** (`api.nbp.pl`) — tabele kursowe A i C
 
-### Mapowanie symboli
+**WAZNE (licencje danych rynkowych):** Notowania GPW z Yahoo Finance / Stooq sa tymczasowe i opoznione min. 15 minut. Przed komercyjnym skalowaniem serwisu nalezy podpiac komercyjna licencje GPW / autoryzowanego vendora danych.
 
-Symbole stooq (lowercase, np. `pkn`) sa mapowane na symbole Yahoo Finance przez `api/_yahoo-map.js`:
-
-- Spolki GPW: `pkn` → `PKN.WA` (domyslnie wielkie litery + `.WA`, lacznie ok. 391 aktywnych spolek GPW z `src/data/gpw-companies.js`)
-- Indeksy GPW: `wig20` → `WIG20.WA`, `wig` → `WIG.WA` (indeksy swiatowe z prefixem `^`)
-- Forex: `eurusd` → `EURUSD=X` (suffix `=X`)
-- Surowce: `xau` → `GC=F`, `cl.f` → `CL=F` (jawne mapowanie)
-
-### Persystencja lokalna (localStorage)
+### Persystencja lokalna (localStorage / sessionStorage)
 
 | Klucz | Dane |
 |---|---|
 | `theme` | `"light"` (domyslny) / `"dark"` — tryb jasny / neutralny grafitowy ciemny |
 | `watchlist` | JSON array tickerow obserwowanych |
-| `portfolio_v1` | JSON array pozycji portfela |
-| `price_alerts_v1` | JSON array alertow cenowych |
+| `portfolio_v1` | JSON array pozycji portfela (wylacznie lokalnie) |
+| `price_alerts_v1` | JSON array alertow cenowych (wylacznie lokalnie) |
+| `wm_community_notes_v1` | Prywatne notatki uzytkownika (wylacznie lokalnie, bez sztucznych glosow) |
+| `wm_cache_*` | Krotkotrwala pamiec podreczna notowan |
+| `wm_vite_preload_reload` | `sessionStorage` — ochrona przed petla przeladowan po deployu |
+
+## Checklista zgodnosci prawnej (OBOWIAZKOWA przed kazdym commitem i pushem)
+
+**KAZDA zmiana w projekcie (kod, dane, teksty, kalkulatory, API, workflow, naglowki) MUSI przejsc ponizsza kontrole prawna przed commitem i przed `git push`.** Automatyczna weryfikacje uruchamia `npm run legal:audit` oraz hook `.git/hooks/pre-push` (`npm run legal:audit:strict`).
+
+1. **Zakaz fabrykowanych danych i manipulacji rynkowej (MAR art. 12/15, ustawa o PNPR):**
+   - ZERO zmyslonych komunikatow ESPI (`src/data/espi-seed.js` musi pozostac pusty `[]`).
+   - ZERO udawanych glosow spolecznosci / losowych licznikow (`seedBull`, `seedBear`, `hashSymbol`).
+   - ZERO losowych wykresow sparkline (`Math.random()` w wykresach — gdy brak danych, wyswietl `b.d.`).
+   - ZERO wymyslonych danych makro/NBP/dywidend ze stemplem dzisiejszej daty — w razie awarii API zwroc HTTP `503` + `Cache-Control: no-store` i uczciwy komunikat o braku danych.
+   - Podsumowania sesji (`scripts/generate-daily-recap.mjs`) nie moga byc publikowane jako zamkniecie sesji przed `17:15` CET/CEST.
+2. **Zakaz nieautoryzowanych rekomendacji inwestycyjnych (MAR UE 596/2014, MiFID II, art. 76 UOIF):**
+   - ZERO ocen „Kupuj” / „Trzymaj” / „Sprzedaj”, cen docelowych (`targetPrice`), wycen „fair value”, progow wejscia („nie przeplacaj powyzej...”) oraz etykiet „Tania”/„Droga” w analizach i na kartach spolek.
+   - ZERO Schema.org `FinancialProduct` z `Offer` lub `provider: WIGmarkets.pl`.
+   - Obowiazkowe, widoczne zastrzezenia MAR/MiFID na stronach analiz, spolek, kalkulatorow, artykulow i w stopce.
+3. **Uczciwe oznaczanie opoznien danych i znakow towarowych (UOKiK, PWP art. 156):**
+   - ZERO etykiet „na zywo”, „w czasie rzeczywistym” lub „LIVE” przy opoznionych danych GPW/ETF/USA/indeksow — oznaczaj uczciwie jako „opoznione min. 15 min” lub „dane EOD”.
+   - Nazwa autorskiego indeksu nastrojow to **„Indeks Nastrojow Rynku Akcji”** (nie „GPW Fear & Greed Index”), z klauzula braku powiazan z GPW S.A., GPW Benchmark S.A., KNF, NBP i CNN.
+   - Logo `WIGmarkets` renderowane jednolicie (bez wyodrebniania samego znaku „WIG”).
+4. **Prawo autorskie, prawa wydawcow prasowych i zakaz scrapingu (art. 99^7 PrAut, DSM art. 15):**
+   - ZERO hotlinkowania zdjec prasowych (`image: null` w `data/news.json`, brak `fetchOGImage`) i ZERO kopiowania leadow/streszczen (`description: ""` w `data/news.json`).
+   - Obowiazkowy bezposredni link `<a href="https://...">` z atrybutem `rel="noopener noreferrer"` do zrodla kazdego naglowka (rowniez w `middleware.js` i stronach dla botow).
+   - ZERO scrapingu Bankier.pl (`new-charts/get-data`), Reddit `.json` i baz konkurencji; ZERO sub-redystrybucji notowan GPW w iframe (`/embed/heatmapa` wylaczony).
+5. **Prawidlowe kalkulatory, podatki, obligacje, brokerzy (UOKiK, ustawa o kredycie hipotecznym, ESMA, Omnibus):**
+   - Kalkulatory musza odzwierciedlac aktualne prawo: strata PIT-38 do 100% / 5 mln zl (art. 9 ust. 3 PIT), limit odliczenia WHT z umowy UPO (15%, dopata 4% przy 30% bez W-8BEN), oplaty za wczesniejszy wykup obligacji (EDO 3 zl, COI 2 zl, TOS 1 zl), oficjalne stawki MF/NBP/GUS (dane niepotwierdzone oznaczone jako `szacunek`).
+   - Kalkulator hipoteczny musi miec klauzule RRSO / ustawa o kredycie hipotecznym / art. 66 KC.
+   - Tabele brokerow: ZERO arbitralnych ocen gwiazdkowych (dyrektywa Omnibus), aktualne standardowe prowizje z nakazem weryfikacji TOiP, pelne ostrzezenie o ryzyku **ESMA CFD** oraz poprawne reguly KDPW (max 20 100 EUR, nie BFG dla akcji) i progu KNF SSR (`0,1%`).
+   - Kazda nowa strona/artykul przed publikacja sprawdzona pod katem poprawnych tickerow (`XTB`, `ETFBW20TR`, `FM40`), oficjalnych kodow ISIN z KID oraz linkow wylacznie do oficjalnych rejestrow (`espi.knf.gov.pl`, `gpw.pl`, `nbp.pl`, `obligacjeskarbowe.pl`).
+6. **RODO, PKE, UŚUDE, DSA, AI Act, Open Source i bezpieczenstwo:**
+   - Czcionki hostowane WYLACZNIE lokalnie (`@fontsource/*`) — ZERO wywolan do `fonts.googleapis.com` / `fonts.gstatic.com`.
+   - Przed kazdym pushem na produkcje (`main`) wszystkie dane uslugodawcy w `src/config/editorial.js` (`OPERATOR`) musza byc wypelnione (ZERO pozostalych `[UZUPELNIJ:`).
+   - Wszystkie nowe klucze `localStorage`/`sessionStorage` musza zostac dopisane do `§6` Polityki prywatnosci (`src/pages/LegalPage.jsx` i `scripts/generate-bot-pages.mjs`).
+   - Zachowuj atrybucje Open Source (**TradingView Lightweight Charts — Apache 2.0** w stopce i Regulaminie) oraz klauzule przejrzystosci AI Act (art. 50).
+   - Kazdy nowy endpoint `/api/*` musi uzywac `api/_validate.js` (`singleParam`, allowlista symboli, `safeHttpUrl`), nie wyciekac `err.message`, ustawiac `Cache-Control` dopiero po sukcesie i miec bezpieczenstwo naglowkow w `vercel.json` (HSTS, CSP, nosniff, X-Frame-Options).
+   - **WCAG 2.1 AA:** ZERO `outline: "none"`, kazdy klikalny element dostepny z klawiatury (`tabIndex`, `Enter`/`Space`), zachowane `<main id="main-content">` i skip-link.
+   - **Przed kazdym commitem i pushem uruchom:** `npm run build && npm run legal:audit && npm run seo:audit` (a przed pushem na `main`: `npm run legal:audit:strict`).
 
 ## Zmienne srodowiskowe
 
@@ -478,7 +504,7 @@ Pliki `.env`, `.env.local`, `.env.*.local` sa w `.gitignore` na wypadek przyszle
    - Font mono jest uzyty dla WSZYSTKICH wartosci liczbowych
    - Brak danych jest obsluzony ("b.d." zamiast crash)
 6. **Pracuj na branchu wskazanym w instrukcjach** — nigdy nie pushuj bezposrednio na `main` bez jawnego pozwolenia
-7. **Testuj build przed commitem** — uruchom `npm run build` i upewnij sie, ze nie ma bledow przed pushowaniem zmian
+7. **Testuj build i zgodnosc prawna przed commitem i pushem** — ZAWSZE uruchom `npm run build && npm run legal:audit && npm run seo:audit` (hook `.git/hooks/pre-push` wymusza `npm run legal:audit:strict` przed kazdym `git push`)
 8. **Preferuj male, focused commity** — kazdy commit powinien robic jedna rzecz; opisuj "co" i "dlaczego"
 9. **Zachowuj kompatybilnosc z Vercel** — API handlery musza eksportowac `default async function handler(req, res)`; file-based routing
 10. **Symbole stooq lowercase, tickery uppercase** — zachowuj te konwencje we wszystkich nowych danych

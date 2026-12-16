@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useSEO, SITE_URL } from "../lib/seo.js";
-import { TREASURY_BONDS } from "../data/bonds.js";
+import { TREASURY_BONDS, BONDS_EMISSION_MONTH } from "../data/bonds.js";
 import { fmt } from "../lib/formatters.js";
 
 export default function BondsPage({ theme }) {
@@ -37,7 +37,7 @@ export default function BondsPage({ theme }) {
             Detaliczne Obligacje Skarbowe (EDO, COI, TOS, ROR)
           </h1>
           <p style={{ fontSize: 14, color: theme.textSecondary, margin: 0, maxWidth: 740, lineHeight: 1.6 }}>
-            Porównanie wszystkich 8 serii obligacji Skarbu Państwa pod kątem oprocentowania w 1. roku, marży ponad inflację, kapitalizacji oraz opłaty za przedterminowy wykup.
+            Porównanie wszystkich 8 serii obligacji Skarbu Państwa (emisja: {BONDS_EMISSION_MONTH}) pod kątem oprocentowania w 1. okresie, marży, kapitalizacji oraz opłaty za przedterminowy wykup.
           </p>
         </div>
         <Link
@@ -75,6 +75,12 @@ export default function BondsPage({ theme }) {
           </Link>
         ))}
       </div>
+
+      <aside style={{ marginTop: 22, padding: "12px 16px", background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, fontSize: 12, color: theme.textSecondary, lineHeight: 1.6 }}>
+        <strong style={{ color: theme.textBright }}>Źródło i zastrzeżenie:</strong> Parametry orientacyjne na podstawie listów emisyjnych Ministerstwa Finansów (emisja: {BONDS_EMISSION_MONTH}). Warunki kolejnych emisji mogą ulegać zmianie co miesiąc — aktualne oferty i oficjalne listy emisyjne sprawdzaj na{" "}
+        <a href="https://www.obligacjeskarbowe.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>obligacjeskarbowe.pl</a>{" "}
+        oraz u dystrybutorów (PKO BP i Bank Pekao S.A.). Treść ma charakter wyłącznie informacyjny.
+      </aside>
     </div>
   );
 }

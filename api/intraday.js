@@ -1,6 +1,7 @@
 import { createRequire } from "module";
 import { toYahoo, YF_HEADERS } from "./_yahoo-map.js";
 import { marketCacheHeader } from "./_cache.js";
+import { singleParam, isAllowedSymbol } from "./_validate.js";
 
 // Bundled daily cache for GPW indices fallback
 const require2 = createRequire(import.meta.url);
@@ -51,18 +52,22 @@ function toStooqSymbol(symbol) {
 }
 
 export default async function handler(req, res) {
-  const { symbol } = req.query;
-  if (!symbol) return res.status(400).json({ error: "Symbol is required" });
+  const symbol = singleParam(req.query?.symbol);
+  if (!symbol || !isAllowedSymbol(symbol)) {
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(400).json({ error: "Invalid or unsupported symbol parameter" });
+  }
 
-  res.setHeader("Cache-Control", marketCacheHeader({
+  const cacheHdr = marketCacheHeader({
     openMaxAge: 30, openSMaxAge: 60, openSwr: 300,
     closedMaxAge: 300, closedSMaxAge: 3600, closedSwr: 86400,
-  }));
+  });
 
-  // ── Strategy 1: Yahoo Finance (primary — fast & live; covers GPW stocks & indices) ──
+  // ── Strategy 1: Yahoo Finance ──
   try {
     const yahoo = await fetchYahooIntraday(symbol);
     if (yahoo && yahoo.prices.length >= 2) {
+      res.setHeader("Cache-Control", cacheHdr);
       return res.status(200).json({
         prices: yahoo.prices,
         previousClose: yahoo.previousClose,
@@ -79,6 +84,7 @@ export default async function handler(req, res) {
   try {
     const stooq = await fetchStooqIntraday(symbol);
     if (stooq && stooq.prices.length >= 2) {
+      res.setHeader("Cache-Control", cacheHdr);
       return res.status(200).json({
         prices: stooq.prices,
         previousClose: stooq.previousClose,
@@ -92,13 +98,12 @@ export default async function handler(req, res) {
   }
 
   // ── Strategy 3: Daily data fallback (GPW indices) ─────
-  // Stooq/Yahoo don't always serve 5-min bars for GPW indices.
-  // Explicitly mark isDailyFallback: true so the chart renders daily dates cleanly.
-  const symLower = String(symbol).toLowerCase();
+  const symLower = symbol.toLowerCase();
   if (INDEX_STOOQ_SYMBOLS.has(symLower)) {
     try {
       const dailyPrices = await fetchStooqDaily(symbol);
       if (dailyPrices && dailyPrices.length >= 2) {
+        res.setHeader("Cache-Control", cacheHdr);
         return res.status(200).json({
           prices: dailyPrices,
           previousClose: dailyPrices[dailyPrices.length - 2]?.close ?? null,

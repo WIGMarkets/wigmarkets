@@ -29,7 +29,7 @@ export default function CommoditiesPage({ theme }) {
       </div>
 
       <h1 style={{ fontSize: 28, fontWeight: 700, color: theme.textBright, margin: "0 0 8px" }}>
-        Notowania surowców na żywo
+        Notowania surowców (dane opóźnione)
       </h1>
       <p style={{ fontSize: 14, color: theme.textSecondary, margin: "0 0 22px", lineHeight: 1.6 }}>
         Bieżące kursy metali szlachetnych, surowców energetycznych, miedzi oraz surowców rolnych.

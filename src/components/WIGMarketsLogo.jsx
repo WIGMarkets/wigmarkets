@@ -39,24 +39,17 @@ export default function WIGMarketsLogo({ size = "default", theme = {} }) {
         />
       </svg>
 
-      {/* Tekst: WIG + markets */}
-      <div style={{ display: "flex", alignItems: "baseline", gap: 1, lineHeight: 1 }}>
-        <span style={{
-          fontWeight: 700,
-          fontSize: cfg.wigPx,
-          color: textBright,
-          fontFamily: "var(--font-ui)",
-          letterSpacing: "-0.02em",
-        }}>WIG</span>
-
-        <span style={{
-          fontWeight: 400,
-          fontSize: cfg.mktPx,
-          color: textMuted,
-          fontFamily: "var(--font-ui)",
-          letterSpacing: "0",
-        }}>markets</span>
-      </div>
+      {/* Jednolity znak słowny WIGmarkets (bez wizualnego wyodrębniania znaku towarowego WIG) */}
+      <span style={{
+        fontWeight: 700,
+        fontSize: cfg.wigPx,
+        color: textBright,
+        fontFamily: "var(--font-ui)",
+        letterSpacing: "-0.02em",
+        lineHeight: 1,
+      }}>
+        WIGmarkets
+      </span>
     </div>
   );
 }

@@ -12,7 +12,7 @@ export default function UsStocksPage({ theme }) {
 
   useSEO({
     path: "/akcje-usa",
-    title: "Akcje USA i światowe (S&P 500, Nasdaq) — kursy na żywo | WIGmarkets.pl",
+    title: "Akcje USA i światowe (S&P 500, Nasdaq) — notowania (opóźnione) | WIGmarkets.pl",
     description: "Notowania 50 najpopularniejszych akcji z USA i Europy (Nvidia, Apple, Microsoft, Amazon, Tesla, ASML, Novo Nordisk) z opisami po polsku.",
   });
 

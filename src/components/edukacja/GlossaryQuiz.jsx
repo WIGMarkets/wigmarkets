@@ -79,7 +79,6 @@ export default function GlossaryQuiz({ quiz, theme }) {
                 fontFamily: "var(--font-ui)",
                 cursor: answered ? "default" : "pointer",
                 transition: "all 0.15s",
-                outline: "none",
                 opacity: answered && !isCorrect && !isSelected ? 0.5 : 1,
               }}
               onMouseEnter={e => {

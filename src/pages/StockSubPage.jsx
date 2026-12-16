@@ -348,12 +348,21 @@ export default function StockSubPage({ theme, prices = {}, changes = {}, liveSto
               <p style={{ fontSize: 13, color: theme.textMuted }}>Ładowanie komunikatów…</p>
             ) : espi.length > 0 ? (
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
-                {espi.map((item) => (
-                  <li key={item.id || item.title} style={{ paddingBottom: 10, borderBottom: `1px solid ${theme.border}` }}>
-                    <div style={{ fontSize: 11, color: theme.textMuted, marginBottom: 3 }}>{item.dateFormatted || item.dateISO}</div>
-                    <div style={{ fontSize: 13.5, fontWeight: 600, color: theme.textBright, lineHeight: 1.4 }}>{item.title}</div>
-                  </li>
-                ))}
+                {espi.map((item) => {
+                  const safeLink = /^https?:\/\//i.test(item.link || "") ? item.link : "";
+                  return (
+                    <li key={item.id || item.title} style={{ paddingBottom: 10, borderBottom: `1px solid ${theme.border}` }}>
+                      <div style={{ fontSize: 11, color: theme.textMuted, marginBottom: 3 }}>{item.dateFormatted || item.dateISO}</div>
+                      {safeLink ? (
+                        <a href={safeLink} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13.5, fontWeight: 600, color: theme.textBright, textDecoration: "none", lineHeight: 1.4 }}>
+                          {item.title} ↗
+                        </a>
+                      ) : (
+                        <div style={{ fontSize: 13.5, fontWeight: 600, color: theme.textBright, lineHeight: 1.4 }}>{item.title}</div>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             ) : (
               <p style={{ fontSize: 13, color: theme.textSecondary }}>
@@ -374,7 +383,7 @@ export default function StockSubPage({ theme, prices = {}, changes = {}, liveSto
                 {news.map((n) => (
                   <li key={n.link || n.title} style={{ paddingBottom: 10, borderBottom: `1px solid ${theme.border}` }}>
                     <div style={{ fontSize: 11, color: theme.textMuted, marginBottom: 3 }}>{n.source} · {n.dateFormatted || n.dateISO}</div>
-                    <a href={n.link} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13.5, fontWeight: 600, color: theme.textBright, textDecoration: "none", lineHeight: 1.4 }}>
+                    <a href={/^https?:\/\//i.test(n.link || "") ? n.link : "#"} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13.5, fontWeight: 600, color: theme.textBright, textDecoration: "none", lineHeight: 1.4 }}>
                       {n.title}
                     </a>
                   </li>

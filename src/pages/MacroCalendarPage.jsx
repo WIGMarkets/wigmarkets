@@ -27,7 +27,9 @@ export default function MacroCalendarPage({ theme }) {
         Kalendarz makroekonomiczny (Polska, USA, Strefa Euro)
       </h1>
       <p style={{ fontSize: 14, color: theme.textSecondary, margin: "0 0 20px", lineHeight: 1.6 }}>
-        Kluczowe posiedzenia banków centralnych (RPP, Fed, EBC) oraz odczyty inflacji CPI i PKB wpływające na GPW, złotego i obligacje.
+        Orientacyjny kalendarz posiedzeń banków centralnych (RPP, Fed, EBC) oraz publikacji inflacji CPI i PKB. Oficjalne harmonogramy i komunikaty weryfikuj bezpośrednio na stronach{" "}
+        <a href="https://nbp.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>NBP</a> oraz{" "}
+        <a href="https://stat.gov.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>GUS</a>.
       </p>
 
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>

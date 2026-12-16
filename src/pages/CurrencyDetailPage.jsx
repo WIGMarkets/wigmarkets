@@ -81,7 +81,7 @@ export default function CurrencyDetailPage({ theme, isConversion = false }) {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>
         <div>
           <h1 style={{ fontSize: 26, fontWeight: 700, color: theme.textBright, margin: "0 0 6px" }}>
-            {conv ? `${conv.amount} ${conv.code} na PLN — przelicznik i kurs ${currency.pairName}` : `${currency.name} (${currency.pairName}) — kurs na żywo i NBP`}
+            {conv ? `${conv.amount} ${conv.code} na PLN — przelicznik i kurs ${currency.pairName}` : `${currency.name} (${currency.pairName}) — kurs i tabela NBP`}
           </h1>
           <p style={{ fontSize: 14, color: theme.textSecondary, margin: 0, maxWidth: 720, lineHeight: 1.55 }}>
             {currency.description}

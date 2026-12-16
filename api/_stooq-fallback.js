@@ -15,13 +15,16 @@ const STOOQ_UA =
  * Returns { close, volume, change24h, change7d, sparkline } or null.
  */
 export async function fetchStooqQuote(stooqSymbol, retries = 1, timeoutMs = 8000) {
+  const cleanSym = String(stooqSymbol || "").trim().toLowerCase();
+  if (!/^[a-z0-9.^_-]{1,20}$/.test(cleanSym)) return null;
+
   const end = new Date();
   const start = new Date(end);
   start.setDate(start.getDate() - 14); // 14 days to ensure >=6 trading days
 
   const d1 = fmtDate(start);
   const d2 = fmtDate(end);
-  const url = `https://stooq.pl/q/d/l/?s=${stooqSymbol.toLowerCase()}&d1=${d1}&d2=${d2}&i=d`;
+  const url = `https://stooq.pl/q/d/l/?s=${encodeURIComponent(cleanSym)}&d1=${d1}&d2=${d2}&i=d`;
 
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {

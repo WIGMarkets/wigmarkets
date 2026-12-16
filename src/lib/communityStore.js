@@ -1,16 +1,14 @@
 /**
- * Lokalna warstwa społecznościowa (UGC) oparta na localStorage.
- * Zaprojektowana z czystym interfejsem gotowym pod przyszłe podpięcie backendu / DB.
+ * Prywatne notatki użytkownika zapisywane WYŁĄCZNIE lokalnie w localStorage przeglądarki.
+ *
+ * UWAGA PRAWNA (UOKiK / Omnibus art. 7 pkt 25-26 u.p.n.p.r. oraz MAR art. 12 ust. 1 lit. c):
+ * ZABRONIONE jest generowanie jakichkolwiek syntetycznych / fikcyjnych głosów,
+ * liczników społeczności lub ocen nastroju z funkcji hashujących bez realnego,
+ * zweryfikowanego backendu. Ten moduł przechowuje wyłącznie prywatne notatki
+ * zapisane lokalnie na urządzeniu użytkownika.
  */
 
-const SENTIMENT_KEY = "wm_community_sentiment_v1";
 const NOTES_KEY = "wm_community_notes_v1";
-
-function hashSymbol(sym) {
-  let h = 0;
-  for (let i = 0; i < sym.length; i++) h = (h * 31 + sym.charCodeAt(i)) >>> 0;
-  return h;
-}
 
 function readMap(key) {
   try {
@@ -26,35 +24,6 @@ function writeMap(key, map) {
   } catch {}
 }
 
-export function getSentiment(symbol) {
-  const key = String(symbol || "GPW").toUpperCase();
-  const h = hashSymbol(key);
-  const seedBull = 12 + (h % 29);
-  const seedBear = 6 + ((h >> 3) % 18);
-
-  const map = readMap(SENTIMENT_KEY);
-  const userVote = map[key] || null;
-  const bulls = seedBull + (userVote === "bull" ? 1 : 0);
-  const bears = seedBear + (userVote === "bear" ? 1 : 0);
-  const total = bulls + bears;
-
-  return {
-    bulls,
-    bears,
-    bullPct: total ? Math.round((bulls / total) * 100) : 50,
-    userVote,
-  };
-}
-
-export function castSentimentVote(symbol, vote) {
-  const key = String(symbol || "GPW").toUpperCase();
-  if (vote !== "bull" && vote !== "bear") return getSentiment(key);
-  const map = readMap(SENTIMENT_KEY);
-  map[key] = vote;
-  writeMap(SENTIMENT_KEY, map);
-  return getSentiment(key);
-}
-
 export function getNotes(symbol) {
   const key = String(symbol || "GPW").toUpperCase();
   const map = readMap(NOTES_KEY);
@@ -64,7 +33,7 @@ export function getNotes(symbol) {
 export function addNote(symbol, authorName, stance, text) {
   const key = String(symbol || "GPW").toUpperCase();
   const cleanText = String(text || "").trim().slice(0, 400);
-  const cleanAuthor = String(authorName || "Inwestor").trim().slice(0, 40) || "Inwestor";
+  const cleanAuthor = String(authorName || "Moja notatka").trim().slice(0, 40) || "Moja notatka";
   if (cleanText.length < 5) return { ok: false, error: "Notatka musi mieć co najmniej 5 znaków." };
 
   const map = readMap(NOTES_KEY);
@@ -73,7 +42,7 @@ export function addNote(symbol, authorName, stance, text) {
     {
       id: `${Date.now()}`,
       author: cleanAuthor,
-      stance: ["Pozytywny", "Neutralny", "Negatywny"].includes(stance) ? stance : "Neutralny",
+      stance: ["Pozytywne", "Neutralne", "Ostrożne"].includes(stance) ? stance : "Neutralne",
       text: cleanText,
       createdAt: new Date().toISOString().slice(0, 10),
     },
@@ -82,4 +51,14 @@ export function addNote(symbol, authorName, stance, text) {
   map[key] = next;
   writeMap(NOTES_KEY, map);
   return { ok: true, notes: next };
+}
+
+export function deleteNote(symbol, noteId) {
+  const key = String(symbol || "GPW").toUpperCase();
+  const map = readMap(NOTES_KEY);
+  const list = Array.isArray(map[key]) ? map[key] : [];
+  const next = list.filter((n) => n.id !== noteId);
+  map[key] = next;
+  writeMap(NOTES_KEY, map);
+  return next;
 }

@@ -8,8 +8,10 @@ export default function AlertsModal({ onClose, theme, prices, allInstruments, al
   const [error, setError] = useState("");
   const [notifAsked, setNotifAsked] = useState(false);
 
+  const hasNotifApi = typeof Notification !== "undefined";
+
   const requestNotif = async () => {
-    if (Notification.permission === "default") {
+    if (hasNotifApi && Notification.permission === "default") {
       await Notification.requestPermission();
     }
     setNotifAsked(true);
@@ -49,7 +51,6 @@ export default function AlertsModal({ onClose, theme, prices, allInstruments, al
     color: theme.text,
     fontSize: 13,
     fontFamily: "inherit",
-    outline: "none",
     boxSizing: "border-box",
   };
 
@@ -59,16 +60,20 @@ export default function AlertsModal({ onClose, theme, prices, allInstruments, al
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
           <div style={{ fontWeight: 800, fontSize: 16, color: theme.textBright, display: "flex", alignItems: "center", gap: 8 }}><Icon name="bell" size={18} /> Alerty cenowe</div>
-          <button onClick={onClose} style={{ background: theme.bgCardAlt, border: "none", borderRadius: 8, color: theme.textSecondary, width: 32, height: 32, fontSize: 18, cursor: "pointer" }}>×</button>
+          <button onClick={onClose} aria-label="Zamknij alerty cenowe" style={{ background: theme.bgCardAlt, border: "none", borderRadius: 8, color: theme.textSecondary, width: 32, height: 32, fontSize: 18, cursor: "pointer" }}>×</button>
         </div>
 
         {/* Notification permission */}
-        {Notification.permission !== "granted" && (
-          <div style={{ background: "#ffd70015", border: "1px solid #ffd70044", borderRadius: 10, padding: "10px 14px", marginBottom: 18, fontSize: 12, color: "#ffd700", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        {hasNotifApi && Notification.permission !== "granted" && (
+          <div style={{ background: "#ffd70015", border: "1px solid #ffd70044", borderRadius: 10, padding: "10px 14px", marginBottom: 14, fontSize: 12, color: "#ffd700", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span>Włącz powiadomienia systemowe żeby otrzymywać alerty</span>
             <button onClick={requestNotif} style={{ background: "#ffd700", border: "none", borderRadius: 6, color: "#000", padding: "4px 10px", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", marginLeft: 8, flexShrink: 0 }}>Włącz</button>
           </div>
         )}
+
+        <div style={{ background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 8, padding: "8px 12px", marginBottom: 16, fontSize: 11.5, color: theme.textSecondary, lineHeight: 1.5 }}>
+          Alerty zapisywane są wyłącznie lokalnie w Twojej przeglądarce, działają tylko przy otwartej karcie serwisu i opierają się na notowaniach opóźnionych o min. 15 minut. Nie zastępują zleceń Stop Loss / Take Profit w biurze maklerskim.
+        </div>
 
         {/* Form */}
         <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 8, marginBottom: 8, alignItems: "end" }}>

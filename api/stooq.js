@@ -1,22 +1,11 @@
 import { toYahoo, YF_HEADERS } from "./_yahoo-map.js";
 import { fetchStooqQuote } from "./_stooq-fallback.js";
 import { marketCacheHeader } from "./_cache.js";
+import { singleParam, isAllowedSymbol } from "./_validate.js";
 
 const FETCH_TIMEOUT_MS = 8_000;
 
-const NBP_FALLBACK_RATES = [
-  { currency: "dolar amerykański", code: "USD", mid: 4.02, bid: 3.98, ask: 4.06 },
-  { currency: "euro", code: "EUR", mid: 4.28, bid: 4.24, ask: 4.32 },
-  { currency: "frank szwajcarski", code: "CHF", mid: 4.58, bid: 4.53, ask: 4.63 },
-  { currency: "funt szterling", code: "GBP", mid: 5.12, bid: 5.07, ask: 5.17 },
-  { currency: "korona czeska", code: "CZK", mid: 0.171, bid: 0.168, ask: 0.174 },
-  { currency: "korona norweska", code: "NOK", mid: 0.365, bid: 0.36, ask: 0.37 },
-  { currency: "korona szwedzka", code: "SEK", mid: 0.378, bid: 0.373, ask: 0.383 },
-  { currency: "jen (Japonia)", code: "JPY", mid: 0.0265, bid: 0.026, ask: 0.027 },
-];
-
 async function handleNbpRates(res) {
-  res.setHeader("Cache-Control", "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400");
   try {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), 6000);
@@ -32,6 +21,7 @@ async function handleNbpRates(res) {
     const tableC = Array.isArray(dataC) ? dataC[0] : null;
 
     if (tableA?.rates?.length) {
+      res.setHeader("Cache-Control", "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400");
       return res.status(200).json({
         source: "NBP",
         effectiveDate: tableA.effectiveDate,
@@ -42,30 +32,35 @@ async function handleNbpRates(res) {
       });
     }
   } catch {
-    // Fall through to deterministic fallback
+    // Fall through to honest 503 error (never stamp hardcoded stale rates with today's date!)
   }
 
-  return res.status(200).json({
-    source: "NBP (dane orientacyjne)",
-    effectiveDate: new Date().toISOString().slice(0, 10),
-    tableNo: "Tabela A (cache)",
-    ratesA: NBP_FALLBACK_RATES,
-    ratesC: NBP_FALLBACK_RATES.filter((r) => r.bid != null),
+  res.setHeader("Cache-Control", "no-store");
+  return res.status(503).json({
+    error: "NBP API temporarily unavailable",
+    source: "NBP",
+    effectiveDate: null,
+    tableNo: null,
+    ratesA: [],
+    ratesC: [],
     fallback: true,
   });
 }
 
 export default async function handler(req, res) {
-  if (req.query?.type === "nbp") {
+  if (singleParam(req.query?.type) === "nbp") {
     return handleNbpRates(res);
   }
-  const { symbol } = req.query;
-  if (!symbol) return res.status(400).json({ error: "symbol parameter required" });
+  const symbol = singleParam(req.query?.symbol);
+  if (!symbol || !isAllowedSymbol(symbol)) {
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(400).json({ error: "Invalid or unsupported symbol parameter" });
+  }
 
-  res.setHeader("Cache-Control", marketCacheHeader({
+  const cacheHdr = marketCacheHeader({
     openMaxAge: 15, openSMaxAge: 60, openSwr: 300,
     closedMaxAge: 300, closedSMaxAge: 3600, closedSwr: 86400,
-  }));
+  });
 
   // ── Strategy 1: Yahoo Finance ──────────────────────────
   const yahooSymbol = toYahoo(symbol);
@@ -94,6 +89,7 @@ export default async function handler(req, res) {
         const change24h = yesterday ? ((today - yesterday) / yesterday) * 100 : 0;
         const change7d  = weekAgo   ? ((today - weekAgo)   / weekAgo)   * 100 : 0;
 
+        res.setHeader("Cache-Control", cacheHdr);
         return res.status(200).json({
           symbol,
           close: today,
@@ -111,6 +107,7 @@ export default async function handler(req, res) {
   try {
     const stooqData = await fetchStooqQuote(symbol);
     if (stooqData) {
+      res.setHeader("Cache-Control", cacheHdr);
       return res.status(200).json({
         symbol,
         close: stooqData.close,
@@ -123,5 +120,6 @@ export default async function handler(req, res) {
     // Stooq also failed
   }
 
+  res.setHeader("Cache-Control", "no-store");
   res.status(404).json({ error: "No data" });
 }

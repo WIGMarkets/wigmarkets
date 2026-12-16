@@ -40,7 +40,7 @@ export default function HeatmapPage({ theme, liveStocks, prices, changes, setPri
   // Page title & meta
   useSEO({
     path: "/heatmapa",
-    title: "Heatmapa GPW — Mapa rynku w czasie rzeczywistym — WIGmarkets.pl",
+    title: "Heatmapa GPW — Mapa rynku akcji (opóźnione 15 min) — WIGmarkets.pl",
     description: `Interaktywna heatmapa Giełdy Papierów Wartościowych w Warszawie. Zobacz które spółki rosną a które spadają. ${liveStocks.length} spółek GPW na jednej mapie.`,
   });
 
@@ -197,7 +197,7 @@ export default function HeatmapPage({ theme, liveStocks, prices, changes, setPri
           Heatmapa GPW
         </h1>
         <div style={{ fontSize: 14, color: theme.textMuted, marginTop: 4 }}>
-          Mapa rynku w czasie rzeczywistym ·{" "}
+          Mapa rynku GPW (notowania opóźnione min. 15 min) ·{" "}
           <Link to="/widgety" style={{ color: theme.accent, textDecoration: "none", fontWeight: 600 }}>Osadź widget</Link>
         </div>
         <div style={{ fontSize: 12, color: theme.textMuted, marginTop: 4 }}>
@@ -238,7 +238,6 @@ export default function HeatmapPage({ theme, liveStocks, prices, changes, setPri
                 padding: "0 12px 0 30px",
                 color: theme.text,
                 fontSize: 12,
-                outline: "none",
                 fontFamily: "var(--font-ui)",
                 transition: "border-color 0.2s",
               }}
@@ -432,7 +431,7 @@ export default function HeatmapPage({ theme, liveStocks, prices, changes, setPri
             w jednym spojrzeniu widzisz stan całego rynku.
           </p>
           <p style={{ margin: "0 0 16px 0" }}>
-            Heatmapa GPW jest aktualizowana w czasie rzeczywistym i obejmuje wszystkie główne spółki
+            Heatmapa GPW oparta na notowaniach opóźnionych (min. 15 min) obejmuje główne spółki
             notowane na warszawskim parkiecie — od blue chipów z indeksu WIG20, przez średnie spółki
             z mWIG40, aż po mniejsze firmy z sWIG80 i pozostałe.
           </p>

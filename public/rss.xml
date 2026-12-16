@@ -5,7 +5,7 @@
     <link>https://wigmarkets.pl/</link>
     <description>Codzienne podsumowania sesji GPW, depesze redakcyjne i raporty rynkowe z Giełdy Papierów Wartościowych w Warszawie.</description>
     <language>pl-PL</language>
-    <lastBuildDate>Wed, 16 Dec 2026 11:04:25 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 15:54:07 GMT</lastBuildDate>
     <atom:link href="https://wigmarkets.pl/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Podsumowanie sesji GPW — 16 grudnia 2026</title>
@@ -14,6 +14,14 @@
       <pubDate>Wed, 16 Dec 2026 16:20:00 GMT</pubDate>
       <category>Podsumowanie sesji GPW</category>
       <description>Podsumowanie sesji GPW — 16 grudnia 2026</description>
+    </item>
+    <item>
+      <title>Barometr nastrojów rynku akcji: analiza Indeksu Nastrojów Rynku Akcji</title>
+      <link>https://wigmarkets.pl/raporty/barometr-nastrojow-gpw-fear-greed</link>
+      <guid isPermaLink="true">https://wigmarkets.pl/raporty/barometr-nastrojow-gpw-fear-greed</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Raporty rynkowe</category>
+      <description>Przegląd 260 sesyjnych odczytów Indeksu Nastrojów Rynku Akcji (0–100): średni odczyt 60.4 pkt w przedziale od 33 do 81 pkt (stan na 2026-12-16).</description>
     </item>
     <item>
       <title>Podsumowanie sesji GPW — 15 grudnia 2026</title>
@@ -37,7 +45,7 @@
       <guid isPermaLink="true">https://wigmarkets.pl/wiadomosci/oki-2027-vs-ike-ikze-co-sie-zmieni-dla-inwestorow-gpw</guid>
       <pubDate>Mon, 14 Dec 2026 10:20:00 GMT</pubDate>
       <category>Podatki i Prawo</category>
-      <description>Osobiste Konto Inwestycyjne (OKI) planowane na 2027 rok wprowadza kwotę wolną od podatku do 100 000 zł. Wyjaśniamy, jak efektywnie łączyć je z IKE oraz IKZE.</description>
+      <description>Ustawa z 3 lipca 2026 r. o Osobistym Koncie Inwestycyjnym (OKI, Dz.U. poz. 1098) wchodzi w życie 1 stycznia 2027 r. i wprowadza kwotę wolną od podatku do 100 000 zł. Wyjaśniamy, jak łączyć OKI z IKE oraz IKZE.</description>
     </item>
     <item>
       <title>Dywidendy na GPW 2026/2027: banki, ubezpieczyciele i przemysł w czołówce</title>
@@ -56,12 +64,12 @@
       <description>Porównujemy koszty TER, ekspozycję walutową USD/PLN, dywersyfikację geograficzną oraz dostępność w ramach IKE/IKZE.</description>
     </item>
     <item>
-      <title>Raport Dywidendowy GPW 2026: liderzy stopy wypłaty i arystokraci dywidendowi</title>
+      <title>Zestawienie dywidendowe GPW: przegląd historycznych wypłat</title>
       <link>https://wigmarkets.pl/raporty/raport-dywidendowy-gpw-2026</link>
       <guid isPermaLink="true">https://wigmarkets.pl/raporty/raport-dywidendowy-gpw-2026</guid>
       <pubDate>Thu, 10 Dec 2026 09:00:00 GMT</pubDate>
       <category>Raporty rynkowe</category>
-      <description>Analiza 114 wypłat dywidend na GPW: średnia stopa dywidendy wynosi 4.36%, a najdłuższe nieprzerwane serie wypłat przekraczają 15–20 lat.</description>
+      <description>Orientacyjne zestawienie 54 historycznych wypłat dywidend w bazie WIGmarkets.pl (średnia stopa dywidendy: 4.35%). Wiążące uchwały WZA publikowane są w systemie ESPI KNF.</description>
     </item>
     <item>
       <title>Złoto w USD a złoto w PLN — dlaczego kurs dolara decyduje o zysku Polaka</title>
@@ -70,14 +78,6 @@
       <pubDate>Tue, 08 Dec 2026 09:15:00 GMT</pubDate>
       <category>Waluty i Surowce</category>
       <description>Wyjaśniamy mechanizm podwójnej ekspozycji przy inwestowaniu w metale szlachetne i akcje amerykańskie z perspektywy złotego.</description>
-    </item>
-    <item>
-      <title>Barometr nastrojów GPW: roczna analiza GPW Fear &amp; Greed Index</title>
-      <link>https://wigmarkets.pl/raporty/barometr-nastrojow-gpw-fear-greed</link>
-      <guid isPermaLink="true">https://wigmarkets.pl/raporty/barometr-nastrojow-gpw-fear-greed</guid>
-      <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
-      <category>Raporty rynkowe</category>
-      <description>Przegląd rocznych wahań autorskiego indeksu sentymentu GPW Fear &amp; Greed: średni odczyt NaN pkt w przedziale od NaN do NaN pkt.</description>
     </item>
     <item>
       <title>Komunikaty ESPI i EBI na GPW — na jakie raporty reaguje rynek najsilniej</title>

@@ -1,3 +1,7 @@
+/**
+ * Zestaw ikon wektorowych SVG oparty na otwartoźródłowych ścieżkach Lucide / Feather Icons
+ * (licencja ISC / MIT — Copyright (c) Lucide Contributors & Cole Bemis).
+ */
 const ICONS = {
   "lightbulb": (
     <>

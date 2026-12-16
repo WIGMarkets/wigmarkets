@@ -110,8 +110,8 @@ export default function StockModal({ stock, price, change24h, change7d, onClose,
           <div style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: 2, textTransform: "uppercase", marginBottom: 12 }}>Najnowsze wiadomości</div>
           {news === null && <div style={{ color: theme.textSecondary, fontSize: 12, padding: "12px 0" }}>Ładowanie wiadomości...</div>}
           {news !== null && news.length === 0 && <div style={{ color: theme.textSecondary, fontSize: 12, padding: "12px 0" }}>Brak wiadomości.</div>}
-          {news !== null && news.map((item, i) => (
-            <a key={i} href={item.link} target="_blank" rel="noreferrer"
+          {news !== null && news.filter(item => /^https?:\/\//i.test(item.link || "")).map((item, i) => (
+            <a key={i} href={item.link} target="_blank" rel="noopener noreferrer"
               style={{ display: "block", textDecoration: "none", padding: "10px 0", borderBottom: `1px solid ${theme.border}` }}>
               <div style={{ fontSize: 13, color: theme.textBright, lineHeight: 1.4, marginBottom: 4 }}>{item.title}</div>
               <div style={{ display: "flex", gap: 12, fontSize: 11, color: theme.textSecondary }}>

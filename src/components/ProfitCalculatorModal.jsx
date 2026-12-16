@@ -29,11 +29,11 @@ export default function ProfitCalculatorModal({ stock, currentPrice, onClose, th
               <div style={{ fontSize: 11, color: theme.textSecondary }}>{stock.ticker} · {stock.name}</div>
             </div>
           </div>
-          <button onClick={onClose} style={{ background: theme.bgCardAlt, border: "none", borderRadius: 8, color: theme.textSecondary, width: 32, height: 32, fontSize: 18, cursor: "pointer" }}>×</button>
+          <button onClick={onClose} aria-label="Zamknij kalkulator" style={{ background: theme.bgCardAlt, border: "none", borderRadius: 8, color: theme.textSecondary, width: 32, height: 32, fontSize: 18, cursor: "pointer" }}>×</button>
         </div>
 
         <div style={{ background: theme.bgCardAlt, borderRadius: 10, padding: "10px 14px", marginBottom: 20, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: 12, color: theme.textSecondary }}>Kurs bieżący</span>
+          <span style={{ fontSize: 12, color: theme.textSecondary }}>Kurs orientacyjny (opóźniony min. 15 min)</span>
           <span style={{ fontWeight: 800, fontSize: 15, color: theme.textBright }}>{fmt(currentPrice)} {stock.unit || "zł"}</span>
         </div>
 
@@ -41,12 +41,12 @@ export default function ProfitCalculatorModal({ stock, currentPrice, onClose, th
           <div>
             <label style={{ display: "block", fontSize: 10, color: theme.textSecondary, marginBottom: 5, fontWeight: 600, textTransform: "uppercase", letterSpacing: 1 }}>Liczba akcji</label>
             <input type="number" value={shares} onChange={e => setShares(e.target.value)} placeholder="np. 100" min="0"
-              style={{ width: "100%", background: theme.bgPage, border: `1px solid ${theme.borderInput}`, borderRadius: 8, padding: "10px 12px", color: theme.text, fontSize: 14, fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
+              style={{ width: "100%", background: theme.bgPage, border: `1px solid ${theme.borderInput}`, borderRadius: 8, padding: "10px 12px", color: theme.text, fontSize: 14, fontFamily: "inherit", boxSizing: "border-box" }} />
           </div>
           <div>
             <label style={{ display: "block", fontSize: 10, color: theme.textSecondary, marginBottom: 5, fontWeight: 600, textTransform: "uppercase", letterSpacing: 1 }}>Cena zakupu ({stock.unit || "zł"})</label>
             <input type="number" value={buyPrice} onChange={e => setBuyPrice(e.target.value)} placeholder={`np. ${fmt(currentPrice)}`} min="0" step="0.01"
-              style={{ width: "100%", background: theme.bgPage, border: `1px solid ${theme.borderInput}`, borderRadius: 8, padding: "10px 12px", color: theme.text, fontSize: 14, fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
+              style={{ width: "100%", background: theme.bgPage, border: `1px solid ${theme.borderInput}`, borderRadius: 8, padding: "10px 12px", color: theme.text, fontSize: 14, fontFamily: "inherit", boxSizing: "border-box" }} />
           </div>
         </div>
 
@@ -78,6 +78,9 @@ export default function ProfitCalculatorModal({ stock, currentPrice, onClose, th
             Wprowadź liczbę akcji i cenę zakupu, aby zobaczyć wynik
           </div>
         )}
+        <div style={{ marginTop: 14, fontSize: 11, color: theme.textSecondary, lineHeight: 1.5 }}>
+          Symulacja poglądowa — nie uwzględnia prowizji maklerskich, różnic kursowych ani 19% podatku Belki. Kursy mogą być opóźnione o min. 15 minut.
+        </div>
       </div>
     </div>
   );

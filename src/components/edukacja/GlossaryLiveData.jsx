@@ -181,19 +181,15 @@ function LiveBadge({ theme }) {
   return (
     <span style={{
       display: "inline-flex", alignItems: "center", gap: 5,
-      padding: "3px 8px", borderRadius: 6,
-      fontSize: 10, fontWeight: 700, letterSpacing: "0.08em",
+      padding: "3px 8px", borderRadius: 4,
+      fontSize: 10, fontWeight: 700, letterSpacing: "0.04em",
       textTransform: "uppercase",
-      background: `${theme.green}18`,
-      color: theme.green,
-      fontFamily: "var(--font-ui)",
+      background: theme.bgCardAlt,
+      border: `1px solid ${theme.border}`,
+      color: theme.textSecondary,
+      fontFamily: "var(--font-mono)",
     }}>
-      <span style={{
-        width: 6, height: 6, borderRadius: "50%",
-        background: theme.green,
-        animation: "glossaryLivePulse 2s ease-in-out infinite",
-      }} />
-      Live
+      Opóźnione 15 min
     </span>
   );
 }

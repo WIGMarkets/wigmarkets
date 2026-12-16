@@ -64,8 +64,13 @@ export default function DividendCalcPage({ theme }) {
             </label>
             <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, cursor: "pointer" }}>
               <input type="checkbox" checked={isIke} onChange={(e) => setIsIke(e.target.checked)} />
-              <span>Portfel na IKE / IKZE (brak 19% podatku od dywidend)</span>
+              <span>Portfel na IKE / IKZE (brak 19% podatku od dywidend z polskich spółek)</span>
             </label>
+            {isIke && (
+              <div style={{ fontSize: 11.5, color: theme.textMuted, lineHeight: 1.5 }}>
+                Pamiętaj o rocznych limitach wpłat (IKE: 28 260 zł w 2026 r. / 30 099 zł w 2027 r.; IKZE: 11 304 zł / 12 039,60 zł etat). Wypłata z IKZE po 65. r.ż. podlega 10% zryczałtowanemu podatkowi od całej kwoty, a dywidendy ze spółek zagranicznych mogą podlegać podatkowi u źródła (WHT).
+              </div>
+            )}
           </div>
         </div>
 

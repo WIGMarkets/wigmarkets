@@ -148,7 +148,6 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect,
     fontSize: isMobile ? 16 : 13,
     fontFamily: "var(--font-mono)",
     fontVariantNumeric: "tabular-nums",
-    outline: "none",
     width: "100%",
     transition: "border-color 0.2s, box-shadow 0.2s",
   };
@@ -341,7 +340,8 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect,
                 const rowOpacity = hasData ? 1 : 0.72;
                 if (isMobile) {
                   return (
-                    <tr key={s.id} onClick={() => onSelect(s)}
+                    <tr key={s.id} tabIndex={0} onClick={() => onSelect(s)}
+                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(s); } }}
                       style={{ borderBottom: `1px solid ${theme.border}`, cursor: "pointer", opacity: rowOpacity }}
                     >
                       <td style={{ padding: "11px 8px 11px 10px", maxWidth: 0, width: "100%" }}>
@@ -377,7 +377,8 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect,
                   );
                 }
                 return (
-                  <tr key={s.id} onClick={() => onSelect(s)}
+                  <tr key={s.id} tabIndex={0} onClick={() => onSelect(s)}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(s); } }}
                     style={{ borderBottom: `1px solid ${theme.border}`, cursor: "pointer", transition: "background 0.15s, opacity 0.2s", opacity: rowOpacity }}
                     onMouseEnter={e => e.currentTarget.style.background = theme.bgCardAlt}
                     onMouseLeave={e => e.currentTarget.style.background = "transparent"}

@@ -123,7 +123,6 @@ export default function MobileSearchModal({
               flex: 1,
               minWidth: 0,
               border: "none",
-              outline: "none",
               background: "transparent",
               color: theme.textBright,
               fontSize: 16, // Prevents iOS Safari auto-zoom

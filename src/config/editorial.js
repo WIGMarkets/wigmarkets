@@ -1,40 +1,52 @@
 /**
- * Centralna konfiguracja redakcyjna i E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness).
+ * Centralna konfiguracja informacyjna, dane usługodawcy (art. 5 UŚUDE / art. 13 RODO) i E-E-A-T.
+ * UWAGA: Przed publikacją produkcyjną (push na branch main) wypełnij wszystkie 5 pól w obiekcie OPERATOR poniżej.
  */
+
+export const OPERATOR = {
+  // Art. 5 ustawy o świadczeniu usług drogą elektroniczną (UŚUDE) + Art. 13 RODO
+  // TODO [UZUPEŁNIJ: pełna nazwa firmy lub imię i nazwisko, dokładny adres siedziby, NIP/KRS/CEIDG, telefon]
+  name: "Administrator serwisu WIGmarkets.pl (dane w trakcie aktualizacji)",
+  address: "Warszawa, Polska (adres korespondencyjny w trakcie aktualizacji — kontakt: redakcja@wigmarkets.pl)",
+  taxAndRegistry: "Dane rejestrowe w trakcie aktualizacji (kontakt: redakcja@wigmarkets.pl)",
+  email: "redakcja@wigmarkets.pl",
+  phone: "Kontakt elektroniczny: redakcja@wigmarkets.pl",
+  legalUpdatedAt: "2026-12-16",
+};
 
 export const PUBLISHER = {
   name: "WIGmarkets.pl",
-  legalEntity: "Redakcja WIGmarkets.pl — niezależny serwis informacyjno-analityczny",
+  legalEntity: `${OPERATOR.name} — administrator niezależnego serwisu informacyjno-edukacyjnego WIGmarkets.pl`,
   url: "https://wigmarkets.pl",
   logo: "https://wigmarkets.pl/logo-publisher.png",
-  email: "redakcja@wigmarkets.pl",
+  email: OPERATOR.email,
   foundedYear: 2025,
   city: "Warszawa",
   country: "Polska",
   mission:
-    "Dostarczanie polskim inwestorom indywidualnym rzetelnych, przejrzystych i niezależnych danych rynkowych o GPW, rynkach zagranicznych, walutach, obligacjach i podatkach — w jednym szybkim narzędziu.",
+    "Dostarczanie polskim inwestorom indywidualnym przejrzystych, niezależnych danych orientacyjnych i narzędzi edukacyjnych o GPW, rynkach zagranicznych, walutach, obligacjach i podatkach — w jednym szybkim serwisie.",
   editorialPolicy:
-    "Wszystkie treści edukacyjne, kalkulatory i opracowania rynkowe przygotowywane są w oparciu o weryfikowalne źródła pierwotne: raporty okresowe i bieżące ESPI/EBI, dane GPW w Warszawie, oficjalne tabele NBP, publikacje GUS oraz akty prawne Ministerstwa Finansów. Błędy merytoryczne korygujemy niezwłocznie z wyraźną datą aktualizacji.",
+    "Materiały edukacyjne, kalkulatory i opracowania rynkowe przygotowywane są w oparciu o publiczne, weryfikowalne źródła pierwotne: oficjalne tabele kursowe NBP, publikacje GUS, obwieszczenia MRPiPS, listy emisyjne Ministerstwa Finansów oraz publiczne raporty emitentów GPW. Zgłoszone nieścisłości merytoryczne korygujemy niezwłocznie z podaniem daty aktualizacji. Serwis ma charakter informacyjno-edukacyjny i nie stanowi dziennika ani czasopisma w rozumieniu Prawa prasowego ani rekomendacji inwestycyjnej MAR.",
   correctionPolicy:
-    "Zauważyłeś nieścisłość w danych spółki, dywidendzie lub kalkulatorze? Napisz na redakcja@wigmarkets.pl, podając ticker lub adres URL — każdą korektę weryfikujemy w źródłach pierwotnych w ciągu 48 godzin.",
+    `Zauważyłeś nieścisłość w danych spółki, dywidendzie lub kalkulatorze? Napisz na adres ${OPERATOR.email}, podając ticker lub adres URL podstrony — zgłoszenia weryfikujemy w źródłach pierwotnych.`,
   dataSources: [
-    "Giełda Papierów Wartościowych w Warszawie (GPW) — lista emitentów i skład indeksów",
-    "System raportowania ESPI / EBI — raporty bieżące i okresowe spółek publicznych",
-    "Narodowy Bank Polski (NBP) — oficjalne tabele kursowe A i C oraz stopy procentowe",
-    "Ministerstwo Finansów i GUS — parametry obligacji skarbowych, limity IKE/IKZE/OKI i wskaźniki CPI",
-    "Yahoo Finance / Stooq — serie historyczne OHLC i dane rynkowe",
+    "Giełda Papierów Wartościowych w Warszawie S.A. (gpw.pl) — publiczne informacje o składzie indeksów i emitentach (WIGmarkets.pl nie jest podmiotem powiązanym z GPW S.A.)",
+    "Oficjalny system raportowania ESPI KNF (espi.knf.gov.pl) oraz zewnętrzne kanały RSS — agregacja nagłówków z bezpośrednimi linkami do źródeł",
+    "Narodowy Bank Polski (api.nbp.pl) — oficjalne tabele kursowe A i C oraz decyzje RPP ws. stóp procentowych",
+    "Ministerstwo Finansów, MRPiPS i GUS — listy emisyjne obligacji skarbowych, limity IKE/IKZE/OKI oraz wskaźniki CPI i PKB",
+    "Zewnętrzne dostawy notowań opóźnionych o min. 15 minut (Yahoo Finance / Stooq) — wyłącznie do celów informacyjno-poglądowych",
   ],
 };
 
 export const AUTHORS = [
   {
     slug: "redakcja-gpw",
-    name: "Redakcja Rynku GPW",
+    name: "Zespół Rynków GPW",
     schemaType: "Organization",
-    role: "Dział Rynków, Indeksów i Sentymentu GPW",
-    credentials: "Bieżący monitoring notowań GPW, komunikatów ESPI/EBI, indeksów WIG20/mWIG40/sWIG80 oraz składowych GPW Fear & Greed Index",
-    specialties: ["GPW", "WIG20 / mWIG40 / sWIG80", "Sentyment rynkowy", "Komunikaty ESPI/EBI", "Podsumowania sesji"],
-    bio: "Zespół redakcyjny WIGmarkets.pl odpowiedzialny za codzienne podsumowania sesji na Giełdzie Papierów Wartościowych w Warszawie, weryfikację komunikatów ESPI/EBI, metodologię wskaźnika GPW Fear & Greed oraz opracowania makroekonomiczne.",
+    role: "Dział Rynków, Indeksów i Sentymentu",
+    credentials: "Opracowania statystyczne indeksów GPW, monitoring publicznych komunikatów oraz metodologia Indeksu Nastrojów Rynku Akcji",
+    specialties: ["GPW", "WIG20 / mWIG40 / sWIG80", "Indeks Nastrojów Rynku Akcji", "Komunikaty ESPI/EBI", "Podsumowania sesji"],
+    bio: "Zespół merytoryczny WIGmarkets.pl przygotowujący podsumowania sesji giełdowych, zestawienia makroekonomiczne oraz metodologię autorskiego Indeksu Nastrojów Rynku Akcji.",
     sameAs: [],
     isTemplate: false,
   },
@@ -42,10 +54,10 @@ export const AUTHORS = [
     slug: "zespol-analiz-fundamentalnych",
     name: "Zespół Analiz Fundamentalnych",
     schemaType: "Organization",
-    role: "Dział Analiz Spółek i Dywidend GPW",
-    credentials: "Analiza sprawozdań finansowych emitentów GPW (przychody, EBITDA, zysk netto, FCF), wskaźników wyceny (P/E, P/B, EV/EBITDA, ROE) oraz polityk dywidendowych",
-    specialties: ["Analiza fundamentalna", "Sprawozdania finansowe", "Polityka dywidendowa", "Wskaźniki P/E, EV/EBITDA, ROE"],
-    bio: "Zespół WIGmarkets.pl przygotowujący przekrojowe opracowania fundamentalne największych spółek GPW, bazę historii dywidend, zestawienia sektorowe oraz poradniki z zakresu czytania raportów okresowych.",
+    role: "Dział Profili Spółek i Dywidend GPW",
+    credentials: "Opisowa analiza publicznych sprawozdań finansowych emitentów GPW (przychody, EBITDA, zysk netto, FCF), historycznych wskaźników (P/E, P/B, ROE) oraz polityk dywidendowych — bez rekomendacji cenowych",
+    specialties: ["Analiza opisowa", "Sprawozdania finansowe", "Historia dywidend", "Wskaźniki P/E, EV/EBITDA, ROE"],
+    bio: "Zespół WIGmarkets.pl opracowujący profile fundamentalne największych spółek GPW, zestawienia historycznych dywidend oraz poradniki czytania sprawozdań finansowych (wyłącznie w celach edukacyjnych, bez wyznaczania cen docelowych i rekomendacji inwestycyjnych).",
     sameAs: [],
     isTemplate: false,
   },
@@ -53,10 +65,10 @@ export const AUTHORS = [
     slug: "zespol-edukacji-i-podatkow",
     name: "Zespół Edukacji i Podatków",
     schemaType: "Organization",
-    role: "Dział ETF, Obligacji Skarbowych i Podatków Inwestora",
-    credentials: "Opracowania metodyczne i kalkulatory na podstawie ustaw o IKE/IKZE/OKI, ordynacji podatkowej (PIT-38), listów emisyjnych MF oraz kart KID funduszy ETF UCITS",
+    role: "Dział ETF, Obligacji Skarbowych i Kalkulatorów",
+    credentials: "Opracowania edukacyjne i kalkulatory poglądowe na podstawie ustaw o PIT, IKE/IKZE i OKI (Dz.U. 2026 poz. 1098), listów emisyjnych MF oraz dokumentów KID funduszy ETF",
     specialties: ["Fundusze ETF UCITS", "IKE / IKZE / OKI", "Podatek Belki i PIT-38", "Obligacje Skarbowe"],
-    bio: "Zespół WIGmarkets.pl tworzący poradniki inwestowania długoterminowego i pasywnego, kalkulatory podatkowe (IKE, IKZE, OKI 2027, PIT-38) oraz bazę funduszy ETF i detalicznych obligacji Skarbu Państwa.",
+    bio: "Zespół WIGmarkets.pl tworzący poradniki inwestowania długoterminowego i pasywnego, kalkulatory poglądowe (IKE, IKZE, OKI 2027, PIT-38) oraz bazę funduszy ETF i detalicznych obligacji Skarbu Państwa.",
     sameAs: [],
     isTemplate: false,
   },

@@ -102,7 +102,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Catalyst to prowadzony przez GPW rynek obligacji — instrumentów dłużnych emitowanych przez spółki, samorządy i Skarb Państwa. Catalyst istnieje od 2009 roku i jest największym rynkiem obligacji nieskarbowych w Polsce. Na Catalyst notowane są obligacje korporacyjne (emitowane przez firmy — np. PKN Orlen, PZU, Echo Investment, GetBack przed upadłością), obligacje komunalne (emitowane przez miasta i gminy) oraz obligacje skarbowe (emitowane przez Skarb Państwa). Obligacja to instrument dłużny — jej emitent pożycza pieniądze od inwestorów i zobowiązuje się do wypłacania regularnych odsetek (kuponów) oraz zwrotu kapitału w terminie wykupu. W odróżnieniu od akcji, obligacje dają z góry znany strumień płatności — co czyni je bardziej przewidywalnym (choć nie pozbawionym ryzyka) instrumentem inwestycyjnym. Ryzyko obligacji korporacyjnych to przede wszystkim ryzyko kredytowe — czyli ryzyko, że emitent nie będzie w stanie spłacić długu (default). Głośny przykład to afera GetBack z 2018 roku, kiedy to ta firma windykacyjna nie wykupiła obligacji o łącznej wartości ponad 2 miliardów złotych, powodując straty wielu tysięcy inwestorów indywidualnych i firm. Dlatego przed zakupem obligacji korporacyjnych kluczowa jest analiza wiarygodności kredytowej emitenta — jego ratingu (jeśli istnieje), wskaźnika zadłużenia i jakości zabezpieczeń. Catalyst oferuje też dostęp do detalicznych obligacji skarbowych — bezpieczna alternatywa z gwarancją Skarbu Państwa, choć o niższej rentowności niż obligacje korporacyjne."
+      "text": "Catalyst to prowadzony przez GPW rynek obligacji — instrumentów dłużnych emitowanych przez spółki, samorządy i Skarb Państwa. Na Catalyst notowane są obligacje korporacyjne (emitowane przez przedsiębiorstwa), obligacje komunalne (samorządowe) oraz hurtowe obligacje skarbowe (uwaga: detaliczne obligacje skarbowe, takie jak EDO, COI czy TOS, nie są notowane na Catalyst — kupuje się je wyłącznie u agentów emisji MF, tj. w PKO BP i Banku Pekao S.A.). Obligacja korporacyjna niesie ze sobą ryzyko kredytowe (niewypłacalności emitenta — głośnym przykładem była sprawa GetBack z 2018 r.), dlatego przed inwestycją niezbędna jest analiza zadłużenia, płynności i zabezpieczeń emitenta."
     },
     {
       "type": "heading",
@@ -124,7 +124,7 @@
     },
     {
       "type": "tip",
-      "text": "Bieżące komunikaty spółek z GPW (raporty bieżące i okresowe) możesz śledzić w systemie ESPI/EBI na stronie gpw.pl lub przez serwisy agregujące jak SEKOperator.pl czy Bankier.pl. Warto ustawić alerty dla spółek, które masz w portfelu — ważne informacje, takie jak zmiana zarządu, duży kontrakt czy wyniki finansowe, mogą mieć natychmiastowy wpływ na cenę akcji."
+      "text": "Bieżące komunikaty spółek z GPW (raporty bieżące i okresowe) możesz śledzić bezpośrednio w oficjalnym systemie ESPI KNF (espi.knf.gov.pl) oraz w serwisie komunikatów GPW (gpw.pl/komunikaty). Istotne raporty — takie jak wyniki finansowe, decyzje dywidendowe czy zmiany w zarządzie — często wpływają na wycenę akcji."
     }
   ],
   "faq": [

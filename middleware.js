@@ -347,8 +347,8 @@ async function handleHome(reqUrl) {
   const totalCount = companies?.length || 391;
 
   const html = renderBotHtml({
-    title: "WIGmarkets.pl — Notowania GPW na żywo, kursy akcji i WIG20",
-    description: `Kompleksowy portal giełdowy z notowaniami ${totalCount} spółek GPW, walutami NBP, ETF-ami, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.`,
+    title: "WIGmarkets.pl — Notowania GPW, kursy akcji i indeks WIG20",
+    description: `Portal giełdowy z notowaniami ${totalCount} spółek GPW (opóźnionymi min. 15 min), kursami NBP, ETF-ami, profilami fundamentalnymi oraz Indeksem Nastrojów Rynku Akcji.`,
     url: `${SITE_URL}/`,
     image: DEFAULT_OG_IMAGE,
     jsonLd: {
@@ -365,7 +365,7 @@ async function handleHome(reqUrl) {
             width: 512,
             height: 512,
           },
-          description: `Polski portal giełdowy z notowaniami ${totalCount} spółek GPW, screenerem, heatmapą rynku, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.`,
+          description: `Polski portal giełdowy i edukacyjny z notowaniami ${totalCount} spółek GPW (opóźnionymi min. 15 min), screenerem, heatmapą rynku oraz Indeksem Nastrojów Rynku Akcji.`,
         },
         {
           "@type": "WebSite",
@@ -442,8 +442,8 @@ async function handleHome(reqUrl) {
           <li><a href="${SITE_URL}/rankingi">Rankingi GPW</a> — największe wzrosty, spadki, najwyższe dywidendy i najniższe P/E</li>
           <li><a href="${SITE_URL}/dywidendy">Dywidendy GPW</a> — kalendarz wypłat i ranking spółek dywidendowych</li>
           <li><a href="${SITE_URL}/kalkulatory">Kalkulatory finansowe</a> — IKE/IKZE/OKI 2027, obligacje skarbowe, podatek Belki PIT-38, kredyt hipoteczny</li>
-          <li><a href="${SITE_URL}/analizy">Analizy fundamentalne</a> — raporty i wyceny największych spółek GPW</li>
-          <li><a href="${SITE_URL}/fear-greed">GPW Fear &amp; Greed Index</a> — indeks strachu i chciwości dla polskiej giełdy</li>
+          <li><a href="${SITE_URL}/analizy">Profile fundamentalne</a> — opracowania opisowe największych spółek GPW</li>
+          <li><a href="${SITE_URL}/fear-greed">Indeks Nastrojów Rynku Akcji</a> — statystyczny wskaźnik nastrojów polskiego rynku akcji (0–100)</li>
           <li><a href="${SITE_URL}/wiadomosci">Wiadomości rynkowe</a> — depesze redakcyjne i przegląd aktualności GPW</li>
           <li><a href="${SITE_URL}/edukacja">Edukacja inwestycyjna</a> — poradniki inwestowania na GPW od podstaw</li>
           <li><a href="${SITE_URL}/edukacja/slowniczek">Słowniczek giełdowy</a> — definicje 70 pojęć i wskaźników giełdowych</li>
@@ -517,6 +517,7 @@ async function handleStockDetail(reqUrl, ticker) {
 
     const corpNode = {
       "@type": "Corporation",
+      "@id": `${pageUrl}#corporation`,
       name: stockMeta.name,
       tickerSymbol: `WSE:${ticker}`,
       description: shortDesc,
@@ -525,24 +526,15 @@ async function handleStockDetail(reqUrl, ticker) {
     if (stockMeta.founded) corpNode.foundingDate = stockMeta.founded;
     if (stockMeta.headquarters) corpNode.location = { "@type": "Place", name: stockMeta.headquarters };
 
-    const productNode = {
-      "@type": "FinancialProduct",
-      name: `Akcje ${stockMeta.name} (${ticker})`,
+    const pageNode = {
+      "@type": "WebPage",
+      name: `${stockMeta.name} (${ticker}) — profil spółki i notowania`,
       url: pageUrl,
-      category: sector,
-      provider: { "@type": "Organization", name: "WIGmarkets.pl", url: SITE_URL },
-      additionalProperty: properties,
+      about: { "@id": `${pageUrl}#corporation` },
     };
-    if (price != null) {
-      productNode.offers = {
-        "@type": "Offer",
-        price: Number(price).toFixed(2),
-        priceCurrency: "PLN",
-      };
-    }
 
     jsonLd.push(
-      { "@context": "https://schema.org", "@graph": [corpNode, productNode] },
+      { "@context": "https://schema.org", "@graph": [corpNode, pageNode] },
       breadcrumbSchema([
         { name: "Strona główna", item: SITE_URL },
         { name: "Spółki GPW", item: `${SITE_URL}/spolki` },
@@ -552,11 +544,10 @@ async function handleStockDetail(reqUrl, ticker) {
   } else {
     jsonLd.push({
       "@context": "https://schema.org",
-      "@type": "FinancialProduct",
+      "@type": "WebPage",
       name: `${stockMeta.name} (${ticker})`,
       description: shortDesc,
       url: pageUrl,
-      category: sector,
     });
   }
 
@@ -775,7 +766,7 @@ async function handleStockSubPage(reqUrl, ticker, subtab) {
                     .join("\n")}
                 </tbody>
               </table>`
-            : `<p>Szczegółowy szereg sprawozdawczy dla ${escapeHtml(ticker)} jest aktualizowany na żywo w aplikacji po publikacji raportów okresowych GPW.</p>`
+            : `<p>Szczegółowy szereg sprawozdawczy dla ${escapeHtml(ticker)} jest aktualizowany okresowo w aplikacji na podstawie opublikowanych sprawozdań finansowych.</p>`
         }
         ${
           cur.eps != null || cur.bookValue != null || cur.netDebt != null
@@ -843,8 +834,9 @@ async function handleStockSubPage(reqUrl, ticker, subtab) {
         ${
           newsItems.length > 0
             ? `<ul>${newsItems
+                .filter((n) => n && n.title && /^https?:\/\//i.test(n.link || ""))
                 .map(
-                  (n) => `<li><strong>${escapeHtml(n.title)}</strong> (${escapeHtml(n.source || "Rynek")} · ${escapeHtml(n.dateFormatted || n.dateISO || "")})</li>`
+                  (n) => `<li><a href="${escapeHtml(n.link)}" rel="noopener noreferrer">${escapeHtml(n.title)}</a> (${escapeHtml(n.source || "Źródło")} · ${escapeHtml(n.dateFormatted || n.dateISO || "")})</li>`
                 )
                 .join("\n")}</ul>`
             : `<p>Najnowsze wzmianki prasowe ze spółki dostępne są w dziale <a href="${SITE_URL}/wiadomosci">Wiadomości GPW</a>.</p>`
@@ -869,7 +861,7 @@ async function handleStockSubPage(reqUrl, ticker, subtab) {
         <h1>${escapeHtml(h1s[subtab] || stockMeta.name)}</h1>
         <p>${escapeHtml(stockMeta.description)}</p>
         ${tabBody}
-        <p><a href="${SITE_URL}/spolka/${escapeHtml(ticker)}">Przegląd i notowania na żywo ${escapeHtml(stockMeta.name)} (${escapeHtml(ticker)})</a></p>
+        <p><a href="${SITE_URL}/spolka/${escapeHtml(ticker)}">Przegląd i notowania (opóźnione min. 15 min) ${escapeHtml(stockMeta.name)} (${escapeHtml(ticker)})</a></p>
       </article>
     `,
   });
@@ -1045,7 +1037,7 @@ async function handleIndicesList(reqUrl) {
   const html = renderBotHtml({
     title: "Indeksy giełdowe GPW i światowe — kursy | WIGmarkets.pl",
     description:
-      "Notowania indeksów giełdowych w czasie rzeczywistym: WIG20, WIG, mWIG40, sWIG80, S&P 500, DAX, NASDAQ i więcej.",
+      "Orientacyjne notowania indeksów giełdowych (opóźnione min. 15 min): WIG20, WIG, mWIG40, sWIG80, S&P 500, DAX, NASDAQ i więcej.",
     url: `${SITE_URL}/indeksy`,
     jsonLd: [
       {
@@ -1121,8 +1113,8 @@ async function handleIndexDetail(reqUrl, slug) {
   const html = renderBotHtml({
     title: `${meta.name} — kurs, wykres${isPLIndex && meta.name !== "WIG" ? ", skład" : ""} | WIGmarkets.pl`,
     description: isPLIndex
-      ? `Aktualny kurs indeksu ${meta.name}, wykres${meta.components ? `, skład ${meta.components} spółek GPW` : ""}. Śledź indeks polskiej giełdy w czasie rzeczywistym.`
-      : `Aktualny kurs indeksu ${meta.name}, wykres i zmiana. Śledź ${meta.fullName} w czasie rzeczywistym.`,
+      ? `Orientacyjny kurs indeksu ${meta.name}, wykres${meta.components ? `, skład ${meta.components} spółek GPW` : ""}. Dane opóźnione o min. 15 minut.`
+      : `Orientacyjny kurs indeksu ${meta.name}, wykres i zmiana. Notowania ${meta.fullName} (dane opóźnione).`,
     url: pageUrl,
     jsonLd: [
       {
@@ -1218,8 +1210,8 @@ async function handleHeatmap(reqUrl) {
     : rows.slice(0, 30);
 
   const html = renderBotHtml({
-    title: "Heatmapa GPW — Mapa rynku akcji na żywo | WIGmarkets.pl",
-    description: `Interaktywna heatmapa Giełdy Papierów Wartościowych w Warszawie. Zobacz które spółki rosną, a które spadają — ${count} spółek GPW na jednej mapie.`,
+    title: "Heatmapa GPW — Mapa rynku akcji | WIGmarkets.pl",
+    description: `Interaktywna heatmapa Giełdy Papierów Wartościowych w Warszawie (notowania opóźnione min. 15 min). Zobacz zmiany ${count} spółek GPW według sektorów i kapitalizacji.`,
     url: `${SITE_URL}/heatmapa`,
     jsonLd: [
       {
@@ -1287,28 +1279,28 @@ async function handleFearGreed(reqUrl) {
   const indicators = Array.isArray(cur?.indicators) ? cur.indicators : [];
 
   const html = renderBotHtml({
-    title: "GPW Fear & Greed Index — indeks nastrojów | WIGmarkets.pl",
+    title: "Indeks Nastrojów Rynku Akcji (0–100) | WIGmarkets.pl",
     description:
-      "Sprawdź aktualny sentyment rynku GPW. Wskaźnik obliczany z 7 składowych: momentum, szerokość rynku, zmienność, nowe szczyty, wolumen i relacja małych do dużych spółek.",
+      "Sprawdź dzienny odczyt Indeksu Nastrojów Rynku Akcji (0–100) obliczany po zamknięciu sesji z 7 składowych statystycznych.",
     url: `${SITE_URL}/fear-greed`,
     image: FEAR_GREED_OG_IMAGE,
     jsonLd: [
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        name: "GPW Fear & Greed Index",
-        description: "Autorski wskaźnik sentymentu polskiego rynku akcji (0–100)",
+        name: "Indeks Nastrojów Rynku Akcji",
+        description: "Niezależny wskaźnik statystyczny nastrojów polskiego rynku akcji (0–100)",
         url: `${SITE_URL}/fear-greed`,
         applicationCategory: "FinanceApplication",
       },
       breadcrumbSchema([
         { name: "Strona główna", item: SITE_URL },
-        { name: "GPW Fear & Greed Index", item: `${SITE_URL}/fear-greed` },
+        { name: "Indeks Nastrojów Rynku Akcji", item: `${SITE_URL}/fear-greed` },
       ]),
     ],
     bodyHtml: `
-      <h1>GPW Fear &amp; Greed Index — indeks strachu i chciwości</h1>
-      <p>Autorski wskaźnik sentymentu polskiego rynku akcji w skali 0–100 (0 = ekstremalny strach, 100 = ekstremalna chciwość), wyliczany z 7 wskaźników rynkowych GPW.</p>
+      <h1>Indeks Nastrojów Rynku Akcji (0–100)</h1>
+      <p>Niezależny wskaźnik statystyczny nastrojów polskiego rynku akcji w skali 0–100, obliczany raz dziennie po zamknięciu sesji z 7 składowych (nie jest oficjalnym indeksem GPW S.A. ani CNN).</p>
       ${
         cur
           ? `<p><strong>Aktualny odczyt:</strong> ${fmtNum(cur.value, 0)} / 100 (${escapeHtml(cur.label || "")})</p>`
@@ -1340,7 +1332,7 @@ async function handleFearGreed(reqUrl) {
               <li>Popyt na bezpieczne aktywa</li>
             </ul>`
       }
-      <p><a href="${SITE_URL}/metodologia">Poznaj pełną metodologię GPW Fear &amp; Greed Index</a> · <a href="${SITE_URL}/widgety">Osadź widget indeksu na swojej stronie</a></p>
+      <p><a href="${SITE_URL}/metodologia">Poznaj pełną metodologię Indeksu Nastrojów Rynku Akcji</a> · <a href="${SITE_URL}/widgety">Osadź widget na swojej stronie</a></p>
     `,
   });
 
@@ -1403,23 +1395,23 @@ async function handleNews(reqUrl) {
           : ""
       }
       <section>
-        <h2>Przegląd prasy rynkowej GPW</h2>
+        <h2>Przegląd nagłówków prasy rynkowej GPW (linki do wydawców)</h2>
         ${
           articles.length > 0
             ? `<ul>
                 ${articles
+                  .filter((a) => a && a.title && /^https?:\/\//i.test(a.link || ""))
                   .map(
                     (a) => `<li>
-                      <strong>${escapeHtml(a.title)}</strong> (${escapeHtml(a.source || "Rynek")} · ${escapeHtml(a.dateFormatted || a.dateISO || "")})
-                      ${a.description ? `<br />${escapeHtml(truncateDesc(a.description, 220))}` : ""}
+                      <a href="${escapeHtml(a.link)}" rel="noopener noreferrer"><strong>${escapeHtml(a.title)}</strong></a> (${escapeHtml(a.source || "Wydawca")} · ${escapeHtml(a.dateFormatted || a.dateISO || "")})
                     </li>`
                   )
                   .join("\n")}
               </ul>`
-            : `<p>Bieżący przegląd wiadomości ze spółek GPW dostępny jest na żywo w aplikacji WIGmarkets.pl.</p>`
+            : `<p>Bieżący przegląd nagłówków wiadomości ze spółek GPW dostępny jest w aplikacji WIGmarkets.pl.</p>`
         }
       </section>
-      <p><a href="${SITE_URL}/espi">Oficjalne komunikaty ESPI/EBI</a> · <a href="${SITE_URL}/podsumowanie-sesji">Codzienne podsumowanie sesji GPW</a></p>
+      <p><a href="${SITE_URL}/espi">Przegląd nagłówków ESPI/EBI</a> · <a href="${SITE_URL}/podsumowanie-sesji">Podsumowania sesji GPW</a></p>
     `,
   });
 

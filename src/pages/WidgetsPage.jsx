@@ -3,20 +3,19 @@ import { Link } from "react-router-dom";
 import { useSEO, SITE_URL } from "../lib/seo.js";
 
 export default function WidgetsPage({ theme }) {
-  const [widgetType, setWidgetType] = useState("fear-greed");
   const [widgetTheme, setWidgetTheme] = useState("light");
   const [copied, setCopied] = useState(false);
 
   useSEO({
     path: "/widgety",
-    title: "Darmowe widgety giełdowe na stronę i bloga (Fear & Greed, Heatmapa) | WIGmarkets.pl",
-    description: "Osadź bezpłatny widget GPW Fear & Greed Index lub Heatmapę 20 największych spółek GPW na swojej stronie internetowej lub blogu finansowym.",
+    title: "Widget Indeksu Nastrojów Rynku Akcji na stronę i bloga | WIGmarkets.pl",
+    description: "Osadź bezpłatny widget Indeksu Nastrojów Rynku Akcji (0–100) WIGmarkets.pl na swojej stronie internetowej lub blogu edukacyjnym.",
   });
 
-  const height = widgetType === "fear-greed" ? 175 : 310;
-  const embedSrc = `${SITE_URL}/embed/${widgetType}?theme=${widgetTheme}`;
-  const localSrc = `/embed/${widgetType}?theme=${widgetTheme}`;
-  const snippet = `<iframe src="${embedSrc}" width="100%" height="${height}" style="border:0;border-radius:4px;overflow:hidden;" loading="lazy" title="WIGmarkets.pl Widget"></iframe>\n<p style="font-size:11px;margin-top:4px;">Źródło danych GPW: <a href="${SITE_URL}/${widgetType === "fear-greed" ? "fear-greed" : "heatmapa"}" target="_blank" rel="noopener">WIGmarkets.pl</a></p>`;
+  const height = 190;
+  const embedSrc = `${SITE_URL}/embed/fear-greed?theme=${widgetTheme}`;
+  const localSrc = `/embed/fear-greed?theme=${widgetTheme}`;
+  const snippet = `<iframe src="${embedSrc}" width="100%" height="${height}" style="border:0;border-radius:4px;overflow:hidden;" loading="lazy" title="Indeks Nastrojów Rynku Akcji — WIGmarkets.pl"></iframe>\n<p style="font-size:11px;margin-top:4px;">Wskaźnik nastrojów (wyłącznie informacyjnie): <a href="${SITE_URL}/fear-greed" target="_blank" rel="noopener noreferrer">WIGmarkets.pl</a></p>`;
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(snippet).then(() => {
@@ -32,27 +31,17 @@ export default function WidgetsPage({ theme }) {
       </div>
 
       <h1 style={{ fontSize: 28, fontWeight: 700, color: theme.textBright, margin: "0 0 8px" }}>
-        Darmowe widgety GPW dla blogów i portali
+        Widget Indeksu Nastrojów Rynku Akcji
       </h1>
       <p style={{ fontSize: 14, color: theme.textSecondary, margin: "0 0 22px", lineHeight: 1.6 }}>
-        Skopiuj gotowy kod iframe, aby prezentować swoim czytelnikom aktualny sentyment GPW Fear &amp; Greed Index lub Heatmapę GPW na żywo.
+        Skopiuj kod iframe, aby prezentować autorski, dzienny Indeks Nastrojów Rynku Akcji (0–100, aktualizowany raz dziennie po zamknięciu sesji).
+        Ze względu na wymogi licencyjne dotyczące redystrybucji notowań giełdowych, udostępniamy w formie widgetu wyłącznie nasz autorski wskaźnik nastrojów (bez sub-redystrybucji notowań pojedynczych spółek).
       </p>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
         <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 20 }}>
           <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: "0 0 14px" }}>Konfiguracja widgetu</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 16 }}>
-            <label style={{ fontSize: 13 }}>
-              <div style={{ marginBottom: 4, color: theme.textSecondary }}>Typ widgetu</div>
-              <select
-                value={widgetType}
-                onChange={(e) => setWidgetType(e.target.value)}
-                style={{ width: "100%", padding: "8px 10px", borderRadius: 4, border: `1px solid ${theme.borderInput}`, background: theme.bgInput, color: theme.textBright }}
-              >
-                <option value="fear-greed">GPW Fear &amp; Greed Index</option>
-                <option value="heatmapa">Heatmapa Top 20 GPW</option>
-              </select>
-            </label>
             <label style={{ fontSize: 13 }}>
               <div style={{ marginBottom: 4, color: theme.textSecondary }}>Motyw kolorystyczny</div>
               <select
@@ -83,16 +72,19 @@ export default function WidgetsPage({ theme }) {
           >
             {copied ? "Skopiowano kod!" : "Kopiuj kod HTML"}
           </button>
+          <p style={{ fontSize: 11.5, color: theme.textMuted, lineHeight: 1.5, marginTop: 12, marginBottom: 0 }}>
+            Warunki korzystania: widget ma charakter wyłącznie informacyjno-edukacyjny, nie stanowi rekomendacji inwestycyjnej (MAR) i nie jest oficjalnym indeksem GPW S.A. ani CNN.
+          </p>
         </div>
 
         <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 20 }}>
-          <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: "0 0 14px" }}>Podgląd na żywo</h2>
+          <h2 style={{ fontSize: 16, fontWeight: 700, color: theme.textBright, margin: "0 0 14px" }}>Podgląd widgetu</h2>
           <iframe
             src={localSrc}
             width="100%"
             height={height}
             style={{ border: 0, borderRadius: 4, overflow: "hidden" }}
-            title="Podgląd widgetu WIGmarkets"
+            title="Podgląd widgetu Indeksu Nastrojów WIGmarkets"
           />
         </div>
       </div>

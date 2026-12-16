@@ -54,7 +54,7 @@ function injectSessionSchema(session) {
   const ogImg = getPageOgImage(session.title, "Podsumowanie sesji GPW");
   addScript("session-news-schema", {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
+    "@type": "Article",
     headline: session.title,
     description: session.metaDescription,
     url: pageUrl,
@@ -213,7 +213,11 @@ export default function SessionDetailPage({ theme }) {
             <Icon name="calendar" size={14} />
             <span style={{ fontFamily: "var(--font-mono)" }}>{formatShortDate(session.date)}</span>
             <span>·</span>
-            <span>Zamknięcie GPW</span>
+            <span>
+              {session.isIntradaySnapshot
+                ? `Zestawienie śródsesyjne (${session.snapshotTimeCET || "przed zamknięciem GPW"})`
+                : "Zestawienie sesji GPW (automatyczny raport statystyczny)"}
+            </span>
           </div>
           <h1
             style={{

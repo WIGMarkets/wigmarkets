@@ -1,12 +1,16 @@
 import { toYahoo } from "./_yahoo-map.js";
 import { getYahooCrumb } from "./_yahoo-crumb.js";
+import { singleParam, isAllowedSymbol } from "./_validate.js";
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36";
 const FETCH_TIMEOUT_MS = 8_000;
 
 export default async function handler(req, res) {
-  const { symbol } = req.query;
-  if (!symbol) return res.status(400).json({ error: "Symbol is required" });
+  const symbol = singleParam(req.query?.symbol);
+  if (!symbol || !isAllowedSymbol(symbol)) {
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(400).json({ error: "Invalid or unsupported symbol parameter" });
+  }
 
   const yahooSymbol = toYahoo(symbol);
   const modules = "incomeStatementHistory,balanceSheetHistory,defaultKeyStatistics,summaryDetail";
@@ -31,7 +35,10 @@ export default async function handler(req, res) {
     const json = await response.json();
 
     const summary = json?.quoteSummary?.result?.[0];
-    if (!summary) return res.status(404).json({ error: "No data", raw: json?.quoteSummary?.error });
+    if (!summary) {
+      res.setHeader("Cache-Control", "no-store");
+      return res.status(404).json({ error: "No data" });
+    }
 
     const income  = summary.incomeStatementHistory?.incomeStatementHistory || [];
     const balance = summary.balanceSheetHistory?.balanceSheetStatements   || [];
@@ -88,7 +95,8 @@ export default async function handler(req, res) {
         priceToBook:      stats.priceToBook?.raw ?? null,
       },
     });
-  } catch (error) {
-    res.status(500).json({ error: "Failed to fetch", details: error.message });
+  } catch {
+    res.setHeader("Cache-Control", "no-store");
+    res.status(502).json({ error: "Upstream financial data temporarily unavailable" });
   }
 }

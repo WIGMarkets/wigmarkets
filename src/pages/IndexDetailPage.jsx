@@ -36,17 +36,12 @@ function LiveBadge() {
   return (
     <span style={{
       display: "inline-flex", alignItems: "center", gap: 6,
-      fontSize: 10, fontWeight: 700, color: "#22c55e",
-      background: "rgba(34,197,94,0.1)", padding: "2px 8px",
-      borderRadius: 5, fontFamily: "var(--font-mono)",
-      letterSpacing: "0.06em", textTransform: "uppercase",
+      fontSize: 10, fontWeight: 600, color: "#64748B",
+      background: "rgba(100,116,139,0.10)", padding: "2px 8px",
+      borderRadius: 4, fontFamily: "var(--font-mono)",
+      letterSpacing: "0.04em", textTransform: "uppercase",
     }}>
-      <span style={{
-        width: 6, height: 6, borderRadius: "50%",
-        background: "#22c55e", boxShadow: "0 0 6px #22c55e",
-        animation: "livePulse 1.5s ease-in-out infinite",
-      }} />
-      LIVE
+      OPÓŹNIONE 15 MIN
     </span>
   );
 }
@@ -136,8 +131,8 @@ export default function IndexDetailPage({ theme, liveStocks, prices, changes }) 
       path: `/indeksy/${meta.slug}`,
       title: `${meta.name} — kurs, wykres${isPLIndex && meta.name !== "WIG" ? ", skład" : ""} | WIGmarkets.pl`,
       description: isPLIndex
-        ? `Aktualny kurs indeksu ${meta.name}, wykres${meta.components ? `, skład ${meta.components} spółek GPW` : ""}. Śledź ${meta.name === "WIG20" ? "główny" : ""} indeks polskiej giełdy w czasie rzeczywistym.`
-        : `Aktualny kurs indeksu ${meta.name}, wykres i zmiana. Śledź ${meta.fullName} w czasie rzeczywistym.`,
+        ? `Orientacyjny kurs indeksu ${meta.name}, wykres${meta.components ? `, skład ${meta.components} spółek GPW` : ""}. Dane opóźnione o min. 15 minut.`
+        : `Orientacyjny kurs indeksu ${meta.name}, wykres i zmiana (dane opóźnione).`,
     });
   }, [meta]);
 

@@ -31,7 +31,7 @@ const FOOTER_COLUMNS = [
       { to: "/kalendarz-wynikow", label: "Kalendarz wyników" },
       { to: "/kalendarz-makro", label: "Kalendarz makro" },
       { to: "/ipo", label: "Kalendarz IPO" },
-      { to: "/fear-greed", label: "Fear & Greed Index" },
+      { to: "/fear-greed", label: "Indeks Nastrojów Rynku" },
       { to: "/widgety", label: "Widgety na stronę" },
     ],
   },
@@ -146,11 +146,23 @@ export default memo(function Footer({ theme }) {
               <WIGMarketsLogo size="small" theme={theme} />
             </Link>
             <span style={{ fontSize: 12, color: theme.textMuted }}>
-              &copy; {new Date().getFullYear()} WIGmarkets.pl · Dane rynkowe GPW, NBP, ETF i USA
+              &copy; {new Date().getFullYear()} WIGmarkets.pl · Dane orientacyjne (opóźnione min. 15 min)
             </span>
           </div>
-          <div style={{ fontSize: 11, color: theme.textMuted, lineHeight: 1.5, maxWidth: 620 }}>
-            Treści i notowania publikowane w serwisie mają charakter wyłącznie informacyjno-edukacyjny i nie stanowią rekomendacji inwestycyjnej w rozumieniu przepisów prawa (rozporządzenie MAR / KNF).{" "}
+          <div style={{ fontSize: 11, color: theme.textMuted, lineHeight: 1.55, maxWidth: 700 }}>
+            Treści i notowania publikowane w serwisie mają charakter wyłącznie informacyjno-edukacyjny, są opóźnione o co najmniej 15 minut i nie stanowią rekomendacji inwestycyjnej (MAR / KNF) ani porady podatkowej. WIGmarkets.pl jest serwisem niezależnym i nie jest powiązany z GPW S.A., GPW Benchmark S.A., KNF ani CNN. Wykresy:{" "}
+            <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" style={{ color: theme.textSecondary, textDecoration: "underline" }}>
+              TradingView Lightweight Charts
+            </a>{" "}
+            (Apache 2.0).{" "}
+            <Link to="/regulamin" style={{ color: theme.textSecondary, textDecoration: "none" }}>
+              Regulamin i licencje
+            </Link>
+            {" · "}
+            <Link to="/polityka-prywatnosci" style={{ color: theme.textSecondary, textDecoration: "none" }}>
+              Prywatność
+            </Link>
+            {" · "}
             <a href="/sitemap.xml" style={{ color: theme.textSecondary, textDecoration: "none" }}>
               Mapa strony
             </a>

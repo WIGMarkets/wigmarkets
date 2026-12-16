@@ -82,25 +82,19 @@ export default function IndeksyView({ indices, theme, isMobile }) {
           </h2>
           <span style={{
             display: "inline-flex", alignItems: "center", gap: 6,
-            fontSize: 11, fontWeight: 700, color: "#22c55e",
-            background: "rgba(34,197,94,0.1)", padding: "3px 10px",
-            borderRadius: 6, fontFamily: "var(--font-mono)",
-            letterSpacing: "0.06em", textTransform: "uppercase",
+            fontSize: 11, fontWeight: 700, color: theme.textSecondary,
+            background: theme.bgCardAlt, border: `1px solid ${theme.border}`, padding: "3px 10px",
+            borderRadius: 4, fontFamily: "var(--font-mono)",
+            letterSpacing: "0.04em", textTransform: "uppercase",
           }}>
-            <span style={{
-              width: 7, height: 7, borderRadius: "50%",
-              background: "#22c55e",
-              boxShadow: "0 0 6px #22c55e",
-              animation: "livePulse 1.5s ease-in-out infinite",
-            }} />
-            LIVE
+            OPÓŹNIONE 15 MIN
           </span>
         </div>
         <p style={{
           fontSize: 12, color: theme.textSecondary,
           margin: "4px 0 0", fontFamily: "var(--font-ui)",
         }}>
-          Główne indeksy Giełdy Papierów Wartościowych w Warszawie · aktualizacja co 60 s
+          Główne indeksy Giełdy Papierów Wartościowych w Warszawie · dane orientacyjne (opóźnienie min. 15 min)
         </p>
       </div>
 

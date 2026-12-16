@@ -3,7 +3,6 @@ import { useNavigate, Link } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { fetchFearGreed } from "../lib/api.js";
 import { useSEO, FEAR_GREED_OG_IMAGE } from "../lib/seo.js";
-import { FEAR_COMPONENTS, FEAR_HISTORY_YEAR } from "../data/constants.js";
 import FearGreedGauge, { getLabel, getColor } from "./FearGreedGauge.jsx";
 import Icon from "./edukacja/Icon.jsx";
 
@@ -36,44 +35,6 @@ const CW = 800, CH = 260;
 const PAD = { t: 10, b: 28, l: 42, r: 12 };
 function toX(i, len) { return PAD.l + (i / Math.max(len - 1, 1)) * (CW - PAD.l - PAD.r); }
 function toY(v) { return PAD.t + (1 - v / 100) * (CH - PAD.t - PAD.b); }
-
-// Build fallback data from hardcoded constants
-function buildFallbackData() {
-  const values = FEAR_HISTORY_YEAR;
-  const value = values[values.length - 1];
-  const today = new Date();
-  return {
-    current: {
-      value,
-      label: getLabel(value),
-      color: getColor(value),
-      indicators: FEAR_COMPONENTS.map(f => ({
-        name: f.label,
-        value: f.val,
-        label: getLabel(f.val),
-        description: "",
-        weight: null,
-        details: null,
-      })),
-      indicatorsUsed: FEAR_COMPONENTS.length,
-      updatedAt: null,
-    },
-    historical: {
-      yesterday: values[values.length - 2],
-      weekAgo: values[values.length - 8],
-      monthAgo: values[values.length - 31],
-      yearAgo: values[values.length - 366],
-    },
-    history: values.map((v, i) => {
-      const d = new Date(today);
-      d.setDate(today.getDate() - (values.length - 1 - i));
-      return { date: d.toISOString().slice(0, 10), value: v };
-    }),
-    yearMin: Math.min(...values),
-    yearMax: Math.max(...values),
-    isFallback: true,
-  };
-}
 
 // Indicator metadata (canonical order, descriptions, weights, detail formatters)
 const INDICATOR_META = {
@@ -180,22 +141,21 @@ export default function FearGreedPage({ theme }) {
 
   useSEO({
     path: "/fear-greed",
-    title: "GPW Fear & Greed Index — WIGmarkets.pl",
-    description: "Sprawdź aktualny sentyment rynku GPW. Wskaźnik obliczany z 7 składowych: momentum, szerokość rynku, zmienność, nowe szczyty, wolumen, małe vs duże spółki, popyt na bezpieczne aktywa.",
+    title: "Indeks Nastrojów Rynku Akcji (0–100) — WIGmarkets.pl",
+    description: "Statystyczny wskaźnik nastrojów polskiego rynku akcji (0–100) wyliczany po zamknięciu sesji z 7 składowych: momentum, szerokość rynku, zmienność, nowe szczyty, wolumen, małe vs duże spółki oraz bezpieczne aktywa.",
     image: FEAR_GREED_OG_IMAGE,
   });
 
   useEffect(() => {
     fetchFearGreed()
       .then(apiData => {
-        const d = apiData || buildFallbackData();
-        if (!d?.current || typeof d.current.value !== "number") {
-          setData(buildFallbackData());
+        if (!apiData?.current || typeof apiData.current.value !== "number") {
+          setData(null);
         } else {
-          setData(d);
+          setData(apiData);
         }
       })
-      .catch(() => setData(buildFallbackData()))
+      .catch(() => setData(null))
       .finally(() => setLoading(false));
   }, []);
 
@@ -253,7 +213,7 @@ export default function FearGreedPage({ theme }) {
       <div style={{ minHeight: "50vh", color: theme.text, fontFamily: "var(--font-ui)", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <div style={{ textAlign: "center" }}>
           <div style={{ width: 40, height: 40, border: `3px solid ${theme.border}`, borderTopColor: theme.accent, borderRadius: "50%", animation: "spin 0.8s linear infinite", margin: "0 auto 16px" }} />
-          <div style={{ fontSize: 14, color: theme.textSecondary }}>Ładowanie Fear & Greed Index...</div>
+          <div style={{ fontSize: 14, color: theme.textSecondary }}>Ładowanie Indeksu Nastrojów Rynku Akcji...</div>
           <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
         </div>
       </div>
@@ -264,7 +224,7 @@ export default function FearGreedPage({ theme }) {
     return (
       <div style={{ minHeight: "50vh", color: theme.text, fontFamily: "var(--font-ui)", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <div style={{ textAlign: "center" }}>
-          <div style={{ fontSize: 14, color: theme.textSecondary, marginBottom: 16 }}>Nie udało się załadować danych Fear & Greed Index</div>
+          <div style={{ fontSize: 14, color: theme.textSecondary, marginBottom: 16 }}>Nie udało się załadować aktualnych danych Indeksu Nastrojów Rynku Akcji.</div>
           <button onClick={() => navigate("/")} style={{ background: "none", border: `1px solid ${theme.border}`, color: theme.text, borderRadius: 8, padding: "8px 18px", cursor: "pointer", fontSize: 13, fontFamily: "inherit" }}>
             Powrót do strony głównej
           </button>
@@ -334,7 +294,7 @@ export default function FearGreedPage({ theme }) {
   }
 
   const shareUrl = "https://wigmarkets.pl/fear-greed";
-  const shareText = `GPW Fear & Greed Index: ${value} (${getLabel(value)}) — sprawdź sentyment rynku GPW`;
+  const shareText = `Indeks Nastrojów Rynku Akcji (WIGmarkets.pl): ${value}/100 (${getLabel(value)}) — sprawdź wskaźnik nastrojów polskiego rynku akcji`;
 
   function handleCopyLink() {
     navigator.clipboard.writeText(shareUrl).catch(() => {});
@@ -367,18 +327,17 @@ export default function FearGreedPage({ theme }) {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
             <div>
               <h1 style={{ fontSize: isMobile ? 24 : 32, fontWeight: 700, color: theme.textBright, margin: "0 0 6px", lineHeight: 1.2 }}>
-                GPW Fear & Greed Index
+                Indeks Nastrojów Rynku Akcji
               </h1>
               {(data.current?.date || updatedStr) && !isFallback && (
                 <div style={{ fontSize: 13, color: theme.textMuted, marginBottom: 4 }}>
-                  {data.current?.date ? `Sesja GPW: ${formatDate(data.current.date)}` : ""}
+                  {data.current?.date ? `Ostatnia sesja: ${formatDate(data.current.date)}` : ""}
                   {data.current?.date && updatedStr ? " · " : ""}
-                  {updatedStr ? `Aktualizacja: ${updatedStr}` : ""}
+                  {updatedStr ? `Aktualizacja po zamknięciu: ${updatedStr}` : ""}
                 </div>
               )}
               <p style={{ fontSize: 14, color: theme.textSecondary, margin: 0, lineHeight: 1.5 }}>
-                Wskaźnik sentymentu rynku Giełdy Papierów Wartościowych ·{" "}
-                <Link to="/widgety" style={{ color: theme.accent, textDecoration: "none", fontWeight: 600 }}>Osadź widget</Link>
+                Niezależny wskaźnik statystyczny nastrojów polskiego rynku akcji (skala 0–100, obliczany po zamknięciu sesji; niezwiązany z GPW S.A. ani CNN).
               </p>
             </div>
 
@@ -836,8 +795,8 @@ export default function FearGreedPage({ theme }) {
             }}>
               <div style={{ padding: isMobile ? "0 16px 20px" : "0 24px 24px", maxWidth: 720 }}>
                 <p style={{ fontSize: 14, color: theme.textSecondary, lineHeight: 1.7, margin: "0 0 16px" }}>
-                  GPW Fear & Greed Index to syntetyczny wskaźnik sentymentu inwestorów na Giełdzie Papierów Wartościowych w Warszawie.
-                  Obliczany jest jako ważona średnia siedmiu składowych, normalizowana do zakresu 0-100.
+                  Indeks Nastrojów Rynku Akcji (WIGmarkets.pl) to autorski, niezależny wskaźnik statystyczny badający nastroje na polskim rynku akcji.
+                  Obliczany jest raz dziennie po zamknięciu sesji jako ważona średnia siedmiu składowych, normalizowana do zakresu 0–100.
                 </p>
 
                 {/* Weights table */}
@@ -894,9 +853,8 @@ export default function FearGreedPage({ theme }) {
           }}>
             <Icon name="alert-triangle" size={16} style={{ color: theme.textMuted, flexShrink: 0, marginTop: 1 }} />
             <p style={{ fontSize: 11, color: theme.textMuted, lineHeight: 1.6, margin: 0 }}>
-              Fear & Greed Index jest wskaźnikiem eksperymentalnym opartym na publicznie dostępnych danych rynkowych.
-              Nie stanowi rekomendacji inwestycyjnej. Metodologia i wagi poszczególnych składowych mogą ulec zmianie.
-              Decyzje inwestycyjne podejmuj na podstawie własnej analizy.
+              Indeks Nastrojów Rynku Akcji jest autorskim wskaźnikiem statystyczno-edukacyjnym WIGmarkets.pl (nie jest oficjalnym indeksem GPW S.A., GPW Benchmark S.A. ani CNN).
+              Nie stanowi rekomendacji inwestycyjnej ani porady inwestycyjnej w rozumieniu rozporządzenia MAR. Metodologia i wagi składowych mogą ulec zmianie.
             </p>
           </div>
         </div>

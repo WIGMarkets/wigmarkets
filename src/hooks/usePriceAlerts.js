@@ -36,8 +36,8 @@ export function usePriceAlerts(prices, setAlerts) {
       // In-app toast (always fires)
       toast(msg, "warning");
 
-      // Browser notification
-      if (Notification.permission === "granted") {
+      // Browser notification (guarded for browsers without Notification API, e.g. Safari iOS)
+      if (typeof Notification !== "undefined" && Notification.permission === "granted") {
         new Notification("WIGmarkets — Alert cenowy", { body: msg, icon: "/icon.svg" });
       } else {
         const orig = document.title;

@@ -28,7 +28,7 @@ export default function PortfolioPage({ theme, prices, allInstruments }) {
   useSEO({
     path: "/portfolio",
     title: "Portfel akcji GPW — śledzenie zysków | WIGmarkets.pl",
-    description: "Darmowy tracker portfela akcji GPW, surowców i walut w czasie rzeczywistym bez zakładania konta. Monitoruj wycenę pozycji, zysk i zwrot procentowy.",
+    description: "Darmowy, lokalny tracker portfela akcji GPW, surowców i walut (dane opóźnione min. 15 min) bez zakładania konta. Monitoruj wycenę pozycji, zysk i zwrot procentowy.",
   });
 
   const updatePositions = (next) => { setPositions(next); save(next); };
@@ -86,7 +86,6 @@ export default function PortfolioPage({ theme, prices, allInstruments }) {
     color: theme.text,
     fontSize: 13,
     fontFamily: "inherit",
-    outline: "none",
     width: "100%",
     boxSizing: "border-box",
   };
@@ -96,7 +95,7 @@ export default function PortfolioPage({ theme, prices, allInstruments }) {
       <div style={{ maxWidth: 900, margin: "0 auto", padding: isMobile ? "16px 14px" : "28px 32px" }}>
         <div style={{ marginBottom: 20 }}>
           <h1 style={{ fontSize: isMobile ? 22 : 28, fontWeight: 800, color: theme.textBright, margin: "0 0 4px" }}>Portfel inwestycyjny GPW</h1>
-          <p style={{ fontSize: 13.5, color: theme.textSecondary, margin: 0 }}>Śledź wycenę akcji GPW, zysk/stratę i zwrot procentowy w czasie rzeczywistym — bez rejestracji.</p>
+          <p style={{ fontSize: 13.5, color: theme.textSecondary, margin: 0 }}>Śledź orientacyjną wycenę akcji GPW, zysk/stratę i zwrot procentowy lokalnie w przeglądarce (notowania opóźnione min. 15 min) — bez rejestracji.</p>
         </div>
 
         {/* Summary bar */}

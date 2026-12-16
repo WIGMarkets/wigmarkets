@@ -16,8 +16,8 @@ export default function CurrenciesPage({ theme, mode = "hub" }) {
   const metaByMode = {
     hub: {
       path: "/waluty",
-      title: "Kursy walut NBP i Forex — EUR, USD, CHF, GBP na żywo | WIGmarkets.pl",
-      description: "Aktualne kursy walut w Polsce: oficjalna tabela A i C NBP, notowania Forex w czasie rzeczywistym (EUR/PLN, USD/PLN, CHF/PLN, GBP/PLN) oraz kalkulator walutowy.",
+      title: "Kursy walut NBP i Forex — EUR, USD, CHF, GBP | WIGmarkets.pl",
+      description: "Kursy walut w Polsce: oficjalna tabela A i C NBP, orientacyjne notowania Forex (dane opóźnione: EUR/PLN, USD/PLN, CHF/PLN, GBP/PLN) oraz kalkulator walutowy.",
       h1: "Kursy walut NBP i rynek Forex",
     },
     nbp: {
@@ -182,7 +182,7 @@ export default function CurrenciesPage({ theme, mode = "hub" }) {
       {/* Main currency pages grid */}
       <section style={cardStyle}>
         <h2 style={{ fontSize: 17, fontWeight: 700, color: theme.textBright, margin: "0 0 14px" }}>
-          Główne pary walutowe na żywo
+          Główne pary walutowe (dane orientacyjne, opóźnione)
         </h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 10 }}>
           {CURRENCY_PAGES.map((cp) => {

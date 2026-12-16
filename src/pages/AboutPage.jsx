@@ -69,26 +69,26 @@ export default function AboutPage({ theme }) {
       </div>
 
       <div style={cardStyle}>
-        <h2 style={{ fontSize: 18, fontWeight: 700, color: theme.textBright, margin: "0 0 10px" }}>
-          Standardy redakcyjne i weryfikacja danych
-        </h2>
-        <p style={{ fontSize: 14, color: theme.textSecondary, lineHeight: 1.65, margin: "0 0 14px" }}>
-          {PUBLISHER.editorialPolicy}
-        </p>
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-          <Link to="/metodologia" style={{ fontSize: 13, fontWeight: 600, color: theme.accent, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <Icon name="clipboard-list" size={15} /> Metodologia wyliczeń i źródła
-          </Link>
-          <Link to="/redakcja" style={{ fontSize: 13, fontWeight: 600, color: theme.accent, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <Icon name="user" size={15} /> Poznaj zespół redakcyjny
-          </Link>
+          <h2 style={{ fontSize: 18, fontWeight: 700, color: theme.textBright, margin: "0 0 10px" }}>
+            Standardy merytoryczne i weryfikacja danych
+          </h2>
+          <p style={{ fontSize: 14, color: theme.textSecondary, lineHeight: 1.65, margin: "0 0 14px" }}>
+            {PUBLISHER.editorialPolicy}
+          </p>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <Link to="/metodologia" style={{ fontSize: 13, fontWeight: 600, color: theme.accent, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <Icon name="clipboard-list" size={15} /> Metodologia wyliczeń i źródła
+            </Link>
+            <Link to="/redakcja" style={{ fontSize: 13, fontWeight: 600, color: theme.accent, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <Icon name="user" size={15} /> Poznaj zespół merytoryczny
+            </Link>
+          </div>
         </div>
-      </div>
 
-      <div style={cardStyle}>
-        <h2 style={{ fontSize: 18, fontWeight: 700, color: theme.textBright, margin: "0 0 14px" }}>
-          Zespół redakcyjny ({AUTHORS.length})
-        </h2>
+        <div style={cardStyle}>
+          <h2 style={{ fontSize: 18, fontWeight: 700, color: theme.textBright, margin: "0 0 14px" }}>
+            Zespół merytoryczny ({AUTHORS.length})
+          </h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: 14 }}>
           {AUTHORS.map((a) => (
             <Link
@@ -113,7 +113,7 @@ export default function AboutPage({ theme }) {
       </div>
 
       <div style={{ fontSize: 12, color: theme.textMuted, lineHeight: 1.6 }}>
-        Zastrzeżenie: WIGmarkets.pl jest portalem informacyjno-edukacyjnym. Publikowane dane, wskaźniki oraz analizy nie stanowią rekomendacji inwestycyjnych w rozumieniu rozporządzenia MAR ani doradztwa inwestycyjnego KNF.
+        Zastrzeżenie: WIGmarkets.pl jest niezależnym portalem informacyjno-edukacyjnym niepowiązanym z GPW S.A., GPW Benchmark S.A., KNF ani CNN. Publikowane notowania są opóźnione o min. 15 minut i wraz z opracowaniami nie stanowią rekomendacji inwestycyjnych w rozumieniu rozporządzenia MAR ani doradztwa inwestycyjnego KNF. Dane administratora dostępne są na stronie <Link to="/kontakt" style={{ color: theme.accent }}>Kontakt</Link>.
       </div>
     </div>
   );

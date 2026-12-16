@@ -55,18 +55,18 @@
     },
     {
       "type": "paragraph",
-      "text": "Oferta ETF-ów na Giełdzie Papierów Wartościowych w Warszawie sukcesywnie się rozszerza i w 2026 roku jest już całkiem bogata. Dominującym emitentem w Polsce jest Beta Securities, spółka zależna AgioFunds TFI, która uruchomiła serię Beta ETF śledzących najważniejsze polskie i zagraniczne indeksy. Do najważniejszych ETF-ów dostępnych na GPW w 2026 roku należą: Beta ETF WIG20TR — śledzi indeks WIG20 Total Return (uwzględniający dywidendy), zapewniając ekspozycję na 20 największych polskich spółek. Beta ETF mWIG40TR — śledzi [mWIG40](/indeksy/mwig40) Total Return, dając ekspozycję na kolejne 40 spółek GPW o średniej kapitalizacji. Beta ETF S&P 500 PLN — śledzi globalny indeks S&P 500 w polskich złotych bez hedgingu walutowego, pozwalając inwestować w 500 największych amerykańskich spółek. Beta ETF Nasdaq-100 PLN — zapewnia ekspozycję na 100 największych spółek technologicznych z Nasdaq, w tym Apple, Microsoft, Nvidia, Amazon czy Alphabet. Beta ETF DAX TR PLN — ekspozycja na 40 największych spółek niemieckich z DAX. Poza produktami Beta Securities, na GPW dostępne są też ETF-y europejskich emitentów, głównie z grupy Amundi (dawniej Lyxor, przejęty w 2022 roku) i iShares (BlackRock), choć ich płynność na polskiej giełdzie jest zazwyczaj niższa niż na macierzystych europejskich rynkach, takich jak Xetra czy Euronext."
+      "text": "Oferta ETF-ów na Giełdzie Papierów Wartościowych w Warszawie sukcesywnie się rozszerza. Głównym lokalnym dostawcą jest Beta ETF (zarządzane przez AgioFunds TFI we współpracy z Beta Securities Poland), obejmujące fundusze na polskie i zagraniczne indeksy: Beta ETF WIG20TR (ETFBW20TR) — indeks dochodowy 20 największych spółek GPW; Beta ETF mWIG40TR (ETFBM40TR) — średnie spółki z [mWIG40](/indeksy/mwig40); Beta ETF sWIG80TR (ETFBS80TR) — 80 małych spółek; Beta ETF S&P 500 PLN-Hedged (ETFBSPXPL) oraz Beta ETF Nasdaq-100 PLN-Hedged (ETFBNDXPL) — z zabezpieczeniem ryzyka walutowego USD/PLN; a także ETF-y obligacyjne (ETFBTBSP, ETFBCASH) i lewarowane/odwrotne. Aktualną listę wszystkich ETF-ów notowanych na GPW wraz z dokumentami KID warto zawsze weryfikować na gpw.pl oraz betaetf.pl."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Beta ETF WIG20TR — 20 największych spółek GPW, TER ok. 0,35%, płynność wysoka",
-        "Beta ETF mWIG40TR — kolejne 40 spółek GPW, TER ok. 0,45%, dobre narzędzie do inwestowania w polskie średnie spółki",
-        "Beta ETF S&P 500 PLN — 500 największych spółek USA, TER ok. 0,15%, brak hedgingu PLN/USD",
-        "Beta ETF Nasdaq-100 PLN — 100 spółek technologicznych USA, TER ok. 0,20%",
-        "Beta ETF DAX TR PLN — 40 największych spółek Niemiec, TER ok. 0,25%",
-        "Amundi MSCI World (dawniej Lyxor) — globalny rynek akcji (ponad 1500 spółek z 23 krajów), dostępny na GPW"
+        "Beta ETF WIG20TR (ETFBW20TR) — 20 największych spółek GPW (indeks dochodowy), TER ok. 0,40%",
+        "Beta ETF mWIG40TR (ETFBM40TR) — 40 średnich spółek GPW, TER ok. 0,80%",
+        "Beta ETF sWIG80TR (ETFBS80TR) — 80 małych spółek GPW, TER ok. 0,90%",
+        "Beta ETF S&P 500 PLN-Hedged (ETFBSPXPL) — 500 spółek USA z hedgingiem walutowym USD/PLN, TER ok. 0,90%",
+        "Beta ETF Nasdaq-100 PLN-Hedged (ETFBNDXPL) — 100 spółek Nasdaq z hedgingiem USD/PLN, TER ok. 0,90%",
+        "Beta ETF TBSP (ETFBTBSP) / Obligacji 6M (ETFBCASH) — polskie obligacje skarbowe, TER ok. 0,30–0,50%"
       ]
     },
     {
@@ -89,7 +89,7 @@
     },
     {
       "type": "tip",
-      "text": "Sprawdzaj tracking error ETF-u — jest to miara, jak dokładnie fundusz odwzorowuje swój indeks referencyjny w czasie. Niski tracking error (poniżej 0,5% rocznie) oznacza, że ETF wiernie odzwierciedla zachowanie indeksu. Beta ETF publikuje te dane na swojej stronie internetowej beta.etf.com.pl, razem ze składem portfela aktualizowanym każdego dnia roboczego."
+      "text": "Sprawdzaj tracking error oraz aktualny dokument KID (Key Information Document) emitenta — oficjalne karty funduszy, aktualne opłaty i dzienne składy portfeli publikowane są m.in. na stronie betaetf.pl oraz na gpw.pl."
     },
     {
       "type": "heading",
@@ -142,11 +142,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Zakup ETF-u na GPW jest tak prosty jak zakup akcji i wymaga jedynie posiadania rachunku maklerskiego dającego dostęp do Głównego Rynku GPW. Praktycznie każdy polski broker oferuje tę możliwość. Popularne opcje to domy maklerskie banków: mBroker (mBank), CDM Pekao, PKO BP Dom Maklerski, Santander Biuro Maklerskie, a także niezależne domy maklerskie jak BOSSA, DM BOŚ, DM BDM. Krok po kroku: otwórz rachunek maklerski (najlepiej w formie IKE lub IKZE dla korzyści podatkowych), zasil rachunek przelewem, znajdź ETF po tickerze (np. BETA20TR dla Beta ETF WIG20TR lub BETAM40TR dla Beta ETF mWIG40TR), wybierz liczbę jednostek i typ zlecenia (zlecenie z limitem ceny jest bezpieczniejsze od PKC — po każdej cenie), złóż zlecenie. ETF-y handlowane są na GPW w standardowych godzinach sesji, od 9:00 do 17:05 w dni robocze (notowania ciągłe do 17:00, zamknięcie o 17:05). Animatorzy rynku, wyznaczeni przez GPW, zapewniają płynność przez stałe kwotowanie cen kupna i sprzedaży, dzięki czemu można kupić lub sprzedać ETF w każdej chwili sesji. Minimalna kwota inwestycji to cena jednej jednostki — dla Beta ETF WIG20TR to zazwyczaj kilkadziesiąt złotych, więc próg wejścia jest bardzo niski i dostępny dla każdego inwestora indywidualnego chcącego zacząć budować portfel."
+      "text": "Zakup ETF-u na GPW przebiega tak samo jak zakup akcji i wymaga rachunku maklerskiego z dostępem do GPW. Takie rachunki prowadzą m.in. biura maklerskie banków — BM mBanku (eMakler), BM Pekao, BM PKO BP, BM Santander — oraz domy maklerskie takie jak DM BOŚ (bossa.pl), XTB czy DM BDM. Krok po kroku: otwórz rachunek maklerski (np. zwykły, IKE, IKZE lub od 2027 r. OKI), zasil rachunek, wyszukaj ETF po oficjalnym tickerze GPW (np. ETFBW20TR dla Beta ETF WIG20TR lub ETFBM40TR dla Beta ETF mWIG40TR), wybierz liczbę jednostek oraz typ zlecenia (zlecenie z limitem ceny daje kontrolę nad ceną realizacji) i złóż zlecenie. Sesja ciągła GPW trwa od 9:00 do 17:00, a faza zamknięcia do 17:05."
     },
     {
       "type": "warning",
-      "text": "ETF-y śledzące zagraniczne indeksy, takie jak S&P 500 lub Nasdaq-100 w wersji PLN, bez zabezpieczenia walutowego (hedgingu), są narażone na ryzyko kursowe. Gdy dolar lub euro osłabiają się względem złotego, wartość ETF-u w PLN może spaść, nawet jeśli zagraniczny indeks w swojej walucie rośnie. To dodatkowe ryzyko, które należy uwzględnić przy budowaniu zdywersyfikowanego portfela i przy ocenie wyników inwestycji."
+      "text": "Uwaga na ryzyko walutowe: ETF-y zagraniczne bez zabezpieczenia walutowego (unhedged) są narażone na wahania kursów USD/PLN i EUR/PLN. Z kolei fundusze z hedgingiem walutowym (np. Beta ETF S&P 500 PLN-Hedged — ETFBSPXPL oraz Nasdaq-100 PLN-Hedged — ETFBNDXPL) ograniczają wpływ zmian kursu USD/PLN, jednak wiążą się z kosztem lub premią punktów terminowych (różnicy stóp procentowych między PLN a USD). Przed wyborem funduszu zawsze zapoznaj się z dokumentem KID."
     },
     {
       "type": "heading",
@@ -161,7 +161,7 @@
   "faq": [
     {
       "question": "Jakie ETF-y są dostępne na GPW dla polskich inwestorów?",
-      "answer": "Na GPW w 2026 roku dostępnych jest kilkanaście ETF-ów. Dominującym emitentem jest Beta Securities z serii Beta ETF: WIG20TR (20 największych spółek GPW), mWIG40TR (kolejne 40 spółek GPW), S&P 500 PLN (500 największych spółek USA), Nasdaq-100 PLN (spółki technologiczne USA) i DAX TR PLN (największe spółki Niemiec). Dostępne są też ETF-y zagranicznych emitentów, takich jak Amundi (dawniej Lyxor) czy iShares, choć ich płynność na GPW bywa niższa niż na zachodnioeuropejskich giełdach. Pełna lista jest dostępna na stronie GPW w sekcji ETF, z informacjami o emitentach, aktywach i wskaźnikach płynności."
+      "answer": "Na GPW notowana jest seria Beta ETF (zarządzana przez AgioFunds TFI / Beta Securities), obejmująca m.in. ETFBW20TR (WIG20TR), ETFBM40TR (mWIG40TR), ETFBS80TR (sWIG80TR), ETFBSPXPL (S&P 500 PLN-Hedged), ETFBNDXPL (Nasdaq-100 PLN-Hedged) oraz fundusze obligacyjne (ETFBTBSP, ETFBCASH). Pełną i aktualną listę wszystkich ETF-ów notowanych na GPW wraz z dokumentami KID znajdziesz na gpw.pl w sekcji ETF."
     },
     {
       "question": "Czy ETF-y są bezpieczne? Czy mogę stracić całe pieniądze?",

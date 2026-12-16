@@ -42,7 +42,7 @@ const MENU = [
       { icon: "calendar", label: "Kalendarz wyników", href: "/kalendarz-wynikow" },
       { icon: "calendar", label: "Kalendarz makro", href: "/kalendarz-makro" },
       { icon: "rocket", label: "Kalendarz IPO", href: "/ipo" },
-      { icon: "activity", label: "Indeks Fear & Greed", href: "/fear-greed" },
+      { icon: "activity", label: "Indeks Nastrojów Rynku", href: "/fear-greed" },
       { icon: "trophy", label: "Rankingi GPW", href: "/rankingi" },
       { icon: "clipboard-list", label: "Raporty rynkowe", href: "/raporty" },
     ],

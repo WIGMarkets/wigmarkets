@@ -65,7 +65,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Obligacje OTS (Obligacje Trzymiesięczne Stałoprocentowe) to najkrótsze obligacje skarbowe, z terminem zapadalności wynoszącym zaledwie 3 miesiące. Oprocentowanie OTS jest stałe i ustalane przed każdą emisją na podstawie bieżących warunków rynkowych. W lutym 2026 roku oprocentowanie OTS wynosi 2,50% w skali roku. Odsetki wypłacane są jednorazowo w momencie wykupu, co oznacza, że po 3 miesiącach otrzymujesz zwrot kapitału powiększony o naliczone odsetki. OTS to dobra opcja parkowania gotówki na krótki okres, gdy potrzebujesz płynności, ale chcesz uniknąć trzymania środków na nieoprocentowanym rachunku bieżącym."
+      "text": "Obligacje OTS (Obligacje Trzymiesięczne Stałoprocentowe) to najkrótsze obligacje skarbowe, z terminem zapadalności wynoszącym zaledwie 3 miesiące. Oprocentowanie OTS jest stałe i ustalane przed każdą emisją na podstawie bieżących warunków rynkowych (w emisji z grudnia 2026 r.: 2,00% w skali roku). Odsetki wypłacane są jednorazowo w momencie wykupu. OTS to narzędzie do krótkoterminowego ulokowania gotówki — wcześniejszy wykup oznacza brak naliczenia odsetek."
     },
     {
       "type": "heading",
@@ -92,7 +92,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Obligacje TOS (Trzyletnie Obligacje Stałoprocentowe) oferują stałe oprocentowanie przez cały 3-letni okres inwestycji. Odsetki naliczane są co pół roku i kapitalizowane, co oznacza, że dopisywane są do wartości obligacji i same zaczynają generować odsetki — efekt [procentu składanego](/kalkulatory/procent-skladany). W lutym 2026 roku oprocentowanie TOS wynosi 4,65% w skali roku. TOS są dobrym wyborem dla inwestorów, którzy chcą znać z góry dokładną kwotę zysku i preferują przewidywalność. Pamiętaj jednak, że stałe oprocentowanie oznacza, że w przypadku wzrostu stóp procentowych Twoje obligacje będą dawały niższy zwrot niż nowe emisje."
+      "text": "Obligacje TOS (Trzyletnie Obligacje Stałoprocentowe) oferują stałe oprocentowanie przez cały 3-letni okres inwestycji. Odsetki są naliczane i kapitalizowane raz w roku (kapitalizacja roczna), co oznacza, że dopisywane są do kapitału bazowego i w kolejnych latach same generują odsetki — efekt [procentu składanego](/kalkulatory/procent-skladany). W emisji z grudnia 2026 roku oprocentowanie TOS wynosi 4,40% w skali roku. TOS zapewniają przewidywalność zysku, jednak w razie wzrostu stóp procentowych lub inflacji ich oprocentowanie pozostaje stałe do wykupu."
     },
     {
       "type": "heading",
@@ -101,7 +101,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Obligacje COI (Czteroletnie Obligacje Indeksowane inflacją) to jeden z najpopularniejszych typów obligacji skarbowych wśród polskich inwestorów. Ich oprocentowanie jest powiązane z inflacją konsumencką CPI — w pierwszym roku odsetkowym oprocentowanie jest stałe (w lutym 2026 roku: 5,00%), a w kolejnych trzech latach wynosi wskaźnik inflacji za ostatnie 12 miesięcy plus stała marża 1,50 punktu procentowego. Odsetki wypłacane są co roku. COI zapewniają realną ochronę przed inflacją — jeśli ceny rosną, oprocentowanie Twoich obligacji automatycznie się dostosowuje, gwarantując dodatnią realną stopę zwrotu. To czyni COI idealnym instrumentem w okresach podwyższonej inflacji."
+      "text": "Obligacje COI (Czteroletnie Obligacje Indeksowane inflacją) mają oprocentowanie powiązane z inflacją konsumencką CPI publikowaną przez GUS — w pierwszym roku odsetkowym oprocentowanie jest stałe (w emisji z grudnia 2026 r.: 4,75%), a w kolejnych trzech latach wynosi wskaźnik inflacji CPI (z 2-miesięcznym opóźnieniem publikacji) plus stała marża 1,50 punktu procentowego. Odsetki wypłacane są co roku. Uwaga: mimo że oprocentowanie brutto przewyższa inflację o marżę, poza kontami emerytalnymi (IKE) od całych odsetek pobierany jest 19% podatek Belki, dlatego przy wyższej inflacji realna stopa zwrotu netto może okazać się ujemna."
     },
     {
       "type": "heading",
@@ -110,7 +110,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Obligacje EDO (Emerytalne Dziesięcioletnie Obligacje) to najdłuższe detaliczne obligacje skarbowe, oferujące ochronę przed inflacją na okres aż 10 lat. Mechanizm oprocentowania jest analogiczny do COI — pierwszy rok stałe oprocentowanie (w lutym 2026 roku: 5,60%), a kolejne 9 lat to inflacja CPI plus marża 2,00 punktu procentowego. Odsetki są kapitalizowane (dopisywane do wartości obligacji), co oznacza pełne wykorzystanie efektu procentu składanego. EDO historycznie oferują najwyższą marżę ponad inflację spośród wszystkich obligacji detalicznych, co rekompensuje długi okres zamrożenia kapitału. Są szczególnie polecane na rachunkach [IKE i IKZE](/kalkulator-ike-ikze-oki), gdzie dodatkowa korzyść podatkowa potęguje efekt akumulacji kapitału."
+      "text": "Obligacje EDO (Emerytalne Dziesięcioletnie Obligacje) to 10-letnie detaliczne obligacje skarbowe indeksowane inflacją. W pierwszym roku oprocentowanie jest stałe (w emisji z grudnia 2026 r.: 5,35%), a w kolejnych 9 latach wynosi inflacja CPI GUS plus marża 2,00 punktu procentowego. Odsetki podlegają rocznej kapitalizacji (procent składany), a podatek Belki pobierany jest dopiero przy wykupie (lub nie występuje w ramach konta IKE-Obligacje po spełnieniu ustawowych warunków)."
     },
     {
       "type": "heading",
@@ -136,11 +136,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Zakup obligacji skarbowych detalicznych jest prosty i odbywa się wyłącznie przez oficjalne kanały dystrybucji Ministerstwa Finansów. Głównym i najbardziej wygodnym sposobem jest platforma internetowa obligacjeskarbowe.pl, która umożliwia zakup, zarządzanie i wykup obligacji bez wychodzenia z domu. Aby skorzystać z platformy, musisz założyć Konto Nabywcy — proces rejestracji wymaga podania danych osobowych, numeru PESEL i rachunku bankowego do wypłat. Weryfikacja odbywa się przez przelew z konta bankowego prowadzonego na Twoje dane. Po aktywacji konta możesz od razu składać zapisy na bieżące emisje obligacji."
+      "text": "Zakup detalicznych obligacji skarbowych odbywa się wyłącznie przez oficjalnych agentów emisji wyznaczonych przez Ministerstwo Finansów: PKO Bank Polski (w tym platformę obligacjeskarbowe.pl, oddziały oraz systemy iPKO/IKO) oraz Bank Pekao S.A. (oddziały, Pekao24, PeoPay oraz serwis obligacjeskarbowe.pekao.com.pl). Po założeniu bezpłatnego Konta Nabywcy i weryfikacji tożsamości możesz składać zapisy online na bieżące emisje obligacji."
     },
     {
       "type": "paragraph",
-      "text": "Obligacje skarbowe można również nabyć w punktach sprzedaży PKO Banku Polskiego (dawniej [PKO BP](/spolka/PKO)), który pełni rolę agenta emisji. W oddziałach banku oraz przez system iPKO i IKO dostępne są wszystkie rodzaje obligacji detalicznych. Jest to wygodna opcja dla osób, które już posiadają konto w PKO BP — zakup obligacji można zrealizować bezpośrednio z poziomu bankowości internetowej. Minimalna kwota inwestycji to 100 zł (1 obligacja), a maksymalna nie jest formalnie ograniczona, choć przy bardzo dużych kwotach warto skontaktować się bezpośrednio z Punktem Obsługi Klienta. Nowe emisje obligacji rozpoczynają się pierwszego dnia każdego miesiąca, a zapisy można składać od razu po ich uruchomieniu."
+      "text": "Zarówno w [PKO BP](/spolka/PKO), jak i w [Banku Pekao S.A.](/spolka/PEO) minimalna kwota inwestycji wynosi 100 zł (1 obligacja). Nowe serie obligacji emitowane są co miesiąc (od 1. dnia miesiąca), a szczegółowe warunki każdej emisji publikuje Ministerstwo Finansów w listach emisyjnych na stronie obligacjeskarbowe.pl."
     },
     {
       "type": "tip",
@@ -165,7 +165,7 @@
     },
     {
       "type": "warning",
-      "text": "Wcześniejszy wykup obligacji skarbowych wiąże się z opłatą (zazwyczaj 0,50-2,00 zł od każdej obligacji o nominale 100 zł). Przed zakupem upewnij się, że nie będziesz potrzebować tych środków przed terminem zapadalności."
+      "text": "Wcześniejszy wykup obligacji skarbowych wiąże się z opłatą za każdą obligację o nominale 100 zł: 0,50 zł (ROR), 0,70 zł (DOR), 1,00 zł (TOS), 2,00 zł (COI, ROS) oraz 3,00 zł (EDO, ROD). Opłata nie może przekroczyć narosłych odsetek (nie pomniejsza kapitału nominalnego). Przed zakupem sprawdź bieżący list emisyjny MF."
     },
     {
       "type": "heading",
@@ -187,15 +187,15 @@
     },
     {
       "type": "paragraph",
-      "text": "Obligacje indeksowane inflacją — w szczególności 4-letnie COI i 10-letnie EDO — to flagowe produkty polskiego Ministerstwa Finansów, cieszące się ogromną popularnością wśród świadomych inwestorów. Ich oprocentowanie jest bezpośrednio powiązane ze wskaźnikiem inflacji konsumenckiej CPI publikowanym przez GUS, co zapewnia realną ochronę siły nabywczej oszczędności. Mechanizm działa w prosty sposób: jeśli inflacja za ostatnie 12 miesięcy wyniosła np. 4,5%, to oprocentowanie obligacji w danym okresie odsetkowym wyniesie 4,5% plus stała marża (np. 1,25% dla COI lub 1,50% dla EDO), czyli łącznie 5,75-6,00%. W ten sposób Twoje pieniądze zawsze zarabiają więcej niż wynosi inflacja, gwarantując dodatnią realną stopę zwrotu."
+      "text": "Obligacje indeksowane inflacją — w szczególności 4-letnie COI i 10-letnie EDO — mają oprocentowanie od 2. roku powiązane ze wskaźnikiem inflacji konsumenckiej CPI publikowanym przez GUS (z 2-miesięcznym opóźnieniem) powiększonym o stałą marżę: 1,50 p.p. dla COI oraz 2,00 p.p. dla EDO (w emisji z grudnia 2026 r.). Przykładowo przy inflacji 3,6% oprocentowanie brutto wyniesie odpowiednio 5,10% (COI) lub 5,60% (EDO). Należy jednak pamiętać, że na standardowym koncie od odsetek pobierany jest 19% podatek Belki, więc obligacje nie gwarantują dodatniej realnej stopy zwrotu netto w każdym scenariuszu inflacyjnym (zwłaszcza przy wysokiej inflacji)."
     },
     {
       "type": "paragraph",
-      "text": "W 2026 roku, przy inflacji oscylującej wokół 3,5-5,0%, obligacje COI i EDO oferują oprocentowanie rzędu 5-7% w skali roku, co jest znacząco lepsze od wielu lokat bankowych. Co więcej, w przypadku EDO odsetki są kapitalizowane (doliczane do wartości obligacji), co oznacza pełne wykorzystanie efektu procentu składanego. Przez 10 lat inwestycji skumulowane odsetki mogą stanowić znaczną część finalnej wartości obligacji. Obligacje indeksowane inflacją są szczególnie polecane jako rdzeń portfela oszczędnościowego — zapewniają bezpieczeństwo Skarbu Państwa, ochronę przed inflacją i przewidywalny, realny zysk. Stanowią również doskonałe uzupełnienie portfela akcyjnego, stabilizując jego wartość w okresach rynkowych turbulencji."
+      "text": "W obligacjach EDO odsetki są kapitalizowane raz w roku, dzięki czemu przez 10 lat działa procent składany, a 19% podatek Belki naliczany jest dopiero przy wykupie (lub w ogóle nie występuje w ramach konta IKE-Obligacje). Przy planowaniu horyzontu warto uwzględnić aktualne warunki emisji oraz opłatę za przedterminowy wykup (3,00 zł za obligację EDO)."
     },
     {
       "type": "info",
-      "text": "Obligacje COI (4-letnie) i EDO (10-letnie) indeksowane inflacją to jedne z najlepszych narzędzi ochrony oszczędności przed inflacją. Ich oprocentowanie automatycznie rośnie wraz ze wzrostem cen, gwarantując realny zysk powyżej inflacji."
+      "text": "Obligacje COI (4-letnie) i EDO (10-letnie) indeksowane inflacją dostosowują oprocentowanie brutto do wskaźnika CPI GUS powiększonego o marżę. Ostateczny wynik realny zależy jednak od 19% podatku Belki (poza IKE-Obligacje) oraz opóźnienia indeksacji."
     }
   ],
   "faq": [
@@ -205,15 +205,15 @@
     },
     {
       "question": "Ile można zarobić na obligacjach?",
-      "answer": "Zysk z obligacji skarbowych zależy od ich rodzaju i warunków rynkowych. W 2026 roku obligacje o stałym oprocentowaniu (OTS, TOS) oferują 2,50-4,65% rocznie, obligacje zmiennokuponowe (ROR, DOR) dają oprocentowanie zbliżone do stopy referencyjnej NBP plus marża, a obligacje indeksowane inflacją (COI, EDO) oferują inflację CPI plus marżę 1,50-2,00 punktu procentowego, co w praktyce może dawać 5-7% rocznie. Należy pamiętać o 19% podatku Belki od odsetek, chyba że obligacje są prowadzone na rachunku IKE."
+      "answer": "Zysk z obligacji skarbowych zależy od serii i warunków bieżącej emisji MF. W emisji z grudnia 2026 r. obligacje stałoprocentowe oferują 2,00% (OTS) i 4,40% (TOS), zmiennoprocentowe ROR/DOR w 1. miesiącu 4,00%/4,15% (a następnie opierają się na stopie referencyjnej NBP), zaś COI/EDO w 1. roku 4,75%/5,35%, a w kolejnych latach CPI + 1,50 p.p. (COI) lub CPI + 2,00 p.p. (EDO). Od odsetek pobierany jest 19% podatek Belki (poza IKE-Obligacje)."
     },
     {
       "question": "Jak kupić obligacje skarbowe przez internet?",
-      "answer": "Obligacje skarbowe można kupić online na dwa sposoby: przez dedykowaną platformę obligacjeskarbowe.pl (wymaga założenia bezpłatnego Konta Nabywcy i weryfikacji tożsamości przelewem) lub przez bankowość elektroniczną PKO Banku Polskiego (iPKO/IKO), jeśli posiadasz tam konto. Rejestracja zajmuje kilkanaście minut, a minimalna kwota inwestycji to 100 zł (1 obligacja). Nowe emisje obligacji rozpoczynają się pierwszego dnia każdego miesiąca."
+      "answer": "Obligacje skarbowe można kupić online u obu oficjalnych agentów emisji: poprzez platformę obligacjeskarbowe.pl oraz bankowość iPKO/IKO (PKO BP), a także poprzez bankowość Pekao24/PeoPay i serwis obligacjeskarbowe.pekao.com.pl (Bank Pekao S.A.). Minimalna kwota inwestycji to 100 zł (1 obligacja)."
     },
     {
       "question": "Czy warto kupić obligacje 10-letnie EDO?",
-      "answer": "Obligacje 10-letnie EDO to jeden z najkorzystniejszych instrumentów oszczędnościowych dla długoterminowych inwestorów. Oferują najwyższą marżę ponad inflację spośród standardowych obligacji detalicznych (około 1,25-1,50 pp.), a dzięki kapitalizacji odsetek efektywna stopa zwrotu jest jeszcze wyższa. EDO są szczególnie polecane na rachunkach IKE, gdzie dodatkowe zwolnienie z podatku Belki znacząco zwiększa końcowy zysk. Jedyną wadą jest długi okres zamrożenia kapitału — wcześniejszy wykup wiąże się z opłatą i utratą części odsetek."
+      "answer": "Obligacje 10-letnie EDO oferują w standardowej ofercie (poza obligacjami rodzinnymi ROD) marżę 2,00 p.p. ponad inflację CPI od 2. roku oraz roczną kapitalizację odsetek, z możliwością zakupu w ramach IKE-Obligacje. Przedterminowy wykup wiąże się jednak z opłatą 3,00 zł za każdą obligację (nie więcej niż narosłe odsetki), dlatego wymagają dłuższego horyzontu. Materiał ma charakter edukacyjny — aktualne warunki sprawdzaj w liście emisyjnym MF."
     }
   ]
 }

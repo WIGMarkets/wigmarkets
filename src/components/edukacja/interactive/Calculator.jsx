@@ -14,12 +14,16 @@ export default function Calculator({ type = "compound", title = "Kalkulator inwe
   const [years, setYears] = useState(10);
 
   const result = useMemo(() => {
-    const r = rate / 100;
-    const n = years;
-    const fvCapital = capital * Math.pow(1 + r, n);
-    const fvMonthly = monthly * 12 * ((Math.pow(1 + r, n) - 1) / r);
+    const cap = Math.max(0, Number(capital) || 0);
+    const mon = Math.max(0, Number(monthly) || 0);
+    const r = Math.max(0, Number(rate) || 0) / 100;
+    const n = Math.max(1, Number(years) || 1);
+    const fvCapital = cap * Math.pow(1 + r, n);
+    const fvMonthly = r > 0
+      ? mon * 12 * ((Math.pow(1 + r, n) - 1) / r)
+      : mon * 12 * n;
     const total = fvCapital + fvMonthly;
-    const invested = capital + monthly * 12 * n;
+    const invested = cap + mon * 12 * n;
     const profit = total - invested;
     return { total, invested, profit };
   }, [capital, monthly, rate, years]);

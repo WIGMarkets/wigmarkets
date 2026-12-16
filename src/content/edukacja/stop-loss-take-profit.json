@@ -109,7 +109,7 @@
       "component": "Calculator",
       "props": {
         "type": "compound",
-        "title": "Kalkulator ryzyka i wielkości pozycji"
+        "title": "Symulator wzrostu kapitału (procent składany)"
       }
     },
     {
@@ -179,7 +179,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Przeanalizujmy kilka praktycznych scenariuszy, które mogłyby mieć miejsce na polskim rynku. Scenariusz pierwszy: kupujesz akcje [PKO BP](/spolka/PKO) po 48 zł, widząc odbicie od wsparcia na 47,50 zł potwierdzone wzrostem wolumenu. Stop loss ustawiasz na 46,90 zł — czyli kilka groszy pod wsparciem. Ryzyko na akcję wynosi 1,10 zł. Najbliższy opór to 52 zł (poprzedni szczyt), więc potencjalny zysk to 4 zł na akcję. Stosunek R:R wynosi 1:3,6 — doskonały. Przy portfelu 30 000 zł i zasadzie 1% ryzyka, maksymalna strata to 300 zł, więc kupujesz 272 akcje (300 zł podzielone przez 1,10 zł). Scenariusz drugi: kupujesz akcje CD Projekt po 210 zł, gdyż cena przebiła SMA 50 w górę z dużym wolumenem. Stop loss ustawiasz pod SMA 50, które aktualnie wynosi 203 zł, więc stop na 201,50 zł. Ryzyko to 8,50 zł na akcję. Take profit na poziomie rozszerzenia Fibonacciego 161,8% wynosi 235 zł, więc potencjalny zysk to 25 zł. R:R wynosi 1:2,9. Scenariusz trzeci: kupiłeś akcje Allegro po 35 zł, cena wzrosła do 42 zł. Ustawiasz trailing stop 5%, który aktualnie wynosi 39,90 zł. Jeśli cena wzrośnie do 45 zł, trailing stop przesunie się na 42,75 zł, gwarantując zysk ponad 22% niezależnie od dalszego rozwoju sytuacji."
+      "text": "Przeanalizujmy kilka poglądowych, edukacyjnych scenariuszy (ceny przykładowe). Scenariusz pierwszy: kupujesz akcje [PKO BP](/spolka/PKO) po 48 zł, widząc odbicie od wsparcia na 47,50 zł potwierdzone wzrostem wolumenu. Stop loss ustawiasz na 46,90 zł — czyli kilka groszy pod wsparciem. Ryzyko na akcję wynosi 1,10 zł. Najbliższy opór to 52 zł (poprzedni szczyt), więc potencjalny zysk to 4 zł na akcję. Stosunek R:R wynosi 1:3,6. Przy portfelu 30 000 zł i zasadzie 1% ryzyka, planowana maksymalna strata (przed ewentualnym poślizgiem cenowym) to 300 zł, więc kupujesz 272 akcje (300 zł podzielone przez 1,10 zł). Scenariusz drugi: kupujesz akcje CD Projekt po 210 zł, gdy cena przebija SMA 50 w górę z dużym wolumenem. Stop loss ustawiasz pod SMA 50 (203 zł), więc na 201,50 zł (ryzyko 8,50 zł/akcję), a cel na 235 zł (R:R 1:2,9). Scenariusz trzeci: kupiłeś akcje Allegro po 35 zł, cena wzrosła do 42 zł. Ustawiasz trailing stop 5% (39,90 zł). Jeśli cena wzrośnie do 45 zł, poziom aktywacji trailing stopu przesunie się na 42,75 zł — co ma na celu ochronę zysku, jednak z uwagi na ryzyko luki cenowej (gap) i poślizgu cenowego (slippage) zlecenie stop nigdy nie gwarantuje zamknięcia pozycji dokładnie po cenie aktywacji."
     },
     {
       "type": "heading",
@@ -210,7 +210,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Częściowe zamykanie pozycji (partial take profit) to strategia, która łączy bezpieczeństwo szybkiej realizacji zysków z możliwością uczestnictwa w dużych ruchach rynkowych. Zamiast zamykać całą pozycję na jednym poziomie, dzielisz ją na części i realizujesz zyski stopniowo. Najpopularniejszy wariant to podział pozycji na trzy części: jedną trzecią sprzedajesz na pierwszym celu cenowym (np. R:R 1:1), przesuwasz stop loss na poziom breakeven (cena zakupu) dla pozostałych dwóch trzecich. Drugą trzecią sprzedajesz na drugim celu (np. R:R 1:2), a ostatnią trzecią prowadzisz z trailing stopem, pozwalając jej biec tak daleko, jak trend pozwoli. Korzyści tego podejścia są znaczące: po sprzedaży pierwszej części i przesunięciu stopu na breakeven, transakcja staje się bezryzykowa — nawet jeśli cena zawróci, nie stracisz ani złotówki. Jednocześnie ostatnia trzecia pozycji daje szansę na uczestnictwo w naprawdę dużych ruchach, które zdarzają się kilka razy w roku na GPW. Na polskim rynku ta strategia świetnie sprawdza się na blue chipach z [WIG20](/indeksy/wig20), gdzie trendy potrafią utrzymywać się przez wiele tygodni, ale korekty intraday mogą być gwałtowne i wywoływać emocjonalne decyzje."
+      "text": "Częściowe zamykanie pozycji (partial take profit) to strategia łącząca częściową realizację zysków z utrzymaniem ekspozycji na trend. Popularny wariant to podział pozycji na trzy części: jedną trzecią sprzedajesz na pierwszym celu cenowym (np. R:R 1:1) i przesuwasz stop loss na poziom breakeven (cena zakupu) dla pozostałych dwóch trzecich; drugą trzecią sprzedajesz na drugim celu (np. R:R 1:2), a ostatnią prowadzisz z trailing stopem. Przesunięcie stopu na breakeven istotnie ogranicza ryzyko straty na pozostałej części pozycji, choć nie czyni transakcji w 100% bezryzykowną — w razie otwarcia sesji luką cenową poniżej poziomu stopu realizacja PKC może nastąpić ze stratą."
     },
     {
       "type": "warning",

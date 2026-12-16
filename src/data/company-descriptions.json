@@ -1,6 +1,6 @@
 {
   "PKN": {
-    "description": "PKN ORLEN to największy koncern paliwowo-energetyczny w Europie Środkowej, powstały z połączenia Polskiego Koncernu Naftowego i rafinerii Orlen. Prowadzi rafinerie w Polsce, Czechach i na Litwie oraz sieć ponad 3000 stacji paliw w regionie. Po przejęciu Grupy LOTOS, PGNiG i Energi stał się zintegrowanym gigantem energetycznym obejmującym wydobycie, przerób ropy, dystrybucję gazu i energetykę odnawialną. Spółka wchodzi w skład indeksu WIG20.",
+    "description": "ORLEN S.A. to największy koncern paliwowo-energetyczny w Europie Środkowej, powstały w 1999 roku z połączenia Petrochemii Płock i Centrali Produktów Naftowych (CPN). Prowadzi rafinerie w Polsce, Czechach i na Litwie oraz sieć ponad 3000 stacji paliw w regionie. Po przejęciu Grupy LOTOS, PGNiG i Energi stał się zintegrowanym koncernem multienergetycznym obejmującym wydobycie, przerób ropy, dystrybucję gazu i energetykę odnawialną. Spółka wchodzi w skład indeksu WIG20.",
     "sector": "Energetyka",
     "founded": "1999",
     "headquarters": "Płock",
@@ -9,7 +9,7 @@
     ]
   },
   "PKO": {
-    "description": "PKO Bank Polski to największy bank w Polsce pod względem aktywów, liczby klientów i sieci placówek, z historią sięgającą 1919 roku. Obsługuje ponad 11 milionów klientów detalicznych i posiada wiodącą pozycję w segmencie kredytów hipotecznych w kraju. Większościowym akcjonariuszem pozostaje Skarb Państwa, co zapewnia bankowi stabilną bazę kapitałową. Spółka jest jednym z filarów indeksu WIG20.",
+    "description": "PKO Bank Polski to największy bank w Polsce pod względem aktywów, liczby klientów i sieci placówek, z historią sięgającą 1919 roku. Obsługuje ponad 11 milionów klientów detalicznych i posiada wiodącą pozycję w segmencie kredytów hipotecznych w kraju. Największym akcjonariuszem pozostaje Skarb Państwa (ok. 29,4% kapitału). Spółka jest jednym z filarów indeksu WIG20.",
     "sector": "Banki",
     "founded": "1919",
     "headquarters": "Warszawa",
@@ -27,7 +27,7 @@
     ]
   },
   "KGH": {
-    "description": "KGHM Polska Miedź to jeden z największych producentów miedzi i srebra na świecie, wydobywający rudy z kopalni w Polsce (Zagłębie Miedziowe), Chile i Kanadzie. Polska jest siódmym producentem miedzi na świecie, a KGHM odpowiada za znaczącą część krajowego PKB i eksportu. Spółka posiada własne huty i zakłady przeróbcze oraz prowadzi działalność w segmencie energetyki. Wchodzi w skład indeksu WIG20.",
+    "description": "KGHM Polska Miedź to jeden z największych producentów miedzi i srebra na świecie, wydobywający rudy z kopalń w Polsce (Zagłębie Miedziowe), Chile, USA i Kanadzie. Spółka posiada własne huty i zakłady przeróbcze oraz prowadzi działalność w segmencie energetyki. Wchodzi w skład indeksu WIG20.",
     "sector": "Surowce",
     "founded": "1961",
     "headquarters": "Lubin",
@@ -36,7 +36,7 @@
     ]
   },
   "PZU": {
-    "description": "PZU SA to największa polska firma ubezpieczeniowa i jedna z największych w Europie Środkowej, działająca nieprzerwanie od 1803 roku. Oferuje pełen zakres ubezpieczeń majątkowych, komunikacyjnych i na życie dla klientów indywidualnych i biznesowych. Poprzez spółkę TFI PZU zarządza również funduszami inwestycyjnymi, a przez udziały w PKO BP i Pekao ma silną pozycję w sektorze bankowym. Akcje PZU wchodzą w skład indeksu WIG20.",
+    "description": "PZU SA to największa polska firma ubezpieczeniowa i jedna z największych w Europie Środkowej, działająca od 1803 roku. Oferuje pełen zakres ubezpieczeń majątkowych, komunikacyjnych i na życie dla klientów indywidualnych i biznesowych. Poprzez spółkę TFI PZU zarządza funduszami inwestycyjnymi, a przez znaczące pakiety akcji w Banku Pekao i Alior Banku posiada istotną pozycję w sektorze bankowym. Akcje PZU wchodzą w skład indeksu WIG20.",
     "sector": "Ubezpieczenia",
     "founded": "1803",
     "headquarters": "Warszawa",
@@ -54,7 +54,7 @@
     ]
   },
   "LPP": {
-    "description": "LPP SA to największy polski producent i dystrybutor odzieży, właściciel marek Reserved, Cropp, House, Mohito i Sinsay. Firma operuje ponad 2000 sklepów w kilkudziesięciu krajach, ze szczególnie silną obecnością w Europie Środkowej i Wschodniej. Po tymczasowym wyjściu z Rosji po 2022 roku spółka koncentruje ekspansję na rynkach Europy Zachodniej i Azji Południowo-Wschodniej. LPP jest jedną z największych spółek w indeksie WIG20.",
+    "description": "LPP SA to największy polski producent i dystrybutor odzieży, właściciel marek Reserved, Cropp, House, Mohito i Sinsay. Firma operuje ponad 2000 sklepów w kilkudziesięciu krajach, ze szczególnie silną obecnością w Europie Środkowej i Wschodniej. Po sprzedaży rosyjskiej spółki zależnej w 2022 roku spółka koncentruje ekspansję na rynkach europejskich i wybranych rynkach zagranicznych. LPP jest jedną z największych spółek w indeksie WIG20.",
     "sector": "Handel",
     "founded": "1991",
     "headquarters": "Gdańsk",
@@ -90,7 +90,7 @@
     ]
   },
   "OPL": {
-    "description": "Orange Polska (dawniej Telekomunikacja Polska) to największy operator telekomunikacyjny w Polsce, świadczący usługi telefonii stacjonarnej, mobilnej, internetu i telewizji. Spółka jest częścią francuskiej Grupy Orange, jednego z największych operatorów telekomunikacyjnych na świecie. Orange Polska systematycznie rozbudowuje sieć światłowodową i infrastrukturę 5G, obsługując kilkanaście milionów klientów. Wchodzi w skład indeksu WIG20.",
+    "description": "Orange Polska (dawniej Telekomunikacja Polska) to największy operator telekomunikacyjny w Polsce, świadczący usługi telefonii stacjonarnej, mobilnej, internetu i telewizji. Spółka jest częścią francuskiej Grupy Orange, jednego z największych operatorów telekomunikacyjnych na świecie. Orange Polska systematycznie rozbudowuje sieć światłowodową i infrastrukturę 5G, obsługując kilkanaście milionów klientów. Wchodzi w skład indeksu mWIG40.",
     "sector": "Telekomunikacja",
     "founded": "1991",
     "headquarters": "Warszawa",
@@ -117,7 +117,7 @@
     ]
   },
   "BDX": {
-    "description": "Budimex to największa polska firma budowlana i jedna z czołowych w Europie Środkowej, realizująca kontrakty infrastrukturalne, drogowe, kolejowe i kubaturowe. Spółka jest częścią hiszpańskiej Grupy Ferrovial i uczestniczy w kluczowych inwestycjach infrastrukturalnych finansowanych ze środków UE. Budimex prowadzi również działalność deweloperską (Budimex Nieruchomości) i zarządzanie nieruchomościami komercyjnymi. Notowany jest w indeksie WIG20.",
+    "description": "Budimex to jedna z największych polskich firm budowlanych i infrastrukturalnych, realizująca kontrakty drogowe, kolejowe, energetyczne i kubaturowe. Spółka jest częścią hiszpańskiej Grupy Ferrovial i uczestniczy w kluczowych inwestycjach infrastrukturalnych oraz rozwija segment OZE i gospodarki odpadami (FBSerwis). Notowana jest w indeksie WIG20.",
     "sector": "Budownictwo",
     "founded": "1968",
     "headquarters": "Warszawa",
@@ -234,12 +234,12 @@
     ]
   },
   "KER": {
-    "description": "Kernel Holding to jeden z największych na świecie producentów i eksporterów oleju słonecznikowego, z siedzibą na Cyprze i aktywami operacyjnymi głównie na Ukrainie. Spółka zarządza siecią skupu i magazynowania zbóż, młynami olejarskimi oraz terminalami eksportowymi w portach ukraińskich. Kernel jest notowany na GPW w Warszawie i przez lata był jednym z największych eksporterów z Ukrainy. Wchodzi w skład indeksu mWIG40.",
+    "description": "Kernel Holding to jeden z największych na świecie producentów i eksporterów oleju słonecznikowego, z siedzibą na Cyprze i aktywami operacyjnymi głównie na Ukrainie. Spółka zarządza siecią skupu i magazynowania zbóż, młynami olejarskimi oraz terminalami eksportowymi w portach ukraińskich. Kernel jest notowany na GPW w Warszawie i przez lata był jednym z największych eksporterów z Ukrainy. Wchodzi w skład indeksu WIG.",
     "sector": "Rolnictwo",
     "founded": "1994",
     "headquarters": "Luksemburg",
     "indices": [
-      "mWIG40"
+      "WIG"
     ]
   },
   "JSW": {
@@ -396,12 +396,12 @@
     ]
   },
   "GTC": {
-    "description": "Globe Trade Centre to międzynarodowy deweloper i właściciel nieruchomości komercyjnych w Europie Środkowej i Południowo-Wschodniej, zarządzający portfelem biurowców i centrów handlowych. Spółka działa w Polsce, Rumunii, Chorwacji, Serbii, Bułgarii i na Węgrzech, a jej aktywa obejmują zarówno biura klasy A, jak i nowoczesne obiekty handlowe. GTC jest kontrolowany przez węgierski fundusz Optima i jest notowany na GPW w Warszawie. Wchodzi w skład indeksu mWIG40.",
+    "description": "Globe Trade Centre to międzynarodowy deweloper i właściciel nieruchomości komercyjnych w Europie Środkowej i Południowo-Wschodniej, zarządzający portfelem biurowców i centrów handlowych. Spółka działa w Polsce, Rumunii, Chorwacji, Serbii, Bułgarii i na Węgrzech, a jej aktywa obejmują zarówno biura klasy A, jak i nowoczesne obiekty handlowe. GTC jest kontrolowany przez węgierski fundusz Optima i jest notowany na GPW w Warszawie. Wchodzi w skład indeksu WIG.",
     "sector": "Nieruchomości",
     "founded": "1994",
     "headquarters": "Warszawa",
     "indices": [
-      "mWIG40"
+      "WIG"
     ]
   },
   "HUG": {
@@ -522,12 +522,12 @@
     ]
   },
   "ALL": {
-    "description": "Ailleron SA to polska spółka technologiczna specjalizująca się w tworzeniu oprogramowania dla sektora finansowego, ze szczególnym uwzględnieniem bankowości cyfrowej i płatności. Flagowym produktem jest platforma LiveBank umożliwiająca zdalną obsługę klientów bankowych przez wideo, czat i współdzielenie dokumentów. Ailleron dostarcza rozwiązania dla banków i instytucji finansowych w Polsce i na rynkach międzynarodowych. Wchodzi w skład indeksu sWIG80.",
+    "description": "Ailleron SA to polska spółka technologiczna specjalizująca się w tworzeniu oprogramowania dla sektora finansowego, ze szczególnym uwzględnieniem bankowości cyfrowej i płatności. Flagowym produktem jest platforma LiveBank umożliwiająca zdalną obsługę klientów bankowych przez wideo, czat i współdzielenie dokumentów. Ailleron dostarcza rozwiązania dla banków i instytucji finansowych w Polsce i na rynkach międzynarodowych. Wchodzi w skład indeksu WIG.",
     "sector": "Technologia",
     "founded": "2004",
     "headquarters": "Kraków",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "AMB": {
@@ -621,12 +621,12 @@
     ]
   },
   "CLE": {
-    "description": "Coal Energy to spółka energetyczna notowana na GPW, działająca w sektorze wydobycia i przetwórstwa surowców energetycznych. Firma operuje na rynku ukraińskim, gdzie posiada aktywa wydobywcze. Działalność spółki jest silnie uzależniona od sytuacji geopolitycznej i warunków rynkowych w regionie. Notowana jest w indeksie sWIG80.",
+    "description": "Coal Energy to spółka energetyczna notowana na GPW, działająca w sektorze wydobycia i przetwórstwa surowców energetycznych. Firma operuje na rynku ukraińskim, gdzie posiada aktywa wydobywcze. Działalność spółki jest silnie uzależniona od sytuacji geopolitycznej i warunków rynkowych w regionie. Notowana jest w indeksie WIG.",
     "sector": "Energetyka",
     "founded": "2005",
     "headquarters": "Warszawa",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "DAD": {
@@ -657,12 +657,12 @@
     ]
   },
   "ERB": {
-    "description": "Erbud SA to jedna z największych polskich firm budowlanych, realizująca kontrakty w budownictwie kubaturowym, przemysłowym i energetycznym w Polsce i Europie Zachodniej. Spółka jest jednym z wiodących wykonawców farm wiatrowych i fotowoltaicznych w Polsce poprzez spółkę zależną Onde. Erbud prowadzi również działalność na rynkach niemieckim i skandynawskim w segmencie budownictwa drewnianego modułowego. Wchodzi w skład indeksu sWIG80.",
+    "description": "Erbud SA to jedna z największych polskich firm budowlanych, realizująca kontrakty w budownictwie kubaturowym, przemysłowym i energetycznym w Polsce i Europie Zachodniej. Spółka jest jednym z wiodących wykonawców farm wiatrowych i fotowoltaicznych w Polsce poprzez spółkę zależną Onde. Erbud prowadzi również działalność na rynkach niemieckim i skandynawskim w segmencie budownictwa drewnianego modułowego. Wchodzi w skład indeksu WIG.",
     "sector": "Budownictwo",
     "founded": "1990",
     "headquarters": "Warszawa",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "FRO": {
@@ -702,12 +702,12 @@
     ]
   },
   "IZB": {
-    "description": "Izoblok SA to polski producent komponentów z tworzyw sztucznych dla przemysłu motoryzacyjnego, specjalizujący się w elementach z polistyrenu ekspandowanego (EPS) i polipropylenu ekspandowanego (EPP). Spółka dostarcza absorbery energii, elementy tapicerki i izolacji termicznej dla europejskich producentów samochodów. Izoblok jest dostawcą tier-1 i tier-2 dla wiodących marek automotive. Wchodzi w skład indeksu sWIG80.",
+    "description": "Izoblok SA to polski producent komponentów z tworzyw sztucznych dla przemysłu motoryzacyjnego, specjalizujący się w elementach z polistyrenu ekspandowanego (EPS) i polipropylenu ekspandowanego (EPP). Spółka dostarcza absorbery energii, elementy tapicerki i izolacji termicznej dla europejskich producentów samochodów. Izoblok jest dostawcą tier-1 i tier-2 dla wiodących marek automotive. Wchodzi w skład indeksu WIG.",
     "sector": "Motoryzacja",
     "founded": "1993",
     "headquarters": "Chorzów",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "KGN": {
@@ -720,12 +720,12 @@
     ]
   },
   "KRK": {
-    "description": "Krka d.d. to słoweński koncern farmaceutyczny i jeden z największych producentów leków generycznych w Europie Środkowej i Wschodniej. Spółka produkuje leki na receptę, leki OTC i produkty weterynaryjne, eksportując do ponad 70 krajów świata. Krka jest notowana zarówno na giełdzie w Lublanie, jak i na GPW w Warszawie, gdzie wchodzi w skład indeksu sWIG80.",
+    "description": "Krka d.d. to słoweński koncern farmaceutyczny i jeden z największych producentów leków generycznych w Europie Środkowej i Wschodniej. Spółka produkuje leki na receptę, leki OTC i produkty weterynaryjne, eksportując do ponad 70 krajów świata. Krka jest notowana zarówno na giełdzie w Lublanie, jak i na GPW w Warszawie, gdzie wchodzi w skład indeksu WIG.",
     "sector": "Farmacja",
     "founded": "1954",
     "headquarters": "Novo Mesto",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "MBR": {
@@ -738,12 +738,12 @@
     ]
   },
   "MCR": {
-    "description": "Mercor SA to polski producent systemów biernej ochrony przeciwpożarowej, oferujący klapy odcinające, bramy przeciwpożarowe, systemy oddymiania i obudowy ogniochronne. Spółka jest jednym z wiodących europejskich producentów w tej niszy, eksportując produkty do kilkudziesięciu krajów. Mercor dostarcza rozwiązania dla budynków biurowych, centrów handlowych, szpitali i obiektów przemysłowych. Wchodzi w skład indeksu sWIG80.",
+    "description": "Mercor SA to polski producent systemów biernej ochrony przeciwpożarowej, oferujący klapy odcinające, bramy przeciwpożarowe, systemy oddymiania i obudowy ogniochronne. Spółka jest jednym z wiodących europejskich producentów w tej niszy, eksportując produkty do kilkudziesięciu krajów. Mercor dostarcza rozwiązania dla budynków biurowych, centrów handlowych, szpitali i obiektów przemysłowych. Wchodzi w skład indeksu WIG.",
     "sector": "Przemysł",
     "founded": "1988",
     "headquarters": "Gdańsk",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "MDG": {
@@ -810,30 +810,30 @@
     ]
   },
   "PPS": {
-    "description": "Pepees SA (Przedsiębiorstwo Przemysłu Spożywczego Pepees) to polski producent skrobi ziemniaczanej i przetworów ziemniaczanych, będący jednym z największych producentów skrobi w Polsce. Spółka dostarcza skrobię natywną i modyfikowaną dla przemysłu spożywczego, papierniczego i tekstylnego. Pepees posiada zakłady przetwórcze na Podlasiu — w regionie intensywnej uprawy ziemniaków. Wchodzi w skład indeksu sWIG80.",
+    "description": "Pepees SA (Przedsiębiorstwo Przemysłu Spożywczego Pepees) to polski producent skrobi ziemniaczanej i przetworów ziemniaczanych, będący jednym z największych producentów skrobi w Polsce. Spółka dostarcza skrobię natywną i modyfikowaną dla przemysłu spożywczego, papierniczego i tekstylnego. Pepees posiada zakłady przetwórcze na Podlasiu — w regionie intensywnej uprawy ziemniaków. Wchodzi w skład indeksu WIG.",
     "sector": "Spożywczy",
     "founded": "1949",
     "headquarters": "Łomża",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "PHN": {
-    "description": "Polski Holding Nieruchomości to największy w Polsce państwowy zarządca nieruchomości komercyjnych, posiadający portfel biurowców, hoteli i budynków użytkowych w głównych miastach kraju. Spółka kontrolowana przez Skarb Państwa zarządza m.in. ikonicznymi budynkami w centrum Warszawy. PHN realizuje projekty deweloperskie i rewitalizacyjne, optymalizując wartość portfela nieruchomości Skarbu Państwa. Wchodzi w skład indeksu sWIG80.",
+    "description": "Polski Holding Nieruchomości to największy w Polsce państwowy zarządca nieruchomości komercyjnych, posiadający portfel biurowców, hoteli i budynków użytkowych w głównych miastach kraju. Spółka kontrolowana przez Skarb Państwa zarządza m.in. ikonicznymi budynkami w centrum Warszawy. PHN realizuje projekty deweloperskie i rewitalizacyjne, optymalizując wartość portfela nieruchomości Skarbu Państwa. Wchodzi w skład indeksu WIG.",
     "sector": "Nieruchomości",
     "founded": "2011",
     "headquarters": "Warszawa",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "PKP": {
-    "description": "PKP Cargo to największy operator kolejowych przewozów towarowych w Polsce i jeden z największych w Unii Europejskiej. Spółka przewozi węgiel, kruszywa, metale, chemikalia i towary intermodalne siecią kolejową obejmującą całą Polskę i połączenia międzynarodowe. PKP Cargo jest kontrolowane przez Skarb Państwa i uczestniczy w rozwoju korytarzy transportowych łączących porty bałtyckie z Europą Zachodnią. Wchodzi w skład indeksu sWIG80.",
+    "description": "PKP Cargo to największy operator kolejowych przewozów towarowych w Polsce i jeden z największych w Unii Europejskiej. Spółka przewozi węgiel, kruszywa, metale, chemikalia i towary intermodalne siecią kolejową obejmującą całą Polskę i połączenia międzynarodowe. PKP Cargo jest kontrolowane przez Skarb Państwa i uczestniczy w rozwoju korytarzy transportowych łączących porty bałtyckie z Europą Zachodnią. Wchodzi w skład indeksu WIG.",
     "sector": "Transport",
     "founded": "2001",
     "headquarters": "Warszawa",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "PLW": {
@@ -891,12 +891,12 @@
     ]
   },
   "TRK": {
-    "description": "Trakcja SA to polska firma budowlana specjalizująca się w budowie i modernizacji infrastruktury kolejowej, tramwajowej i energetycznej. Spółka realizuje kontrakty na budowę sieci trakcyjnych, podstacji energetycznych i linii kolejowych dla PKP PLK i samorządów. Trakcja jest jednym z kluczowych wykonawców w programach modernizacji kolei finansowanych ze środków UE. Wchodzi w skład indeksu sWIG80.",
+    "description": "Trakcja SA to polska firma budowlana specjalizująca się w budowie i modernizacji infrastruktury kolejowej, tramwajowej i energetycznej. Spółka realizuje kontrakty na budowę sieci trakcyjnych, podstacji energetycznych i linii kolejowych dla PKP PLK i samorządów. Trakcja jest jednym z kluczowych wykonawców w programach modernizacji kolei finansowanych ze środków UE. Wchodzi w skład indeksu WIG.",
     "sector": "Budownictwo",
     "founded": "1950",
     "headquarters": "Warszawa",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "VGO": {
@@ -909,12 +909,12 @@
     ]
   },
   "VIN": {
-    "description": "Vindexus SA to polska firma windykacyjna specjalizująca się w zarządzaniu wierzytelnościami masowymi, w tym wierzytelnościami bankowymi, telekomunikacyjnymi i komunalnymi. Spółka skupuje portfele wierzytelności od banków i firm usługowych oraz prowadzi windykację na własny rachunek. Vindexus jest jednym z mniejszych, ale stabilnych graczy na polskim rynku zarządzania wierzytelnościami. Wchodzi w skład indeksu sWIG80.",
+    "description": "Vindexus SA to polska firma windykacyjna specjalizująca się w zarządzaniu wierzytelnościami masowymi, w tym wierzytelnościami bankowymi, telekomunikacyjnymi i komunalnymi. Spółka skupuje portfele wierzytelności od banków i firm usługowych oraz prowadzi windykację na własny rachunek. Vindexus jest jednym z mniejszych, ale stabilnych graczy na polskim rynku zarządzania wierzytelnościami. Wchodzi w skład indeksu WIG.",
     "sector": "Finanse",
     "founded": "2000",
     "headquarters": "Warszawa",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "WLT": {
@@ -927,21 +927,21 @@
     ]
   },
   "WTN": {
-    "description": "Wittchen SA to polski producent i dystrybutor wyrobów skórzanych premium — walizek, torebek, portfeli i akcesoriów podróżnych. Spółka operuje sieć sklepów własnych w Polsce i rozwija sprzedaż online oraz eksport na rynki europejskie. Wittchen wyróżnia się pozycjonowaniem w segmencie przystępnego luksusu i silną rozpoznawalnością marki wśród polskich konsumentów. Wchodzi w skład indeksu sWIG80.",
+    "description": "Wittchen SA to polski producent i dystrybutor wyrobów skórzanych premium — walizek, torebek, portfeli i akcesoriów podróżnych. Spółka operuje sieć sklepów własnych w Polsce i rozwija sprzedaż online oraz eksport na rynki europejskie. Wittchen wyróżnia się pozycjonowaniem w segmencie przystępnego luksusu i silną rozpoznawalnością marki wśród polskich konsumentów. Wchodzi w skład indeksu WIG.",
     "sector": "Handel",
     "founded": "1990",
     "headquarters": "Palmiry",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "ZAP": {
-    "description": "Grupa Azoty Puławy to jeden z największych polskich producentów nawozów azotowych i chemikaliów, będący częścią Grupy Azoty. Spółka wytwarza mocznik, saletry i melaminy w zakładach w Puławach, dostarczając produkty dla rolnictwa i przemysłu chemicznego. Puławy są jednym z kluczowych ośrodków produkcji nawozów w Europie Środkowej. Wchodzi w skład indeksu sWIG80.",
+    "description": "Grupa Azoty Puławy to jeden z największych polskich producentów nawozów azotowych i chemikaliów, będący częścią Grupy Azoty. Spółka wytwarza mocznik, saletry i melaminy w zakładach w Puławach, dostarczając produkty dla rolnictwa i przemysłu chemicznego. Puławy są jednym z kluczowych ośrodków produkcji nawozów w Europie Środkowej. Wchodzi w skład indeksu WIG.",
     "sector": "Chemia",
     "founded": "1960",
     "headquarters": "Puławy",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "ZEP": {
@@ -972,12 +972,12 @@
     ]
   },
   "BMC": {
-    "description": "Bumech SA to polska spółka działająca w sektorze usług górniczych i wydobywczych, świadcząca usługi drążenia wyrobisk i eksploatacji pokładów węgla w kopalniach podziemnych. Spółka dostarcza również maszyny i urządzenia górnicze oraz realizuje kontrakty serwisowe dla kopalń węgla kamiennego w Polsce. Bumech jest notowany na GPW od 2011 roku. Wchodzi w skład indeksu sWIG80.",
+    "description": "Bumech SA to polska spółka działająca w sektorze usług górniczych i wydobywczych, świadcząca usługi drążenia wyrobisk i eksploatacji pokładów węgla w kopalniach podziemnych. Spółka dostarcza również maszyny i urządzenia górnicze oraz realizuje kontrakty serwisowe dla kopalń węgla kamiennego w Polsce. Bumech jest notowany na GPW od 2011 roku. Wchodzi w skład indeksu WIG.",
     "sector": "Surowce",
     "founded": "2003",
     "headquarters": "Katowice",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "CMP": {
@@ -990,21 +990,21 @@
     ]
   },
   "DGA": {
-    "description": "DGA SA to polska firma konsultingowa świadcząca usługi doradztwa biznesowego, zarządzania projektami i pozyskiwania funduszy europejskich dla przedsiębiorstw i instytucji publicznych. Spółka specjalizuje się w doradztwie strategicznym, restrukturyzacji i zarządzaniu zmianą. DGA jest jedną z nielicznych firm consultingowych notowanych na GPW. Wchodzi w skład indeksu sWIG80.",
+    "description": "DGA SA to polska firma konsultingowa świadcząca usługi doradztwa biznesowego, zarządzania projektami i pozyskiwania funduszy europejskich dla przedsiębiorstw i instytucji publicznych. Spółka specjalizuje się w doradztwie strategicznym, restrukturyzacji i zarządzaniu zmianą. DGA jest jedną z nielicznych firm consultingowych notowanych na GPW. Wchodzi w skład indeksu WIG.",
     "sector": "Usługi",
     "founded": "1990",
     "headquarters": "Poznań",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "PBX": {
-    "description": "Pekabex SA to polski producent prefabrykatów betonowych i żelbetowych, specjalizujący się w konstrukcjach modułowych dla budownictwa mieszkaniowego, komercyjnego i przemysłowego. Spółka jest jednym z liderów polskiego rynku prefabrykacji i realizuje kontrakty w Polsce oraz w krajach skandynawskich. Pekabex promuje budownictwo prefabrykowane jako szybszą i bardziej ekologiczną alternatywę dla tradycyjnych metod budowy. Wchodzi w skład indeksu sWIG80.",
+    "description": "Pekabex SA to polski producent prefabrykatów betonowych i żelbetowych, specjalizujący się w konstrukcjach modułowych dla budownictwa mieszkaniowego, komercyjnego i przemysłowego. Spółka jest jednym z liderów polskiego rynku prefabrykacji i realizuje kontrakty w Polsce oraz w krajach skandynawskich. Pekabex promuje budownictwo prefabrykowane jako szybszą i bardziej ekologiczną alternatywę dla tradycyjnych metod budowy. Wchodzi w skład indeksu WIG.",
     "sector": "Budownictwo",
     "founded": "1970",
     "headquarters": "Poznań",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "PXM": {
@@ -1629,12 +1629,12 @@
     ]
   },
   "ACG": {
-    "description": "AC SA (Acautogaz) to polski producent i dostawca systemów zasilania pojazdów gazem LPG i CNG pod marką STAG. Spółka jest jednym z największych producentów autogazowych systemów sekwencyjnego wtrysku gazu na świecie. Wchodzi w skład indeksu sWIG80.",
+    "description": "AC SA (Acautogaz) to polski producent i dostawca systemów zasilania pojazdów gazem LPG i CNG pod marką STAG. Spółka jest jednym z największych producentów autogazowych systemów sekwencyjnego wtrysku gazu na świecie. Wchodzi w skład indeksu WIG.",
     "sector": "Motoryzacja",
     "founded": "2001",
     "headquarters": "Białystok",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "MWT": {
@@ -1656,7 +1656,7 @@
     ]
   },
   "EBP": {
-    "description": "Erste Bank Polska (dawniej Santander Bank Polska / BZ WBK) to jeden z największych banków komercyjnych w Polsce, będący częścią austriackiej grupy Erste Group (d. Grupy Santander). Oferuje pełen zakres usług bankowych dla klientów indywidualnych, małych i średnich przedsiębiorstw oraz korporacji. Santander Bank Polska jest znany z innowacyjnych rozwiązań cyfrowych i bankowości mobilnej oraz z przejęcia Kredyt Banku w 2012 roku. Spółka wchodzi w skład indeksu WIG20.",
+    "description": "Erste Bank Polska (dawniej Santander Bank Polska / BZ WBK) to jeden z największych banków komercyjnych w Polsce, będący częścią austriackiej grupy Erste Group (d. Grupy Erste (dawniej Santander Bank Polska)). Oferuje pełen zakres usług bankowych dla klientów indywidualnych, małych i średnich przedsiębiorstw oraz korporacji. Santander Bank Polska jest znany z innowacyjnych rozwiązań cyfrowych i bankowości mobilnej oraz z przejęcia Kredyt Banku w 2012 roku. Spółka wchodzi w skład indeksu WIG20.",
     "sector": "Banki",
     "founded": "1989",
     "headquarters": "Warszawa",
@@ -1701,12 +1701,12 @@
     ]
   },
   "SKH": {
-    "description": "Skarbiec Holding to polska grupa finansowa, właściciel Skarbiec TFI — jednego z najdłużej działających towarzystw funduszy inwestycyjnych w Polsce. Spółka zarządza funduszami akcyjnymi, obligacyjnymi i mieszanymi dla klientów indywidualnych i instytucjonalnych. Skarbiec TFI jest znany z aktywnego zarządzania portfelem i wieloletniego doświadczenia na polskim rynku kapitałowym. Wchodzi w skład indeksu sWIG80.",
+    "description": "Skarbiec Holding to polska grupa finansowa, właściciel Skarbiec TFI — jednego z najdłużej działających towarzystw funduszy inwestycyjnych w Polsce. Spółka zarządza funduszami akcyjnymi, obligacyjnymi i mieszanymi dla klientów indywidualnych i instytucjonalnych. Skarbiec TFI jest znany z aktywnego zarządzania portfelem i wieloletniego doświadczenia na polskim rynku kapitałowym. Wchodzi w skład indeksu WIG.",
     "sector": "Finanse",
     "founded": "1997",
     "headquarters": "Warszawa",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "UNT": {
@@ -1746,21 +1746,21 @@
     ]
   },
   "STF": {
-    "description": "Stalprofil SA to polski dystrybutor stali i wyrobów hutniczych, specjalizujący się w rurach stalowych, profilach zamkniętych i blachach. Spółka operuje centrum serwisowe stali z możliwością cięcia, gięcia i obróbki materiałów na wymiar klienta. Stalprofil jest jednym z największych dystrybutorów rur stalowych w Polsce i uczestniczy w dostawach dla sektora infrastrukturalnego. Wchodzi w skład indeksu sWIG80.",
+    "description": "Stalprofil SA to polski dystrybutor stali i wyrobów hutniczych, specjalizujący się w rurach stalowych, profilach zamkniętych i blachach. Spółka operuje centrum serwisowe stali z możliwością cięcia, gięcia i obróbki materiałów na wymiar klienta. Stalprofil jest jednym z największych dystrybutorów rur stalowych w Polsce i uczestniczy w dostawach dla sektora infrastrukturalnego. Wchodzi w skład indeksu WIG.",
     "sector": "Przemysł",
     "founded": "1990",
     "headquarters": "Dąbrowa Górnicza",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "MLS": {
-    "description": "ML System SA to polski producent innowacyjnych paneli fotowoltaicznych zintegrowanych z budynkami (BIPV), w tym szyb solnych generujących energię elektryczną. Spółka specjalizuje się w zaawansowanych technologiach fotowoltaicznych i kwantowych kropkach do modyfikacji widma słonecznego. ML System jest jednym z nielicznych europejskich producentów transparentnych paneli PV do zastosowań architektonicznych. Wchodzi w skład indeksu sWIG80.",
+    "description": "ML System SA to polski producent innowacyjnych paneli fotowoltaicznych zintegrowanych z budynkami (BIPV), w tym szyb solnych generujących energię elektryczną. Spółka specjalizuje się w zaawansowanych technologiach fotowoltaicznych i kwantowych kropkach do modyfikacji widma słonecznego. ML System jest jednym z nielicznych europejskich producentów transparentnych paneli PV do zastosowań architektonicznych. Wchodzi w skład indeksu WIG.",
     "sector": "Technologia",
     "founded": "2013",
     "headquarters": "Zaczernie",
     "indices": [
-      "sWIG80"
+      "WIG"
     ]
   },
   "MLG": {
@@ -1899,7 +1899,7 @@
     ]
   },
   "DIA": {
-    "description": "Diagnostyka SA to największa prywatna sieć laboratoriów medycznych w Polsce, wykonująca badania diagnostyczne dla szpitali, przychodni i pacjentów indywidualnych. Spółka operuje setki punktów pobrań w całym kraju i przetwarza miliony badań rocznie, oferując diagnostykę laboratoryjną, mikrobiologiczną i genetyczną. Diagnostyka zadebiutowała na GPW w 2024 roku i szybko weszła do składu indeksu mWIG40.",
+    "description": "Diagnostyka SA to największa prywatna sieć laboratoriów medycznych w Polsce, wykonująca badania diagnostyczne dla szpitali, przychodni i pacjentów indywidualnych. Spółka operuje setki punktów pobrań w całym kraju i przetwarza miliony badań rocznie, oferując diagnostykę laboratoryjną, mikrobiologiczną i genetyczną. Diagnostyka zadebiutowała na GPW w lutym 2025 roku i szybko weszła do składu indeksu mWIG40.",
     "sector": "Medycyna",
     "founded": "1998",
     "headquarters": "Kraków",

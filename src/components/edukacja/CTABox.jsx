@@ -12,7 +12,7 @@ const CTA_CONFIGS = {
   portfolio: {
     iconName: "wallet",
     title: "Śledź swój portfel",
-    description: "Dodaj spółki do swojego wirtualnego portfela i śledź wyniki w czasie rzeczywistym.",
+    description: "Dodaj spółki do swojego wirtualnego portfela (zapisywanego lokalnie) i sprawdzaj orientacyjne wyniki.",
     buttonText: "Przejdź do portfela",
     link: "/portfolio",
   },
@@ -26,14 +26,14 @@ const CTA_CONFIGS = {
   feargreed: {
     iconName: "trending-down",
     title: "Sprawdź nastroje rynku",
-    description: "Zobacz aktualny indeks Fear & Greed dla GPW i oceń nastroje inwestorów.",
-    buttonText: "Indeks Fear & Greed",
+    description: "Zobacz aktualny odczyt Indeksu Nastrojów Rynku Akcji (0–100) obliczany po zamknięciu sesji.",
+    buttonText: "Indeks Nastrojów Rynku",
     link: "/fear-greed",
   },
   default: {
     iconName: "trending-up",
     title: "Sprawdź aktualne notowania GPW",
-    description: "Przeglądaj notowania wszystkich spółek z Giełdy Papierów Wartościowych w czasie rzeczywistym.",
+    description: "Przeglądaj notowania spółek z Giełdy Papierów Wartościowych w Warszawie (dane opóźnione min. 15 min).",
     buttonText: "Otwórz notowania GPW",
     link: "/",
   },

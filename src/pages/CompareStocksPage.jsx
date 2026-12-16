@@ -11,7 +11,7 @@ export const POPULAR_COMPARE_PAIRS = [
   { pair: "dnp-vs-zab", label: "Dino Polska vs Żabka" },
   { pair: "lpp-vs-mdv", label: "LPP vs Modivo (CCC)" },
   { pair: "ebp-vs-ing", label: "Erste Bank Polska vs ING BSK" },
-  { pair: "xtp-vs-gpw", label: "XTB vs GPW" },
+  { pair: "xtb-vs-gpw", label: "XTB vs GPW" },
   { pair: "alr-vs-mbk", label: "Alior Bank vs mBank" },
   { pair: "pge-vs-tpe", label: "PGE vs Tauron" },
   { pair: "ale-vs-pzu", label: "Allegro vs PZU" },

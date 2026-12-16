@@ -6,9 +6,13 @@
     "dev": "vite",
     "build": "vite build && node scripts/generate-bot-pages.mjs",
     "preview": "vite preview",
-    "seo:audit": "node scripts/seo-audit.mjs"
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "legal:audit": "node scripts/legal-audit.mjs",
+    "legal:audit:strict": "node scripts/legal-audit.mjs --strict-placeholders"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/noto-sans-mono": "^5.3.1",
     "@vercel/analytics": "^1.6.1",
     "@vercel/og": "^0.8.6",
     "lightweight-charts": "^4.2.3",

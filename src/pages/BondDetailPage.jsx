@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { useSEO } from "../lib/seo.js";
-import { getBondBySeries, TREASURY_BONDS } from "../data/bonds.js";
+import { getBondBySeries, TREASURY_BONDS, BONDS_EMISSION_MONTH } from "../data/bonds.js";
 import { fmt } from "../lib/formatters.js";
 import NotFoundPage from "./NotFoundPage.jsx";
 
@@ -34,7 +34,7 @@ export default function BondDetailPage({ theme }) {
       </p>
 
       <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 20, marginBottom: 20 }}>
-        <h2 style={{ fontSize: 17, fontWeight: 700, color: theme.textBright, margin: "0 0 12px" }}>Parametry serii {bond.code}</h2>
+        <h2 style={{ fontSize: 17, fontWeight: 700, color: theme.textBright, margin: "0 0 12px" }}>Parametry serii {bond.code} (emisja: {BONDS_EMISSION_MONTH})</h2>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13.5 }}>
           <tbody>
             {[
@@ -53,6 +53,11 @@ export default function BondDetailPage({ theme }) {
             ))}
           </tbody>
         </table>
+        <div style={{ marginTop: 12, fontSize: 11.5, color: theme.textMuted, lineHeight: 1.55 }}>
+          Dane orientacyjne dla emisji: {BONDS_EMISSION_MONTH}. Przed zakupem zweryfikuj obowiązujący list emisyjny Ministerstwa Finansów na{" "}
+          <a href="https://www.obligacjeskarbowe.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent }}>obligacjeskarbowe.pl</a>{" "}
+          (dystrybucja: PKO BP i Bank Pekao S.A.).
+        </div>
       </div>
 
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 24 }}>

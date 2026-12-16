@@ -128,8 +128,6 @@ async function fetchYahooHistory(yahooSymbol) {
 // ── Handler ─────────────────────────────────────────────────────────
 
 export default async function handler(req, res) {
-  res.setHeader("Cache-Control", "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400");
-
   const rsi = {};
 
   // Step 1: Ultra-fast batch spark (~2s for all 391 companies)
@@ -180,9 +178,16 @@ export default async function handler(req, res) {
     }
   }
 
+  const computed = Object.keys(rsi).length;
+  res.setHeader(
+    "Cache-Control",
+    computed > 0
+      ? "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"
+      : "no-store"
+  );
   res.status(200).json({
     rsi,
-    computed: Object.keys(rsi).length,
+    computed,
     ts: new Date().toISOString(),
   });
 }

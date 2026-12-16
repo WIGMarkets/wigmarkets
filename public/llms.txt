@@ -1,6 +1,6 @@
 # WIGmarkets.pl
 
-> Polski portal giełdowy i finansowy: notowania 391 spółek GPW, kursy walut NBP i Forex, surowce, baza 25 funduszy ETF, 50 akcji USA/EU, obligacje skarbowe, 8 kalkulatorów finansowych, 4 kalendarze rynkowe, komunikaty ESPI/EBI, analizy oraz edukacja inwestycyjna.
+> Polski portal giełdowy i edukacyjny: notowania 391 spółek GPW (opóźnione min. 15 min), kursy walut NBP i Forex, surowce, baza 25 funduszy ETF, 50 akcji USA/EU, obligacje skarbowe, 8 kalkulatorów finansowych, 4 kalendarze rynkowe, przegląd nagłówków ESPI/EBI, profile fundamentalne oraz edukacja inwestycyjna.
 
 ## Zakres danych
 
@@ -10,9 +10,9 @@
 - **Surowce i rynek Forex:** złoto, srebro, ropa WTI, gaz ziemny, miedź, platyna, pallad, surowce rolne (`/surowce/{slug}`) oraz 50 par walutowych.
 - **Fundusze ETF i Akcje USA/EU:** 25 funduszy ETF UCITS i GPW Beta ETF (`/etf/{slug}`) oraz 50 najpopularniejszych akcji z NYSE i NASDAQ (`/akcje-usa/{TICKER}`).
 - **Obligacje skarbowe i Finanse osobiste:** wszystkie 8 serii detalicznych obligacji Skarbu Państwa (`/obligacje/{series}`), stopy NBP, WIBOR i POLSTR (`/finanse-osobiste`).
-- **GPW Fear & Greed Index:** autorski indeks sentymentu polskiego rynku akcji (skala 0–100) wyliczany na podstawie 7 składowych (`/fear-greed`).
-- **Analizy, raporty i edukacja:** 10 szczegółowych analiz fundamentalnych spółek GPW (PKN, PKO, KGH, EBP, PEO, PZU, ING, DNP, LPP, CDR), 3 raporty danych (`/raporty`), 50 poradników edukacyjnych oraz słowniczek 70 pojęć giełdowych.
-- *Zastrzeżenie: treści i dane w serwisie mają charakter wyłącznie informacyjno-edukacyjny i nie stanowią rekomendacji inwestycyjnej w rozumieniu przepisów prawa.*
+- **Indeks Nastrojów Rynku Akcji:** niezależny wskaźnik statystyczny polskiego rynku akcji (skala 0–100, obliczany dziennie po zamknięciu sesji z 7 składowych; nie jest oficjalnym indeksem GPW S.A. ani CNN) (`/fear-greed`).
+- **Profile fundamentalne, raporty i edukacja:** 10 opisowych profili fundamentalnych spółek GPW (PKN, PKO, KGH, EBP, PEO, PZU, ING, DNP, LPP, CDR — bez rekomendacji ani cen docelowych), 3 raporty statystyczne (`/raporty`), 50 poradników edukacyjnych oraz słowniczek 70 pojęć giełdowych.
+- *Zastrzeżenie: treści i dane (opóźnione min. 15 min) w serwisie mają charakter wyłącznie informacyjno-edukacyjny i nie stanowią rekomendacji inwestycyjnej w rozumieniu rozporządzenia MAR. WIGmarkets.pl jest serwisem niezależnym, niepowiązanym z GPW S.A. ani GPW Benchmark S.A.*
 
 ## Główne narzędzia, kalkulatory i kalendarze
 

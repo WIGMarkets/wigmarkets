@@ -3,11 +3,9 @@ import { useNavigate, Link } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { useKeyboardShortcuts } from "../hooks/useKeyboardShortcuts.js";
 import { fmt, changeFmt, changeColor } from "../lib/formatters.js";
-import { fetchBulk, fetchRedditTrends, fetchFearGreed } from "../lib/api.js";
+import { fetchBulk, fetchFearGreed, fetchEspiFilings } from "../lib/api.js";
 import { COMMODITIES, FOREX } from "../data/stocks.js";
-import { FEAR_HISTORY_YEAR } from "../data/constants.js";
 import { EDITORIAL_NEWS } from "../data/editorial-news.js";
-import { ESPI_SEED } from "../data/espi-seed.js";
 import StockTableRow from "../components/market/StockTableRow.jsx";
 
 import Heatmap from "../components/Heatmap.jsx";
@@ -47,7 +45,7 @@ export default function HomePage({
   const [filter, setFilter] = useState("all");
   const [indexFilter, setIndexFilter] = useState("all");
   const [page, setPage] = useState(1);
-  const [redditData, setRedditData] = useState({ ranked: [], postsScanned: 0, loading: false });
+  const [espiItems, setEspiItems] = useState([]);
   const [selected, setSelected] = useState(null);
   const [watchFilter, setWatchFilter] = useState(false);
   const setTab = useCallback((t) => {
@@ -73,13 +71,16 @@ export default function HomePage({
   // Set home page title/meta
   useSEO({
     path: "/",
-    title: "WIGmarkets.pl — Notowania GPW na żywo, kursy akcji i WIG20",
-    description: `Kompleksowy portal giełdowy z notowaniami ${liveStocks.length} spółek GPW, walutami NBP, ETF-ami, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.`,
+    title: "WIGmarkets.pl — Notowania GPW, kursy akcji i indeks WIG20",
+    description: `Portal giełdowy z notowaniami ${liveStocks.length} spółek GPW (opóźnionymi min. 15 min), kursami NBP, ETF-ami, profilami fundamentalnymi oraz Indeksem Nastrojów Rynku Akcji.`,
   });
 
-  // Fetch Fear & Greed data
+  // Fetch sentiment index and recent ESPI headlines
   useEffect(() => {
-    fetchFearGreed().then(data => { if (data) setFgData(data); });
+    let cancelled = false;
+    fetchFearGreed().then(data => { if (!cancelled && data) setFgData(data); });
+    fetchEspiFilings("", 4).then(d => { if (!cancelled && Array.isArray(d?.items)) setEspiItems(d.items.slice(0, 4)); }).catch(() => {});
+    return () => { cancelled = true; };
   }, []);
 
   // Refresh active data based on tab
@@ -108,19 +109,8 @@ export default function HomePage({
     return () => clearInterval(interval);
   }, [tab, liveStocks]);
 
-  // Reddit trends
-  useEffect(() => {
-    if (tab !== "popularne") return;
-    const tickers = liveStocks.map(s => s.ticker);
-    const load = () =>
-      fetchRedditTrends(tickers).then(data =>
-        setRedditData({ ...data, loading: false })
-      );
-    setRedditData(d => ({ ...d, loading: true }));
-    load();
-    const interval = setInterval(load, 300_000);
-    return () => clearInterval(interval);
-  }, [tab]);
+  // NOTE: Unauthenticated Reddit scraping removed for API ToS compliance.
+  // "Popularne" tab displays most active session movers from GPW quotes.
 
   const activeData = tab === "watchlist" ? allInstruments : tab === "forex" ? FOREX : (tab === "akcje" || tab === "screener" || tab === "popularne") ? liveStocks : COMMODITIES;
   const sectors = useMemo(() => ["all", ...Array.from(new Set(activeData.map(s => s.sector).filter(Boolean))).sort()], [activeData]);
@@ -217,25 +207,15 @@ export default function HomePage({
     [...activeMoversPool].sort((a, b) => (changes[a.ticker]?.change24h ?? 0) - (changes[b.ticker]?.change24h ?? 0)).slice(0, 5),
     [changes, activeMoversPool]
   );
-  const popularStocks = useMemo(() =>
-    redditData.ranked
-      .map(({ ticker, mentions }) => {
-        const stock = liveStocks.find(s => s.ticker === ticker);
-        return stock ? { ...stock, mentions } : null;
-      })
-      .filter(Boolean),
-    [redditData.ranked, liveStocks]
-  );
   const topMovers = useMemo(() =>
     [...liveStocks]
       .filter(s => (changes[s.ticker]?.change24h ?? 0) !== 0)
       .sort((a, b) => Math.abs(changes[b.ticker]?.change24h ?? 0) - Math.abs(changes[a.ticker]?.change24h ?? 0))
-      .slice(0, 12)
-      .map(s => ({ ...s, mentions: null })),
+      .slice(0, 12),
     [changes, liveStocks]
   );
 
-  const fgValue = fgData?.current?.value ?? FEAR_HISTORY_YEAR[FEAR_HISTORY_YEAR.length - 1];
+  const fgValue = fgData?.current?.value ?? null;
   const fgHistory = fgData?.history?.slice(-30).map(h => h.value) ?? null;
   const fgComponents = fgData?.current?.indicators ?? null;
   const fgHistorical = fgData?.historical ?? null;
@@ -274,7 +254,7 @@ export default function HomePage({
             Notowania GPW — przegląd rynku akcji
           </h1>
           <span style={{ fontSize: 12, color: theme.textSecondary, fontFamily: "var(--font-ui)", fontVariantNumeric: "tabular-nums" }}>
-            Warszawa · {liveStocks.length} spółek notowanych
+            Warszawa · {liveStocks.length} spółek · notowania opóźnione min. 15 min
           </span>
         </div>
         <MarketOverviewCards
@@ -402,14 +382,11 @@ export default function HomePage({
         <div>
           {/* Popularne tab */}
           {tab === "popularne" && (() => {
-            const isReddit = popularStocks.length > 0;
-            const displayStocks = isReddit ? popularStocks : topMovers;
+            const displayStocks = topMovers;
             return (
             <div>
               <div style={{ marginBottom: 16, fontSize: 12, color: theme.textSecondary }}>
-                {isReddit
-                  ? `Trendy z Reddit (r/inwestowanie, r/gielda) · ${redditData.postsScanned} postów`
-                  : "Najbardziej aktywne spółki dziś"}
+                Najbardziej aktywne spółki GPW (największe zmiany 24h, dane opóźnione min. 15 min)
               </div>
               {displayStocks.length === 0 && (
                 <div style={{ textAlign: "center", padding: 48, color: theme.textSecondary }}>Ładowanie danych...</div>
@@ -420,7 +397,8 @@ export default function HomePage({
                     const price = prices[s.ticker];
                     const c24h = changes[s.ticker]?.change24h ?? 0;
                     return (
-                      <div key={s.ticker} onClick={() => navigateToStock(s)}
+                      <div key={s.ticker} role="button" tabIndex={0} onClick={() => navigateToStock(s)}
+                        onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigateToStock(s); } }}
                         style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: isMobile ? 12 : 16, cursor: "pointer", position: "relative", transition: "border-color 0.15s" }}
                         onMouseEnter={e => { e.currentTarget.style.borderColor = theme.borderHover || theme.accent; }}
                         onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; }}
@@ -438,11 +416,6 @@ export default function HomePage({
                           <div style={{ fontWeight: 600, color: theme.textBright, fontSize: 13, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{fmt(price)} zł</div>
                           <span style={{ fontSize: 12, fontWeight: 600, color: changeColor(c24h, theme), fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>{changeFmt(c24h)}</span>
                         </div>
-                        {s.mentions !== null && (
-                          <div style={{ marginTop: 8, fontSize: 11, fontWeight: 600, color: theme.textSecondary }}>
-                            {`${s.mentions} ${s.mentions === 1 ? "wzmianka" : s.mentions < 5 ? "wzmianki" : "wzmianek"} na Reddit`}
-                          </div>
-                        )}
                       </div>
                     );
                   })}
@@ -522,7 +495,7 @@ export default function HomePage({
               <input ref={searchRef} value={search} onChange={e => { setSearch(e.target.value); setPage(1); setHoveredRow(0); }} placeholder={isMobile ? "Szukaj spółki lub tickera..." : "Szukaj... (/ aby otworzyć)"}
                 onFocus={e => { e.target.style.borderColor = theme.accent; }}
                 onBlur={e => { e.target.style.borderColor = theme.borderInput; }}
-                style={{ width: "100%", height: isMobile ? 40 : 38, background: theme.bgInput || theme.bgCard, border: `1px solid ${theme.borderInput}`, borderRadius: 4, padding: search ? "0 34px 0 12px" : "0 12px", color: theme.text, fontSize: isMobile ? 16 : 13, outline: "none", fontFamily: "var(--font-ui)", transition: "border-color 0.15s" }} />
+                style={{ width: "100%", height: isMobile ? 40 : 38, background: theme.bgInput || theme.bgCard, border: `1px solid ${theme.borderInput}`, borderRadius: 4, padding: search ? "0 34px 0 12px" : "0 12px", color: theme.text, fontSize: isMobile ? 16 : 13, fontFamily: "var(--font-ui)", transition: "border-color 0.15s" }} />
               {search && (
                 <button
                   type="button"
@@ -654,15 +627,22 @@ export default function HomePage({
                   <Link to="/espi" style={{ fontSize: 12, fontWeight: 600, color: theme.accent, textDecoration: "none" }}>Strumień ESPI →</Link>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                  {ESPI_SEED.slice(0, 4).map(item => (
-                    <Link key={item.id} to={`/espi/${item.slug}`} style={{ textDecoration: "none", color: "inherit", borderBottom: `1px solid ${theme.border}`, paddingBottom: 8 }}>
+                  {espiItems.length > 0 ? espiItems.map(item => (
+                    <a key={item.id} href={/^https?:\/\//i.test(item.link || "") ? item.link : "/espi"} target={/^https?:\/\//i.test(item.link || "") ? "_blank" : undefined} rel={/^https?:\/\//i.test(item.link || "") ? "noopener noreferrer" : undefined} style={{ textDecoration: "none", color: "inherit", borderBottom: `1px solid ${theme.border}`, paddingBottom: 8 }}>
                       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10.5, color: theme.textMuted, marginBottom: 2 }}>
                         <span style={{ fontFamily: "var(--font-mono)", fontWeight: 700, color: theme.textBright }}>{item.ticker || "GPW"}</span>
                         <span>{item.dateFormatted}</span>
                       </div>
                       <div style={{ fontSize: 13, fontWeight: 600, color: theme.textBright, lineHeight: 1.35 }}>{item.title}</div>
-                    </Link>
-                  ))}
+                    </a>
+                  )) : (
+                    <div style={{ fontSize: 12.5, color: theme.textMuted, lineHeight: 1.55 }}>
+                      Bieżące raporty spółek dostępne są w{" "}
+                      <Link to="/espi" style={{ color: theme.accent, textDecoration: "none", fontWeight: 600 }}>przeglądzie ESPI/EBI</Link>{" "}
+                      oraz bezpośrednio w oficjalnym systemie{" "}
+                      <a href="https://espi.knf.gov.pl/" target="_blank" rel="noopener noreferrer" style={{ color: theme.accent, textDecoration: "none", fontWeight: 600 }}>ESPI KNF ↗</a>.
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

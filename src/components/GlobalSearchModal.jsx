@@ -194,7 +194,6 @@ export default function GlobalSearchModal({ open, onClose, allInstruments = [], 
             style={{
               flex: 1,
               border: "none",
-              outline: "none",
               background: "transparent",
               color: theme.textBright,
               fontSize: 14,

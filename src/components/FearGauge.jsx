@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import { FEAR_COMPONENTS } from "../data/constants.js";
 import FearGreedGauge from "./FearGreedGauge.jsx";
 
 // Short name mapping
@@ -17,13 +16,13 @@ const SHORT_NAMES = {
   "Put/Call ratio": "Put/Call",
 };
 
-export default function FearGauge({ value = 62, components, historical, theme }) {
+export default function FearGauge({ value = null, components, historical, theme }) {
   const navigate = useNavigate();
 
-  const compList = components || FEAR_COMPONENTS.map(f => ({ name: f.label, value: f.val }));
+  const compList = Array.isArray(components) ? components : [];
 
   function diffEl(refVal) {
-    if (refVal == null) return null;
+    if (refVal == null || value == null) return null;
     const diff = value - refVal;
     if (diff === 0) return <span style={{ fontSize: 11, color: theme.textMuted, fontFamily: "var(--font-mono)" }}>0</span>;
     return (
@@ -43,7 +42,10 @@ export default function FearGauge({ value = 62, components, historical, theme })
 
   return (
     <div
+      role="button"
+      tabIndex={0}
       onClick={() => navigate("/fear-greed")}
+      onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate("/fear-greed"); } }}
       style={{
         background: theme.bgCard,
         border: `1px solid ${theme.border}`,
@@ -72,7 +74,7 @@ export default function FearGauge({ value = 62, components, historical, theme })
           fontWeight: 700,
           fontFamily: "var(--font-ui)",
         }}>
-          Fear & Greed GPW
+          Indeks Nastrojów Rynku
         </span>
         <span style={{
           fontSize: 11,
@@ -85,7 +87,13 @@ export default function FearGauge({ value = 62, components, historical, theme })
       </div>
 
       {/* Linear Sentiment Instrument */}
-      <FearGreedGauge value={value} size={160} animate={true} theme={theme} />
+      {value != null ? (
+        <FearGreedGauge value={value} size={160} animate={true} theme={theme} />
+      ) : (
+        <div style={{ padding: "18px 0", textAlign: "center", fontSize: 12.5, color: theme.textMuted }}>
+          Ładowanie ostatniego odczytu po sesji…
+        </div>
+      )}
 
       {/* Historical comparisons */}
       {historical && (
