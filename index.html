@@ -3,19 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WIGmarkets - Notowania GPW</title>
+    <title>WIGmarkets.pl — Notowania GPW na żywo, kursy akcji i WIG20</title>
     <meta name="description" content="Kompleksowy portal giełdowy z notowaniami 391 spółek GPW, walutami NBP, ETF-ami, akcjami USA, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#F8F9FB" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="WIGmarkets — Notowania GPW w czasie rzeczywistym" />
-    <meta property="og:description" content="Kompleksowy portal giełdowy z notowaniami spółek GPW, analizą fundamentalną i techniczną, Fear & Greed Index." />
-    <meta property="og:image" content="https://wigmarkets.pl/api/og?type=fear-greed" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content="WIGmarkets.pl — Notowania GPW na żywo, kursy akcji i WIG20" />
+    <meta property="og:description" content="Kompleksowy portal giełdowy z notowaniami 391 spółek GPW, analizą fundamentalną i techniczną, walutami NBP, ETF-ami i GPW Fear & Greed Index." />
+    <meta property="og:image" content="https://wigmarkets.pl/api/og?type=page&amp;title=WIGmarkets.pl%20%E2%80%94%20Notowania%20GPW%20na%20%C5%BCywo&amp;subtitle=Akcje%20GPW%20%C2%B7%20WIG20%20%C2%B7%20Analizy%20%C2%B7%20Kalkulatory" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="WIGmarkets.pl — Notowania GPW na żywo" />
     <meta property="og:url" content="https://wigmarkets.pl/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WIGmarkets.pl" />
     <link rel="canonical" href="https://wigmarkets.pl/" />
+    <link rel="alternate" type="application/rss+xml" title="WIGmarkets.pl — Podsumowania sesji i wiadomości GPW" href="https://wigmarkets.pl/rss.xml" />
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -27,8 +32,13 @@
             "@id": "https://wigmarkets.pl/#organization",
             "name": "WIGmarkets.pl",
             "url": "https://wigmarkets.pl/",
-            "logo": "https://wigmarkets.pl/icon.svg",
-            "description": "Polski portal giełdowy z notowaniami ponad 390 spółek GPW, screenerem, heatmapą rynku, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index."
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://wigmarkets.pl/logo-publisher.png",
+              "width": 512,
+              "height": 512
+            },
+            "description": "Polski portal giełdowy z notowaniami 391 spółek GPW, screenerem, heatmapą rynku, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index."
           },
           {
             "@type": "WebSite",
@@ -52,9 +62,9 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="WIGmarkets — Notowania GPW w czasie rzeczywistym" />
-    <meta name="twitter:description" content="Kompleksowy portal giełdowy z notowaniami spółek GPW." />
-    <meta name="twitter:image" content="https://wigmarkets.pl/api/og?type=fear-greed" />
+    <meta name="twitter:title" content="WIGmarkets.pl — Notowania GPW na żywo, kursy akcji i WIG20" />
+    <meta name="twitter:description" content="Kompleksowy portal giełdowy z notowaniami 391 spółek GPW, walutami NBP, ETF-ami i analizami." />
+    <meta name="twitter:image" content="https://wigmarkets.pl/api/og?type=page&amp;title=WIGmarkets.pl%20%E2%80%94%20Notowania%20GPW%20na%20%C5%BCywo&amp;subtitle=Akcje%20GPW%20%C2%B7%20WIG20%20%C2%B7%20Analizy%20%C2%B7%20Kalkulatory" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -67,9 +77,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Preload critical API data so fetch starts before JS bundle parses -->
-    <link rel="preload" href="/api/gpw-screener" as="fetch" crossorigin="anonymous">
-    <link rel="preload" href="/api/indices" as="fetch" crossorigin="anonymous">
     <script>
       if (localStorage.getItem('theme') === 'dark') {
         document.documentElement.dataset.theme = 'dark';

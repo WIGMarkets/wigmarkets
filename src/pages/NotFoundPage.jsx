@@ -8,6 +8,7 @@ export default function NotFoundPage({ theme }) {
     title: "404 — Strona nie znaleziona | WIGmarkets.pl",
     description: "Strona o podanym adresie nie istnieje lub została przeniesiona. Wróć do notowań GPW, analiz, walut NBP i kalkulatorów finansowych.",
     robots: "noindex, follow",
+    noCanonical: true,
   });
 
   const links = [

@@ -9,8 +9,10 @@ import StockSubNav from "../components/stock/StockSubNav.jsx";
 import StockLogo from "../components/StockLogo.jsx";
 import FinancialBarChart from "../components/FinancialBarChart.jsx";
 import InteractiveChartCard from "../components/InteractiveChartCard.jsx";
+import NotFoundPage from "./NotFoundPage.jsx";
 
 const VALID_TABS = new Set(["dywidenda", "wyniki-finansowe", "analiza-techniczna", "wiadomosci"]);
+const CURRENT_YEAR = new Date().getFullYear();
 
 export default function StockSubPage({ theme, prices = {}, changes = {}, liveStocks = [] }) {
   const { ticker, subtab } = useParams();
@@ -79,38 +81,40 @@ export default function StockSubPage({ theme, prices = {}, changes = {}, liveSto
   const compName = company?.name || upper;
   const seoMeta = {
     dywidenda: {
-      title: `${compName} (${upper}) dywidenda 2026 — stopa, historia wypłat | WIGmarkets.pl`,
+      title: `${compName} (${upper}) dywidenda ${CURRENT_YEAR} — historia wypłat | WIGmarkets.pl`,
       description: `Sprawdź dywidendę spółki ${compName} (${upper}): wysokość wypłaty na akcję, stopa dywidendy, dzień ustalenia i wypłaty oraz historia dywidend GPW.`,
       h1: `${compName} (${upper}) — dywidenda i historia wypłat`,
     },
     "wyniki-finansowe": {
-      title: `${compName} (${upper}) wyniki finansowe — przychody, zysk, EBITDA | WIGmarkets.pl`,
+      title: `${compName} (${upper}) wyniki finansowe — przychody, zysk | WIGmarkets.pl`,
       description: `Wyniki finansowe ${compName} (${upper}): przychody roczne, zysk netto, EBITDA, EPS, wartość księgowa oraz wskaźniki zadłużenia na GPW.`,
       h1: `${compName} (${upper}) — wyniki finansowe`,
     },
     "analiza-techniczna": {
-      title: `${compName} (${upper}) analiza techniczna — RSI, SMA50, SMA200, MACD | WIGmarkets.pl`,
+      title: `${compName} (${upper}) analiza techniczna — RSI, SMA, MACD | WIGmarkets.pl`,
       description: `Analiza techniczna akcji ${compName} (${upper}) na GPW: wskaźnik RSI(14), średnie kroczące SMA50 i SMA200, MACD oraz sygnały trendu.`,
       h1: `${compName} (${upper}) — analiza techniczna`,
     },
     wiadomosci: {
-      title: `${compName} (${upper}) wiadomości i komunikaty ESPI/EBI | WIGmarkets.pl`,
+      title: `${compName} (${upper}) wiadomości i ESPI/EBI | WIGmarkets.pl`,
       description: `Najnowsze wiadomości rynkowe oraz oficjalne komunikaty ESPI/EBI dla spółki ${compName} (${upper}) notowanej na GPW w Warszawie.`,
       h1: `${compName} (${upper}) — wiadomości i komunikaty ESPI`,
     },
   }[tab] || { title: "", description: "", h1: "" };
+
+  const shouldNoIndex = tab === "dywidenda" && !latestDiv;
 
   useSEO(company && isValidTab && !isLegacy ? {
     path: `/spolka/${upper}/${tab}`,
     title: seoMeta.title,
     description: seoMeta.description,
     image: `${SITE_URL}/api/og?type=stock&ticker=${upper}`,
+    robots: shouldNoIndex ? "noindex, follow" : undefined,
   } : null);
 
   if (upper === "CCC") return <Navigate to={`/spolka/MDV/${tab || ""}`} replace />;
   if (upper === "SPL") return <Navigate to={`/spolka/EBP/${tab || ""}`} replace />;
-  if (!isValidTab) return <Navigate to={`/spolka/${upper}`} replace />;
-  if (!company) return <Navigate to="/" replace />;
+  if (!isValidTab || !company) return <NotFoundPage theme={theme} />;
 
   const cardStyle = {
     background: theme.bgCard,

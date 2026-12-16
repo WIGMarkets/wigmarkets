@@ -30,7 +30,16 @@ export default function Breadcrumbs({ theme, allInstruments }) {
             to="/"
             style={{ color: theme.textSecondary, textDecoration: "none", padding: "4px 0", transition: "color 0.15s" }}
           >
-            Akcje GPW
+            Strona główna
+          </Link>
+        </li>
+        <li style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <span style={{ color: theme.textMuted, fontSize: 11 }}>/</span>
+          <Link
+            to="/spolki"
+            style={{ color: theme.textSecondary, textDecoration: "none", padding: "4px 0", transition: "color 0.15s" }}
+          >
+            Spółki GPW
           </Link>
         </li>
         <li style={{ display: "flex", alignItems: "center", gap: 6 }}>

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import { useAnalysis } from "../hooks/useAnalysis.js";
 import { SITE_URL, setPageSEO } from "../lib/seo.js";
+import { getAuthorForAnalysis, buildAuthorJsonLd, buildPublisherJsonLd } from "../config/editorial.js";
 import AnalysisHeader from "../components/analysis/AnalysisHeader.jsx";
 import AnalysisSection from "../components/analysis/AnalysisSection.jsx";
 import AnalysisTOC from "../components/analysis/AnalysisTOC.jsx";
@@ -56,23 +57,23 @@ export default function StockAnalysisPage({ theme }) {
       description: seoDesc,
       type: "article",
       image: `${SITE_URL}/api/og?type=stock&ticker=${analysis.ticker}`,
+      publishedTime: analysis.publishedAt,
+      modifiedTime: analysis.updatedAt || analysis.publishedAt,
     });
 
+    const authorObj = getAuthorForAnalysis();
     const jsonLd = {
       "@context": "https://schema.org",
       "@type": "Article",
       headline: analysis.title,
       description: analysis.summary,
+      image: `${SITE_URL}/api/og?type=stock&ticker=${analysis.ticker}`,
       url: pageUrl,
       mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
-      author: { "@type": "Organization", name: analysis.author },
+      author: buildAuthorJsonLd(authorObj),
       datePublished: analysis.publishedAt,
       dateModified: analysis.updatedAt || analysis.publishedAt,
-      publisher: {
-        "@type": "Organization",
-        name: "WIGmarkets.pl",
-        url: SITE_URL,
-      },
+      publisher: buildPublisherJsonLd(),
     };
 
     const prev = document.getElementById("schema-stock-analysis");

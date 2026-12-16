@@ -1,8 +1,15 @@
 import { useEffect } from "react";
 
 export const SITE_URL = "https://wigmarkets.pl";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/api/og?type=fear-greed`;
+export const PUBLISHER_LOGO = `${SITE_URL}/logo-publisher.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/api/og?type=page&title=${encodeURIComponent("WIGmarkets.pl — Notowania GPW na żywo")}&subtitle=${encodeURIComponent("Akcje GPW · WIG20 · Analizy · Kalkulatory")}`;
+export const FEAR_GREED_OG_IMAGE = `${SITE_URL}/api/og?type=fear-greed`;
 export const DEFAULT_ROBOTS = "index, follow, max-image-preview:large";
+
+export function getPageOgImage(title, subtitle = "Notowania GPW · Analizy · Narzędzia") {
+  if (!title) return DEFAULT_OG_IMAGE;
+  return `${SITE_URL}/api/og?type=page&title=${encodeURIComponent(String(title).slice(0, 110))}&subtitle=${encodeURIComponent(String(subtitle).slice(0, 70))}`;
+}
 
 export function getArticleOgImage(article) {
   if (!article) return DEFAULT_OG_IMAGE;
@@ -26,18 +33,32 @@ function upsertMeta(attr, key, content) {
   el.setAttribute("content", content);
 }
 
+function removeMeta(attr, key) {
+  document.querySelector(`meta[${attr}="${key}"]`)?.remove();
+}
+
 /**
  * Updates document title, canonical link, and Open Graph / Twitter metadata
  * using the canonical https://wigmarkets.pl origin.
  */
-export function setPageSEO({ title, description, path = "/", image = DEFAULT_OG_IMAGE, type = "website", robots = DEFAULT_ROBOTS }) {
+export function setPageSEO({
+  title,
+  description,
+  path = "/",
+  image,
+  type = "website",
+  robots = DEFAULT_ROBOTS,
+  publishedTime,
+  modifiedTime,
+  noCanonical = false,
+}) {
   if (typeof document === "undefined" || !title) return;
 
   const normalizedPath = path === "/"
     ? "/"
     : (path.startsWith("/") ? path : `/${path}`).replace(/\/+$/, "");
   const canonicalUrl = `${SITE_URL}${normalizedPath}`;
-  const ogImage = image || DEFAULT_OG_IMAGE;
+  const ogImage = image || (normalizedPath === "/" ? DEFAULT_OG_IMAGE : getPageOgImage(title.replace(/\s*[|—–-]\s*WIGmarkets\.pl$/i, "")));
 
   document.title = title;
   upsertMeta("name", "robots", robots || DEFAULT_ROBOTS);
@@ -48,21 +69,42 @@ export function setPageSEO({ title, description, path = "/", image = DEFAULT_OG_
     upsertMeta("name", "twitter:description", description);
   }
 
+  upsertMeta("property", "og:locale", "pl_PL");
+  upsertMeta("property", "og:site_name", "WIGmarkets.pl");
   upsertMeta("property", "og:title", title);
   upsertMeta("property", "og:url", canonicalUrl);
   upsertMeta("property", "og:type", type);
   upsertMeta("property", "og:image", ogImage);
+  upsertMeta("property", "og:image:width", "1200");
+  upsertMeta("property", "og:image:height", "630");
+  upsertMeta("property", "og:image:alt", title);
   upsertMeta("name", "twitter:card", "summary_large_image");
   upsertMeta("name", "twitter:title", title);
   upsertMeta("name", "twitter:image", ogImage);
 
-  let canonical = document.querySelector('link[rel="canonical"]');
-  if (!canonical) {
-    canonical = document.createElement("link");
-    canonical.setAttribute("rel", "canonical");
-    document.head.appendChild(canonical);
+  if (type === "article" && publishedTime) {
+    upsertMeta("property", "article:published_time", publishedTime);
+  } else {
+    removeMeta("property", "article:published_time");
   }
-  canonical.setAttribute("href", canonicalUrl);
+  if (type === "article" && (modifiedTime || publishedTime)) {
+    upsertMeta("property", "article:modified_time", modifiedTime || publishedTime);
+  } else {
+    removeMeta("property", "article:modified_time");
+  }
+
+  const existingCanonical = document.querySelector('link[rel="canonical"]');
+  if (noCanonical) {
+    existingCanonical?.remove();
+  } else {
+    let canonical = existingCanonical;
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", canonicalUrl);
+  }
 }
 
 /**
@@ -75,9 +117,12 @@ export function useSEO(config) {
   const image = config?.image;
   const type = config?.type;
   const robots = config?.robots;
+  const publishedTime = config?.publishedTime;
+  const modifiedTime = config?.modifiedTime;
+  const noCanonical = config?.noCanonical;
 
   useEffect(() => {
     if (!title) return;
-    setPageSEO({ title, description, path, image, type, robots });
-  }, [title, description, path, image, type, robots]);
+    setPageSEO({ title, description, path, image, type, robots, publishedTime, modifiedTime, noCanonical });
+  }, [title, description, path, image, type, robots, publishedTime, modifiedTime, noCanonical]);
 }

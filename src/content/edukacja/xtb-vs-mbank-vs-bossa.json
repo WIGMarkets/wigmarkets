@@ -1,8 +1,8 @@
 {
   "slug": "xtb-vs-mbank-vs-bossa",
   "title": "XTB vs mBank vs Bossa — który dom maklerski wybrać w 2026?",
-  "metaTitle": "XTB vs mBank vs Bossa — porównanie brokerów 2026",
-  "metaDescription": "Szczegółowe porównanie brokerów XTB, mBank eMakler i DM BOŚ Bossa w 2026. Prowizje, platformy, IKE/IKZE — który dom maklerski wybrać do inwestowania na GPW?",
+  "metaTitle": "XTB vs mBank vs Bossa — porównanie kont",
+  "metaDescription": "Szczegółowe porównanie brokerów XTB, mBank eMakler i DM BOŚ Bossa w 2026. Prowizje, platformy, IKE/IKZE — który dom maklerski wybrać do inwestowania na.",
   "category": "podstawy",
   "author": "Redakcja WIGmarkets",
   "publishDate": "2026-02-20",
@@ -10,8 +10,20 @@
   "readingTime": 15,
   "featuredImage": "/images/edukacja/xtb-vs-mbank-vs-bossa.webp",
   "featuredImageAlt": "Porównanie brokerów XTB, mBank i Bossa",
-  "tags": ["broker", "dom maklerski", "XTB", "mBank", "Bossa", "porównanie"],
-  "relatedSlugs": ["jak-zaczac-inwestowac-na-gpw", "najlepsze-konto-maklerskie", "jak-kupic-akcje-krok-po-kroku", "najlepsze-aplikacje-do-inwestowania"],
+  "tags": [
+    "broker",
+    "dom maklerski",
+    "XTB",
+    "mBank",
+    "Bossa",
+    "porównanie"
+  ],
+  "relatedSlugs": [
+    "jak-zaczac-inwestowac-na-gpw",
+    "najlepsze-konto-maklerskie",
+    "jak-kupic-akcje-krok-po-kroku",
+    "najlepsze-aplikacje-do-inwestowania"
+  ],
   "ctaType": "screener",
   "ctaText": "Otwórz konto i zacznij inwestować — sprawdź notowania na WIGmarkets",
   "ctaLink": "/screener",
@@ -39,7 +51,7 @@
     },
     {
       "type": "paragraph",
-      "text": "XTB to największy polski dom maklerski notowany na GPW, który w ostatnich latach przeszedł imponującą transformację z brokera specjalizującego się głównie w kontraktach CFD na pełnoprawną platformę inwestycyjną dla inwestorów długoterminowych. Flagowym produktem XTB jest platforma xStation 5, uznawana za jedną z najlepszych platform transakcyjnych w Europie. Interfejs jest intuicyjny, responsywny i oferuje zaawansowane narzędzia do analizy technicznej, skanery rynku oraz wbudowane kalkulatory ryzyka. Aplikacja mobilna XTB również stoi na bardzo wysokim poziomie — pozwala na pełne zarządzanie portfelem z poziomu smartfona, włącznie ze składaniem zleceń warunkowych i analizą wykresów."
+      "text": "XTB to największy polski dom maklerski notowany na GPW, który w ostatnich latach przeszedł imponującą transformację z brokera specjalizującego się głównie w kontraktach CFD na pełnoprawną platformę inwestycyjną dla inwestorów długoterminowych. Flagowym produktem XTB jest platforma xStation 5, uznawana za jedną z najlepszych platform transakcyjnych w Europie. Interfejs jest intuicyjny, responsywny i oferuje zaawansowane narzędzia do [analizy technicznej](/edukacja/analiza-techniczna-podstawy), skanery rynku oraz wbudowane kalkulatory ryzyka. Aplikacja mobilna XTB również stoi na bardzo wysokim poziomie — pozwala na pełne zarządzanie portfelem z poziomu smartfona, włącznie ze składaniem zleceń warunkowych i analizą wykresów."
     },
     {
       "type": "heading",
@@ -57,7 +69,7 @@
     },
     {
       "type": "paragraph",
-      "text": "XTB nie jest jednak pozbawiony wad. Przede wszystkim broker nie oferuje bezpośredniego dostępu do obligacji skarbowych ani do wszystkich instrumentów notowanych na GPW — lista dostępnych spółek, choć szeroka, nie obejmuje niektórych mniejszych firm z rynku NewConnect. Prowizje od kontraktów CFD mogą być stosunkowo wysokie w porównaniu z wyspecjalizowanymi brokerami forexowymi. XTB prowadzi rachunki IKE i IKZE, jednak konta emerytalne w XTB dają dostęp wyłącznie do instrumentów notowanych na GPW — inwestorzy szukający szerszej oferty instrumentów na kontach emerytalnych (np. obligacji skarbowych na Catalyst czy kontraktów terminowych) mogą rozważyć konkurencję. Platforma xStation, mimo że bardzo dobra, czasem bywa niestabilna w godzinach szczytu — doświadczeni traderzy zgłaszają sporadyczne problemy z wykonaniem zleceń w momentach dużej zmienności rynkowej."
+      "text": "XTB nie jest jednak pozbawiony wad. Przede wszystkim broker nie oferuje bezpośredniego dostępu do obligacji skarbowych ani do wszystkich instrumentów notowanych na GPW — lista dostępnych spółek, choć szeroka, nie obejmuje niektórych mniejszych firm z rynku NewConnect. Prowizje od kontraktów CFD mogą być stosunkowo wysokie w porównaniu z wyspecjalizowanymi brokerami forexowymi. XTB prowadzi rachunki [IKE i IKZE](/kalkulator-ike-ikze-oki), jednak konta emerytalne w XTB dają dostęp wyłącznie do instrumentów notowanych na GPW — inwestorzy szukający szerszej oferty instrumentów na kontach emerytalnych (np. obligacji skarbowych na Catalyst czy kontraktów terminowych) mogą rozważyć konkurencję. Platforma xStation, mimo że bardzo dobra, czasem bywa niestabilna w godzinach szczytu — doświadczeni traderzy zgłaszają sporadyczne problemy z wykonaniem zleceń w momentach dużej zmienności rynkowej."
     },
     {
       "type": "heading",
@@ -124,7 +136,7 @@
     },
     {
       "type": "paragraph",
-      "text": "DM BOŚ oferuje chyba najszerszy zakres instrumentów finansowych spośród wszystkich polskich brokerów detalicznych. Oprócz standardowych akcji i ETF-ów na GPW, inwestorzy mają dostęp do kontraktów terminowych, opcji na WIG20, obligacji skarbowych i korporacyjnych na rynku Catalyst, a także do rynku NewConnect. Platforma bossaStation to zaawansowane narzędzie do analizy technicznej, które oferuje dziesiątki wskaźników, możliwość tworzenia własnych strategii automatycznych i rozbudowane narzędzia do zarządzania ryzykiem. DM BOŚ prowadzi rachunki IKE i IKZE z dostępem do szerokiej gamy instrumentów — w ramach tych rachunków można inwestować nie tylko w akcje, ale też w obligacje i fundusze. Prowizje dla aktywnych traderów mogą być negocjowane indywidualnie, a program lojalnościowy oferuje obniżki stawek za większe obroty. Broker jest również ceniony za stabilność systemów transakcyjnych — rzadko zdarzają się awarie czy problemy z realizacją zleceń."
+      "text": "DM BOŚ oferuje chyba najszerszy zakres instrumentów finansowych spośród wszystkich polskich brokerów detalicznych. Oprócz standardowych akcji i ETF-ów na GPW, inwestorzy mają dostęp do kontraktów terminowych, opcji na [WIG20](/indeksy/wig20), obligacji skarbowych i korporacyjnych na rynku Catalyst, a także do rynku NewConnect. Platforma bossaStation to zaawansowane narzędzie do analizy technicznej, które oferuje dziesiątki wskaźników, możliwość tworzenia własnych strategii automatycznych i rozbudowane narzędzia do zarządzania ryzykiem. DM BOŚ prowadzi rachunki IKE i IKZE z dostępem do szerokiej gamy instrumentów — w ramach tych rachunków można inwestować nie tylko w akcje, ale też w obligacje i fundusze. Prowizje dla aktywnych traderów mogą być negocjowane indywidualnie, a program lojalnościowy oferuje obniżki stawek za większe obroty. Broker jest również ceniony za stabilność systemów transakcyjnych — rzadko zdarzają się awarie czy problemy z realizacją zleceń."
     },
     {
       "type": "heading",
@@ -182,7 +194,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Jeśli Twoja strategia to regularne kupowanie akcji i ETF-ów z zamiarem trzymania ich przez wiele lat, najlepszym wyborem będzie broker oferujący rachunki IKE i IKZE. Wszystkie trzy omawiane platformy — XTB, mBank eMakler i DM BOŚ Bossa — prowadzą rachunki IKE i IKZE, co pozwala na inwestowanie bez podatku Belki (19%). XTB oferuje IKE i IKZE z zerową prowizją na akcjach GPW, mBank będzie wygodniejszy, jeśli jesteś już jego klientem, natomiast DM BOŚ oferuje najszerszy wybór instrumentów dostępnych w ramach IKE/IKZE (w tym obligacje i instrumenty pochodne). Pamiętaj, że dla inwestora długoterminowego prowizja od pojedynczej transakcji jest mniej istotna niż jakość rachunku emerytalnego i dostępne instrumenty."
+      "text": "Jeśli Twoja strategia to regularne kupowanie akcji i ETF-ów z zamiarem trzymania ich przez wiele lat, najlepszym wyborem będzie broker oferujący rachunki IKE i IKZE. Wszystkie trzy omawiane platformy — XTB, mBank eMakler i DM BOŚ Bossa — prowadzą rachunki IKE i IKZE, co pozwala na inwestowanie bez [podatku Belki](/kalkulatory/podatek-belki-pit-38) (19%). XTB oferuje IKE i IKZE z zerową prowizją na akcjach GPW, mBank będzie wygodniejszy, jeśli jesteś już jego klientem, natomiast DM BOŚ oferuje najszerszy wybór instrumentów dostępnych w ramach IKE/IKZE (w tym obligacje i instrumenty pochodne). Pamiętaj, że dla inwestora długoterminowego prowizja od pojedynczej transakcji jest mniej istotna niż jakość rachunku emerytalnego i dostępne instrumenty."
     },
     {
       "type": "tip",

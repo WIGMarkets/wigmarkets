@@ -1,7 +1,7 @@
 {
   "slug": "jak-czytac-wyniki-finansowe",
   "title": "Jak czytać wyniki finansowe spółki giełdowej",
-  "metaTitle": "Jak czytać wyniki finansowe spółki — analiza bilansu | WIGmarkets.pl",
+  "metaTitle": "Jak czytać wyniki finansowe spółki GPW?",
   "metaDescription": "Naucz się czytać sprawozdania finansowe spółek GPW: bilans, rachunek zysków i strat, cash flow. Poradnik dla inwestora indywidualnego.",
   "category": "analiza",
   "author": "Redakcja WIGmarkets",
@@ -28,7 +28,7 @@
   ],
   "ctaType": "screener",
   "ctaText": "Sprawdź wskaźniki finansowe spółek GPW",
-  "ctaLink": "/",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "heading",
@@ -37,7 +37,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Sprawozdania finansowe to fundament analizy fundamentalnej — dostarczają obiektywnych danych o kondycji finansowej spółki, jej rentowności, strukturze zadłużenia oraz zdolności do generowania gotówki. Dla inwestora giełdowego umiejętność czytania wyników finansowych jest nieoceniona: pozwala odróżnić spółkę, która rośnie zdrowo i generuje realną gotówkę, od takiej, która tylko na papierze wygląda dobrze, a w rzeczywistości ma poważne problemy z płynnością lub nadmiernym zadłużeniem. Spółki notowane na GPW mają obowiązek publikowania raportów kwartalnych (raporty za Q1, H1 i Q3) oraz raportu rocznego, zawierającego pełne sprawozdanie finansowe wraz z opinią biegłego rewidenta. Raporty te są dostępne w systemie ESPI (Elektroniczny System Przekazywania Informacji) na stronie KNF oraz na stronach relacji inwestorskich spółek. Inwestor, który rozumie sprawozdania finansowe, ma realną przewagę nad tym, który opiera się wyłącznie na mediach finansowych czy rekomendacjach analityków."
+      "text": "Sprawozdania finansowe to fundament [analizy fundamentalnej](/analizy) — dostarczają obiektywnych danych o kondycji finansowej spółki, jej rentowności, strukturze zadłużenia oraz zdolności do generowania gotówki. Dla inwestora giełdowego umiejętność czytania wyników finansowych jest nieoceniona: pozwala odróżnić spółkę, która rośnie zdrowo i generuje realną gotówkę, od takiej, która tylko na papierze wygląda dobrze, a w rzeczywistości ma poważne problemy z płynnością lub nadmiernym zadłużeniem. Spółki notowane na GPW mają obowiązek publikowania raportów kwartalnych (raporty za Q1, H1 i Q3) oraz raportu rocznego, zawierającego pełne sprawozdanie finansowe wraz z opinią biegłego rewidenta. Raporty te są dostępne w systemie ESPI (Elektroniczny System Przekazywania Informacji) na stronie KNF oraz na stronach relacji inwestorskich spółek. Inwestor, który rozumie sprawozdania finansowe, ma realną przewagę nad tym, który opiera się wyłącznie na mediach finansowych czy rekomendacjach analityków."
     },
     {
       "type": "heading",
@@ -75,7 +75,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Rachunek zysków i strat (RZiS) to dokument, który większość inwestorów analizuje jako pierwsze przy publikacji wyników finansowych. Pokazuje on, ile spółka zarobiła w danym okresie. Kluczowe linie RZiS to: przychody ze sprzedaży (top line — najwyższa pozycja), zysk brutto ze sprzedaży (przychody minus koszt własny sprzedaży), zysk operacyjny EBIT (zysk brutto minus koszty sprzedaży i ogólnego zarządu), EBITDA (EBIT plus amortyzacja), zysk przed opodatkowaniem (EBT) oraz zysk netto (bottom line — najniższa pozycja). Ważne jest rozróżnienie między przychodami a zyskim: spółka może mieć wysokie przychody, ale ujemny zysk netto, jeśli koszty są zbyt wysokie. I odwrotnie — spółka z niskimi przychodami może być bardzo rentowna dzięki niskim kosztom. Inwestorzy powinni analizować zarówno poziomy bezwzględne (ile spółka zarabia), jak i dynamikę zmian rok do roku i kwartał do kwartału."
+      "text": "Rachunek zysków i strat (RZiS) to dokument, który większość inwestorów analizuje jako pierwsze przy publikacji wyników finansowych. Pokazuje on, ile spółka zarobiła w danym okresie. Kluczowe linie RZiS to: przychody ze sprzedaży (top line — najwyższa pozycja), zysk brutto ze sprzedaży (przychody minus koszt własny sprzedaży), zysk operacyjny EBIT (zysk brutto minus koszty sprzedaży i ogólnego zarządu), [EBITDA](/edukacja/wskaznik-ebitda) (EBIT plus amortyzacja), zysk przed opodatkowaniem (EBT) oraz zysk netto (bottom line — najniższa pozycja). Ważne jest rozróżnienie między przychodami a zyskim: spółka może mieć wysokie przychody, ale ujemny zysk netto, jeśli koszty są zbyt wysokie. I odwrotnie — spółka z niskimi przychodami może być bardzo rentowna dzięki niskim kosztom. Inwestorzy powinni analizować zarówno poziomy bezwzględne (ile spółka zarabia), jak i dynamikę zmian rok do roku i kwartał do kwartału."
     },
     {
       "type": "heading",
@@ -185,7 +185,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Na GPW, podobnie jak na innych rynkach, istnieje pewna sezonowość w dynamice wyników między różnymi kwartałami. Q4 (październik-grudzień) jest często najsilniejszym kwartałem dla spółek konsumenckich, deweloperskich i mediowych. Inwestorzy oczekują mocnych wyników i wyceniają je z wyprzedzeniem, co może prowadzić do wzrostów kursów przed publikacją. Q1 (styczeń-marzec) bywa najsłabszy dla wielu branż — po intensywnym Q4 sprzedaż spada, koszty stałe pozostają, a nowe budżety dopiero ruszają. Spółki budowlane i deweloperskie zazwyczaj mają słaby Q1 ze względu na warunki pogodowe i niską aktywność rynku. Spółki paliwowe, jak PKN Orlen, mogą wykazywać zmienność wyników ze względu na ceny surowców i marże rafineryjne. Warto śledzić historię sezonowości wyników danej spółki przez kilka lat wstecz — pozwala to lepiej ocenić, czy bieżące wyniki są mocne czy słabe względem typowych wzorców sezonowych, co jest kluczowe dla właściwej interpretacji danych."
+      "text": "Na GPW, podobnie jak na innych rynkach, istnieje pewna sezonowość w dynamice wyników między różnymi kwartałami. Q4 (październik-grudzień) jest często najsilniejszym kwartałem dla spółek konsumenckich, deweloperskich i mediowych. Inwestorzy oczekują mocnych wyników i wyceniają je z wyprzedzeniem, co może prowadzić do wzrostów kursów przed publikacją. Q1 (styczeń-marzec) bywa najsłabszy dla wielu branż — po intensywnym Q4 sprzedaż spada, koszty stałe pozostają, a nowe budżety dopiero ruszają. Spółki budowlane i deweloperskie zazwyczaj mają słaby Q1 ze względu na warunki pogodowe i niską aktywność rynku. Spółki paliwowe, jak [PKN Orlen](/spolka/PKN), mogą wykazywać zmienność wyników ze względu na ceny surowców i marże rafineryjne. Warto śledzić historię sezonowości wyników danej spółki przez kilka lat wstecz — pozwala to lepiej ocenić, czy bieżące wyniki są mocne czy słabe względem typowych wzorców sezonowych, co jest kluczowe dla właściwej interpretacji danych."
     }
   ],
   "faq": [

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import ComparisonTable from "./interactive/ComparisonTable.jsx";
 import Calculator from "./interactive/Calculator.jsx";
@@ -6,6 +7,33 @@ import DividendRanking from "./interactive/DividendRanking.jsx";
 import StockTableWidget from "./interactive/StockTableWidget.jsx";
 import ScreenerPreview from "./interactive/ScreenerPreview.jsx";
 import { slugify } from "./TOC.jsx";
+
+const LINK_RE = /\[([^\]]+)\]\((\/[a-zA-Z0-9/_-]*)\)/g;
+
+function renderInlineText(text, theme) {
+  if (!text || typeof text !== "string" || !text.includes("](")) return text;
+  const parts = [];
+  let lastIndex = 0;
+  let match;
+  let k = 0;
+  LINK_RE.lastIndex = 0;
+  while ((match = LINK_RE.exec(text)) !== null) {
+    if (match.index > lastIndex) parts.push(text.slice(lastIndex, match.index));
+    const [, label, href] = match;
+    parts.push(
+      <Link
+        key={`il-${k++}`}
+        to={href}
+        style={{ color: theme.accent, textDecoration: "underline", textUnderlineOffset: "2px", fontWeight: 500 }}
+      >
+        {label}
+      </Link>
+    );
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) parts.push(text.slice(lastIndex));
+  return parts;
+}
 
 function TipIcon() {
   return (
@@ -103,7 +131,7 @@ export default function SectionRenderer({ sections, theme, onNavigate }) {
           case "paragraph":
             return (
               <p key={i} style={{ margin: "0 0 18px", fontSize: 16, lineHeight: 1.75, color: theme.text, wordBreak: "break-word", overflowWrap: "break-word" }}>
-                {section.text}
+                {renderInlineText(section.text, theme)}
               </p>
             );
 
@@ -112,7 +140,7 @@ export default function SectionRenderer({ sections, theme, onNavigate }) {
             return (
               <Tag key={i} style={{ margin: "0 0 18px", paddingLeft: 24, display: "flex", flexDirection: "column", gap: 6 }}>
                 {(section.items || []).map((item, j) => (
-                  <li key={j} style={{ fontSize: 16, lineHeight: 1.65, color: theme.text }}>{item}</li>
+                  <li key={j} style={{ fontSize: 16, lineHeight: 1.65, color: theme.text }}>{renderInlineText(item, theme)}</li>
                 ))}
               </Tag>
             );
@@ -141,7 +169,7 @@ export default function SectionRenderer({ sections, theme, onNavigate }) {
                 }}
               >
                 <IconComponent />
-                <span style={{ minWidth: 0 }}>{section.text}</span>
+                <span style={{ minWidth: 0 }}>{renderInlineText(section.text, theme)}</span>
               </div>
             );
           }

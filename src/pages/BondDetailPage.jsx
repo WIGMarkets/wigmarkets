@@ -1,7 +1,8 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useSEO } from "../lib/seo.js";
 import { getBondBySeries, TREASURY_BONDS } from "../data/bonds.js";
 import { fmt } from "../lib/formatters.js";
+import NotFoundPage from "./NotFoundPage.jsx";
 
 export default function BondDetailPage({ theme }) {
   const { series } = useParams();
@@ -13,7 +14,7 @@ export default function BondDetailPage({ theme }) {
     description: `${bond.name}: oprocentowanie w 1. roku ${fmt(bond.firstYearRate, 2)}%, ${bond.rateType}, opłata za przedterminowy wykup ${fmt(bond.earlyRedemptionFee, 2)} zł.`,
   } : null);
 
-  if (!bond) return <Navigate to="/obligacje" replace />;
+  if (!bond) return <NotFoundPage theme={theme} />;
 
   return (
     <div style={{ maxWidth: 960, margin: "0 auto", padding: "28px 20px 64px", fontFamily: "var(--font-ui)", color: theme.text }}>

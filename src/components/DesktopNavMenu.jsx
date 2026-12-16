@@ -4,7 +4,7 @@ import Icon from "./edukacja/Icon.jsx";
 
 const POPULAR_ARTICLES = [
   { title: "Jak zacząć inwestować na GPW?", slug: "jak-zaczac-inwestowac-na-gpw" },
-  { title: "Najlepsze konto maklerskie 2026", slug: "najlepsze-konto-maklerskie" },
+  { title: "Najlepsze konto maklerskie", slug: "najlepsze-konto-maklerskie" },
   { title: "IKE vs IKZE — co wybrać?", slug: "ike-vs-ikze" },
 ];
 
@@ -86,13 +86,15 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
       );
     }
     return (
-      <div
+      <button
+        type="button"
+        disabled={isSoon}
         onClick={isSoon ? undefined : onClick}
         className={isSoon ? undefined : "wm-menu-link"}
-        style={style}
+        style={{ ...style, width: "100%", border: "none", textAlign: "left", background: isActive ? theme.accentBg : "transparent" }}
       >
         {inner}
-      </div>
+      </button>
     );
   };
 
@@ -182,6 +184,7 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
             <div>
               {sectionTitle("GPW")}
               {dropdownLink("building", "Akcje GPW", () => handleNavClick({ tab: "akcje" }), false, location.pathname === "/" && tab === "akcje", "/")}
+              {dropdownLink("list", "Spółki GPW A–Z", null, false, location.pathname === "/spolki", "/spolki")}
               {dropdownLink("flame", "Popularne", () => handleNavClick({ tab: "popularne" }), false, tab === "popularne")}
               {dropdownLink("list", "Indeksy", null, false, location.pathname.startsWith("/indeksy"), "/indeksy")}
               {dropdownLink("grid", "Sektory GPW", null, false, location.pathname.startsWith("/sektory"), "/sektory")}

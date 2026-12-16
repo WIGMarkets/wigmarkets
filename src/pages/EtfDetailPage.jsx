@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useSEO, SITE_URL } from "../lib/seo.js";
 import { getEtfBySlug, ETFS } from "../data/etfs.js";
 import { fetchStooq } from "../lib/api.js";
 import { fmt, changeFmt, changeColor } from "../lib/formatters.js";
 import InteractiveChartCard from "../components/InteractiveChartCard.jsx";
+import NotFoundPage from "./NotFoundPage.jsx";
 
 export default function EtfDetailPage({ theme }) {
   const { slug } = useParams();
@@ -27,7 +28,7 @@ export default function EtfDetailPage({ theme }) {
     return () => { cancelled = true; };
   }, [etf]);
 
-  if (!etf) return <Navigate to="/etf" replace />;
+  if (!etf) return <NotFoundPage theme={theme} />;
 
   const jsonLd = {
     "@context": "https://schema.org",

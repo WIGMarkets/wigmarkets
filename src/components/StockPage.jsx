@@ -156,25 +156,57 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
 
     setPageSEO({
       path: `/spolka/${stock.ticker}`,
-      title: `${stockName} (${stock.ticker}) — ${kind} — WIGmarkets.pl`,
+      title: `${stockName} (${stock.ticker}) — ${kind} | WIGmarkets.pl`,
       description: shortDesc,
       image: `${SITE_URL}/api/og?type=stock&ticker=${stock.ticker}`,
+      robots: isStock ? undefined : "noindex, follow",
     });
+  }, [stock, stockName, isStock, companyDescs]);
 
-    // Schema.org Organization structured data for stock pages
+  useEffect(() => {
+    // Schema.org structured data synced with bot HTML (Corporation + FinancialProduct + BreadcrumbList)
     const prev = document.getElementById("schema-org-stock");
     if (prev) prev.remove();
     if (isStock) {
+      const descData = companyDescs?.[stock.ticker];
+      const rawDesc = descData?.description ||
+        `Aktualny kurs akcji GPW ${stockName} (${stock.ticker}). Wykres, analiza techniczna i fundamentalna. Dane na żywo GPW.`;
+      const shortDesc = rawDesc.length > 155
+        ? rawDesc.slice(0, rawDesc.lastIndexOf(" ", 153) || 152) + "…"
+        : rawDesc;
+      const pageUrl = `${SITE_URL}/spolka/${stock.ticker}`;
+      const corpNode = {
+        "@type": "Corporation",
+        name: stockName,
+        tickerSymbol: `WSE:${stock.ticker}`,
+        description: shortDesc,
+        url: pageUrl,
+        ...(descData?.founded ? { foundingDate: descData.founded } : {}),
+        ...(descData?.headquarters ? { location: { "@type": "Place", name: descData.headquarters } } : {}),
+      };
+      const productNode = {
+        "@type": "FinancialProduct",
+        name: `Akcje ${stockName} (${stock.ticker})`,
+        url: pageUrl,
+        category: stockSector,
+        provider: { "@type": "Organization", name: "WIGmarkets.pl", url: SITE_URL },
+        ...(currentPrice != null ? { offers: { "@type": "Offer", price: Number(currentPrice).toFixed(2), priceCurrency: "PLN" } } : {}),
+      };
       const script = document.createElement("script");
       script.id = "schema-org-stock";
       script.type = "application/ld+json";
-      script.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": stockName,
-        "description": shortDesc,
-        "url": `${SITE_URL}/spolka/${stock.ticker}`,
-      });
+      script.textContent = JSON.stringify([
+        { "@context": "https://schema.org", "@graph": [corpNode, productNode] },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Strona główna", item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: "Spółki GPW", item: `${SITE_URL}/spolki` },
+            { "@type": "ListItem", position: 3, name: `${stockName} (${stock.ticker})`, item: pageUrl },
+          ],
+        },
+      ]);
       document.head.appendChild(script);
     }
 
@@ -182,7 +214,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
       const s = document.getElementById("schema-org-stock");
       if (s) s.remove();
     };
-  }, [stock, stockName, isStock, companyDescs]);
+  }, [stock, stockName, stockSector, isStock, companyDescs, currentPrice]);
 
   // ─── Technical indicators ────────────────────────────
   const rsi = useMemo(() => calculateRSI(history), [history]);
@@ -438,7 +470,7 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
               <StockLogo ticker={stock.ticker} size={isMobile ? 36 : 40} sector={stockSector} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <h1 style={{ fontSize: isMobile ? 20 : 24, fontWeight: 700, color: theme.textBright, margin: 0, lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                  {stockName}
+                  {stockName} <span style={{ fontFamily: "var(--font-mono)", fontWeight: 600, fontSize: isMobile ? 16 : 19, color: theme.textSecondary }}>({stock.ticker})</span>
                 </h1>
                 <div style={{ fontSize: 12, color: theme.textSecondary, marginTop: 3 }}>
                   <span style={{ fontFamily: "var(--font-mono)", fontWeight: 600, color: theme.textBright }}>{stock.ticker}</span>

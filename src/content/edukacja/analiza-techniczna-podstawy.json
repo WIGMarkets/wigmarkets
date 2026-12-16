@@ -1,7 +1,7 @@
 {
   "slug": "analiza-techniczna-podstawy",
   "title": "Analiza techniczna — podstawy dla początkujących",
-  "metaTitle": "Analiza techniczna giełda — podstawy i wskaźniki | WIGmarkets.pl",
+  "metaTitle": "Analiza techniczna — podstawy i wskaźniki",
   "metaDescription": "Poznaj podstawy analizy technicznej: jak czytać wykresy, wskaźniki RSI, MACD, średnie kroczące. Praktyczny poradnik dla inwestorów GPW.",
   "category": "analiza",
   "author": "Redakcja WIGmarkets",
@@ -27,7 +27,7 @@
   ],
   "ctaType": "screener",
   "ctaText": "Sprawdź wskaźniki techniczne spółek GPW",
-  "ctaLink": "/",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "heading",
@@ -36,7 +36,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Analiza techniczna to metoda oceny papierów wartościowych poprzez badanie statystyk rynkowych generowanych przez aktywność rynkową — przede wszystkim ceny i wolumen. W odróżnieniu od analizy fundamentalnej, która skupia się na wartości wewnętrznej spółki poprzez analizę sprawozdań finansowych, wyników operacyjnych czy perspektyw biznesowych, analiza techniczna zakłada, że wszystkie istotne informacje są już odzwierciedlone w cenie akcji. Analitycy techniczni wierzą, że historia cen powtarza się — inwestorzy zachowują się podobnie w zbliżonych warunkach rynkowych, a tym samym formacje cenowe mają tendencję do powtarzania się. Na GPW analiza techniczna jest szeroko stosowana zarówno przez inwestorów indywidualnych, jak i profesjonalne fundusze, zwłaszcza przy podejmowaniu decyzji o momencie wejścia lub wyjścia z pozycji. Warto podkreślić, że żadna metoda analizy nie jest niezawodna — AT najlepiej sprawdza się w połączeniu z analizą fundamentalną oraz zarządzaniem ryzykiem."
+      "text": "Analiza techniczna to metoda oceny papierów wartościowych poprzez badanie statystyk rynkowych generowanych przez aktywność rynkową — przede wszystkim ceny i wolumen. W odróżnieniu od [analizy fundamentalnej](/analizy), która skupia się na wartości wewnętrznej spółki poprzez analizę sprawozdań finansowych, wyników operacyjnych czy perspektyw biznesowych, analiza techniczna zakłada, że wszystkie istotne informacje są już odzwierciedlone w cenie akcji. Analitycy techniczni wierzą, że historia cen powtarza się — inwestorzy zachowują się podobnie w zbliżonych warunkach rynkowych, a tym samym formacje cenowe mają tendencję do powtarzania się. Na GPW analiza techniczna jest szeroko stosowana zarówno przez inwestorów indywidualnych, jak i profesjonalne fundusze, zwłaszcza przy podejmowaniu decyzji o momencie wejścia lub wyjścia z pozycji. Warto podkreślić, że żadna metoda analizy nie jest niezawodna — AT najlepiej sprawdza się w połączeniu z analizą fundamentalną oraz zarządzaniem ryzykiem."
     },
     {
       "type": "heading",
@@ -74,7 +74,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Poziomy wsparcia i oporu to jedne z najbardziej fundamentalnych pojęć w analizie technicznej. Wsparcie to poziom cenowy, przy którym popyt historycznie przeważał nad podażą — cena wielokrotnie odbijała się w górę od tego poziomu. Opór to z kolei poziom, przy którym podaż historycznie przeważała nad popytem — cena napotykała silny opór i zawracała. Im więcej razy cena testowała dany poziom i odbiła się od niego, tym silniejszy jest to poziom wsparcia lub oporu. Kluczową zasadą jest też tzw. zamiana ról — po wybiciu przez opór staje się on wsparciem i odwrotnie. Poziomy wsparcia i oporu często wyznaczane są przez: wcześniejsze szczyty i dołki, okrągłe liczby psychologiczne, poziomy Fibonacciego, luki cenowe oraz ważne średnie kroczące. Na GPW szczególnie istotne są poziomy okrągłych liczb dla blue chipów, np. 100 PLN dla PKO BP czy 60 PLN dla PKN Orlen."
+      "text": "Poziomy wsparcia i oporu to jedne z najbardziej fundamentalnych pojęć w analizie technicznej. Wsparcie to poziom cenowy, przy którym popyt historycznie przeważał nad podażą — cena wielokrotnie odbijała się w górę od tego poziomu. Opór to z kolei poziom, przy którym podaż historycznie przeważała nad popytem — cena napotykała silny opór i zawracała. Im więcej razy cena testowała dany poziom i odbiła się od niego, tym silniejszy jest to poziom wsparcia lub oporu. Kluczową zasadą jest też tzw. zamiana ról — po wybiciu przez opór staje się on wsparciem i odwrotnie. Poziomy wsparcia i oporu często wyznaczane są przez: wcześniejsze szczyty i dołki, okrągłe liczby psychologiczne, poziomy Fibonacciego, luki cenowe oraz ważne średnie kroczące. Na GPW szczególnie istotne są poziomy okrągłych liczb dla blue chipów, np. 100 PLN dla [PKO BP](/spolka/PKO) czy 60 PLN dla PKN Orlen."
     },
     {
       "type": "heading",
@@ -141,7 +141,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Wolumen to liczba akcji lub kontraktów wymienionych w danym okresie i jest niezwykle ważnym elementem analizy technicznej. Mówi się, że wolumen poprzedza cenę — wzrosty na dużym wolumenie są bardziej wiarygodne niż na małym. Zasady interpretacji wolumenu: wybicie z konsolidacji na wysokim wolumenie sugeruje autentyczny ruch, wzrost ceny przy malejącym wolumenie może sygnalizować słabnący trend, silny wolumen przy opuszczaniu wsparcia potwierdza przełamanie. Wskaźniki oparte na wolumenie to np. OBV (On Balance Volume) — kumuluje wolumen w zależności od kierunku zamknięcia sesji. Wzrostowy trend OBV przy wzrostowym trendzie cenowym potwierdza siłę ruchu. Dywergencja OBV, gdy cena rośnie ale OBV spada, może ostrzegać przed słabnącym trendem. Na GPW wolumen jest szczególnie ważny dla mniejszych spółek z indeksów mWIG40 i sWIG80, gdzie niska płynność może prowadzić do fałszywych sygnałów cenowych niepotwierdzonych wolumenem."
+      "text": "Wolumen to liczba akcji lub kontraktów wymienionych w danym okresie i jest niezwykle ważnym elementem analizy technicznej. Mówi się, że wolumen poprzedza cenę — wzrosty na dużym wolumenie są bardziej wiarygodne niż na małym. Zasady interpretacji wolumenu: wybicie z konsolidacji na wysokim wolumenie sugeruje autentyczny ruch, wzrost ceny przy malejącym wolumenie może sygnalizować słabnący trend, silny wolumen przy opuszczaniu wsparcia potwierdza przełamanie. Wskaźniki oparte na wolumenie to np. OBV (On Balance Volume) — kumuluje wolumen w zależności od kierunku zamknięcia sesji. Wzrostowy trend OBV przy wzrostowym trendzie cenowym potwierdza siłę ruchu. Dywergencja OBV, gdy cena rośnie ale OBV spada, może ostrzegać przed słabnącym trendem. Na GPW wolumen jest szczególnie ważny dla mniejszych spółek z indeksów [mWIG40](/indeksy/mwig40) i sWIG80, gdzie niska płynność może prowadzić do fałszywych sygnałów cenowych niepotwierdzonych wolumenem."
     },
     {
       "type": "warning",

@@ -1,8 +1,8 @@
 {
   "slug": "wskaznik-pe",
   "title": "Wskaźnik P/E — jak interpretować cenę do zysku na GPW?",
-  "metaTitle": "Wskaźnik P/E (cena/zysk) — jak analizować spółki GPW? Poradnik 2026 | WIGmarkets.pl",
-  "metaDescription": "Dowiedz się czym jest wskaźnik P/E (Price-to-Earnings), jak go obliczyć, interpretować i jak stosować w analizie spółek GPW. Trailing vs forward P/E, PEG ratio.",
+  "metaTitle": "Wskaźnik P/E (C/Z) — jak analizować GPW?",
+  "metaDescription": "Dowiedz się czym jest wskaźnik P/E (Price-to-Earnings), jak go obliczyć, interpretować i jak stosować w analizie spółek GPW.",
   "category": "analiza",
   "author": "Redakcja WIGmarkets",
   "publishDate": "2026-02-20",
@@ -10,11 +10,22 @@
   "readingTime": 12,
   "featuredImage": "/images/edukacja/wskaznik-pe.webp",
   "featuredImageAlt": "Wykres i kalkulator symbolizujące analizę wskaźnika P/E spółki",
-  "tags": ["P/E", "analiza fundamentalna", "wycena spółek", "GPW", "wskaźniki"],
-  "relatedSlugs": ["jak-czytac-wyniki-finansowe", "spolki-dywidendowe-gpw", "analiza-techniczna-podstawy", "wskazniki-fundamentalne-gpw"],
+  "tags": [
+    "P/E",
+    "analiza fundamentalna",
+    "wycena spółek",
+    "GPW",
+    "wskaźniki"
+  ],
+  "relatedSlugs": [
+    "jak-czytac-wyniki-finansowe",
+    "spolki-dywidendowe-gpw",
+    "analiza-techniczna-podstawy",
+    "wskazniki-fundamentalne-gpw"
+  ],
   "ctaType": "screener",
   "ctaText": "Sprawdź wskaźniki P/E spółek GPW",
-  "ctaLink": "/",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "heading",
@@ -23,7 +34,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Wskaźnik P/E (Price-to-Earnings, cena do zysku) to jeden z najszerzej stosowanych wskaźników analizy fundamentalnej na giełdzie. Mówi on, ile złotych (lub innej waluty) inwestor płaci za jedną złotówkę rocznego zysku spółki. Innymi słowy, P/E informuje, za ile lat zysku kupimy daną spółkę po aktualnej cenie rynkowej, zakładając że zyski pozostaną niezmienione. Przykładowo: jeśli akcja spółki kosztuje 100 złotych, a spółka wypracowała w ostatnim roku zysk netto na akcję (EPS — Earnings Per Share) w wysokości 10 złotych, to wskaźnik P/E wynosi 100/10 = 10. Oznacza to, że inwestor płaci 10-krotność rocznego zysku lub inaczej — 'zwrot z inwestycji' (bez wzrostu) nastąpi po 10 latach. Wskaźnik P/E jest popularny dlatego, że jest prosty w obliczeniu i intuicyjny w interpretacji. Pozwala szybko porównać wyceny różnych spółek między sobą lub ze średnią rynkową. Wysoki P/E sugeruje, że rynek oczekuje szybkiego wzrostu zysków w przyszłości (inwestorzy płacą premię za wzrost). Niski P/E może oznaczać, że spółka jest niedowartościowana — albo że rynek spodziewa się pogorszenia jej wyników, co stanowi tzw. pułapkę wartości. P/E jest fundamentem analizy wartości (value investing) spopularyzowanej przez Benjamina Grahama, a jego słynny uczeń Warren Buffett używa go do dziś jako jednego z kluczowych filtrów przy selekcji spółek do portfela Berkshire Hathaway."
+      "text": "Wskaźnik P/E (Price-to-Earnings, cena do zysku) to jeden z najszerzej stosowanych wskaźników [analizy fundamentalnej](/analizy) na giełdzie. Mówi on, ile złotych (lub innej waluty) inwestor płaci za jedną złotówkę rocznego zysku spółki. Innymi słowy, P/E informuje, za ile lat zysku kupimy daną spółkę po aktualnej cenie rynkowej, zakładając że zyski pozostaną niezmienione. Przykładowo: jeśli akcja spółki kosztuje 100 złotych, a spółka wypracowała w ostatnim roku zysk netto na akcję (EPS — Earnings Per Share) w wysokości 10 złotych, to wskaźnik P/E wynosi 100/10 = 10. Oznacza to, że inwestor płaci 10-krotność rocznego zysku lub inaczej — 'zwrot z inwestycji' (bez wzrostu) nastąpi po 10 latach. Wskaźnik P/E jest popularny dlatego, że jest prosty w obliczeniu i intuicyjny w interpretacji. Pozwala szybko porównać wyceny różnych spółek między sobą lub ze średnią rynkową. Wysoki P/E sugeruje, że rynek oczekuje szybkiego wzrostu zysków w przyszłości (inwestorzy płacą premię za wzrost). Niski P/E może oznaczać, że spółka jest niedowartościowana — albo że rynek spodziewa się pogorszenia jej wyników, co stanowi tzw. pułapkę wartości. P/E jest fundamentem analizy wartości (value investing) spopularyzowanej przez Benjamina Grahama, a jego słynny uczeń Warren Buffett używa go do dziś jako jednego z kluczowych filtrów przy selekcji spółek do portfela Berkshire Hathaway."
     },
     {
       "type": "heading",
@@ -32,7 +43,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Obliczenie wskaźnika P/E jest matematycznie proste: P/E = Cena rynkowa akcji / Zysk netto na akcję (EPS). Zysk netto na akcję (EPS, Earnings Per Share) oblicza się jako: EPS = Całkowity zysk netto spółki / Liczba akcji w obrocie. Weźmy konkretny przykład z GPW: Spółka PKN Orlen. Załóżmy, że cena akcji PKN Orlen wynosi 80 złotych. Spółka wykazała w ostatnim roku obrotowym zysk netto 10 miliardów złotych. Liczba akcji w obrocie to ok. 1,5 miliarda. Zatem EPS = 10 000 000 000 / 1 500 000 000 = 6,67 zł. P/E = 80 / 6,67 = ok. 12. Oznacza to, że za akcję Orlenu płacimy 12-krotność jego rocznego zysku na akcję. Inny przykład: CD Projekt z ceną 200 zł i EPS 8 zł da P/E = 25 — prawie dwukrotnie drożej (w odniesieniu do zysków) niż Orlen. Skąd ta różnica? Rynek wycenia CD Projekt wyżej, bo oczekuje szybszego wzrostu zysków w przyszłości (spółka gamingowa z potencjałem globalnym vs spółka paliwowa z ograniczonym potencjałem wzrostu). Kluczowe: P/E należy zawsze porównywać z: (1) historycznym P/E tej samej spółki — czy jest teraz drożej czy taniej niż zwykle? (2) P/E spółek z tej samej branży — czy jest drożej czy taniej niż konkurenci? (3) P/E całego indeksu (np. WIG20) — czy spółka jest premium czy discount względem rynku? Nigdy nie interpretuj P/E w izolacji — jeden wskaźnik to za mało do pełnej oceny wyceny."
+      "text": "Obliczenie wskaźnika P/E jest matematycznie proste: P/E = Cena rynkowa akcji / Zysk netto na akcję (EPS). Zysk netto na akcję (EPS, Earnings Per Share) oblicza się jako: EPS = Całkowity zysk netto spółki / Liczba akcji w obrocie. Weźmy konkretny przykład z GPW: Spółka PKN Orlen. Załóżmy, że cena akcji PKN Orlen wynosi 80 złotych. Spółka wykazała w ostatnim roku obrotowym zysk netto 10 miliardów złotych. Liczba akcji w obrocie to ok. 1,5 miliarda. Zatem EPS = 10 000 000 000 / 1 500 000 000 = 6,67 zł. P/E = 80 / 6,67 = ok. 12. Oznacza to, że za akcję Orlenu płacimy 12-krotność jego rocznego zysku na akcję. Inny przykład: CD Projekt z ceną 200 zł i EPS 8 zł da P/E = 25 — prawie dwukrotnie drożej (w odniesieniu do zysków) niż Orlen. Skąd ta różnica? Rynek wycenia CD Projekt wyżej, bo oczekuje szybszego wzrostu zysków w przyszłości (spółka gamingowa z potencjałem globalnym vs spółka paliwowa z ograniczonym potencjałem wzrostu). Kluczowe: P/E należy zawsze porównywać z: (1) historycznym P/E tej samej spółki — czy jest teraz drożej czy taniej niż zwykle? (2) P/E spółek z tej samej branży — czy jest drożej czy taniej niż konkurenci? (3) P/E całego indeksu (np. [WIG20](/indeksy/wig20)) — czy spółka jest premium czy discount względem rynku? Nigdy nie interpretuj P/E w izolacji — jeden wskaźnik to za mało do pełnej oceny wyceny."
     },
     {
       "type": "heading",
@@ -50,7 +61,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Interpretacja wskaźnika P/E jest jednym z najczęstszych źródeł nieporozumień wśród początkujących inwestorów. Nie istnieje jedna 'dobra' wartość P/E — wszystko zależy od kontekstu. Generalnie: niskie P/E (5-10) może oznaczać, że spółka jest niedowartościowana (tania względem zysków) — co może być okazją inwestycyjną. Ale niskie P/E może też oznaczać, że rynek spodziewa się pogorszenia wyników i dyskontuje je z wyprzedzeniem. Wysokie P/E (30-50+) oznacza zazwyczaj spółkę wzrostową — inwestorzy płacą premię za oczekiwane szybkie wzrosty zysków. Ale wysokie P/E to też większe ryzyko — jeśli wzrost nie zmaterializuje się zgodnie z oczekiwaniami, kurs akcji może mocno spaść. W warunkach GPW za 'normalny' poziom P/E dla dojrzałych spółek uważa się przedział 10-20. Spółki z WIG20 (banki, energetyka, telekomunikacja) często handlują z P/E 7-15 — co wynika z ich profilu: wolnego wzrostu, dużych dywidend, cykliczności. Spółki technologiczne i gamingowe jak CD Projekt mogą handlować z P/E 25-50 lub wyższym — bo rynek oczekuje szybkiego wzrostu. P/E poniżej 5 wymaga szczególnej uwagi: może to być pułapka wartości (value trap) — spółka tania na papierze, ale z realnym ryzykiem pogorszenia wyników, problemów z długiem lub złym zarządzaniem. Przykładem z GPW był sektor węglowy w drugiej połowie lat 2010-tych, gdy Kompania Węglowa i inne spółki miały niskie P/E, ale paliły gotówkę i wymagały restrukturyzacji."
+      "text": "Interpretacja wskaźnika P/E jest jednym z najczęstszych źródeł nieporozumień wśród początkujących inwestorów. Nie istnieje jedna 'dobra' wartość P/E — wszystko zależy od kontekstu. Generalnie: niskie P/E (5-10) może oznaczać, że spółka jest niedowartościowana (tania względem zysków) — co może być okazją inwestycyjną. Ale niskie P/E może też oznaczać, że rynek spodziewa się pogorszenia wyników i dyskontuje je z wyprzedzeniem. Wysokie P/E (30-50+) oznacza zazwyczaj spółkę wzrostową — inwestorzy płacą premię za oczekiwane szybkie wzrosty zysków. Ale wysokie P/E to też większe ryzyko — jeśli wzrost nie zmaterializuje się zgodnie z oczekiwaniami, kurs akcji może mocno spaść. W warunkach GPW za 'normalny' poziom P/E dla dojrzałych spółek uważa się przedział 10-20. Spółki z WIG20 (banki, energetyka, telekomunikacja) często handlują z P/E 7-15 — co wynika z ich profilu: wolnego wzrostu, dużych dywidend, cykliczności. Spółki technologiczne i gamingowe jak [CD Projekt](/spolka/CDR) mogą handlować z P/E 25-50 lub wyższym — bo rynek oczekuje szybkiego wzrostu. P/E poniżej 5 wymaga szczególnej uwagi: może to być pułapka wartości (value trap) — spółka tania na papierze, ale z realnym ryzykiem pogorszenia wyników, problemów z długiem lub złym zarządzaniem. Przykładem z GPW był sektor węglowy w drugiej połowie lat 2010-tych, gdy Kompania Węglowa i inne spółki miały niskie P/E, ale paliły gotówkę i wymagały restrukturyzacji."
     },
     {
       "type": "heading",
@@ -59,7 +70,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Jednym z najważniejszych ograniczeń wskaźnika P/E jest to, że sensu nabiera tylko przy porównywaniu spółek z tego samego sektora. Różne branże mają historycznie różne 'normalne' poziomy P/E, które wynikają z charakterystyki ich biznesu. Banki: P/E 8-15. Banki mają bardzo kapitałochłonne biznesy, wolny wzrost i są silnie regulowane. Wysoka dywidenda jest normą. PKO BP, Pekao, mBank — P/E zazwyczaj w okolicach 10-14. Energetyka i paliwa: P/E 5-12. Spółki cykliczne z dużymi nakładami kapitałowymi (CAPEX), podatne na ceny surowców. PKN Orlen, PGE, Tauron — P/E często poniżej 10, bo zyski są zmienne i nieprzewidywalne. Handel detaliczny (FMCG): P/E 15-30. Spółki jak Dino czy LPP mają stabilny wzrost i rynek docenia ich modele biznesowe premią. Dino historycznie handlowało z P/E 30-50, bo tempo wzrostu sieci było wyjątkowo wysokie. Technologie IT i gry: P/E 20-60+. Wysokie marże, skalowalność, globalny zasięg. CD Projekt po sukcesie Wiedźmina 3 handlował z P/E powyżej 50, co dla wielu inwestorów brzmiało absurdalnie — ale odzwierciedlało oczekiwania dotyczące Cyberpunka 2077. Spółki dywidendowe: P/E 10-18. Spółki które regularnie wypłacają dywidendy często mają umiarkowane P/E — rynek nie wycenia wzrostu, ale stabilność dochodów. Dlatego porównując P/E dwóch spółek z różnych sektorów — np. banku i spółki gamingowej — możesz dojść do błędnych wniosków. Zawsze porównuj P/E wewnątrz sektora i z historyczną medianą P/E danej spółki."
+      "text": "Jednym z najważniejszych ograniczeń wskaźnika P/E jest to, że sensu nabiera tylko przy porównywaniu spółek z tego samego sektora. Różne branże mają historycznie różne 'normalne' poziomy P/E, które wynikają z charakterystyki ich biznesu. Banki: P/E 8-15. Banki mają bardzo kapitałochłonne biznesy, wolny wzrost i są silnie regulowane. Wysoka dywidenda jest normą. PKO BP, Pekao, mBank — P/E zazwyczaj w okolicach 10-14. Energetyka i paliwa: P/E 5-12. Spółki cykliczne z dużymi nakładami kapitałowymi (CAPEX), podatne na ceny surowców. PKN Orlen, PGE, Tauron — P/E często poniżej 10, bo zyski są zmienne i nieprzewidywalne. Handel detaliczny (FMCG): P/E 15-30. Spółki jak Dino czy LPP mają stabilny wzrost i rynek docenia ich modele biznesowe premią. Dino historycznie handlowało z P/E 30-50, bo tempo wzrostu sieci było wyjątkowo wysokie. Technologie IT i gry: P/E 20-60+. Wysokie marże, skalowalność, globalny zasięg. CD Projekt po sukcesie Wiedźmina 3 handlował z P/E powyżej 50, co dla wielu inwestorów brzmiało absurdalnie — ale odzwierciedlało oczekiwania dotyczące Cyberpunka 2077. [Spółki dywidendowe](/dywidendy): P/E 10-18. Spółki które regularnie wypłacają dywidendy często mają umiarkowane P/E — rynek nie wycenia wzrostu, ale stabilność dochodów. Dlatego porównując P/E dwóch spółek z różnych sektorów — np. banku i spółki gamingowej — możesz dojść do błędnych wniosków. Zawsze porównuj P/E wewnątrz sektora i z historyczną medianą P/E danej spółki."
     },
     {
       "type": "heading",
@@ -77,7 +88,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Wskaźnik P/E, mimo swojej popularności, ma szereg istotnych ograniczeń i pułapek, o których musi pamiętać każdy inwestor. Pierwsza pułapka: ujemny zysk lub zysk bliski zeru. Gdy spółka jest deficytowa (zysk netto jest ujemny), P/E jest nieobliczalny lub ujemny i nie ma sensu interpretacyjnego. Spółki na etapie wzrostu (np. startupy gamingowe, biotechnologiczne) mogą przez lata nie mieć zysku — wtedy używa się innych wskaźników jak P/S (cena do przychodów) lub EV/EBITDA. Druga pułapka: jednorazowe pozycje w zysku. Jeśli spółka sprzedała nieruchomości, wygrała duży arbitraż lub dokonała odwrócenia odpisów, jej zysk netto może być jednorazowo wysoki — co da fałszywie niskie P/E. Zawsze sprawdzaj, czy zysk jest 'powtarzalny' (recurring earnings vs one-off items). Trzecia pułapka: manipulacje rachunkowością. Zysk netto można 'poprawić' przez agresywne polityki rachunkowe (rozpoznawanie przychodów, amortyzacja). Dlatego wielu analityków preferuje wskaźniki bazujące na przepływach gotówkowych (P/FCF — Price to Free Cash Flow), które trudniej manipulować. Czwarta pułapka: P/E bez kontekstu makroekonomicznego. Historycznie P/E całego rynku rośnie w środowisku niskich stóp procentowych (bo obligacje są nieatrakcyjne i inwestorzy akceptują wyższe mnożniki dla akcji) i spada przy wysokich stopach (akcje muszą konkurować z bezpiecznymi obligacjami). To tzw. model FED (Fed Model), który porównuje earnings yield (1/P/E) ze stopą zwrotu z obligacji skarbowych."
+      "text": "Wskaźnik P/E, mimo swojej popularności, ma szereg istotnych ograniczeń i pułapek, o których musi pamiętać każdy inwestor. Pierwsza pułapka: ujemny zysk lub zysk bliski zeru. Gdy spółka jest deficytowa (zysk netto jest ujemny), P/E jest nieobliczalny lub ujemny i nie ma sensu interpretacyjnego. Spółki na etapie wzrostu (np. startupy gamingowe, biotechnologiczne) mogą przez lata nie mieć zysku — wtedy używa się innych wskaźników jak P/S (cena do przychodów) lub EV/EBITDA. Druga pułapka: jednorazowe pozycje w zysku. Jeśli spółka sprzedała nieruchomości, wygrała duży arbitraż lub dokonała odwrócenia odpisów, jej zysk netto może być jednorazowo wysoki — co da fałszywie niskie P/E. Zawsze sprawdzaj, czy zysk jest 'powtarzalny' (recurring earnings vs one-off items). Trzecia pułapka: manipulacje rachunkowością. Zysk netto można 'poprawić' przez agresywne polityki rachunkowe (rozpoznawanie przychodów, amortyzacja). Dlatego wielu analityków preferuje wskaźniki bazujące na przepływach gotówkowych (P/FCF — Price to Free Cash Flow), które trudniej manipulować. Czwarta pułapka: P/E bez kontekstu makroekonomicznego. Historycznie P/E całego rynku rośnie w środowisku niskich stóp procentowych (bo obligacje są nieatrakcyjne i inwestorzy akceptują wyższe mnożniki dla akcji) i spada przy wysokich stopach (akcje muszą konkurować z bezpiecznymi obligacjami). To tzw. model FED (Fed Model), który porównuje earnings yield (1/P/E) ze stopą zwrotu z [obligacji skarbowych](/obligacje)."
     },
     {
       "type": "heading",

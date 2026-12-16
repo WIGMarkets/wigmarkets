@@ -1,6 +1,13 @@
 export const SITE_URL = "https://wigmarkets.pl";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/api/og?type=fear-greed`;
+export const PUBLISHER_LOGO = `${SITE_URL}/logo-publisher.png`;
+export const FEAR_GREED_OG_IMAGE = `${SITE_URL}/api/og?type=fear-greed`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/api/og?type=page&title=${encodeURIComponent("WIGmarkets.pl — Notowania GPW na żywo")}&subtitle=${encodeURIComponent("Akcje GPW · WIG20 · Analizy · Kalkulatory")}`;
 export const DEFAULT_ROBOTS = "index, follow, max-image-preview:large";
+
+export function getPageOgImage(title, subtitle = "Notowania GPW · Analizy · Narzędzia") {
+  if (!title) return DEFAULT_OG_IMAGE;
+  return `${SITE_URL}/api/og?type=page&title=${encodeURIComponent(String(title).slice(0, 110))}&subtitle=${encodeURIComponent(String(subtitle).slice(0, 70))}`;
+}
 
 export function getArticleOgImage(article) {
   if (!article) return DEFAULT_OG_IMAGE;
@@ -22,6 +29,17 @@ export function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+/**
+ * Escapes HTML and turns safe internal Markdown links `[label](/path)` into `<a href="...">`.
+ */
+export function renderRichTextHtml(str) {
+  const escaped = escapeHtml(str);
+  return escaped.replace(
+    /\[([^\]]+)\]\((\/[a-zA-Z0-9/_-]*)\)/g,
+    (_, label, href) => `<a href="${SITE_URL}${href}">${label}</a>`
+  );
 }
 
 export function truncateDesc(str, max = 155) {
@@ -68,13 +86,43 @@ export function fmtVol(v) {
   return `${Math.round(n).toLocaleString("pl-PL")}`;
 }
 
+export function publisherSchema() {
+  return {
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: "WIGmarkets.pl",
+    url: SITE_URL,
+    logo: {
+      "@type": "ImageObject",
+      url: PUBLISHER_LOGO,
+      width: 512,
+      height: 512,
+    },
+  };
+}
+
+export function breadcrumbSchema(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: it.name,
+      item: it.item,
+    })),
+  };
+}
+
 function serializeJsonLd(ld) {
   return JSON.stringify(ld).replace(/<\/script/gi, "<\\/script");
 }
 
 const NAV_LINKS = [
   { href: `${SITE_URL}/`, label: "Notowania GPW" },
+  { href: `${SITE_URL}/spolki`, label: "Spółki A–Z" },
   { href: `${SITE_URL}/heatmapa`, label: "Heatmapa" },
+  { href: `${SITE_URL}/screener`, label: "Screener" },
   { href: `${SITE_URL}/indeksy`, label: "Indeksy" },
   { href: `${SITE_URL}/sektory`, label: "Sektory" },
   { href: `${SITE_URL}/waluty`, label: "Waluty NBP" },
@@ -98,9 +146,12 @@ export function renderBotHtml({
   title,
   description,
   url,
-  image = DEFAULT_OG_IMAGE,
+  image,
   type = "website",
   robots = DEFAULT_ROBOTS,
+  publishedTime,
+  modifiedTime,
+  noCanonical = false,
   jsonLd,
   bodyHtml,
 }) {
@@ -108,10 +159,31 @@ export function renderBotHtml({
   const d = escapeHtml(truncateDesc(description, 160));
   const u = escapeHtml(url);
   const ogType = escapeHtml(type);
-  const img = image ? escapeHtml(image) : "";
+  const resolvedImage =
+    image ||
+    (url === `${SITE_URL}/`
+      ? DEFAULT_OG_IMAGE
+      : getPageOgImage(String(title || "").replace(/\s*[|—–-]\s*WIGmarkets\.pl$/i, "")));
+  const img = resolvedImage ? escapeHtml(resolvedImage) : "";
   const imgTags = img
-    ? `  <meta property="og:image" content="${img}" />\n  <meta name="twitter:image" content="${img}" />\n  <meta name="twitter:card" content="summary_large_image" />`
+    ? `  <meta property="og:image" content="${img}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${t}" />
+  <meta name="twitter:image" content="${img}" />
+  <meta name="twitter:card" content="summary_large_image" />`
     : `  <meta name="twitter:card" content="summary" />`;
+
+  const articleTimeTags = [
+    type === "article" && publishedTime ? `  <meta property="article:published_time" content="${escapeHtml(publishedTime)}" />` : "",
+    type === "article" && (modifiedTime || publishedTime)
+      ? `  <meta property="article:modified_time" content="${escapeHtml(modifiedTime || publishedTime)}" />`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const canonicalTag = noCanonical ? "" : `  <link rel="canonical" href="${u}" />\n`;
 
   const ldItems = Array.isArray(jsonLd) ? jsonLd.filter(Boolean) : (jsonLd ? [jsonLd] : []);
   const ldTags = ldItems
@@ -130,15 +202,16 @@ export function renderBotHtml({
   <title>${t}</title>
   <meta name="description" content="${d}" />
   <meta name="robots" content="${escapeHtml(robots || DEFAULT_ROBOTS)}" />
+  <meta property="og:locale" content="pl_PL" />
   <meta property="og:title" content="${t}" />
   <meta property="og:description" content="${d}" />
 ${imgTags}
   <meta property="og:url" content="${u}" />
   <meta property="og:type" content="${ogType}" />
   <meta property="og:site_name" content="WIGmarkets.pl" />
-  <meta name="twitter:title" content="${t}" />
+${articleTimeTags ? `${articleTimeTags}\n` : ""}  <meta name="twitter:title" content="${t}" />
   <meta name="twitter:description" content="${d}" />
-  <link rel="canonical" href="${u}" />
+${canonicalTag}  <link rel="alternate" type="application/rss+xml" title="WIGmarkets.pl — Podsumowania sesji i wiadomości GPW" href="${SITE_URL}/rss.xml" />
 ${ldTags}
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0d1117; color: #e6edf3; margin: 0; line-height: 1.6; }
@@ -167,7 +240,7 @@ ${bodyHtml}
   </main>
   <footer>
     <p>WIGmarkets.pl — dane giełdowe i treści edukacyjne mają charakter wyłącznie informacyjny i nie stanowią rekomendacji inwestycyjnej w rozumieniu przepisów prawa.</p>
-    <p><a href="${SITE_URL}/o-nas">O nas</a> · <a href="${SITE_URL}/redakcja">Redakcja</a> · <a href="${SITE_URL}/metodologia">Metodologia</a> · <a href="${SITE_URL}/edukacja">Edukacja</a> · <a href="${SITE_URL}/analizy">Analizy</a> · <a href="${SITE_URL}/raporty">Raporty</a> · <a href="${SITE_URL}/edukacja/slowniczek">Słowniczek</a> · <a href="${SITE_URL}/sitemap.xml">Mapa strony</a> · <a href="${SITE_URL}/llms.txt">llms.txt</a></p>
+    <p><a href="${SITE_URL}/o-nas">O nas</a> · <a href="${SITE_URL}/redakcja">Redakcja</a> · <a href="${SITE_URL}/metodologia">Metodologia</a> · <a href="${SITE_URL}/spolki">Spółki GPW A–Z</a> · <a href="${SITE_URL}/edukacja">Edukacja</a> · <a href="${SITE_URL}/analizy">Analizy</a> · <a href="${SITE_URL}/raporty">Raporty</a> · <a href="${SITE_URL}/edukacja/slowniczek">Słowniczek</a> · <a href="${SITE_URL}/rss.xml">RSS</a> · <a href="${SITE_URL}/sitemap.xml">Mapa strony</a> · <a href="${SITE_URL}/llms.txt">llms.txt</a></p>
   </footer>
 </body>
 </html>`;

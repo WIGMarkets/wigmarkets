@@ -138,7 +138,7 @@ Przy obecnej cenie akcji stopa dywidendy wynosi ok. 5,8% — atrakcyjna na tle p
       },
     ],
     seo: {
-      title: "PKN Orlen — analiza fundamentalna 2026 | WIGmarkets",
+      title: "PKN Orlen (PKN) — analiza fundamentalna | WIGmarkets.pl",
       description: "Kompleksowa analiza fundamentalna PKN Orlen: wyniki finansowe, wycena, dywidenda, ryzyka. P/E 7,2x, stopa dywidendy 5,8%. Rekomendacja: Trzymaj.",
     },
   },
@@ -257,7 +257,7 @@ Skarb Państwa posiada ok. 29,4% akcji — ryzyko decyzji niezgodnych z interese
       },
     ],
     seo: {
-      title: "PKO BP — analiza fundamentalna 2026 | WIGmarkets",
+      title: "PKO BP (PKO) — analiza fundamentalna | WIGmarkets.pl",
       description: "Analiza fundamentalna PKO BP: wyniki, wycena P/E 8,5x, P/B 1,45x, ROE 17,1%, dywidenda 6,2%. Rekomendacja: Kupuj.",
     },
   },
@@ -375,7 +375,7 @@ Dywidenda KGHM jest cykliczna i mocno zależy od cen surowców. W latach wysokic
       },
     ],
     seo: {
-      title: "KGHM — analiza fundamentalna 2026 | WIGmarkets",
+      title: "KGHM (KGH) — analiza fundamentalna | WIGmarkets.pl",
       description: "Analiza fundamentalna KGHM Polska Miedź: wyniki, wycena P/E 9,8x, ekspozycja na cenę miedzi, dywidenda 3,4%. Rekomendacja: Kupuj.",
     },
   },
@@ -383,7 +383,7 @@ Dywidenda KGHM jest cykliczna i mocno zależy od cen surowców. W latach wysokic
     ticker: "EBP",
     slug: "santander-bp",
     name: "Erste Bank Polska (d. Santander BP)",
-    title: "Analiza fundamentalna Santander BP — najefektywniejszy bank na GPW",
+    title: "Analiza fundamentalna Erste Bank Polska (d. Santander BP) — najefektywniejszy bank na GPW",
     author: "WIGmarkets Research",
     publishedAt: "2026-02-20",
     updatedAt: "2026-02-26",
@@ -477,8 +477,8 @@ Rosnące zyski pozwalają na systematyczne podwyższanie dywidendy. Bank ma komf
       },
     ],
     seo: {
-      title: "Santander BP — analiza fundamentalna 2026 | WIGmarkets",
-      description: "Analiza fundamentalna Santander Bank Polska: ROE 18%, C/I 34%, dywidenda 5,5%. Najefektywniejszy bank na GPW. Rekomendacja: Trzymaj.",
+      title: "Erste Bank Polska (EBP) — analiza | WIGmarkets.pl",
+      description: "Analiza fundamentalna Erste Bank Polska (d. Santander BP): ROE 18%, C/I 34%, dywidenda 5,5%. Najefektywniejszy bank na GPW.",
     },
   },
   {
@@ -572,7 +572,7 @@ Payout ratio: 75-90%. Bank deklaruje utrzymanie polityki wysokich dywidend, co w
       },
     ],
     seo: {
-      title: "Bank Pekao — analiza fundamentalna 2026 | WIGmarkets",
+      title: "Bank Pekao (PEO) — analiza fundamentalna | WIGmarkets.pl",
       description: "Analiza fundamentalna Bank Pekao: P/E 8,8x, dywidenda 7,1% (najwyższa wśród banków). Stabilna spółka dywidendowa. Rekomendacja: Trzymaj.",
     },
   },
@@ -693,7 +693,7 @@ Przy ROE powyżej 20% i P/E poniżej 8x, PZU jest jednym z najatrakcyjniej wycen
       },
     ],
     seo: {
-      title: "PZU — analiza fundamentalna 2026 | WIGmarkets",
+      title: "PZU — analiza fundamentalna | WIGmarkets.pl",
       description: "Analiza fundamentalna PZU: ROE 21,8%, P/E 8x, dywidenda 6,8%. Największy ubezpieczyciel w CEE. Rekomendacja: Kupuj.",
     },
   },
@@ -788,7 +788,7 @@ Payout ratio: 40-50%. Bank reinwestuje więcej niż konkurenci w celu utrzymania
       },
     ],
     seo: {
-      title: "ING Bank Śląski — analiza fundamentalna 2026 | WIGmarkets",
+      title: "ING Bank Śląski (ING) — analiza | WIGmarkets.pl",
       description: "Analiza fundamentalna ING BSK: ROE 17,6%, brak CHF, najszybszy wzrost portfela. Lider bankowości mobilnej na GPW. Rekomendacja: Trzymaj.",
     },
   },
@@ -899,7 +899,7 @@ Oczekujemy, że Dino zacznie wypłacać dywidendę dopiero po osiągnięciu nasy
       },
     ],
     seo: {
-      title: "Dino Polska — analiza fundamentalna 2026 | WIGmarkets",
+      title: "Dino Polska (DNP) — analiza fundamentalna | WIGmarkets.pl",
       description: "Analiza fundamentalna Dino Polska: wzrost 20% r/r, ROIC 25%, 2500+ sklepów. Najlepsza historia wzrostu na GPW. Rekomendacja: Kupuj.",
     },
   },
@@ -1000,7 +1000,7 @@ Dywidenda ma charakter bardziej symboliczny i stanowi niewielką część całko
       },
     ],
     seo: {
-      title: "LPP — analiza fundamentalna 2026 | WIGmarkets",
+      title: "LPP — analiza fundamentalna | WIGmarkets.pl",
       description: "Analiza fundamentalna LPP: wzrost 18% r/r, marża EBITDA 21%, ROE 30%. Reserved, Sinsay, Cropp. Rekomendacja: Trzymaj.",
     },
   },
@@ -1111,7 +1111,7 @@ Obecna wycena ~21 mld zł implikuje umiarkowane dyskonto do SOTP.`,
       },
     ],
     seo: {
-      title: "CD Projekt — analiza fundamentalna 2026 | WIGmarkets",
+      title: "CD Projekt (CDR) — analiza fundamentalna | WIGmarkets.pl",
       description: "Analiza fundamentalna CD Projekt: Wiedźmin 4 w produkcji, gotówka 1,2 mld zł, P/E 42x. Twórca Wiedźmina i Cyberpunka. Rekomendacja: Trzymaj.",
     },
   },

@@ -1,7 +1,7 @@
 {
   "slug": "sezon-wynikow-gpw",
   "title": "Sezon wyników na GPW — kalendarz, jak czytać raporty i na co zwracać uwagę",
-  "metaTitle": "Sezon wyników na GPW — kalendarz i poradnik 2026",
+  "metaTitle": "Sezon wyników na GPW — kalendarz i zasady",
   "metaDescription": "Dowiedz się wszystkiego o sezonie wyników na GPW: kalendarz raportów kwartalnych, jak czytać wyniki finansowe i na co zwracać uwagę. Praktyczny poradnik.",
   "category": "analiza",
   "author": "Redakcja WIGmarkets",
@@ -10,8 +10,19 @@
   "readingTime": 14,
   "featuredImage": "/images/edukacja/sezon-wynikow.webp",
   "featuredImageAlt": "Sezon wyników na GPW — kalendarz i raporty",
-  "tags": ["sezon wyników", "raporty kwartalne", "GPW", "wyniki finansowe", "kalendarz"],
-  "relatedSlugs": ["jak-czytac-wyniki-finansowe", "wskazniki-fundamentalne-gpw", "wskaznik-pe", "analiza-techniczna-podstawy"],
+  "tags": [
+    "sezon wyników",
+    "raporty kwartalne",
+    "GPW",
+    "wyniki finansowe",
+    "kalendarz"
+  ],
+  "relatedSlugs": [
+    "jak-czytac-wyniki-finansowe",
+    "wskazniki-fundamentalne-gpw",
+    "wskaznik-pe",
+    "analiza-techniczna-podstawy"
+  ],
   "ctaType": "screener",
   "ctaText": "Sprawdź wyniki spółek w screenerze WIGmarkets",
   "ctaLink": "/screener",
@@ -27,11 +38,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Sezon wyników (ang. earnings season) to okres, w którym spółki giełdowe masowo publikują swoje raporty finansowe za zakończony kwartał. Na GPW, podobnie jak na rynkach światowych, rok obrotowy dzielony jest na cztery kwartały, a po zakończeniu każdego z nich spółki mają obowiązek opublikowania raportu kwartalnego w określonym terminie. Na polskim rynku sezon wyników trwa zazwyczaj od dwóch do czterech tygodni, choć poszczególne spółki mogą publikować raporty w rozłożonym terminie. W okresie sezonu wyników zmienność na rynku znacząco wzrasta — obroty są wyższe, a ruchy cenowe na poszczególnych spółkach bywają znacznie większe niż poza tym okresem. To czas, gdy analiza fundamentalna ma największe znaczenie i gdy inwestorzy weryfikują swoje tezy inwestycyjne w konfrontacji z twardymi danymi finansowymi."
+      "text": "Sezon wyników (ang. earnings season) to okres, w którym spółki giełdowe masowo publikują swoje raporty finansowe za zakończony kwartał. Na GPW, podobnie jak na rynkach światowych, rok obrotowy dzielony jest na cztery kwartały, a po zakończeniu każdego z nich spółki mają obowiązek opublikowania raportu kwartalnego w określonym terminie. Na polskim rynku sezon wyników trwa zazwyczaj od dwóch do czterech tygodni, choć poszczególne spółki mogą publikować raporty w rozłożonym terminie. W okresie sezonu wyników zmienność na rynku znacząco wzrasta — obroty są wyższe, a ruchy cenowe na poszczególnych spółkach bywają znacznie większe niż poza tym okresem. To czas, gdy [analiza fundamentalna](/analizy) ma największe znaczenie i gdy inwestorzy weryfikują swoje tezy inwestycyjne w konfrontacji z twardymi danymi finansowymi."
     },
     {
       "type": "paragraph",
-      "text": "Na polskim rynku sezon wyników ma swoją specyfikę w porównaniu z rynkami zachodnimi, zwłaszcza amerykańskim. Po pierwsze, na GPW nie ma tak rozpowszechnionej tradycji konferencji wynikowych (earnings calls) z zarządem — choć coraz więcej spółek, szczególnie z WIG20 i mWIG40, organizuje czaty inwestorskie lub webinary po publikacji wyników. Po drugie, pokrycie analityczne polskich spółek jest znacznie mniejsze niż na Wall Street — dla wielu spółek z sWIG80 nie istnieje konsensus analityków, co utrudnia ocenę, czy wyniki są pozytywnym czy negatywnym zaskoczeniem. Po trzecie, polskie spółki mają większą swobodę w wyborze terminu publikacji w ramach regulaminowych terminów, co oznacza, że sezon wyników jest bardziej rozciągnięty w czasie niż np. w USA."
+      "text": "Na polskim rynku sezon wyników ma swoją specyfikę w porównaniu z rynkami zachodnimi, zwłaszcza amerykańskim. Po pierwsze, na GPW nie ma tak rozpowszechnionej tradycji konferencji wynikowych (earnings calls) z zarządem — choć coraz więcej spółek, szczególnie z [WIG20](/indeksy/wig20) i mWIG40, organizuje czaty inwestorskie lub webinary po publikacji wyników. Po drugie, pokrycie analityczne polskich spółek jest znacznie mniejsze niż na Wall Street — dla wielu spółek z sWIG80 nie istnieje konsensus analityków, co utrudnia ocenę, czy wyniki są pozytywnym czy negatywnym zaskoczeniem. Po trzecie, polskie spółki mają większą swobodę w wyborze terminu publikacji w ramach regulaminowych terminów, co oznacza, że sezon wyników jest bardziej rozciągnięty w czasie niż np. w USA."
     },
     {
       "type": "info",
@@ -71,7 +82,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Raport kwartalny spółki giełdowej to kompleksowy dokument finansowy zawierający szereg kluczowych danych. Najważniejszym elementem jest rachunek zysków i strat, który prezentuje przychody ze sprzedaży, koszty operacyjne, zysk operacyjny (EBIT), zysk netto oraz EBITDA (zysk operacyjny powiększony o amortyzację). Przychody ze sprzedaży pokazują, ile pieniędzy spółka zarobiła ze swojej podstawowej działalności — ich dynamika rok do roku (r/r) i kwartał do kwartału (kw/kw) to pierwszy wskaźnik kondycji biznesu. EBITDA jest uważana za najlepszy miernik operacyjnej rentowności, ponieważ eliminuje wpływ polityki amortyzacyjnej i struktury finansowania. Zysk netto, choć najczęściej komentowany w mediach, może być zniekształcony przez zdarzenia jednorazowe, różnice kursowe czy odpisy wartości aktywów."
+      "text": "Raport kwartalny spółki giełdowej to kompleksowy dokument finansowy zawierający szereg kluczowych danych. Najważniejszym elementem jest rachunek zysków i strat, który prezentuje przychody ze sprzedaży, koszty operacyjne, zysk operacyjny (EBIT), zysk netto oraz [EBITDA](/edukacja/wskaznik-ebitda) (zysk operacyjny powiększony o amortyzację). Przychody ze sprzedaży pokazują, ile pieniędzy spółka zarobiła ze swojej podstawowej działalności — ich dynamika rok do roku (r/r) i kwartał do kwartału (kw/kw) to pierwszy wskaźnik kondycji biznesu. EBITDA jest uważana za najlepszy miernik operacyjnej rentowności, ponieważ eliminuje wpływ polityki amortyzacyjnej i struktury finansowania. Zysk netto, choć najczęściej komentowany w mediach, może być zniekształcony przez zdarzenia jednorazowe, różnice kursowe czy odpisy wartości aktywów."
     },
     {
       "type": "paragraph",
@@ -122,7 +133,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Trzecim krokiem jest analiza trendów sektorowych. Jeśli inwestujesz w spółkę bankową, sprawdź, jakie wyniki opublikowały inne banki z GPW — często dają one wskazówki co do ogólnej kondycji sektora. Jeśli większość banków raportuje lepsze od oczekiwań marże odsetkowe, jest duża szansa, że Twoja spółka również pozytywnie zaskoczy. Czwartym krokiem jest przygotowanie planu działania na oba scenariusze — pozytywny i negatywny. Zastanów się z wyprzedzeniem: co zrobisz, jeśli wyniki będą lepsze od oczekiwań? A co, jeśli gorsze? Jakie są Twoje poziomy stop loss i take profit? Taki plan eliminuje emocjonalne decyzje w gorącej chwili publikacji. Piątym, niezwykle istotnym krokiem jest zachowanie spokoju — nie panikuj i nie dokonuj pochopnych transakcji w pierwszych minutach po publikacji raportu. Wstępna reakcja rynku bywa przesadzona i często koryguje się w ciągu kilku godzin lub sesji."
+      "text": "Trzecim krokiem jest analiza trendów sektorowych. Jeśli inwestujesz w spółkę bankową, sprawdź, jakie wyniki opublikowały inne banki z GPW — często dają one wskazówki co do ogólnej kondycji sektora. Jeśli większość banków raportuje lepsze od oczekiwań marże odsetkowe, jest duża szansa, że Twoja spółka również pozytywnie zaskoczy. Czwartym krokiem jest przygotowanie planu działania na oba scenariusze — pozytywny i negatywny. Zastanów się z wyprzedzeniem: co zrobisz, jeśli wyniki będą lepsze od oczekiwań? A co, jeśli gorsze? Jakie są Twoje poziomy [stop loss](/edukacja/stop-loss-take-profit) i take profit? Taki plan eliminuje emocjonalne decyzje w gorącej chwili publikacji. Piątym, niezwykle istotnym krokiem jest zachowanie spokoju — nie panikuj i nie dokonuj pochopnych transakcji w pierwszych minutach po publikacji raportu. Wstępna reakcja rynku bywa przesadzona i często koryguje się w ciągu kilku godzin lub sesji."
     },
     {
       "type": "list",
@@ -161,7 +172,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Dostęp do raportów finansowych spółek giełdowych z GPW jest powszechny i bezpłatny, choć wymaga znajomości odpowiednich źródeł. Podstawowym i oficjalnym źródłem jest system ESPI (Elektroniczny System Przekazywania Informacji) prowadzony przez Komisję Nadzoru Finansowego. Wszystkie spółki giełdowe mają obowiązek publikowania raportów okresowych i bieżących za pośrednictwem ESPI, a ich treść jest dostępna na stronie Giełdy Papierów Wartościowych (gpw.pl) w sekcji komunikatów spółek. System EBI (Elektroniczna Baza Informacji) pełni analogiczną rolę dla spółek notowanych na NewConnect. Na stronie gpw.pl można filtrować komunikaty według typu (raporty okresowe, bieżące), spółki i daty, co ułatwia śledzenie interesujących nas podmiotów."
+      "text": "Dostęp do raportów finansowych spółek giełdowych z GPW jest powszechny i bezpłatny, choć wymaga znajomości odpowiednich źródeł. Podstawowym i oficjalnym źródłem jest [system ESPI](/espi) (Elektroniczny System Przekazywania Informacji) prowadzony przez Komisję Nadzoru Finansowego. Wszystkie spółki giełdowe mają obowiązek publikowania raportów okresowych i bieżących za pośrednictwem ESPI, a ich treść jest dostępna na stronie Giełdy Papierów Wartościowych (gpw.pl) w sekcji komunikatów spółek. System EBI (Elektroniczna Baza Informacji) pełni analogiczną rolę dla spółek notowanych na NewConnect. Na stronie gpw.pl można filtrować komunikaty według typu (raporty okresowe, bieżące), spółki i daty, co ułatwia śledzenie interesujących nas podmiotów."
     },
     {
       "type": "paragraph",

@@ -1,24 +1,36 @@
 {
-  "slug": "obligacje-skarbowe-2026",
-  "title": "Obligacje skarbowe 2026 — rodzaje, oprocentowanie i czy warto kupić",
-  "metaTitle": "Obligacje skarbowe 2026 — rodzaje i oprocentowanie",
+  "slug": "obligacje-skarbowe",
+  "title": "Obligacje skarbowe — rodzaje, oprocentowanie i jak kupić?",
+  "metaTitle": "Obligacje skarbowe — rodzaje i odsetki",
   "metaDescription": "Kompletny przewodnik po obligacjach skarbowych w 2026 roku. Rodzaje (OTS, ROR, COI, EDO), oprocentowanie, jak kupić i czy warto inwestować w obligacje.",
   "category": "podstawy",
   "author": "Redakcja WIGmarkets",
   "publishDate": "2026-02-20",
-  "updatedDate": "2026-02-20",
+  "updatedDate": "2026-12-16",
   "readingTime": 14,
   "featuredImage": "/images/edukacja/obligacje-skarbowe.webp",
   "featuredImageAlt": "Obligacje skarbowe w Polsce — rodzaje i oprocentowanie",
-  "tags": ["obligacje", "obligacje skarbowe", "EDO", "COI", "TOS", "ROD"],
-  "relatedSlugs": ["jak-zaczac-inwestowac-na-gpw", "etf-na-gpw", "jak-budowac-portfel-inwestycyjny", "ike-vs-ikze"],
+  "tags": [
+    "obligacje",
+    "obligacje skarbowe",
+    "EDO",
+    "COI",
+    "TOS",
+    "ROD"
+  ],
+  "relatedSlugs": [
+    "jak-zaczac-inwestowac-na-gpw",
+    "etf-na-gpw",
+    "jak-budowac-portfel-inwestycyjny",
+    "ike-vs-ikze"
+  ],
   "ctaType": "screener",
   "ctaText": "Porównaj obligacje z akcjami — sprawdź screener GPW",
   "ctaLink": "/screener",
   "sections": [
     {
       "type": "paragraph",
-      "text": "Obligacje skarbowe to jedne z najbezpieczniejszych instrumentów inwestycyjnych dostępnych na polskim rynku. Gwarantowane przez Skarb Państwa, stanowią doskonałe narzędzie do ochrony kapitału przed inflacją, dywersyfikacji portfela inwestycyjnego oraz budowania poduszki bezpieczeństwa finansowego. W 2026 roku, w środowisku stabilizujących się stóp procentowych i wciąż podwyższonej inflacji, obligacje skarbowe cieszą się niesłabnącym zainteresowaniem polskich inwestorów. Ministerstwo Finansów oferuje szeroki wachlarz obligacji — od krótkoterminowych 3-miesięcznych OTS, przez średnioterminowe TOS i COI, aż po 10-letnie EDO indeksowane inflacją. W tym artykule szczegółowo omawiamy każdy rodzaj obligacji skarbowych dostępnych w 2026 roku, wyjaśniamy jak je kupić, porównujemy z lokatami i akcjami, a także odpowiadamy na pytanie, czy obligacje skarbowe to nadal dobra inwestycja."
+      "text": "[Obligacje skarbowe](/obligacje) to jedne z najbezpieczniejszych instrumentów inwestycyjnych dostępnych na polskim rynku. Gwarantowane przez Skarb Państwa, stanowią doskonałe narzędzie do ochrony kapitału przed inflacją, dywersyfikacji portfela inwestycyjnego oraz budowania poduszki bezpieczeństwa finansowego. W 2026 roku, w środowisku stabilizujących się stóp procentowych i wciąż podwyższonej inflacji, obligacje skarbowe cieszą się niesłabnącym zainteresowaniem polskich inwestorów. Ministerstwo Finansów oferuje szeroki wachlarz obligacji — od krótkoterminowych 3-miesięcznych OTS, przez średnioterminowe TOS i COI, aż po 10-letnie EDO indeksowane inflacją. W tym artykule szczegółowo omawiamy każdy rodzaj obligacji skarbowych dostępnych w 2026 roku, wyjaśniamy jak je kupić, porównujemy z lokatami i akcjami, a także odpowiadamy na pytanie, czy obligacje skarbowe to nadal dobra inwestycja."
     },
     {
       "type": "heading",
@@ -80,7 +92,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Obligacje TOS (Trzyletnie Obligacje Stałoprocentowe) oferują stałe oprocentowanie przez cały 3-letni okres inwestycji. Odsetki naliczane są co pół roku i kapitalizowane, co oznacza, że dopisywane są do wartości obligacji i same zaczynają generować odsetki — efekt procentu składanego. W lutym 2026 roku oprocentowanie TOS wynosi 4,65% w skali roku. TOS są dobrym wyborem dla inwestorów, którzy chcą znać z góry dokładną kwotę zysku i preferują przewidywalność. Pamiętaj jednak, że stałe oprocentowanie oznacza, że w przypadku wzrostu stóp procentowych Twoje obligacje będą dawały niższy zwrot niż nowe emisje."
+      "text": "Obligacje TOS (Trzyletnie Obligacje Stałoprocentowe) oferują stałe oprocentowanie przez cały 3-letni okres inwestycji. Odsetki naliczane są co pół roku i kapitalizowane, co oznacza, że dopisywane są do wartości obligacji i same zaczynają generować odsetki — efekt [procentu składanego](/kalkulatory/procent-skladany). W lutym 2026 roku oprocentowanie TOS wynosi 4,65% w skali roku. TOS są dobrym wyborem dla inwestorów, którzy chcą znać z góry dokładną kwotę zysku i preferują przewidywalność. Pamiętaj jednak, że stałe oprocentowanie oznacza, że w przypadku wzrostu stóp procentowych Twoje obligacje będą dawały niższy zwrot niż nowe emisje."
     },
     {
       "type": "heading",
@@ -98,7 +110,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Obligacje EDO (Emerytalne Dziesięcioletnie Obligacje) to najdłuższe detaliczne obligacje skarbowe, oferujące ochronę przed inflacją na okres aż 10 lat. Mechanizm oprocentowania jest analogiczny do COI — pierwszy rok stałe oprocentowanie (w lutym 2026 roku: 5,60%), a kolejne 9 lat to inflacja CPI plus marża 2,00 punktu procentowego. Odsetki są kapitalizowane (dopisywane do wartości obligacji), co oznacza pełne wykorzystanie efektu procentu składanego. EDO historycznie oferują najwyższą marżę ponad inflację spośród wszystkich obligacji detalicznych, co rekompensuje długi okres zamrożenia kapitału. Są szczególnie polecane na rachunkach IKE i IKZE, gdzie dodatkowa korzyść podatkowa potęguje efekt akumulacji kapitału."
+      "text": "Obligacje EDO (Emerytalne Dziesięcioletnie Obligacje) to najdłuższe detaliczne obligacje skarbowe, oferujące ochronę przed inflacją na okres aż 10 lat. Mechanizm oprocentowania jest analogiczny do COI — pierwszy rok stałe oprocentowanie (w lutym 2026 roku: 5,60%), a kolejne 9 lat to inflacja CPI plus marża 2,00 punktu procentowego. Odsetki są kapitalizowane (dopisywane do wartości obligacji), co oznacza pełne wykorzystanie efektu procentu składanego. EDO historycznie oferują najwyższą marżę ponad inflację spośród wszystkich obligacji detalicznych, co rekompensuje długi okres zamrożenia kapitału. Są szczególnie polecane na rachunkach [IKE i IKZE](/kalkulator-ike-ikze-oki), gdzie dodatkowa korzyść podatkowa potęguje efekt akumulacji kapitału."
     },
     {
       "type": "heading",
@@ -128,7 +140,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Obligacje skarbowe można również nabyć w punktach sprzedaży PKO Banku Polskiego (dawniej PKO BP), który pełni rolę agenta emisji. W oddziałach banku oraz przez system iPKO i IKO dostępne są wszystkie rodzaje obligacji detalicznych. Jest to wygodna opcja dla osób, które już posiadają konto w PKO BP — zakup obligacji można zrealizować bezpośrednio z poziomu bankowości internetowej. Minimalna kwota inwestycji to 100 zł (1 obligacja), a maksymalna nie jest formalnie ograniczona, choć przy bardzo dużych kwotach warto skontaktować się bezpośrednio z Punktem Obsługi Klienta. Nowe emisje obligacji rozpoczynają się pierwszego dnia każdego miesiąca, a zapisy można składać od razu po ich uruchomieniu."
+      "text": "Obligacje skarbowe można również nabyć w punktach sprzedaży PKO Banku Polskiego (dawniej [PKO BP](/spolka/PKO)), który pełni rolę agenta emisji. W oddziałach banku oraz przez system iPKO i IKO dostępne są wszystkie rodzaje obligacji detalicznych. Jest to wygodna opcja dla osób, które już posiadają konto w PKO BP — zakup obligacji można zrealizować bezpośrednio z poziomu bankowości internetowej. Minimalna kwota inwestycji to 100 zł (1 obligacja), a maksymalna nie jest formalnie ograniczona, choć przy bardzo dużych kwotach warto skontaktować się bezpośrednio z Punktem Obsługi Klienta. Nowe emisje obligacji rozpoczynają się pierwszego dnia każdego miesiąca, a zapisy można składać od razu po ich uruchomieniu."
     },
     {
       "type": "tip",

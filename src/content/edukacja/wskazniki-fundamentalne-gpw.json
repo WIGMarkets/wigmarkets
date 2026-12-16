@@ -1,7 +1,7 @@
 {
   "slug": "wskazniki-fundamentalne-gpw",
   "title": "Najważniejsze wskaźniki fundamentalne — P/E, P/BV, ROE i inne",
-  "metaTitle": "Wskaźniki fundamentalne GPW — P/E, P/BV, ROE",
+  "metaTitle": "Wskaźniki fundamentalne GPW — przegląd",
   "metaDescription": "Poznaj najważniejsze wskaźniki analizy fundamentalnej: P/E, P/BV, ROE, EPS i inne. Jak je interpretować i stosować przy wyborze spółek na GPW?",
   "category": "analiza",
   "author": "Redakcja WIGmarkets",
@@ -10,15 +10,27 @@
   "readingTime": 16,
   "featuredImage": "/images/edukacja/wskazniki-fundamentalne.webp",
   "featuredImageAlt": "Wskaźniki fundamentalne spółek GPW",
-  "tags": ["analiza fundamentalna", "P/E", "P/BV", "ROE", "EPS", "wskaźniki"],
-  "relatedSlugs": ["wskaznik-pe", "jak-czytac-wyniki-finansowe", "spolki-dywidendowe-gpw", "sezon-wynikow-gpw"],
+  "tags": [
+    "analiza fundamentalna",
+    "P/E",
+    "P/BV",
+    "ROE",
+    "EPS",
+    "wskaźniki"
+  ],
+  "relatedSlugs": [
+    "wskaznik-pe",
+    "jak-czytac-wyniki-finansowe",
+    "spolki-dywidendowe-gpw",
+    "sezon-wynikow-gpw"
+  ],
   "ctaType": "screener",
   "ctaText": "Filtruj spółki po wskaźnikach w screenerze WIGmarkets",
   "ctaLink": "/screener",
   "sections": [
     {
       "type": "paragraph",
-      "text": "Analiza fundamentalna to jeden z dwóch głównych filarów oceny spółek giełdowych — obok analizy technicznej. Polega na badaniu kondycji finansowej przedsiębiorstwa, jego pozycji rynkowej i perspektyw rozwoju na podstawie twardych danych liczbowych. Wskaźniki fundamentalne pozwalają inwestorom porównywać spółki między sobą, oceniać czy dana akcja jest tania czy droga, a przede wszystkim podejmować bardziej świadome decyzje inwestycyjne na Giełdzie Papierów Wartościowych w Warszawie."
+      "text": "Analiza fundamentalna to jeden z dwóch głównych filarów oceny spółek giełdowych — obok [analizy technicznej](/edukacja/analiza-techniczna-podstawy). Polega na badaniu kondycji finansowej przedsiębiorstwa, jego pozycji rynkowej i perspektyw rozwoju na podstawie twardych danych liczbowych. Wskaźniki fundamentalne pozwalają inwestorom porównywać spółki między sobą, oceniać czy dana akcja jest tania czy droga, a przede wszystkim podejmować bardziej świadome decyzje inwestycyjne na Giełdzie Papierów Wartościowych w Warszawie."
     },
     {
       "type": "heading",
@@ -27,7 +39,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Analiza fundamentalna to metoda wyceny papierów wartościowych oparta na badaniu danych finansowych spółki, jej otoczenia makroekonomicznego oraz branży, w której działa. W przeciwieństwie do analizy technicznej, która skupia się na wykresach i historycznych ruchach cen, analiza fundamentalna poszukuje wewnętrznej (fundamentalnej) wartości spółki. Jeśli ta wartość jest wyższa od aktualnego kursu giełdowego, mamy do czynienia z potencjalną okazją inwestycyjną — spółką niedowartościowaną. Gdy natomiast wartość wewnętrzna jest niższa od ceny rynkowej, akcje mogą być przewartościowane."
+      "text": "[Analiza fundamentalna](/analizy) to metoda wyceny papierów wartościowych oparta na badaniu danych finansowych spółki, jej otoczenia makroekonomicznego oraz branży, w której działa. W przeciwieństwie do analizy technicznej, która skupia się na wykresach i historycznych ruchach cen, analiza fundamentalna poszukuje wewnętrznej (fundamentalnej) wartości spółki. Jeśli ta wartość jest wyższa od aktualnego kursu giełdowego, mamy do czynienia z potencjalną okazją inwestycyjną — spółką niedowartościowaną. Gdy natomiast wartość wewnętrzna jest niższa od ceny rynkowej, akcje mogą być przewartościowane."
     },
     {
       "type": "paragraph",
@@ -48,11 +60,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Wskaźnik P/E (ang. Price to Earnings ratio) to najbardziej popularny i najczęściej cytowany wskaźnik analizy fundamentalnej na całym świecie. Oblicza się go dzieląc cenę rynkową jednej akcji przez zysk netto przypadający na jedną akcję (EPS). Wzór wygląda następująco: P/E = Cena akcji / Zysk na akcję (EPS). Wskaźnik ten mówi nam, ile złotych inwestorzy są skłonni zapłacić za każdą złotówkę rocznego zysku spółki. Innymi słowy, P/E informuje nas, po ilu latach inwestycja się zwróci przy założeniu, że zyski spółki pozostaną na niezmienionym poziomie."
+      "text": "[Wskaźnik P/E](/edukacja/wskaznik-pe) (ang. Price to Earnings ratio) to najbardziej popularny i najczęściej cytowany wskaźnik analizy fundamentalnej na całym świecie. Oblicza się go dzieląc cenę rynkową jednej akcji przez zysk netto przypadający na jedną akcję (EPS). Wzór wygląda następująco: P/E = Cena akcji / Zysk na akcję (EPS). Wskaźnik ten mówi nam, ile złotych inwestorzy są skłonni zapłacić za każdą złotówkę rocznego zysku spółki. Innymi słowy, P/E informuje nas, po ilu latach inwestycja się zwróci przy założeniu, że zyski spółki pozostaną na niezmienionym poziomie."
     },
     {
       "type": "paragraph",
-      "text": "Co uznajemy za dobry P/E na GPW? Generalnie wartość poniżej 10 uznawana jest za niską i może sugerować niedowartościowanie, wartości 10-20 to poziomy umiarkowane, a powyżej 20 wskazują na spółkę relatywnie drogą lub taką, od której rynek oczekuje dynamicznego wzrostu zysków. Weźmy przykład z GPW: jeżeli akcja PKN Orlen kosztuje 72 zł, a zysk na akcję wynosi 9 zł, to P/E = 72/9 = 8. Oznacza to, że inwestorzy płacą 8 złotych za każdą złotówkę rocznego zysku, co jest wartością stosunkowo niską i może sugerować okazję inwestycyjną — oczywiście pod warunkiem, że zyski utrzymają się na obecnym poziomie lub wzrosną. Ważne jest rozróżnienie między trailing P/E (opartym na historycznych zyskach z ostatnich 12 miesięcy) a forward P/E (opartym na prognozowanych zyskach), który jest często bardziej przydatny."
+      "text": "Co uznajemy za dobry P/E na GPW? Generalnie wartość poniżej 10 uznawana jest za niską i może sugerować niedowartościowanie, wartości 10-20 to poziomy umiarkowane, a powyżej 20 wskazują na spółkę relatywnie drogą lub taką, od której rynek oczekuje dynamicznego wzrostu zysków. Weźmy przykład z GPW: jeżeli akcja [PKN Orlen](/spolka/PKN) kosztuje 72 zł, a zysk na akcję wynosi 9 zł, to P/E = 72/9 = 8. Oznacza to, że inwestorzy płacą 8 złotych za każdą złotówkę rocznego zysku, co jest wartością stosunkowo niską i może sugerować okazję inwestycyjną — oczywiście pod warunkiem, że zyski utrzymają się na obecnym poziomie lub wzrosną. Ważne jest rozróżnienie między trailing P/E (opartym na historycznych zyskach z ostatnich 12 miesięcy) a forward P/E (opartym na prognozowanych zyskach), który jest często bardziej przydatny."
     },
     {
       "type": "tip",
@@ -69,7 +81,7 @@
     },
     {
       "type": "paragraph",
-      "text": "P/BV = 1 oznacza, że rynek wycenia spółkę dokładnie na poziomie jej wartości księgowej. Wartość poniżej 1 sugeruje, że spółka jest wyceniana poniżej swojego majątku netto — co może oznaczać okazję lub sygnalizować poważne problemy (np. spodziewane straty). Wartość powyżej 1 oznacza, że inwestorzy widzą dodatkową wartość w spółce — markę, know-how, perspektywy wzrostu. Na GPW banki często notowane są z P/BV w przedziale 0,8-1,5. Przykładowo, jeśli akcja PKO BP kosztuje 56 zł, a wartość księgowa na akcję wynosi 42 zł, to P/BV = 56/42 = 1,33. Oznacza to, że rynek wycenia spółkę o 33% wyżej niż jej wartość księgowa, co dla banku o dobrej rentowności jest uzasadnione. Wskaźnik P/BV jest szczególnie przydatny w sektorze finansowym (banki, ubezpieczyciele), gdzie aktywa są głównie finansowe i łatwe do wyceny."
+      "text": "P/BV = 1 oznacza, że rynek wycenia spółkę dokładnie na poziomie jej wartości księgowej. Wartość poniżej 1 sugeruje, że spółka jest wyceniana poniżej swojego majątku netto — co może oznaczać okazję lub sygnalizować poważne problemy (np. spodziewane straty). Wartość powyżej 1 oznacza, że inwestorzy widzą dodatkową wartość w spółce — markę, know-how, perspektywy wzrostu. Na GPW banki często notowane są z P/BV w przedziale 0,8-1,5. Przykładowo, jeśli akcja [PKO BP](/spolka/PKO) kosztuje 56 zł, a wartość księgowa na akcję wynosi 42 zł, to P/BV = 56/42 = 1,33. Oznacza to, że rynek wycenia spółkę o 33% wyżej niż jej wartość księgowa, co dla banku o dobrej rentowności jest uzasadnione. Wskaźnik P/BV jest szczególnie przydatny w sektorze finansowym (banki, ubezpieczyciele), gdzie aktywa są głównie finansowe i łatwe do wyceny."
     },
     {
       "type": "warning",
@@ -233,31 +245,56 @@
         "questions": [
           {
             "question": "Spółka ma P/E = 8. Co to oznacza?",
-            "options": ["Spółka jest droga", "Inwestorzy płacą 8 zł za 1 zł zysku rocznego", "Spółka wypłaca 8% dywidendy", "Kurs wzrósł o 8%"],
+            "options": [
+              "Spółka jest droga",
+              "Inwestorzy płacą 8 zł za 1 zł zysku rocznego",
+              "Spółka wypłaca 8% dywidendy",
+              "Kurs wzrósł o 8%"
+            ],
             "correct": 1,
             "explanation": "P/E = 8 oznacza, że za każdą złotówkę rocznego zysku spółki inwestorzy płacą 8 złotych. Niski P/E może oznaczać niedowartościowanie."
           },
           {
             "question": "Który wskaźnik mierzy rentowność kapitału własnego?",
-            "options": ["P/E", "EPS", "ROE", "P/BV"],
+            "options": [
+              "P/E",
+              "EPS",
+              "ROE",
+              "P/BV"
+            ],
             "correct": 2,
             "explanation": "ROE (Return on Equity) mierzy ile zysku netto generuje spółka na każdą złotówkę kapitału własnego. ROE powyżej 15% jest uznawane za bardzo dobre."
           },
           {
             "question": "Co oznacza P/BV poniżej 1?",
-            "options": ["Spółka jest przewartościowana", "Rynek wycenia spółkę poniżej jej wartości księgowej", "Spółka ma ujemne zyski", "Spółka nie wypłaca dywidendy"],
+            "options": [
+              "Spółka jest przewartościowana",
+              "Rynek wycenia spółkę poniżej jej wartości księgowej",
+              "Spółka ma ujemne zyski",
+              "Spółka nie wypłaca dywidendy"
+            ],
             "correct": 1,
             "explanation": "P/BV poniżej 1 oznacza, że cena rynkowa akcji jest niższa niż wartość księgowa na akcję. Może to oznaczać okazję lub poważne problemy spółki."
           },
           {
             "question": "EPS spółki wynosi 5 zł, a cena akcji 60 zł. Ile wynosi P/E?",
-            "options": ["5", "12", "55", "65"],
+            "options": [
+              "5",
+              "12",
+              "55",
+              "65"
+            ],
             "correct": 1,
             "explanation": "P/E = Cena / EPS = 60 / 5 = 12. Inwestorzy płacą 12-krotność rocznego zysku na akcję."
           },
           {
             "question": "Wysoki wskaźnik Dług/EBITDA może oznaczać:",
-            "options": ["Spółka jest bardzo rentowna", "Spółka jest bezpieczna finansowo", "Spółka może mieć problemy ze spłatą zadłużenia", "Spółka wypłaca wysokie dywidendy"],
+            "options": [
+              "Spółka jest bardzo rentowna",
+              "Spółka jest bezpieczna finansowo",
+              "Spółka może mieć problemy ze spłatą zadłużenia",
+              "Spółka wypłaca wysokie dywidendy"
+            ],
             "correct": 2,
             "explanation": "Wysoki Dług/EBITDA (powyżej 4-5) oznacza, że spółka potrzebowałaby wielu lat zysku operacyjnego do spłaty zadłużenia, co jest ryzykowne."
           }

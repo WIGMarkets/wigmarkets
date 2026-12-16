@@ -44,14 +44,24 @@ export default function CompareStocksPage({ theme, liveStocks = [], prices = {},
   const a = stockMap.get(parsed[0]) || stockMap.get("PKO");
   const b = stockMap.get(parsed[1]) || stockMap.get("PEO");
 
+  const canonicalPairs = useMemo(() => new Set(POPULAR_COMPARE_PAIRS.map(p => p.pair)), []);
+  const pairLower = pair ? pair.toLowerCase() : null;
+  const isCanonicalPair = !pairLower || canonicalPairs.has(pairLower);
+
+  const rawPairTitle = `${a.name} (${a.ticker}) vs ${b.name} (${b.ticker}) | WIGmarkets.pl`;
+  const pairTitle = rawPairTitle.length <= 65
+    ? rawPairTitle
+    : `${a.ticker} vs ${b.ticker} — porównanie spółek GPW | WIGmarkets.pl`;
+
   useSEO({
-    path: pair ? `/porownaj/${pair.toLowerCase()}` : "/porownaj",
-    title: pair
-      ? `${a.name} (${a.ticker}) vs ${b.name} (${b.ticker}) — porównanie spółek GPW | WIGmarkets.pl`
-      : "Porównywarka spółek GPW — zestawienie wskaźników 1 na 1 | WIGmarkets.pl",
-    description: pair
+    path: pairLower ? `/porownaj/${pairLower}` : "/porownaj",
+    title: pairLower
+      ? pairTitle
+      : "Porównywarka spółek GPW — zestawienie 1 na 1 | WIGmarkets.pl",
+    description: pairLower
       ? `Porównanie akcji ${a.name} (${a.ticker}) i ${b.name} (${b.ticker}): kurs, zmiana 24h/7d, kapitalizacja, wskaźnik P/E oraz stopa dywidendy.`
       : "Porównaj dwie dowolne spółki z GPW w Warszawie obok siebie: kursy, kapitalizacja, P/E, dywidendy i stopy zwrotu.",
+    robots: isCanonicalPair ? undefined : "noindex, follow",
   });
 
   const handleCompare = (nextA, nextB) => {

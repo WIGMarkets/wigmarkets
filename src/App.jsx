@@ -7,7 +7,6 @@ import { STOCKS, COMMODITIES, FOREX } from "./data/stocks.js";
 import { GPW_COMPANIES } from "./data/gpw-companies.js";
 import { loadAlerts, usePriceAlerts } from "./hooks/usePriceAlerts.js";
 import { useIsMobile } from "./hooks/useIsMobile.js";
-import HomePage from "./pages/HomePage.jsx";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
 import Navbar from "./components/layout/Navbar.jsx";
 import Footer from "./components/layout/Footer.jsx";
@@ -19,7 +18,9 @@ import MarqueeTicker from "./components/MarqueeTicker.jsx";
 
 const GPW_BY_TICKER = Object.fromEntries(GPW_COMPANIES.map(c => [c.ticker, c]));
 
-// ── Lazy-loaded pages (code splitting) ──────────────────────────────────────
+// ── Lazy-loaded pages (code splitting — HomePage is lazy so content/calculator routes skip dashboard bundle)
+const LazyHomePage = lazy(() => import("./pages/HomePage.jsx"));
+const LazyStocksDirectoryPage = lazy(() => import("./pages/StocksDirectoryPage.jsx"));
 
 const LazyStockPageRoute = lazy(() =>
   import("./pages/StockDetailPage.jsx").then(m => ({ default: m.StockPageRoute }))
@@ -198,28 +199,54 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isMobile]);
 
-  // Fetch key macro anchors (EURPLN, USDPLN, Gold) once for top market tape
+  const isContentOnlyRoute = useMemo(() => {
+    const p = location.pathname;
+    return (
+      p.startsWith("/edukacja") ||
+      p.startsWith("/kalkulator") ||
+      p.startsWith("/obligacje") ||
+      p.startsWith("/o-nas") ||
+      p.startsWith("/redakcja") ||
+      p.startsWith("/autor") ||
+      p.startsWith("/metodologia") ||
+      p.startsWith("/kontakt") ||
+      p.startsWith("/polityka-prywatnosci") ||
+      p.startsWith("/regulamin") ||
+      p.startsWith("/raporty") ||
+      p.startsWith("/ipo") ||
+      p.startsWith("/kalendarz-")
+    );
+  }, [location.pathname]);
+
+  // Fetch key macro anchors (EURPLN, USDPLN, Gold) once for top market tape (deferred on pure content routes for CWV)
   useEffect(() => {
     let cancelled = false;
-    fetchBulk(["eurpln", "usdpln", "xau"]).then((bulk) => {
-      if (cancelled || !bulk) return;
-      const map = { eurpln: "EURPLN", usdpln: "USDPLN", xau: "XAU" };
-      const np = {};
-      const nc = {};
-      for (const [sym, ticker] of Object.entries(map)) {
-        const d = bulk[sym];
-        if (d?.close) {
-          np[ticker] = d.close;
-          nc[ticker] = { change24h: d.change24h ?? 0, change7d: d.change7d ?? 0 };
+    const run = () => {
+      fetchBulk(["eurpln", "usdpln", "xau"]).then((bulk) => {
+        if (cancelled || !bulk) return;
+        const map = { eurpln: "EURPLN", usdpln: "USDPLN", xau: "XAU" };
+        const np = {};
+        const nc = {};
+        for (const [sym, ticker] of Object.entries(map)) {
+          const d = bulk[sym];
+          if (d?.close) {
+            np[ticker] = d.close;
+            nc[ticker] = { change24h: d.change24h ?? 0, change7d: d.change7d ?? 0 };
+          }
         }
-      }
-      if (Object.keys(np).length) {
-        setPrices(prev => ({ ...np, ...prev }));
-        setChanges(prev => ({ ...nc, ...prev }));
-      }
-    });
+        if (Object.keys(np).length) {
+          setPrices(prev => ({ ...np, ...prev }));
+          setChanges(prev => ({ ...nc, ...prev }));
+        }
+      });
+    };
+    if (isContentOnlyRoute) {
+      const t = setTimeout(run, 2500);
+      return () => { cancelled = true; clearTimeout(t); };
+    }
+    run();
     return () => { cancelled = true; };
-  }, []);
+  }, [isContentOnlyRoute]);
 
   // Theme persistence
   useEffect(() => {
@@ -281,12 +308,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (isContentOnlyRoute) return;
     fetchDynamicList().then(applyScreenerData);
     const interval = setInterval(() => {
       fetchDynamicList().then(applyScreenerData);
     }, 120_000); // 2 minutes
     return () => clearInterval(interval);
-  }, [applyScreenerData]);
+  }, [applyScreenerData, isContentOnlyRoute]);
 
   // Refresh GPW indices — uses dedicated /api/indices endpoint
   // with retry logic and host failover (query1 → query2)
@@ -299,6 +327,10 @@ export default function App() {
         indicesLoaded.current = true;
       }
     };
+    if (isContentOnlyRoute) {
+      const deferTimer = setTimeout(load, 2000);
+      return () => clearTimeout(deferTimer);
+    }
     load();
     const interval = setInterval(load, 60000);
     // Timeout: if indices haven't loaded after 15s, set fallback data
@@ -313,10 +345,11 @@ export default function App() {
       }
     }, 15000);
     return () => { clearInterval(interval); clearTimeout(timeout); };
-  }, []);
+  }, [isContentOnlyRoute]);
 
   // World indices
   useEffect(() => {
+    if (isContentOnlyRoute) return;
     const worldDefs = [
       { name: "S&P 500",    stooq: "sp500"  },
       { name: "NASDAQ",     stooq: "nasdaq" },
@@ -345,7 +378,7 @@ export default function App() {
     loadWorld();
     const worldInterval = setInterval(loadWorld, 60000);
     return () => clearInterval(worldInterval);
-  }, []);
+  }, [isContentOnlyRoute]);
 
   const navigateToStock = useCallback((stock) => {
     navigate(`/spolka/${stock.ticker}`);
@@ -387,6 +420,7 @@ export default function App() {
       <div style={{ flex: 1 }}>
         <Suspense fallback={<PageFallback />}>
           <Routes>
+            <Route path="/spolki" element={<LazyStocksDirectoryPage theme={theme} />} />
             <Route path="/spolka/:ticker/analiza" element={<LazyStockAnalysisPage theme={theme} />} />
             <Route path="/spolka/:ticker/:subtab" element={<LazyStockSubPage theme={theme} prices={prices} changes={changes} liveStocks={liveStocks} />} />
             <Route path="/analizy" element={<LazyAnalysesListPage theme={theme} />} />
@@ -456,9 +490,10 @@ export default function App() {
             <Route path="/edukacja" element={<LazyEdukacjaHome theme={theme} />} />
             <Route path="/edukacja/slowniczek" element={<LazyGlossaryList theme={theme} />} />
             <Route path="/edukacja/slowniczek/:slug" element={<LazyGlossaryTerm theme={theme} />} />
+            <Route path="/edukacja/obligacje-skarbowe-2026" element={<Navigate to="/edukacja/obligacje-skarbowe" replace />} />
             <Route path="/edukacja/:slug" element={<LazyEdukacjaSlugRoute theme={theme} />} />
             <Route path="/" element={
-              <HomePage
+              <LazyHomePage
                 theme={theme} darkMode={darkMode} setDarkMode={setDarkMode} bgGradient={bgGradient}
                 prices={prices} setPrices={setPrices} changes={changes} setChanges={setChanges}
                 watchlist={watchlist} toggleWatch={toggleWatch}

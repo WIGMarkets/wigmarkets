@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
 import { useSEO, SITE_URL } from "../lib/seo.js";
-import { PUBLISHER, AUTHORS } from "../config/editorial.js";
+import { PUBLISHER, AUTHORS, buildPublisherJsonLd } from "../config/editorial.js";
 import { GPW_COMPANIES } from "../data/gpw-companies.js";
 import Icon from "../components/edukacja/Icon.jsx";
 
 export default function AboutPage({ theme }) {
   useSEO({
     path: "/o-nas",
-    title: "O WIGmarkets.pl — misja, standardy redakcyjne i źródła danych",
-    description: "Poznaj WIGmarkets.pl: polski portal giełdowy i finansowy z notowaniami 391 spółek GPW, kursami NBP, ETF-ami, analizami i kalkulatorami.",
+    title: "O WIGmarkets.pl — misja, standardy i źródła | WIGmarkets.pl",
+    description: `Poznaj WIGmarkets.pl: niezależny polski portal giełdowy z notowaniami ${GPW_COMPANIES.length} spółek GPW, kursami NBP, ETF-ami, analizami i kalkulatorami.`,
   });
 
   const cardStyle = {
@@ -25,12 +25,15 @@ export default function AboutPage({ theme }) {
     name: "O WIGmarkets.pl",
     url: `${SITE_URL}/o-nas`,
     mainEntity: {
-      "@type": "Organization",
-      name: PUBLISHER.name,
-      url: SITE_URL,
+      ...buildPublisherJsonLd(),
       email: PUBLISHER.email,
       foundingDate: String(PUBLISHER.foundedYear),
       description: PUBLISHER.mission,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: PUBLISHER.city,
+        addressCountry: "PL",
+      },
     },
   };
 

@@ -1,7 +1,7 @@
 {
   "slug": "wig20-mwig40-swig80",
   "title": "WIG20 vs mWIG40 vs sWIG80 — czym się różnią indeksy",
-  "metaTitle": "WIG20, mWIG40, sWIG80 — różnice i jak inwestować | WIGmarkets.pl",
+  "metaTitle": "WIG20, mWIG40, sWIG80 — różnice indeksów",
   "metaDescription": "Wyjaśniamy czym różnią się indeksy WIG20, mWIG40 i sWIG80. Które spółki wchodzą w skład, jak są ważone i jak w nie inwestować przez ETF.",
   "category": "podstawy",
   "author": "Redakcja WIGmarkets",
@@ -27,7 +27,7 @@
   ],
   "ctaType": "screener",
   "ctaText": "Sprawdź skład i notowania indeksów GPW",
-  "ctaLink": "/",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "heading",
@@ -36,7 +36,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Giełda Papierów Wartościowych w Warszawie (GPW) uruchomiła swoją działalność w 1991 roku po transformacji ustrojowej Polski. Pierwszym indeksem był WIG (Warszawski Indeks Giełdowy), który zaczął być obliczany od 16 kwietnia 1991 roku z bazą 1000 punktów. WIG jest najstarszym i najszerszym polskim indeksem giełdowym — obejmuje wszystkie spółki krajowe notowane na Głównym Rynku GPW spełniające minimalne kryteria płynności. W miarę jak polska giełda rosła i dojrzewała, pojawiła się potrzeba stworzenia indeksów segmentowych, które lepiej odzwierciedlałyby zachowanie różnych segmentów rynku. WIG20 pojawił się w 1994 roku, grupując 20 największych i najbardziej płynnych spółek. W 1997 roku uruchomiono MIDWIG (poprzednik mWIG40), a w 2004 roku zastąpiono go mWIG40. Indeks sWIG80 zadebiutował w 2007 roku, zastępując WIRR. Dziś polska giełda dysponuje bogatym ekosystemem indeksów, w tym branżowymi (WIG-Banki, WIG-Energia, WIG-Nieruchomości), indeksem dywidendowym WIGdiv oraz indeksami ESG i technologicznymi."
+      "text": "Giełda Papierów Wartościowych w Warszawie (GPW) uruchomiła swoją działalność w 1991 roku po transformacji ustrojowej Polski. Pierwszym indeksem był WIG (Warszawski Indeks Giełdowy), który zaczął być obliczany od 16 kwietnia 1991 roku z bazą 1000 punktów. WIG jest najstarszym i najszerszym polskim indeksem giełdowym — obejmuje wszystkie spółki krajowe notowane na Głównym Rynku GPW spełniające minimalne kryteria płynności. W miarę jak polska giełda rosła i dojrzewała, pojawiła się potrzeba stworzenia indeksów segmentowych, które lepiej odzwierciedlałyby zachowanie różnych segmentów rynku. [WIG20](/indeksy/wig20) pojawił się w 1994 roku, grupując 20 największych i najbardziej płynnych spółek. W 1997 roku uruchomiono MIDWIG (poprzednik mWIG40), a w 2004 roku zastąpiono go mWIG40. Indeks sWIG80 zadebiutował w 2007 roku, zastępując WIRR. Dziś polska giełda dysponuje bogatym ekosystemem indeksów, w tym branżowymi (WIG-Banki, WIG-Energia, WIG-Nieruchomości), indeksem dywidendowym WIGdiv oraz indeksami ESG i technologicznymi."
     },
     {
       "type": "heading",
@@ -45,7 +45,7 @@
     },
     {
       "type": "paragraph",
-      "text": "WIG (Warszawski Indeks Giełdowy) to główny indeks cenowo-dochodowy GPW — uwzględnia zarówno zmiany cen akcji, jak i dochody z dywidend, prawa poboru i inne dochody. Obejmuje wszystkie polskie spółki notowane na Rynku Głównym GPW, które spełniają warunki uczestnictwa dotyczące minimalnej kapitalizacji i płynności. Liczba spółek w WIG wynosi ponad 300 i zmienia się w zależności od wejść i wyjść z giełdy. WIG jest indeksem ważonym kapitalizacją wolną (free-float), co oznacza, że pod uwagę brana jest tylko ta część akcji, która realnie jest w obrocie, a nie całkowita liczba akcji — blokady strategiczne czy akcje w rękach Skarbu Państwa są wykluczone. WIG służy głównie jako benchmark dla szerokiego rynku i jest bazą dla wielu statystyk dotyczących polskiej giełdy. Z uwagi na swoją szerokość i niską płynność wielu składników, WIG jest rzadziej stosowany jako benchmark przez instytucje inwestycyjne niż WIG20 lub mWIG40. Inwestorzy indywidualni często posługują się WIG jako ogólnym wskaźnikiem koniunktury na polskiej giełdzie."
+      "text": "WIG (Warszawski Indeks Giełdowy) to główny indeks cenowo-dochodowy GPW — uwzględnia zarówno zmiany cen akcji, jak i dochody z dywidend, prawa poboru i inne dochody. Obejmuje wszystkie polskie spółki notowane na Rynku Głównym GPW, które spełniają warunki uczestnictwa dotyczące minimalnej kapitalizacji i płynności. Liczba spółek w WIG wynosi ponad 300 i zmienia się w zależności od wejść i wyjść z giełdy. WIG jest indeksem ważonym kapitalizacją wolną (free-float), co oznacza, że pod uwagę brana jest tylko ta część akcji, która realnie jest w obrocie, a nie całkowita liczba akcji — blokady strategiczne czy akcje w rękach Skarbu Państwa są wykluczone. WIG służy głównie jako benchmark dla szerokiego rynku i jest bazą dla wielu statystyk dotyczących polskiej giełdy. Z uwagi na swoją szerokość i niską płynność wielu składników, WIG jest rzadziej stosowany jako benchmark przez instytucje inwestycyjne niż WIG20 lub [mWIG40](/indeksy/mwig40). Inwestorzy indywidualni często posługują się WIG jako ogólnym wskaźnikiem koniunktury na polskiej giełdzie."
     },
     {
       "type": "heading",
@@ -54,7 +54,7 @@
     },
     {
       "type": "paragraph",
-      "text": "WIG20 to flagowy indeks GPW, skupiający 20 największych i najbardziej płynnych spółek notowanych na Rynku Głównym. Jest indeksem cenowym (nie uwzględnia dywidend) i ważonym kapitalizacją z korektą o free-float. Wprowadzono limit wagowy — żadna spółka nie może stanowić więcej niż 15% indeksu, co zapobiega dominacji jednego podmiotu. W skład WIG20 wchodzą polskie blue chipy: PKO BP (największy bank w Polsce), PKN Orlen (jeden z największych koncernów paliwowych w regionie CEE), Allegro (największa platforma e-commerce w Polsce), KGHM (globalny producent miedzi i srebra), PZU (największa firma ubezpieczeniowa w Polsce), Pekao (drugi co do wielkości bank w Polsce), Dino Polska (dynamicznie rosnąca sieć supermarketów), mBank, LPP, CD Projekt, Cyfrowy Polsat i inne. WIG20 jest najpopularniejszym benchmarkiem dla instytucji inwestycyjnych i jest śledzony przez Beta ETF WIG20TR oraz kontrakty futures WIG20 notowane na GPW. Wysoka płynność i przejrzystość składu sprawiają, że WIG20 jest preferowanym indeksem dla aktywnych inwestorów i funduszy instytucjonalnych."
+      "text": "WIG20 to flagowy indeks GPW, skupiający 20 największych i najbardziej płynnych spółek notowanych na Rynku Głównym. Jest indeksem cenowym (nie uwzględnia dywidend) i ważonym kapitalizacją z korektą o free-float. Wprowadzono limit wagowy — żadna spółka nie może stanowić więcej niż 15% indeksu, co zapobiega dominacji jednego podmiotu. W skład WIG20 wchodzą polskie blue chipy: [PKO BP](/spolka/PKO) (największy bank w Polsce), PKN Orlen (jeden z największych koncernów paliwowych w regionie CEE), Allegro (największa platforma e-commerce w Polsce), KGHM (globalny producent miedzi i srebra), PZU (największa firma ubezpieczeniowa w Polsce), Pekao (drugi co do wielkości bank w Polsce), Dino Polska (dynamicznie rosnąca sieć supermarketów), mBank, LPP, CD Projekt, Cyfrowy Polsat i inne. WIG20 jest najpopularniejszym benchmarkiem dla instytucji inwestycyjnych i jest śledzony przez Beta ETF WIG20TR oraz kontrakty futures WIG20 notowane na GPW. Wysoka płynność i przejrzystość składu sprawiają, że WIG20 jest preferowanym indeksem dla aktywnych inwestorów i funduszy instytucjonalnych."
     },
     {
       "type": "list",
@@ -79,7 +79,7 @@
     },
     {
       "type": "paragraph",
-      "text": "mWIG40 (medium WIG40) obejmuje 40 spółek o średniej kapitalizacji, które pod względem płynności i kapitalizacji plasują się bezpośrednio po spółkach z WIG20. Indeks ten jest indeksem dochodowym — uwzględnia dywidendy i prawa do akcji, w przeciwieństwie do WIG20, który jest indeksem cenowym. mWIG40 zawiera spółki z wielu branż: bankowość i finanse (np. Alior Bank, Handlowy, ING Bank Śląski), retail i konsumpcja, producenci przemysłowi, deweloperzy nieruchomości, spółki energetyczne i mediowe. Indeks ten jest często uważany za potencjalnie bardziej atrakcyjny inwestycyjnie niż WIG20, gdyż spółki średnie mają zazwyczaj większy potencjał wzrostu niż giganci z WIG20, przy jednoczesnej lepszej płynności niż małe spółki z sWIG80. Historycznie mWIG40 miał okresy znacznie lepszych stóp zwrotu niż WIG20, ale też okresy gorszych wyników. Możliwość bezpośredniego inwestowania w mWIG40 przez ETF (Beta ETF mWIG40TR) jest dostępna od kilku lat i przyciąga rosnące zainteresowanie inwestorów szukających ekspozycji na polskie spółki wzrostowe średniej wielkości."
+      "text": "mWIG40 (medium WIG40) obejmuje 40 spółek o średniej kapitalizacji, które pod względem płynności i kapitalizacji plasują się bezpośrednio po spółkach z WIG20. Indeks ten jest indeksem dochodowym — uwzględnia dywidendy i prawa do akcji, w przeciwieństwie do WIG20, który jest indeksem cenowym. mWIG40 zawiera spółki z wielu branż: bankowość i finanse (np. Alior Bank, Handlowy, ING Bank Śląski), retail i konsumpcja, producenci przemysłowi, deweloperzy nieruchomości, spółki energetyczne i mediowe. Indeks ten jest często uważany za potencjalnie bardziej atrakcyjny inwestycyjnie niż WIG20, gdyż spółki średnie mają zazwyczaj większy potencjał wzrostu niż giganci z WIG20, przy jednoczesnej lepszej płynności niż małe spółki z [sWIG80](/indeksy/swig80). Historycznie mWIG40 miał okresy znacznie lepszych stóp zwrotu niż WIG20, ale też okresy gorszych wyników. Możliwość bezpośredniego inwestowania w mWIG40 przez ETF (Beta ETF mWIG40TR) jest dostępna od kilku lat i przyciąga rosnące zainteresowanie inwestorów szukających ekspozycji na polskie spółki wzrostowe średniej wielkości."
     },
     {
       "type": "heading",
@@ -88,7 +88,7 @@
     },
     {
       "type": "paragraph",
-      "text": "sWIG80 (small WIG80) obejmuje 80 spółek o małej kapitalizacji, które w rankingu płynności i wielkości plasują się po spółkach z WIG20 i mWIG40. Jest to segment rynku o największym potencjale wzrostu, ale też największym ryzyku — małe spółki są bardziej podatne na kryzysy gospodarcze, mają mniejsze możliwości finansowe i są mniej dywersyfikowane. Wiele spółek z sWIG80 to liderzy w niszowych segmentach rynku, dynamicznie rozwijające się firmy rodzinne lub spółki, które jeszcze nie urosły do poziomu mWIG40. Niska płynność wielu składników sWIG80 sprawia, że ceny mogą być bardziej podatne na manipulację i gwałtowne wahania — szeroki spread bid-ask to norma, a duże zlecenia mogą znacząco wpłynąć na kurs. Analiza techniczna jest mniej wiarygodna dla spółek z sWIG80 ze względu na małe wolumeny. Z drugiej strony, wielu doświadczonych inwestorów indywidualnych specjalizuje się właśnie w tym segmencie, szukając perełek, które mogą wielokrotnie wzrosnąć w ciągu kilku lat — to segment, gdzie staranny stock-picking może przynieść ponadprzeciętne zyski niedostępne dla dużych instytucji."
+      "text": "sWIG80 (small WIG80) obejmuje 80 spółek o małej kapitalizacji, które w rankingu płynności i wielkości plasują się po spółkach z WIG20 i mWIG40. Jest to segment rynku o największym potencjale wzrostu, ale też największym ryzyku — małe spółki są bardziej podatne na kryzysy gospodarcze, mają mniejsze możliwości finansowe i są mniej dywersyfikowane. Wiele spółek z sWIG80 to liderzy w niszowych segmentach rynku, dynamicznie rozwijające się firmy rodzinne lub spółki, które jeszcze nie urosły do poziomu mWIG40. Niska płynność wielu składników sWIG80 sprawia, że ceny mogą być bardziej podatne na manipulację i gwałtowne wahania — szeroki spread bid-ask to norma, a duże zlecenia mogą znacząco wpłynąć na kurs. [Analiza techniczna](/edukacja/analiza-techniczna-podstawy) jest mniej wiarygodna dla spółek z sWIG80 ze względu na małe wolumeny. Z drugiej strony, wielu doświadczonych inwestorów indywidualnych specjalizuje się właśnie w tym segmencie, szukając perełek, które mogą wielokrotnie wzrosnąć w ciągu kilku lat — to segment, gdzie staranny stock-picking może przynieść ponadprzeciętne zyski niedostępne dla dużych instytucji."
     },
     {
       "type": "heading",

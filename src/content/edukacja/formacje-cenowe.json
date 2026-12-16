@@ -1,8 +1,8 @@
 {
   "slug": "formacje-cenowe",
   "title": "Formacje cenowe — rozpoznawanie wzorców na wykresach giełdowych",
-  "metaTitle": "Formacje cenowe na giełdzie — kompletny przewodnik | WIGmarkets.pl",
-  "metaDescription": "Poznaj najważniejsze formacje cenowe: głowa i ramiona, podwójny szczyt, trójkąty, flagi, kliny i inne. Praktyczny poradnik rozpoznawania wzorców na wykresach GPW.",
+  "metaTitle": "Formacje cenowe na giełdzie — poradnik",
+  "metaDescription": "Poznaj najważniejsze formacje cenowe: głowa i ramiona, podwójny szczyt, trójkąty, flagi, kliny i inne. Praktyczny poradnik rozpoznawania wzorców na.",
   "category": "analiza",
   "author": "Redakcja WIGmarkets",
   "publishDate": "2026-02-26",
@@ -28,7 +28,7 @@
   ],
   "ctaType": "screener",
   "ctaText": "Analizuj wykresy spółek GPW w screenerze",
-  "ctaLink": "/",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "heading",
@@ -37,7 +37,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Formacje cenowe (ang. chart patterns) to powtarzalne wzorce, które pojawiają się na wykresach cen akcji, indeksów, surowców i innych instrumentów finansowych. Są jednym z najstarszych i najbardziej intuicyjnych narzędzi analizy technicznej — bazują na obserwacji, że uczestnicy rynku w podobnych sytuacjach zachowują się w zbliżony sposób, co prowadzi do powstawania rozpoznawalnych kształtów na wykresach. Każda formacja cenowa opowiada pewną historię o równowadze sił między kupującymi (bykami) a sprzedającymi (niedźwiedziami). Formacja głowy i ramion, na przykład, pokazuje stopniowe wyczerpywanie się siły kupujących i przejmowanie kontroli przez sprzedających. Trójkąt zwyżkujący ilustruje narastającą presję popytu przy stałym poziomie oporu. Rozpoznawanie tych wzorców pozwala inwestorowi antycypować potencjalne ruchy cenowe i podejmować lepiej uzasadnione decyzje inwestycyjne. Na Giełdzie Papierów Wartościowych w Warszawie formacje cenowe są szeroko stosowane — od blue chipów z WIG20, gdzie duża płynność zapewnia wiarygodność sygnałów, po spółki ze średnich indeksów."
+      "text": "Formacje cenowe (ang. chart patterns) to powtarzalne wzorce, które pojawiają się na wykresach cen akcji, indeksów, surowców i innych instrumentów finansowych. Są jednym z najstarszych i najbardziej intuicyjnych narzędzi analizy technicznej — bazują na obserwacji, że uczestnicy rynku w podobnych sytuacjach zachowują się w zbliżony sposób, co prowadzi do powstawania rozpoznawalnych kształtów na wykresach. Każda formacja cenowa opowiada pewną historię o równowadze sił między kupującymi (bykami) a sprzedającymi (niedźwiedziami). Formacja głowy i ramion, na przykład, pokazuje stopniowe wyczerpywanie się siły kupujących i przejmowanie kontroli przez sprzedających. Trójkąt zwyżkujący ilustruje narastającą presję popytu przy stałym poziomie oporu. Rozpoznawanie tych wzorców pozwala inwestorowi antycypować potencjalne ruchy cenowe i podejmować lepiej uzasadnione decyzje inwestycyjne. Na Giełdzie Papierów Wartościowych w Warszawie formacje cenowe są szeroko stosowane — od blue chipów z [WIG20](/indeksy/wig20), gdzie duża płynność zapewnia wiarygodność sygnałów, po spółki ze średnich indeksów."
     },
     {
       "type": "heading",
@@ -81,7 +81,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Istnieje również odwrócona formacja głowy i ramion (Inverse Head & Shoulders), która jest lustrzanym odbiciem klasycznej formacji i sygnalizuje odwrócenie trendu spadkowego. Składa się z trzech dołków — lewego ramienia, głowy (najgłębszy dołek) i prawego ramienia — z linią szyi łączącą dwa szczyty między nimi. Sygnał kupna pojawia się po wybiciu ponad linię szyi. Na GPW formacje głowy i ramion są stosunkowo częste na interwale dziennym dla spółek z WIG20 i mWIG40, szczególnie po dłuższych trendach trwających kilka miesięcy. Warto pamiętać, że linia szyi nie musi być idealnie pozioma — lekko nachylona linia szyi jest akceptowalna i nawet częstsza w praktyce."
+      "text": "Istnieje również odwrócona formacja głowy i ramion (Inverse Head & Shoulders), która jest lustrzanym odbiciem klasycznej formacji i sygnalizuje odwrócenie trendu spadkowego. Składa się z trzech dołków — lewego ramienia, głowy (najgłębszy dołek) i prawego ramienia — z linią szyi łączącą dwa szczyty między nimi. Sygnał kupna pojawia się po wybiciu ponad linię szyi. Na GPW formacje głowy i ramion są stosunkowo częste na interwale dziennym dla spółek z WIG20 i [mWIG40](/indeksy/mwig40), szczególnie po dłuższych trendach trwających kilka miesięcy. Warto pamiętać, że linia szyi nie musi być idealnie pozioma — lekko nachylona linia szyi jest akceptowalna i nawet częstsza w praktyce."
     },
     {
       "type": "tip",
@@ -172,7 +172,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Warto jednak podkreślić, że cele cenowe wyznaczone metodą mierzonego ruchu to szacunki, a nie gwarancje. Cena może nie dojść do celu, może go przekroczyć, albo ruch może zostać przerwany przez inne czynniki — np. ważny poziom oporu lub wsparcia, który nie był widoczny w samej formacji. Dlatego doświadczeni inwestorzy traktują te poziomy jako orientacyjne cele, przy których rozważają zamknięcie lub redukcję pozycji, a nie jako żelazne punkty wyjścia. Dobrą praktyką jest również stosowanie wielopoziomowych celów — np. zamknięcie 1/3 pozycji przy 50% zasięgu formacji, kolejnej 1/3 przy 100% zasięgu i ostatniej części z ruchomym zleceniem stop-loss (trailing stop). To pozwala zabezpieczyć część zysku, jednocześnie dając szansę na skorzystanie z ewentualnie większego ruchu."
+      "text": "Warto jednak podkreślić, że cele cenowe wyznaczone metodą mierzonego ruchu to szacunki, a nie gwarancje. Cena może nie dojść do celu, może go przekroczyć, albo ruch może zostać przerwany przez inne czynniki — np. ważny poziom oporu lub wsparcia, który nie był widoczny w samej formacji. Dlatego doświadczeni inwestorzy traktują te poziomy jako orientacyjne cele, przy których rozważają zamknięcie lub redukcję pozycji, a nie jako żelazne punkty wyjścia. Dobrą praktyką jest również stosowanie wielopoziomowych celów — np. zamknięcie 1/3 pozycji przy 50% zasięgu formacji, kolejnej 1/3 przy 100% zasięgu i ostatniej części z ruchomym zleceniem [stop-loss](/edukacja/stop-loss-take-profit) (trailing stop). To pozwala zabezpieczyć część zysku, jednocześnie dając szansę na skorzystanie z ewentualnie większego ruchu."
     },
     {
       "type": "heading",
@@ -220,7 +220,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Giełda Papierów Wartościowych w Warszawie ma swoją specyfikę, która wpływa na skuteczność formacji cenowych. Po pierwsze, płynność — na spółkach z WIG20 formacje działają najbardziej wiarygodnie, ponieważ duże wolumeny zapewniają, że ruchy cenowe odzwierciedlają rzeczywiste zmiany w podaży i popycie. Na mWIG40 wiarygodność jest nadal dobra, choć zdarzają się fałszywe sygnały. Na sWIG80 i NewConnect formacje należy traktować z dużo większą ostrożnością — niska płynność może prowadzić do łatwych manipulacji kursem i fałszywych wybić. Po drugie, sezonowość — na GPW obserwuje się cykliczne wzorce (efekt stycznia, rajd świąteczny, wyprzedaże majowe), które mogą wpływać na interpretację formacji. Po trzecie, korelacja z rynkami globalnymi — nagłe ruchy na Wall Street czy działania Europejskiego Banku Centralnego mogą unieważnić nawet najlepiej wyglądającą formację na polskiej spółce."
+      "text": "Giełda Papierów Wartościowych w Warszawie ma swoją specyfikę, która wpływa na skuteczność formacji cenowych. Po pierwsze, płynność — na spółkach z WIG20 formacje działają najbardziej wiarygodnie, ponieważ duże wolumeny zapewniają, że ruchy cenowe odzwierciedlają rzeczywiste zmiany w podaży i popycie. Na mWIG40 wiarygodność jest nadal dobra, choć zdarzają się fałszywe sygnały. Na [sWIG80](/indeksy/swig80) i NewConnect formacje należy traktować z dużo większą ostrożnością — niska płynność może prowadzić do łatwych manipulacji kursem i fałszywych wybić. Po drugie, sezonowość — na GPW obserwuje się cykliczne wzorce (efekt stycznia, rajd świąteczny, wyprzedaże majowe), które mogą wpływać na interpretację formacji. Po trzecie, korelacja z rynkami globalnymi — nagłe ruchy na Wall Street czy działania Europejskiego Banku Centralnego mogą unieważnić nawet najlepiej wyglądającą formację na polskiej spółce."
     },
     {
       "type": "paragraph",
@@ -242,7 +242,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Formacje cenowe to potężne narzędzie w arsenale analityka technicznego, ale ich skuteczność zależy od dyscypliny i metodycznego podejścia. Zapamiętaj kluczowe zasady: zawsze identyfikuj wcześniejszy trend zanim szukasz formacji odwrócenia, wymagaj potwierdzenia wolumenem, stosuj zarządzanie ryzykiem ze zleceniami stop-loss, nie handluj przed pełnym ukształtowaniem się formacji i wybiciem, szacuj zasięg ruchu metodą mierzonego ruchu, ale bądź elastyczny. Formacje cenowe najlepiej działają w połączeniu z innymi narzędziami analizy technicznej — wskaźnikami impetu (RSI, MACD), średnimi kroczącymi i analizą wolumenu. Na GPW szczególną uwagę zwracaj na płynność — im większa spółka i wyższe obroty, tym bardziej wiarygodne są sygnały płynące z formacji cenowych. Z czasem i praktyką rozpoznawanie wzorców stanie się dla Ciebie intuicyjne — ale nigdy nie pozwól, by intuicja zastąpiła systematyczną analizę i dyscyplinę inwestycyjną."
+      "text": "Formacje cenowe to potężne narzędzie w arsenale analityka technicznego, ale ich skuteczność zależy od dyscypliny i metodycznego podejścia. Zapamiętaj kluczowe zasady: zawsze identyfikuj wcześniejszy trend zanim szukasz formacji odwrócenia, wymagaj potwierdzenia wolumenem, stosuj zarządzanie ryzykiem ze zleceniami stop-loss, nie handluj przed pełnym ukształtowaniem się formacji i wybiciem, szacuj zasięg ruchu metodą mierzonego ruchu, ale bądź elastyczny. Formacje cenowe najlepiej działają w połączeniu z innymi narzędziami [analizy technicznej](/edukacja/analiza-techniczna-podstawy) — wskaźnikami impetu (RSI, MACD), średnimi kroczącymi i analizą wolumenu. Na GPW szczególną uwagę zwracaj na płynność — im większa spółka i wyższe obroty, tym bardziej wiarygodne są sygnały płynące z formacji cenowych. Z czasem i praktyką rozpoznawanie wzorców stanie się dla Ciebie intuicyjne — ale nigdy nie pozwól, by intuicja zastąpiła systematyczną analizę i dyscyplinę inwestycyjną."
     }
   ],
   "faq": [

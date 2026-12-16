@@ -5,7 +5,7 @@ export const EDITORIAL_NEWS = [
     summary: "Największe polskie banki oraz KGHM pozostają kluczowymi filarami indeksu WIG20 w końcówce 2026 roku. Sprawdzamy wyceny P/E, oczekiwania dywidendowe oraz sentyment inwestorów.",
     category: "Rynek GPW",
     publishedAt: "2026-12-15T16:45:00+01:00",
-    authorSlug: "marek-kowalczyk",
+    authorSlug: "redakcja-gpw",
     tickers: ["PKO", "PEO", "KGH", "PKN"],
     paragraphs: [
       "Na Giełdzie Papierów Wartościowych w Warszawie końcówka roku upływa pod znakiem selektywnego napływu kapitału do spółek o wysokiej płynności i stabilnych przepływach gotówkowych. Indeks WIG20 utrzymuje się w centrum uwagi inwestorów zagranicznych dzięki relatywnie atrakcyjnym mnożnikom wyceny na tle rynków bazowych.",
@@ -19,7 +19,7 @@ export const EDITORIAL_NEWS = [
     summary: "Osobiste Konto Inwestycyjne (OKI) planowane na 2027 rok wprowadza kwotę wolną od podatku do 100 000 zł. Wyjaśniamy, jak efektywnie łączyć je z IKE oraz IKZE.",
     category: "Podatki i Prawo",
     publishedAt: "2026-12-14T11:20:00+01:00",
-    authorSlug: "tomasz-nowakowski",
+    authorSlug: "zespol-edukacji-i-podatkow",
     tickers: ["XTP", "GPW"],
     paragraphs: [
       "Dla inwestorów indywidualnych na GPW i rynkach ETF nadchodzący 2027 rok przynosi istotną zmianę w architekturze oszczędzania długoterminowego. Obok sprawdzonych kont IKE oraz IKZE pojawia się projekt Osobistego Konta Inwestycyjnego (OKI) z limitem zwolnienia do 100 000 zł.",
@@ -33,7 +33,7 @@ export const EDITORIAL_NEWS = [
     summary: "Przegląd spółek o najdłuższych seriach wypłat dywidendy na GPW — od Kęt i PZU po banki oraz Dom Development.",
     category: "Dywidendy",
     publishedAt: "2026-12-12T09:30:00+01:00",
-    authorSlug: "anna-zielinska",
+    authorSlug: "zespol-analiz-fundamentalnych",
     tickers: ["PZU", "KTY", "DOM", "PKO", "PEO", "XTP"],
     paragraphs: [
       "Inwestowanie dywidendowe na GPW od lat stanowi jedną z najpopularniejszych strategii wśród polskich inwestorów indywidualnych. Wiele spółek z mWIG40 i WIG20 dzieli się zyskiem nieprzerwanie od ponad dekady.",
@@ -47,7 +47,7 @@ export const EDITORIAL_NEWS = [
     summary: "Porównujemy koszty TER, ekspozycję walutową USD/PLN, dywersyfikację geograficzną oraz dostępność w ramach IKE/IKZE.",
     category: "ETF i Świat",
     publishedAt: "2026-12-10T14:00:00+01:00",
-    authorSlug: "tomasz-nowakowski",
+    authorSlug: "zespol-edukacji-i-podatkow",
     tickers: ["ETFBSPXPL", "ETFBW20TR"],
     paragraphs: [
       "Polscy inwestorzy coraz częściej łączą ekspozycję na krajową GPW z globalnymi funduszami ETF notowanymi na giełdach we Frankfurcie i Londynie. Najczęstszy dylemat dotyczy wyboru między indeksem amerykańskim S&P 500 (np. CSPX/SXR8) a koszykiem całego świata FTSE All-World (VWCE).",
@@ -61,7 +61,7 @@ export const EDITORIAL_NEWS = [
     summary: "Wyjaśniamy mechanizm podwójnej ekspozycji przy inwestowaniu w metale szlachetne i akcje amerykańskie z perspektywy złotego.",
     category: "Waluty i Surowce",
     publishedAt: "2026-12-08T10:15:00+01:00",
-    authorSlug: "marek-kowalczyk",
+    authorSlug: "redakcja-gpw",
     tickers: ["KGH"],
     paragraphs: [
       "Cena uncji złota kwotowana jest globalnie w dolarze amerykańskim (XAU/USD). Oznacza to, że polski inwestor kupujący fizyczne złoto lub ETF na ten kruszec w praktyce posiada ekspozycję na dwa czynniki: cenę samego surowca oraz kurs USD/PLN.",
@@ -75,7 +75,7 @@ export const EDITORIAL_NEWS = [
     summary: "Praktyczny poradnik czytania raportów bieżących: szacunki wyników, rekomendacje dywidend, ABB oraz transakcje insiderów.",
     category: "Edukacja rynkowa",
     publishedAt: "2026-12-05T13:40:00+01:00",
-    authorSlug: "anna-zielinska",
+    authorSlug: "zespol-analiz-fundamentalnych",
     tickers: ["PKN", "CDR", "ALE", "LPP"],
     paragraphs: [
       "System ESPI to oficjalny kanał przekazywania informacji poufnych i okresowych przez spółki notowane na głównym rynku GPW. To z niego jako pierwsze trafiają na rynek dane o szacunkowych wynikach kwartalnych, dużych kontraktach, wezwaniach czy projektach uchwał WZA.",
@@ -88,7 +88,7 @@ export const EDITORIAL_NEWS = [
     summary: "Analizujemy konstrukcję oprocentowania stałego (TOS) oraz indeksowanego inflacją (COI, EDO) wraz z kosztem wcześniejszego wykupu.",
     category: "Obligacje",
     publishedAt: "2026-12-02T11:00:00+01:00",
-    authorSlug: "tomasz-nowakowski",
+    authorSlug: "zespol-edukacji-i-podatkow",
     tickers: [],
     paragraphs: [
       "Detaliczne obligacje Skarbu Państwa pozostają jednym z filarów bezpiecznej części portfela polskich gospodarstw domowych. Wybór między 3-letnimi obligacjami stałoprocentowymi TOS a 4-letnimi COI i 10-letnimi EDO zależy przede wszystkim od oczekiwań dotyczących inflacji w kolejnych latach.",
@@ -101,7 +101,7 @@ export const EDITORIAL_NEWS = [
     summary: "Porównanie struktury sektorowej, płynności i historycznych stóp zwrotu dużych, średnich i małych spółek na warszawskiej giełdzie.",
     category: "Rynek GPW",
     publishedAt: "2026-11-28T15:10:00+01:00",
-    authorSlug: "marek-kowalczyk",
+    authorSlug: "redakcja-gpw",
     tickers: ["PKN", "PKO", "DNP", "XTP", "BDX"],
     paragraphs: [
       "Warszawski parkiet charakteryzuje się wyraźnym podziałem na trzy główne indeksy: WIG20 zdominowany przez banki, energetykę i surowce, bardziej zdywersyfikowany mWIG40 oraz sWIG80 skupiający mniejsze spółki przemysłowe, deweloperskie i technologiczne.",

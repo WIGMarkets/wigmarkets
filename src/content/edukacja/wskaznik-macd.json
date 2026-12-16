@@ -1,7 +1,7 @@
 {
   "slug": "wskaznik-macd",
   "title": "MACD — jak czytać sygnały kupna i sprzedaży",
-  "metaTitle": "MACD — sygnały kupna i sprzedaży | Poradnik GPW",
+  "metaTitle": "Wskaźnik MACD — sygnały i interpretacja",
   "metaDescription": "Poznaj wskaźnik MACD: jak działa linia MACD, linia sygnału i histogram. Sygnały kupna i sprzedaży, dywergencje i praktyczne przykłady ze spółek GPW.",
   "category": "analiza",
   "author": "Redakcja WIGmarkets",
@@ -10,7 +10,13 @@
   "readingTime": 14,
   "featuredImage": "/images/edukacja/wskaznik-macd.webp",
   "featuredImageAlt": "Wskaźnik MACD — wykres z linią MACD, linią sygnału i histogramem",
-  "tags": ["MACD", "analiza techniczna", "wskaźniki", "sygnały", "GPW"],
+  "tags": [
+    "MACD",
+    "analiza techniczna",
+    "wskaźniki",
+    "sygnały",
+    "GPW"
+  ],
   "relatedSlugs": [
     "wskazniki-fundamentalne-gpw",
     "analiza-techniczna-podstawy",
@@ -19,7 +25,7 @@
   ],
   "ctaType": "screener",
   "ctaText": "Analizuj wskaźniki techniczne spółek GPW",
-  "ctaLink": "/",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "heading",
@@ -78,7 +84,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Sygnały sprzedaży w MACD są lustrzanym odbiciem sygnałów kupna. Podstawowy sygnał sprzedaży to przecięcie linii MACD z linią sygnału od góry — tzw. bearish crossover. Oznacza to, że krótkoterminowy impet zaczyna słabnąć w stosunku do średnioterminowego, co sugeruje narastającą presję podażową. Analogicznie do sygnałów kupna, im wyżej ponad linią zerową pojawia się to przecięcie, tym silniejszy jest sygnał — sugeruje to potencjalne odwrócenie rozwiniętego trendu wzrostowego. Histogram MACD przechodzący z wartości dodatnich na ujemne stanowi wizualne potwierdzenie sygnału sprzedaży i pozwala szybko ocenić moment zmiany. Trzeci sygnał to przecięcie linii zerowej przez linię MACD od góry — oznacza, że EMA 12 spadła poniżej EMA 26, co potwierdza zmianę trendu ze wzrostowego na spadkowy. W praktyce inwestycyjnej na GPW warto pamiętać, że sygnały sprzedaży MACD nie muszą oznaczać konieczności zamknięcia całej pozycji — można je interpretować jako ostrzeżenie o słabnącym impecie, które skłania do zaostrzenia poziomu stop-loss, zmniejszenia wielkości pozycji lub wstrzymania się od dokupowania akcji. Decyzja o pełnej sprzedaży powinna być poparta dodatkowymi czynnikami, takimi jak potwierdzenie z innych wskaźników czy kontekst fundamentalny."
+      "text": "Sygnały sprzedaży w MACD są lustrzanym odbiciem sygnałów kupna. Podstawowy sygnał sprzedaży to przecięcie linii MACD z linią sygnału od góry — tzw. bearish crossover. Oznacza to, że krótkoterminowy impet zaczyna słabnąć w stosunku do średnioterminowego, co sugeruje narastającą presję podażową. Analogicznie do sygnałów kupna, im wyżej ponad linią zerową pojawia się to przecięcie, tym silniejszy jest sygnał — sugeruje to potencjalne odwrócenie rozwiniętego trendu wzrostowego. Histogram MACD przechodzący z wartości dodatnich na ujemne stanowi wizualne potwierdzenie sygnału sprzedaży i pozwala szybko ocenić moment zmiany. Trzeci sygnał to przecięcie linii zerowej przez linię MACD od góry — oznacza, że EMA 12 spadła poniżej EMA 26, co potwierdza zmianę trendu ze wzrostowego na spadkowy. W praktyce inwestycyjnej na GPW warto pamiętać, że sygnały sprzedaży MACD nie muszą oznaczać konieczności zamknięcia całej pozycji — można je interpretować jako ostrzeżenie o słabnącym impecie, które skłania do zaostrzenia poziomu [stop-loss](/edukacja/stop-loss-take-profit), zmniejszenia wielkości pozycji lub wstrzymania się od dokupowania akcji. Decyzja o pełnej sprzedaży powinna być poparta dodatkowymi czynnikami, takimi jak potwierdzenie z innych wskaźników czy kontekst fundamentalny."
     },
     {
       "type": "heading",
@@ -96,7 +102,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Dywergencja MACD to jedno z najpotężniejszych narzędzi w arsenale analityka technicznego. Dywergencja pojawia się, gdy kierunek ruchu ceny rozmija się z kierunkiem wskaźnika MACD, co sugeruje osłabienie bieżącego trendu i potencjalne jego odwrócenie. Wyróżniamy dwa podstawowe typy dywergencji. Dywergencja bycza (bullish divergence) występuje, gdy cena tworzy nowy dołek (niższy niż poprzedni), ale linia MACD lub histogram tworzą wyższy dołek. Oznacza to, że mimo spadku ceny impet spadkowy słabnie — sprzedający tracą siłę, a popyt może wkrótce przejąć kontrolę. Jest to silny sygnał potencjalnego odwrócenia trendu spadkowego i okazji do kupna. Dywergencja niedźwiedzia (bearish divergence) to sytuacja odwrotna — cena tworzy nowy szczyt, ale MACD tworzy niższy szczyt. Pomimo dalszych wzrostów cenowych, impet wzrostowy słabnie, co może zapowiadać korektę lub odwrócenie trendu. Na GPW dywergencje MACD sprawdzają się szczególnie dobrze na spółkach z WIG20, takich jak PKN Orlen, CD Projekt czy PKO BP, gdzie duża płynność zapewnia, że sygnały techniczne mają rzeczywiste pokrycie w aktywności rynkowej. Kluczowa zasada: dywergencja sama w sobie nie jest sygnałem transakcyjnym — wymaga potwierdzenia, np. przecięcia linii sygnału lub przełamania poziomu wsparcia lub oporu."
+      "text": "Dywergencja MACD to jedno z najpotężniejszych narzędzi w arsenale analityka technicznego. Dywergencja pojawia się, gdy kierunek ruchu ceny rozmija się z kierunkiem wskaźnika MACD, co sugeruje osłabienie bieżącego trendu i potencjalne jego odwrócenie. Wyróżniamy dwa podstawowe typy dywergencji. Dywergencja bycza (bullish divergence) występuje, gdy cena tworzy nowy dołek (niższy niż poprzedni), ale linia MACD lub histogram tworzą wyższy dołek. Oznacza to, że mimo spadku ceny impet spadkowy słabnie — sprzedający tracą siłę, a popyt może wkrótce przejąć kontrolę. Jest to silny sygnał potencjalnego odwrócenia trendu spadkowego i okazji do kupna. Dywergencja niedźwiedzia (bearish divergence) to sytuacja odwrotna — cena tworzy nowy szczyt, ale MACD tworzy niższy szczyt. Pomimo dalszych wzrostów cenowych, impet wzrostowy słabnie, co może zapowiadać korektę lub odwrócenie trendu. Na GPW dywergencje MACD sprawdzają się szczególnie dobrze na spółkach z [WIG20](/indeksy/wig20), takich jak PKN Orlen, CD Projekt czy PKO BP, gdzie duża płynność zapewnia, że sygnały techniczne mają rzeczywiste pokrycie w aktywności rynkowej. Kluczowa zasada: dywergencja sama w sobie nie jest sygnałem transakcyjnym — wymaga potwierdzenia, np. przecięcia linii sygnału lub przełamania poziomu wsparcia lub oporu."
     },
     {
       "type": "warning",
@@ -118,7 +124,7 @@
     },
     {
       "type": "paragraph",
-      "text": "MACD najlepiej sprawdza się w połączeniu z innymi narzędziami analizy technicznej, ponieważ żaden pojedynczy wskaźnik nie dostarcza kompletnego obrazu rynku. Najpopularniejszym uzupełnieniem MACD jest wskaźnik RSI (Relative Strength Index). MACD mierzy impet i kierunek trendu, natomiast RSI ocenia, czy rynek jest wykupiony (RSI powyżej 70) lub wyprzedany (RSI poniżej 30). Sygnał kupna z MACD w połączeniu z RSI w strefie wyprzedania (poniżej 30) to znacznie silniejszy sygnał niż każdy z nich osobno. Drugim cennym uzupełnieniem są średnie kroczące, szczególnie SMA 200. Jeśli cena jest powyżej SMA 200 (trend długoterminowy wzrostowy), sygnały kupna z MACD mają statystycznie wyższą skuteczność. Z kolei sygnały kupna MACD przy cenie poniżej SMA 200 są mniej wiarygodne i mogą prowadzić do prób łapania spadającego noża. Trzecim elementem wartym dodania jest wolumen — sygnał kupna z MACD potwierdzony wzrostem wolumenu ma większe szanse na kontynuację. Na GPW sprawdza się także łączenie MACD z poziomami wsparcia i oporu: sygnał kupna MACD w okolicach istotnego wsparcia znacząco podnosi prawdopodobieństwo udanej transakcji. Więcej o wskaźnikach fundamentalnych, które mogą uzupełnić analizę techniczną, znajdziesz w naszym poradniku o wskaźnikach fundamentalnych GPW (/edukacja/wskazniki-fundamentalne-gpw)."
+      "text": "MACD najlepiej sprawdza się w połączeniu z innymi narzędziami analizy technicznej, ponieważ żaden pojedynczy wskaźnik nie dostarcza kompletnego obrazu rynku. Najpopularniejszym uzupełnieniem MACD jest [wskaźnik RSI](/edukacja/wskaznik-rsi) (Relative Strength Index). MACD mierzy impet i kierunek trendu, natomiast RSI ocenia, czy rynek jest wykupiony (RSI powyżej 70) lub wyprzedany (RSI poniżej 30). Sygnał kupna z MACD w połączeniu z RSI w strefie wyprzedania (poniżej 30) to znacznie silniejszy sygnał niż każdy z nich osobno. Drugim cennym uzupełnieniem są średnie kroczące, szczególnie SMA 200. Jeśli cena jest powyżej SMA 200 (trend długoterminowy wzrostowy), sygnały kupna z MACD mają statystycznie wyższą skuteczność. Z kolei sygnały kupna MACD przy cenie poniżej SMA 200 są mniej wiarygodne i mogą prowadzić do prób łapania spadającego noża. Trzecim elementem wartym dodania jest wolumen — sygnał kupna z MACD potwierdzony wzrostem wolumenu ma większe szanse na kontynuację. Na GPW sprawdza się także łączenie MACD z poziomami wsparcia i oporu: sygnał kupna MACD w okolicach istotnego wsparcia znacząco podnosi prawdopodobieństwo udanej transakcji. Więcej o wskaźnikach fundamentalnych, które mogą uzupełnić analizę techniczną, znajdziesz w naszym poradniku o wskaźnikach fundamentalnych GPW (/edukacja/wskazniki-fundamentalne-gpw)."
     },
     {
       "type": "list",
@@ -151,7 +157,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Inwestorzy korzystający z MACD popełniają szereg typowych błędów, które prowadzą do strat. Pierwszym i najczęstszym jest poleganie wyłącznie na MACD bez uwzględnienia kontekstu rynkowego. Samo przecięcie linii nie wystarczy — trzeba sprawdzić, czy rynek jest w trendzie, jaki jest wolumen i czy inne wskaźniki potwierdzają sygnał. Drugim błędem jest ignorowanie timeframe'u. Sygnał kupna na interwale godzinowym może być sprzeczny z sygnałem sprzedaży na interwale dziennym — zawsze priorytetyzuj wyższy interwał. Trzeci błąd to nadmierna optymalizacja parametrów. Inwestorzy testują dziesiątki kombinacji (np. 5, 13, 4 zamiast 12, 26, 9) na danych historycznych, znajdują parametry, które doskonale działały w przeszłości, ale okazują się bezużyteczne w przyszłości (overfitting). Czwartym błędem jest reagowanie na każdy sygnał bez selekcji — nie każde przecięcie jest równie wartościowe. Sygnały przy linii zerowej w konsolidacji są znacznie słabsze niż sygnały po głębokiej korekcie z wyraźną dywergencją. Piątym, często spotykanym na GPW błędem, jest stosowanie MACD na spółkach o bardzo niskiej płynności z indeksu sWIG80 lub NewConnect, gdzie niewielki wolumen obrotu powoduje chaotyczne ruchy cen, które generują bezwartościowe sygnały techniczne."
+      "text": "Inwestorzy korzystający z MACD popełniają szereg typowych błędów, które prowadzą do strat. Pierwszym i najczęstszym jest poleganie wyłącznie na MACD bez uwzględnienia kontekstu rynkowego. Samo przecięcie linii nie wystarczy — trzeba sprawdzić, czy rynek jest w trendzie, jaki jest wolumen i czy inne wskaźniki potwierdzają sygnał. Drugim błędem jest ignorowanie timeframe'u. Sygnał kupna na interwale godzinowym może być sprzeczny z sygnałem sprzedaży na interwale dziennym — zawsze priorytetyzuj wyższy interwał. Trzeci błąd to nadmierna optymalizacja parametrów. Inwestorzy testują dziesiątki kombinacji (np. 5, 13, 4 zamiast 12, 26, 9) na danych historycznych, znajdują parametry, które doskonale działały w przeszłości, ale okazują się bezużyteczne w przyszłości (overfitting). Czwartym błędem jest reagowanie na każdy sygnał bez selekcji — nie każde przecięcie jest równie wartościowe. Sygnały przy linii zerowej w konsolidacji są znacznie słabsze niż sygnały po głębokiej korekcie z wyraźną dywergencją. Piątym, często spotykanym na GPW błędem, jest stosowanie MACD na spółkach o bardzo niskiej płynności z indeksu [sWIG80](/indeksy/swig80) lub NewConnect, gdzie niewielki wolumen obrotu powoduje chaotyczne ruchy cen, które generują bezwartościowe sygnały techniczne."
     },
     {
       "type": "heading",
@@ -160,7 +166,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Aby lepiej zrozumieć zastosowanie MACD w praktyce, przyjrzyjmy się typowym sytuacjom obserwowanym na polskim rynku. Na spółkach z WIG20, takich jak PKN Orlen czy KGHM, MACD działa bardzo dobrze w okresach wyraźnych trendów napędzanych cenami surowców. Gdy ropa naftowa wchodzi w trend wzrostowy, PKN Orlen często generuje klasyczny sygnał kupna MACD — przecięcie linii sygnału od dołu, rosnący histogram i przebicie linii zerowej w górę. Inwestor obserwujący ten rozwój sygnałów mógł stopniowo budować pozycję, ustawiając stop-loss poniżej ostatniego dołka. W przypadku CD Projekt, spółki z branży gamingowej, MACD bywa szczególnie przydatny przy analizie reakcji na premiery gier lub zapowiedzi nowych tytułów — dywergencja niedźwiedzia MACD przed szczytem cenowym wielokrotnie ostrzegała przed korektami. Allegro, jako relatywnie młoda spółka na GPW, często pokazuje długie trendy z wyraźnymi sygnałami MACD po wynikach kwartalnych. Kluczowa lekcja z obserwacji GPW: najskuteczniejsze sygnały MACD pojawiają się, gdy zbiegają się z istotnymi wydarzeniami fundamentalnymi — publikacją wyników, zmianą rekomendacji analityków lub istotnymi zmianami w otoczeniu makroekonomicznym. Sam sygnał techniczny wzmocniony katalizatorem fundamentalnym ma znacznie wyższe prawdopodobieństwo sukcesu."
+      "text": "Aby lepiej zrozumieć zastosowanie MACD w praktyce, przyjrzyjmy się typowym sytuacjom obserwowanym na polskim rynku. Na spółkach z WIG20, takich jak [PKN Orlen](/spolka/PKN) czy KGHM, MACD działa bardzo dobrze w okresach wyraźnych trendów napędzanych cenami surowców. Gdy ropa naftowa wchodzi w trend wzrostowy, PKN Orlen często generuje klasyczny sygnał kupna MACD — przecięcie linii sygnału od dołu, rosnący histogram i przebicie linii zerowej w górę. Inwestor obserwujący ten rozwój sygnałów mógł stopniowo budować pozycję, ustawiając stop-loss poniżej ostatniego dołka. W przypadku CD Projekt, spółki z branży gamingowej, MACD bywa szczególnie przydatny przy analizie reakcji na premiery gier lub zapowiedzi nowych tytułów — dywergencja niedźwiedzia MACD przed szczytem cenowym wielokrotnie ostrzegała przed korektami. Allegro, jako relatywnie młoda spółka na GPW, często pokazuje długie trendy z wyraźnymi sygnałami MACD po wynikach kwartalnych. Kluczowa lekcja z obserwacji GPW: najskuteczniejsze sygnały MACD pojawiają się, gdy zbiegają się z istotnymi wydarzeniami fundamentalnymi — publikacją wyników, zmianą rekomendacji analityków lub istotnymi zmianami w otoczeniu makroekonomicznym. Sam sygnał techniczny wzmocniony katalizatorem fundamentalnym ma znacznie wyższe prawdopodobieństwo sukcesu."
     },
     {
       "type": "heading",

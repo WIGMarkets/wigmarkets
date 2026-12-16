@@ -1,7 +1,8 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useSEO, SITE_URL } from "../lib/seo.js";
 import { getEditorialNewsBySlug, EDITORIAL_NEWS } from "../data/editorial-news.js";
-import { getAuthorBySlug } from "../config/editorial.js";
+import { getAuthorBySlug, buildAuthorJsonLd, buildPublisherJsonLd } from "../config/editorial.js";
+import NotFoundPage from "./NotFoundPage.jsx";
 
 export default function NewsArticlePage({ theme }) {
   const { slug } = useParams();
@@ -18,9 +19,11 @@ export default function NewsArticlePage({ theme }) {
     description: article.summary,
     image: ogImage,
     type: "article",
+    publishedTime: article.publishedAt,
+    modifiedTime: article.publishedAt,
   } : null);
 
-  if (!article) return <Navigate to="/wiadomosci" replace />;
+  if (!article) return <NotFoundPage theme={theme} />;
 
   const jsonLd = [
     {
@@ -32,8 +35,8 @@ export default function NewsArticlePage({ theme }) {
       datePublished: article.publishedAt,
       dateModified: article.publishedAt,
       inLanguage: "pl-PL",
-      author: { "@type": "Person", name: author.name, url: `${SITE_URL}/autor/${author.slug}` },
-      publisher: { "@type": "Organization", name: "WIGmarkets.pl", url: SITE_URL },
+      author: buildAuthorJsonLd(author),
+      publisher: buildPublisherJsonLd(),
       mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/wiadomosci/${article.slug}` },
     },
     {

@@ -1,8 +1,8 @@
 {
   "slug": "ipo-debiuty-gieldowe",
   "title": "IPO i debiuty giełdowe — jak spółki wchodzą na GPW i jak w tym uczestniczyć?",
-  "metaTitle": "IPO na GPW — co to jest, jak uczestniczyć w debiucie giełdowym? | WIGmarkets.pl",
-  "metaDescription": "Czym jest IPO (pierwsza oferta publiczna)? Jak przebiega debiut giełdowy na GPW krok po kroku, jak zapisać się na akcje, jakie są ryzyka i najsłynniejsze IPO w Polsce.",
+  "metaTitle": "IPO na GPW — jak zapisać się na debiut?",
+  "metaDescription": "Czym jest IPO (pierwsza oferta publiczna)? Jak przebiega debiut giełdowy na GPW krok po kroku, jak zapisać się na akcje, jakie są ryzyka i.",
   "category": "podstawy",
   "author": "Redakcja WIGmarkets",
   "publishDate": "2026-02-26",
@@ -10,11 +10,25 @@
   "readingTime": 12,
   "featuredImage": "/images/edukacja/ipo-debiuty-gieldowe.webp",
   "featuredImageAlt": "Debiut giełdowy spółki na Giełdzie Papierów Wartościowych w Warszawie — IPO na GPW",
-  "tags": ["IPO", "debiut giełdowy", "GPW", "pierwsza oferta publiczna", "prospekt emisyjny", "book building", "NewConnect"],
-  "relatedSlugs": ["co-to-jest-gpw", "jak-kupic-akcje-krok-po-kroku", "newconnect-rynek", "jak-czytac-wyniki-finansowe", "prawa-poboru-emisja-akcji"],
+  "tags": [
+    "IPO",
+    "debiut giełdowy",
+    "GPW",
+    "pierwsza oferta publiczna",
+    "prospekt emisyjny",
+    "book building",
+    "NewConnect"
+  ],
+  "relatedSlugs": [
+    "co-to-jest-gpw",
+    "jak-kupic-akcje-krok-po-kroku",
+    "newconnect-rynek",
+    "jak-czytac-wyniki-finansowe",
+    "prawa-poboru-emisja-akcji"
+  ],
   "ctaType": "screener",
   "ctaText": "Sprawdź notowania spółek, które niedawno zadebiutowały na GPW",
-  "ctaLink": "/",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "heading",
@@ -118,19 +132,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Allegro (2020) — największe IPO w historii GPW i jedno z największych w Europie w tamtym roku. Spółka pozyskała ok. 9,2 mld zł, a wycena na debiucie przekroczyła 60 mld zł. Na akcje Allegro zapisało się ponad 300 000 inwestorów indywidualnych. W pierwszym dniu notowań kurs wzrósł o ponad 50% względem ceny emisyjnej (43 zł), osiągając 65 zł. Redukcja zapisów dla inwestorów indywidualnych wyniosła aż 99,2% — kto zapisał się na 100 akcji, dostał mniej niż jedną. Allegro stało się symbolem ogromnego zainteresowania Polaków rynkiem kapitałowym."
+      "text": "[Allegro](/spolka/ALE) (2020) — największe IPO w historii GPW i jedno z największych w Europie w tamtym roku. Spółka pozyskała ok. 9,2 mld zł, a wycena na debiucie przekroczyła 60 mld zł. Na akcje Allegro zapisało się ponad 300 000 inwestorów indywidualnych. W pierwszym dniu notowań kurs wzrósł o ponad 50% względem ceny emisyjnej (43 zł), osiągając 65 zł. Redukcja zapisów dla inwestorów indywidualnych wyniosła aż 99,2% — kto zapisał się na 100 akcji, dostał mniej niż jedną. Allegro stało się symbolem ogromnego zainteresowania Polaków rynkiem kapitałowym."
     },
     {
       "type": "paragraph",
-      "text": "PZU (2010) — debiut jednego z największych ubezpieczycieli w Europie Środkowo-Wschodniej w ramach prywatyzacji. Na akcje PZU zapisało się ponad 250 000 inwestorów indywidualnych, co było wówczas rekordem. IPO wyceniło spółkę na ok. 36 mld zł. PZU do dziś jest jedną z najważniejszych spółek w indeksie WIG20."
+      "text": "PZU (2010) — debiut jednego z największych ubezpieczycieli w Europie Środkowo-Wschodniej w ramach prywatyzacji. Na akcje PZU zapisało się ponad 250 000 inwestorów indywidualnych, co było wówczas rekordem. IPO wyceniło spółkę na ok. 36 mld zł. PZU do dziś jest jedną z najważniejszych spółek w indeksie [WIG20](/indeksy/wig20)."
     },
     {
       "type": "paragraph",
-      "text": "PKO BP (2004) — prywatyzacja największego polskiego banku była przełomowym momentem dla GPW. To IPO otworzyło serię wielkich prywatyzacji i przyciągnęło na giełdę miliony Polaków, którzy po raz pierwszy kupowali akcje. PKO BP jest do dziś największą spółką na GPW pod względem kapitalizacji."
+      "text": "[PKO BP](/spolka/PKO) (2004) — prywatyzacja największego polskiego banku była przełomowym momentem dla GPW. To IPO otworzyło serię wielkich prywatyzacji i przyciągnęło na giełdę miliony Polaków, którzy po raz pierwszy kupowali akcje. PKO BP jest do dziś największą spółką na GPW pod względem kapitalizacji."
     },
     {
       "type": "paragraph",
-      "text": "CD Projekt (2010, przeniesienie z NewConnect) — studio twórcze stojące za serią Wiedźmin początkowo debiutowało na NewConnect, a w 2010 roku przeniosło się na rynek główny. Historia CD Projektu to klasyczny przykład sukcesu małej spółki, która urosła do rangi globalnego gracza — w szczycie hossy w 2020 roku kapitalizacja spółki przekroczyła 40 mld zł, czyniąc ją największą spółką w indeksie WIG20."
+      "text": "[CD Projekt](/spolka/CDR) (2010, przeniesienie z NewConnect) — studio twórcze stojące za serią Wiedźmin początkowo debiutowało na NewConnect, a w 2010 roku przeniosło się na rynek główny. Historia CD Projektu to klasyczny przykład sukcesu małej spółki, która urosła do rangi globalnego gracza — w szczycie hossy w 2020 roku kapitalizacja spółki przekroczyła 40 mld zł, czyniąc ją największą spółką w indeksie WIG20."
     },
     {
       "type": "paragraph",
@@ -199,7 +213,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Na GPW istnieją dwa rynki, na których spółka może zadebiutować: rynek główny (regulowany) oraz NewConnect (alternatywny system obrotu). Wybór rynku zależy od wielkości spółki, jej dojrzałości i ambicji. Debiut na rynku głównym wymaga spełnienia rygorystycznych wymogów: minimum 60 mln zł kapitałów własnych, zbadane sprawozdania finansowe za 3 lata, zatwierdzony przez KNF prospekt emisyjny i minimum 15 mln EUR akcji w wolnym obrocie. Tą drogą idą duże, dojrzałe spółki — jak Allegro, PZU czy Żabka."
+      "text": "Na GPW istnieją dwa rynki, na których spółka może zadebiutować: rynek główny (regulowany) oraz NewConnect (alternatywny system obrotu). Wybór rynku zależy od wielkości spółki, jej dojrzałości i ambicji. Debiut na rynku głównym wymaga spełnienia rygorystycznych wymogów: minimum 60 mln zł kapitałów własnych, zbadane sprawozdania finansowe za 3 lata, zatwierdzony przez KNF prospekt emisyjny i minimum 15 mln EUR akcji w wolnym obrocie. Tą drogą idą duże, dojrzałe spółki — jak Allegro, [PZU](/spolka/PZU) czy Żabka."
     },
     {
       "type": "paragraph",

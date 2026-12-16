@@ -3,7 +3,8 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import { useIsMobile } from "../../hooks/useIsMobile.js";
 import { getArticleBySlug, getArticlesBySlug, loadFullArticle } from "../../content/edukacja/articles.js";
 import { SITE_URL, setPageSEO, getArticleOgImage } from "../../lib/seo.js";
-import { getAuthorForCategory } from "../../config/editorial.js";
+import { getAuthorForCategory, buildAuthorJsonLd, buildPublisherJsonLd } from "../../config/editorial.js";
+import NotFoundPage from "../../pages/NotFoundPage.jsx";
 import Breadcrumbs from "./Breadcrumbs.jsx";
 import TOC, { buildTOC } from "./TOC.jsx";
 import SectionRenderer from "./SectionRenderer.jsx";
@@ -35,9 +36,9 @@ function injectSchema(article) {
     "@context": "https://schema.org", "@type": "Article",
     headline: article.title, description: article.metaDescription,
     image: getArticleOgImage(article),
-    url: articleUrl, datePublished: article.publishDate, dateModified: article.updatedDate,
-    author: { "@type": "Person", name: authorObj.name, jobTitle: authorObj.role, url: `${baseUrl}/autor/${authorObj.slug}` },
-    publisher: { "@type": "Organization", name: "WIGmarkets.pl", url: baseUrl },
+    url: articleUrl, datePublished: article.publishDate, dateModified: article.updatedDate || article.publishDate,
+    author: buildAuthorJsonLd(authorObj),
+    publisher: buildPublisherJsonLd(),
     mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
   });
 
@@ -92,6 +93,8 @@ export default function ArticlePage({ theme }) {
       description: meta.metaDescription,
       type: "article",
       image: getArticleOgImage(meta),
+      publishedTime: meta.publishDate,
+      modifiedTime: meta.updatedDate || meta.publishDate,
     });
     window.scrollTo(0, 0);
   }, [meta]);
@@ -104,14 +107,7 @@ export default function ArticlePage({ theme }) {
   }, [fullArticle]);
 
   if (!meta) {
-    return (
-      <div style={{ minHeight: "50vh", color: theme.text, fontFamily: "var(--font-ui)", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 16, padding: 16 }}>
-        <div style={{ color: theme.textSecondary }}><Icon name="search" size={48} /></div>
-        <div style={{ fontSize: 20, fontWeight: 700, color: theme.textBright }}>Artykuł nie znaleziony</div>
-        <div style={{ fontSize: 14, color: theme.textSecondary }}>Artykuł o podanym adresie nie istnieje.</div>
-        <button onClick={() => navigate("/edukacja")} style={{ padding: "12px 24px", background: theme.accent, color: "#000", border: "none", borderRadius: 8, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", minHeight: 48 }}>Wróć do edukacji</button>
-      </div>
-    );
+    return <NotFoundPage theme={theme} />;
   }
 
   const catColor = CATEGORY_COLORS[meta.category] || "#3b82f6";
@@ -122,11 +118,7 @@ export default function ArticlePage({ theme }) {
 
   const handleNavigate = useCallback((path) => {
     if (!path) return;
-    if (path === "/screener") {
-      navigate("/", { state: { tab: "screener" } });
-    } else {
-      navigate(path);
-    }
+    navigate(path);
   }, [navigate]);
 
   return (

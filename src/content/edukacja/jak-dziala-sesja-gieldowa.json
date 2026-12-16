@@ -1,8 +1,8 @@
 {
   "slug": "jak-dziala-sesja-gieldowa",
   "title": "Jak działa sesja giełdowa — fazy notowań krok po kroku",
-  "metaTitle": "Sesja giełdowa GPW — fazy notowań i godziny handlu",
-  "metaDescription": "Poznaj fazy sesji giełdowej na GPW: pre-opening, fixing, notowania ciągłe, dogrywka. Godziny handlu, mechanizm kojarzenia zleceń i wskazówki dla inwestorów.",
+  "metaTitle": "Sesja giełdowa GPW — fazy i godziny",
+  "metaDescription": "Poznaj fazy sesji giełdowej na GPW: pre-opening, fixing, notowania ciągłe, dogrywka. Godziny handlu, mechanizm kojarzenia zleceń i wskazówki dla.",
   "category": "podstawy",
   "author": "Redakcja WIGmarkets",
   "publishDate": "2026-02-23",
@@ -10,11 +10,23 @@
   "readingTime": 9,
   "featuredImage": "/images/edukacja/jak-dziala-sesja-gieldowa.webp",
   "featuredImageAlt": "Schemat faz sesji giełdowej na GPW z osią czasu od otwarcia do zamknięcia",
-  "tags": ["sesja giełdowa", "GPW", "notowania ciągłe", "fixing", "fazy notowań", "godziny handlu", "podstawy giełdy"],
-  "relatedSlugs": ["jak-kupic-akcje-krok-po-kroku", "rodzaje-zlecen-gieldowych", "co-to-jest-gpw"],
+  "tags": [
+    "sesja giełdowa",
+    "GPW",
+    "notowania ciągłe",
+    "fixing",
+    "fazy notowań",
+    "godziny handlu",
+    "podstawy giełdy"
+  ],
+  "relatedSlugs": [
+    "jak-kupic-akcje-krok-po-kroku",
+    "rodzaje-zlecen-gieldowych",
+    "co-to-jest-gpw"
+  ],
   "ctaType": "screener",
   "ctaText": "Sprawdź aktualne notowania spółek GPW",
-  "ctaLink": "/",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "heading",
@@ -32,7 +44,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Sesja giełdowa na rynku głównym GPW (system notowań ciągłych) dzieli się na następujące fazy, z których każda ma precyzyjnie określone ramy czasowe i zasady działania. Poniżej przedstawiamy pełną oś czasu sesji z opisem każdej fazy. Warto zapamiętać te godziny, ponieważ decydują one o tym, kiedy Twoje zlecenia mogą być realizowane i w jaki sposób ustalane są ceny referencyjne dla instrumentów finansowych. Harmonogram dotyczy akcji notowanych w systemie notowań ciągłych — czyli zdecydowanej większości spółek z indeksów WIG20, mWIG40 i sWIG80."
+      "text": "Sesja giełdowa na rynku głównym GPW (system notowań ciągłych) dzieli się na następujące fazy, z których każda ma precyzyjnie określone ramy czasowe i zasady działania. Poniżej przedstawiamy pełną oś czasu sesji z opisem każdej fazy. Warto zapamiętać te godziny, ponieważ decydują one o tym, kiedy Twoje zlecenia mogą być realizowane i w jaki sposób ustalane są ceny referencyjne dla instrumentów finansowych. Harmonogram dotyczy akcji notowanych w systemie notowań ciągłych — czyli zdecydowanej większości spółek z indeksów [WIG20](/indeksy/wig20), mWIG40 i sWIG80."
     },
     {
       "type": "list",
@@ -74,7 +86,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Po fixingu otwarcia rozpoczyna się najdłuższa i najważniejsza faza sesji — notowania ciągłe, które trwają od 9:00 do 16:50. W tym okresie handel odbywa się w czasie rzeczywistym: zlecenia kupna i sprzedaży są na bieżąco kojarzone przez system transakcyjny GPW (obecnie UTP — Universal Trading Platform, dostarczany przez NYSE Technologies). Transakcje zawierane są natychmiast po pojawieniu się zgodnych zleceń po stronie kupna i sprzedaży. Cena zmienia się z każdą nową transakcją, tworząc wykres intraday, który obserwujesz w serwisach notowań i na platformach maklerskich. Podczas notowań ciągłych obowiązuje zasada priorytetów: priorytet cenowy (lepsze zlecenia realizowane jako pierwsze — wyższy limit kupna lub niższy limit sprzedaży) oraz priorytet czasowy (przy takim samym limicie cenowym, wcześniej złożone zlecenie ma pierwszeństwo). Jest to system fair i transparentny — każdy uczestnik rynku, niezależnie od wielkości portfela, podlega tym samym zasadom kolejkowania. W fazie notowań ciągłych dostępne są wszystkie typy zleceń: z limitem ceny, PKC (Po Każdej Cenie), PCR (Po Cenie Rynkowej), zlecenia stop loss, stop limit i inne. To właśnie w tej fazie odbywa się zdecydowana większość dziennego obrotu — szacunkowo 85-90% wolumenu transakcji przypada na notowania ciągłe. Każda transakcja zawarta w tej fazie jest natychmiast raportowana i widoczna w arkuszu zleceń, tworząc ciąg danych tick-by-tick wykorzystywanych przez traderów i algorytmy."
+      "text": "Po fixingu otwarcia rozpoczyna się najdłuższa i najważniejsza faza sesji — notowania ciągłe, które trwają od 9:00 do 16:50. W tym okresie handel odbywa się w czasie rzeczywistym: zlecenia kupna i sprzedaży są na bieżąco kojarzone przez system transakcyjny GPW (obecnie UTP — Universal Trading Platform, dostarczany przez NYSE Technologies). Transakcje zawierane są natychmiast po pojawieniu się zgodnych zleceń po stronie kupna i sprzedaży. Cena zmienia się z każdą nową transakcją, tworząc wykres intraday, który obserwujesz w serwisach notowań i na platformach maklerskich. Podczas notowań ciągłych obowiązuje zasada priorytetów: priorytet cenowy (lepsze zlecenia realizowane jako pierwsze — wyższy limit kupna lub niższy limit sprzedaży) oraz priorytet czasowy (przy takim samym limicie cenowym, wcześniej złożone zlecenie ma pierwszeństwo). Jest to system fair i transparentny — każdy uczestnik rynku, niezależnie od wielkości portfela, podlega tym samym zasadom kolejkowania. W fazie notowań ciągłych dostępne są wszystkie typy zleceń: z limitem ceny, PKC (Po Każdej Cenie), PCR (Po Cenie Rynkowej), zlecenia [stop loss](/edukacja/stop-loss-take-profit), stop limit i inne. To właśnie w tej fazie odbywa się zdecydowana większość dziennego obrotu — szacunkowo 85-90% wolumenu transakcji przypada na notowania ciągłe. Każda transakcja zawarta w tej fazie jest natychmiast raportowana i widoczna w arkuszu zleceń, tworząc ciąg danych tick-by-tick wykorzystywanych przez traderów i algorytmy."
     },
     {
       "type": "heading",
@@ -83,7 +95,7 @@
     },
     {
       "type": "paragraph",
-      "text": "O godzinie 16:50 notowania ciągłe zostają wstrzymane i rozpoczyna się faza przed zamknięciem (pre-closing), która działa analogicznie do fazy przed otwarciem. Przez 10 minut — od 16:50 do 17:00 — inwestorzy mogą składać zlecenia, ale transakcje nie są realizowane. System oblicza teoretyczny kurs zamknięcia (TKZ), który dynamicznie się zmienia w miarę napływu nowych zleceń. O godzinie 17:00 następuje fixing zamknięcia — najważniejszy moment dnia z perspektywy wyceny instrumentów finansowych. Cena ustalona na fixingu zamknięcia staje się oficjalną ceną zamknięcia danego dnia sesyjnego. Ta cena ma ogromne znaczenie praktyczne: jest podstawą do obliczania indeksów giełdowych (WIG20, WIG, mWIG40, sWIG80), służy jako kurs odniesienia na następną sesję, jest używana do wyceny portfeli funduszy inwestycyjnych (NAV — Net Asset Value), stanowi bazę do rozliczania kontraktów terminowych i opcji, jest punktem odniesienia dla zleceń DDM (Do Dyspozycji Maklera) i stop loss na następny dzień. Właśnie dlatego fixing zamknięcia przyciąga ogromny wolumen zleceń — fundusze inwestycyjne, ETF-y i inwestorzy instytucjonalni celowo składają duże zlecenia na fixing zamknięcia, aby uzyskać cenę jak najbardziej zbliżoną do oficjalnej wyceny rynkowej. Szacuje się, że na największych spółkach z WIG20 nawet 15-20% dziennego obrotu może przypadać na sam fixing zamknięcia. Dla inwestora indywidualnego to ważna informacja — oznacza bowiem, że cena zamknięcia może być nieco inna niż cena z ostatnich minut notowań ciągłych."
+      "text": "O godzinie 16:50 notowania ciągłe zostają wstrzymane i rozpoczyna się faza przed zamknięciem (pre-closing), która działa analogicznie do fazy przed otwarciem. Przez 10 minut — od 16:50 do 17:00 — inwestorzy mogą składać zlecenia, ale transakcje nie są realizowane. System oblicza teoretyczny kurs zamknięcia (TKZ), który dynamicznie się zmienia w miarę napływu nowych zleceń. O godzinie 17:00 następuje fixing zamknięcia — najważniejszy moment dnia z perspektywy wyceny instrumentów finansowych. Cena ustalona na fixingu zamknięcia staje się oficjalną ceną zamknięcia danego dnia sesyjnego. Ta cena ma ogromne znaczenie praktyczne: jest podstawą do obliczania indeksów giełdowych (WIG20, WIG, [mWIG40](/indeksy/mwig40), sWIG80), służy jako kurs odniesienia na następną sesję, jest używana do wyceny portfeli funduszy inwestycyjnych (NAV — Net Asset Value), stanowi bazę do rozliczania kontraktów terminowych i opcji, jest punktem odniesienia dla zleceń DDM (Do Dyspozycji Maklera) i stop loss na następny dzień. Właśnie dlatego fixing zamknięcia przyciąga ogromny wolumen zleceń — fundusze inwestycyjne, ETF-y i inwestorzy instytucjonalni celowo składają duże zlecenia na fixing zamknięcia, aby uzyskać cenę jak najbardziej zbliżoną do oficjalnej wyceny rynkowej. Szacuje się, że na największych spółkach z WIG20 nawet 15-20% dziennego obrotu może przypadać na sam fixing zamknięcia. Dla inwestora indywidualnego to ważna informacja — oznacza bowiem, że cena zamknięcia może być nieco inna niż cena z ostatnich minut notowań ciągłych."
     },
     {
       "type": "heading",
@@ -174,7 +186,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Sesja na GPW odbywa się w godzinach 9:00–17:05 czasu polskiego (CET/CEST), co oznacza częściowe nakładanie się z sesjami na innych rynkach. Giełdy europejskie (Frankfurt, Londyn, Paryż) handlują w zbliżonych godzinach, co oznacza, że wydarzenia na tych rynkach bezpośrednio wpływają na nastroje na GPW w trakcie sesji. Najważniejszy rynek świata — Wall Street (NYSE, NASDAQ) — otwiera się o 15:30 czasu polskiego, czyli na półtorej godziny przed fazą pre-closing na GPW. To oznacza, że końcówka sesji GPW często reaguje na pierwsze minuty handlu w Stanach Zjednoczonych. Silne otwarcie w USA może poprawić nastroje na GPW i podnieść ceny na fixingu zamknięcia. Odwrotnie — słabe otwarcie Wall Street może spowodować wyprzedaż w ostatnich minutach sesji warszawskiej. Ta zależność jest szczególnie widoczna na spółkach mocno powiązanych z globalnymi trendami — takich jak KGHM (powiązany z ceną miedzi i sentymentem na rynku surowców) czy CD Projekt (wyceniany częściowo przez pryzmat sektora gamingowego na NASDAQ). Nocne zmiany na rynkach azjatyckich (Tokio, Szanghaj) i późne ruchy na Wall Street (zamknięcie o 22:00 czasu polskiego) z kolei kształtują nastroje w fazie pre-opening następnego dnia na GPW. Doświadczeni inwestorzy sprawdzają kontrakty futures na S&P 500 i notowania rynków azjatyckich przed otwarciem GPW, aby mieć pogląd na prawdopodobny kierunek otwarcia."
+      "text": "Sesja na GPW odbywa się w godzinach 9:00–17:05 czasu polskiego (CET/CEST), co oznacza częściowe nakładanie się z sesjami na innych rynkach. Giełdy europejskie (Frankfurt, Londyn, Paryż) handlują w zbliżonych godzinach, co oznacza, że wydarzenia na tych rynkach bezpośrednio wpływają na nastroje na GPW w trakcie sesji. Najważniejszy rynek świata — Wall Street (NYSE, NASDAQ) — otwiera się o 15:30 czasu polskiego, czyli na półtorej godziny przed fazą pre-closing na GPW. To oznacza, że końcówka sesji GPW często reaguje na pierwsze minuty handlu w Stanach Zjednoczonych. Silne otwarcie w USA może poprawić nastroje na GPW i podnieść ceny na fixingu zamknięcia. Odwrotnie — słabe otwarcie Wall Street może spowodować wyprzedaż w ostatnich minutach sesji warszawskiej. Ta zależność jest szczególnie widoczna na spółkach mocno powiązanych z globalnymi trendami — takich jak [KGHM](/spolka/KGH) (powiązany z ceną miedzi i sentymentem na rynku surowców) czy CD Projekt (wyceniany częściowo przez pryzmat sektora gamingowego na NASDAQ). Nocne zmiany na rynkach azjatyckich (Tokio, Szanghaj) i późne ruchy na Wall Street (zamknięcie o 22:00 czasu polskiego) z kolei kształtują nastroje w fazie pre-opening następnego dnia na GPW. Doświadczeni inwestorzy sprawdzają kontrakty futures na S&P 500 i notowania rynków azjatyckich przed otwarciem GPW, aby mieć pogląd na prawdopodobny kierunek otwarcia."
     },
     {
       "type": "heading",

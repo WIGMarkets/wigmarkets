@@ -1,7 +1,7 @@
 {
   "slug": "wolumen-obrotu",
   "title": "Wolumen obrotu — jak czytać i interpretować wolumen na giełdzie",
-  "metaTitle": "Wolumen obrotu na giełdzie — interpretacja i wskaźniki | WIGmarkets.pl",
+  "metaTitle": "Wolumen obrotu na giełdzie — poradnik",
   "metaDescription": "Dowiedz się czym jest wolumen obrotu, jak go interpretować w analizie technicznej, poznaj wskaźniki OBV i VWAP oraz naucz się czytać wolumen na GPW.",
   "category": "analiza",
   "author": "Redakcja WIGmarkets",
@@ -28,7 +28,7 @@
   ],
   "ctaType": "screener",
   "ctaText": "Sprawdź wolumen i płynność spółek GPW w screenerze",
-  "ctaLink": "/",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "heading",
@@ -37,7 +37,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Wolumen obrotu (ang. volume) to liczba akcji lub kontraktów, które zmieniły właściciela w określonym przedziale czasu — najczęściej w ciągu jednej sesji giełdowej. Jeśli w danym dniu na Giełdzie Papierów Wartościowych w Warszawie inwestorzy wymienili 500 000 akcji spółki PKN Orlen, to wolumen tej sesji wyniósł dokładnie 500 000 sztuk. Każda transakcja kupna-sprzedaży jest liczona raz — jeśli inwestor A sprzedał 1000 akcji inwestorowi B, wolumen wzrósł o 1000, nie o 2000. Wolumen jest jednym z najstarszych i najprostszych wskaźników rynkowych, a jednocześnie jednym z najważniejszych. Charles Dow, ojciec analizy technicznej, już pod koniec XIX wieku podkreślał, że wolumen potwierdza trendy cenowe. Popularne powiedzenie giełdowe mówi, że 'wolumen poprzedza cenę' — zmiany w aktywności handlowej często zapowiadają nadchodzące ruchy cenowe. Na wykresach giełdowych wolumen jest najczęściej prezentowany w postaci pionowych słupków pod wykresem cenowym, gdzie każdy słupek odpowiada jednej sesji lub jednemu interwałowi czasowemu."
+      "text": "Wolumen obrotu (ang. volume) to liczba akcji lub kontraktów, które zmieniły właściciela w określonym przedziale czasu — najczęściej w ciągu jednej sesji giełdowej. Jeśli w danym dniu na Giełdzie Papierów Wartościowych w Warszawie inwestorzy wymienili 500 000 akcji spółki [PKN Orlen](/spolka/PKN), to wolumen tej sesji wyniósł dokładnie 500 000 sztuk. Każda transakcja kupna-sprzedaży jest liczona raz — jeśli inwestor A sprzedał 1000 akcji inwestorowi B, wolumen wzrósł o 1000, nie o 2000. Wolumen jest jednym z najstarszych i najprostszych wskaźników rynkowych, a jednocześnie jednym z najważniejszych. Charles Dow, ojciec analizy technicznej, już pod koniec XIX wieku podkreślał, że wolumen potwierdza trendy cenowe. Popularne powiedzenie giełdowe mówi, że 'wolumen poprzedza cenę' — zmiany w aktywności handlowej często zapowiadają nadchodzące ruchy cenowe. Na wykresach giełdowych wolumen jest najczęściej prezentowany w postaci pionowych słupków pod wykresem cenowym, gdzie każdy słupek odpowiada jednej sesji lub jednemu interwałowi czasowemu."
     },
     {
       "type": "heading",
@@ -55,7 +55,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Wolumen pełni w analizie technicznej rolę potwierdzenia — mówi nam, ile 'przekonania' stoi za danym ruchem cenowym. Wzrost ceny przy wysokim wolumenie oznacza, że duża liczba uczestników rynku aktywnie kupuje, co nadaje ruchowi wiarygodność i siłę. Wzrost ceny przy niskim wolumenie może natomiast oznaczać, że ruch jest napędzany przez nieliczną grupę inwestorów i może się szybko wyczerpać. To samo dotyczy spadków — wyprzedaż na dużym wolumenie jest bardziej alarmująca niż spadek przy minimalnej aktywności. Analitycy techniczni traktują wolumen jako 'paliwo' ruchu cenowego. Trend wzrostowy bez rosnącego wolumenu jest jak samochód z pustym bakiem — może jechać jeszcze jakiś czas z rozpędu, ale wkrótce się zatrzyma. Richard Wyckoff, jeden z pionierów analizy technicznej, stworzył cały system analityczny oparty w dużej mierze na relacji ceny i wolumenu, argumentując, że wolumen ujawnia prawdziwe intencje 'wielkich graczy' — instytucji finansowych, których transakcje dominują na rynku. Na GPW, gdzie instytucje odpowiadają za znaczącą część obrotów na spółkach z WIG20, analiza wolumenu jest szczególnie wartościowa do identyfikowania ich aktywności."
+      "text": "Wolumen pełni w analizie technicznej rolę potwierdzenia — mówi nam, ile 'przekonania' stoi za danym ruchem cenowym. Wzrost ceny przy wysokim wolumenie oznacza, że duża liczba uczestników rynku aktywnie kupuje, co nadaje ruchowi wiarygodność i siłę. Wzrost ceny przy niskim wolumenie może natomiast oznaczać, że ruch jest napędzany przez nieliczną grupę inwestorów i może się szybko wyczerpać. To samo dotyczy spadków — wyprzedaż na dużym wolumenie jest bardziej alarmująca niż spadek przy minimalnej aktywności. Analitycy techniczni traktują wolumen jako 'paliwo' ruchu cenowego. Trend wzrostowy bez rosnącego wolumenu jest jak samochód z pustym bakiem — może jechać jeszcze jakiś czas z rozpędu, ale wkrótce się zatrzyma. Richard Wyckoff, jeden z pionierów analizy technicznej, stworzył cały system analityczny oparty w dużej mierze na relacji ceny i wolumenu, argumentując, że wolumen ujawnia prawdziwe intencje 'wielkich graczy' — instytucji finansowych, których transakcje dominują na rynku. Na GPW, gdzie instytucje odpowiadają za znaczącą część obrotów na spółkach z [WIG20](/indeksy/wig20), analiza wolumenu jest szczególnie wartościowa do identyfikowania ich aktywności."
     },
     {
       "type": "heading",
@@ -155,7 +155,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Średni dzienny wolumen, często oznaczany jako ADV (Average Daily Volume), to średnia liczba akcji wymieniana podczas jednej sesji w określonym okresie — najczęściej 20, 30 lub 90 dni. ADV jest jednym z podstawowych mierników płynności spółki i ma kluczowe znaczenie zarówno dla inwestorów indywidualnych, jak i instytucjonalnych. Dla inwestora indywidualnego ADV mówi, jak łatwo będzie kupić lub sprzedać akcje bez istotnego wpływu na cenę. Jeśli ADV spółki wynosi 50 000 akcji, a chcemy kupić 40 000, nasza transakcja stanowi 80% dziennego wolumenu i z dużym prawdopodobieństwem wyraźnie poruszy ceną. Dlatego przyjmuje się zasadę, że pojedyncza transakcja nie powinna przekraczać 10-25% ADV, aby uniknąć nadmiernego wpływu na cenę (tzw. market impact). Dla inwestorów instytucjonalnych — funduszy, OFE, TFI — ADV jest kluczowym kryterium przy doborze spółek do portfela. Fundusz zarządzający miliardami złotych nie może efektywnie inwestować w spółkę o ADV kilku tysięcy sztuk. Na GPW średni dzienny wolumen różni się dramatycznie między spółkami: blue chipy z WIG20, takie jak PKO BP czy PKN Orlen, mają ADV rzędu milionów akcji, podczas gdy małe spółki z rynku głównego mogą mieć ADV poniżej 1000 sztuk. To jedna z przyczyn, dla których indeks WIG20 jest zdominowany przez inwestorów instytucjonalnych, a mniejsze spółki — przez indywidualnych."
+      "text": "Średni dzienny wolumen, często oznaczany jako ADV (Average Daily Volume), to średnia liczba akcji wymieniana podczas jednej sesji w określonym okresie — najczęściej 20, 30 lub 90 dni. ADV jest jednym z podstawowych mierników płynności spółki i ma kluczowe znaczenie zarówno dla inwestorów indywidualnych, jak i instytucjonalnych. Dla inwestora indywidualnego ADV mówi, jak łatwo będzie kupić lub sprzedać akcje bez istotnego wpływu na cenę. Jeśli ADV spółki wynosi 50 000 akcji, a chcemy kupić 40 000, nasza transakcja stanowi 80% dziennego wolumenu i z dużym prawdopodobieństwem wyraźnie poruszy ceną. Dlatego przyjmuje się zasadę, że pojedyncza transakcja nie powinna przekraczać 10-25% ADV, aby uniknąć nadmiernego wpływu na cenę (tzw. market impact). Dla inwestorów instytucjonalnych — funduszy, OFE, TFI — ADV jest kluczowym kryterium przy doborze spółek do portfela. Fundusz zarządzający miliardami złotych nie może efektywnie inwestować w spółkę o ADV kilku tysięcy sztuk. Na GPW średni dzienny wolumen różni się dramatycznie między spółkami: blue chipy z WIG20, takie jak [PKO BP](/spolka/PKO) czy PKN Orlen, mają ADV rzędu milionów akcji, podczas gdy małe spółki z rynku głównego mogą mieć ADV poniżej 1000 sztuk. To jedna z przyczyn, dla których indeks WIG20 jest zdominowany przez inwestorów instytucjonalnych, a mniejsze spółki — przez indywidualnych."
     },
     {
       "type": "heading",
@@ -177,7 +177,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Wolumen jest szczególnie diagnostyczny w kontekście istotnych wydarzeń rynkowych. Publikacja wyników kwartalnych to jedno z najważniejszych wydarzeń w kalendarzu inwestora — sesja po ogłoszeniu wyników zazwyczaj charakteryzuje się wolumenem wielokrotnie wyższym niż średnia. Warto zwrócić uwagę, czy wysoki wolumen towarzyszący reakcji na wyniki utrzymuje się przez kilka sesji (co potwierdza trwałość ruchu) czy jest jednorazowym skokiem. Dywidendy — w okolicach dnia ustalenia prawa do dywidendy wolumen często rośnie, ponieważ inwestorzy dostosowują pozycje. Dzień odcięcia dywidendy może generować podwyższony wolumen ze strony inwestorów zamykających pozycje po uzyskaniu prawa do wypłaty. Zmiany w składzie indeksów WIG20, mWIG40 i sWIG80 wywołują mechaniczny wzrost wolumenu — fundusze indeksowe i ETF-y muszą kupić akcje nowych członków indeksu i sprzedać te, które z indeksu wypadły. Ten wolumen jest 'wymuszone' i nie wynika z fundamentalnej oceny spółki, co warto mieć na uwadze. Wreszcie wezwania do sprzedaży akcji (tender offers) i fuzje generują ekstremalne wolumeny, ponieważ duża liczba akcji zmienia właściciela w krótkim czasie."
+      "text": "Wolumen jest szczególnie diagnostyczny w kontekście istotnych wydarzeń rynkowych. Publikacja wyników kwartalnych to jedno z najważniejszych wydarzeń w kalendarzu inwestora — sesja po ogłoszeniu wyników zazwyczaj charakteryzuje się wolumenem wielokrotnie wyższym niż średnia. Warto zwrócić uwagę, czy wysoki wolumen towarzyszący reakcji na wyniki utrzymuje się przez kilka sesji (co potwierdza trwałość ruchu) czy jest jednorazowym skokiem. Dywidendy — w okolicach dnia ustalenia prawa do dywidendy wolumen często rośnie, ponieważ inwestorzy dostosowują pozycje. Dzień odcięcia dywidendy może generować podwyższony wolumen ze strony inwestorów zamykających pozycje po uzyskaniu prawa do wypłaty. Zmiany w składzie indeksów WIG20, [mWIG40](/indeksy/mwig40) i sWIG80 wywołują mechaniczny wzrost wolumenu — fundusze indeksowe i ETF-y muszą kupić akcje nowych członków indeksu i sprzedać te, które z indeksu wypadły. Ten wolumen jest 'wymuszone' i nie wynika z fundamentalnej oceny spółki, co warto mieć na uwadze. Wreszcie wezwania do sprzedaży akcji (tender offers) i fuzje generują ekstremalne wolumeny, ponieważ duża liczba akcji zmienia właściciela w krótkim czasie."
     },
     {
       "type": "heading",

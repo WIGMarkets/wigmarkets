@@ -1,27 +1,51 @@
 User-agent: *
 Allow: /
+Allow: /api/og
 Disallow: /_seo/
 Disallow: /embed/
+Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
+Allow: /api/og
 Disallow: /_seo/
 Disallow: /embed/
+Disallow: /api/
 
 User-agent: GPTBot
 Allow: /
+Allow: /api/og
+Disallow: /_seo/
+Disallow: /embed/
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Allow: /api/og
+Disallow: /_seo/
+Disallow: /embed/
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Allow: /api/og
+Disallow: /_seo/
+Disallow: /embed/
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
+Allow: /api/og
+Disallow: /_seo/
+Disallow: /embed/
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Allow: /api/og
+Disallow: /_seo/
+Disallow: /embed/
+Disallow: /api/
 
 Sitemap: https://wigmarkets.pl/sitemap.xml
 Sitemap: https://wigmarkets.pl/sitemap-news.xml

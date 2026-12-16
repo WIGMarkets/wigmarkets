@@ -1,8 +1,8 @@
 {
   "slug": "rynek-catalyst-obligacje",
   "title": "Rynek Catalyst — jak inwestować w obligacje na GPW",
-  "metaTitle": "Rynek Catalyst — obligacje korporacyjne, komunalne i skarbowe na GPW | WIGmarkets.pl",
-  "metaDescription": "Kompletny przewodnik po rynku Catalyst na GPW. Rodzaje obligacji, kluczowe wskaźniki (YTM, duration, kupon), ryzyka, praktyczne porady i porównanie z obligacjami skarbowymi.",
+  "metaTitle": "Rynek Catalyst — obligacje na GPW",
+  "metaDescription": "Kompletny przewodnik po rynku Catalyst na GPW. Rodzaje obligacji, kluczowe wskaźniki (YTM, duration, kupon), ryzyka, praktyczne porady i porównanie z.",
   "category": "podstawy",
   "author": "Redakcja WIGmarkets",
   "publishDate": "2026-02-26",
@@ -10,15 +10,30 @@
   "readingTime": 11,
   "featuredImage": "/images/edukacja/rynek-catalyst-obligacje.webp",
   "featuredImageAlt": "Rynek Catalyst — obligacje notowane na Giełdzie Papierów Wartościowych w Warszawie",
-  "tags": ["Catalyst", "obligacje", "obligacje korporacyjne", "obligacje komunalne", "GPW", "YTM", "duration", "rynek dłużny"],
-  "relatedSlugs": ["obligacje-skarbowe-2026", "co-to-jest-gpw", "jak-zaczac-inwestowac-na-gpw", "ile-pieniedzy-zeby-zaczac", "jak-budowac-portfel-inwestycyjny"],
+  "tags": [
+    "Catalyst",
+    "obligacje",
+    "obligacje korporacyjne",
+    "obligacje komunalne",
+    "GPW",
+    "YTM",
+    "duration",
+    "rynek dłużny"
+  ],
+  "relatedSlugs": [
+    "obligacje-skarbowe",
+    "co-to-jest-gpw",
+    "jak-zaczac-inwestowac-na-gpw",
+    "ile-pieniedzy-zeby-zaczac",
+    "jak-budowac-portfel-inwestycyjny"
+  ],
   "ctaType": "screener",
   "ctaText": "Sprawdź notowania spółek emitujących obligacje na Catalyst",
   "ctaLink": "/screener",
   "sections": [
     {
       "type": "paragraph",
-      "text": "Catalyst to zorganizowany rynek obligacji prowadzony przez Giełdę Papierów Wartościowych w Warszawie, na którym inwestorzy mogą kupować i sprzedawać obligacje korporacyjne, komunalne oraz skarbowe. Uruchomiony 30 września 2009 roku, Catalyst wypełnił istotną lukę na polskim rynku kapitałowym — do tego momentu obrót obligacjami nieskarbowymi w Polsce był praktycznie nieistniejący lub odbywał się poza rynkiem regulowanym, bez transparentności cenowej i standardów informacyjnych. Dziś Catalyst jest największą platformą obrotu obligacjami nieskarbowymi w Europie Środkowo-Wschodniej, z ponad 600 seriami obligacji notowanymi jednocześnie. Dla polskich inwestorów indywidualnych Catalyst stanowi unikalną okazję do dywersyfikacji portfela poza rynek akcji — obligacje oferują bardziej przewidywalny strumień dochodów (kupony odsetkowe) przy innym profilu ryzyka niż akcje. W tym artykule szczegółowo wyjaśniamy, czym jest Catalyst, jak działa, jakie rodzaje obligacji są na nim notowane, jak analizować obligacje przed zakupem oraz jakie ryzyka wiążą się z inwestowaniem na tym rynku."
+      "text": "Catalyst to zorganizowany rynek obligacji prowadzony przez Giełdę Papierów Wartościowych w Warszawie, na którym inwestorzy mogą kupować i sprzedawać obligacje korporacyjne, komunalne oraz skarbowe. Uruchomiony 30 września 2009 roku, Catalyst wypełnił istotną lukę na polskim rynku kapitałowym — do tego momentu obrót obligacjami nieskarbowymi w Polsce był praktycznie nieistniejący lub odbywał się poza rynkiem regulowanym, bez transparentności cenowej i standardów informacyjnych. Dziś Catalyst jest największą platformą obrotu obligacjami nieskarbowymi w Europie Środkowo-Wschodniej, z ponad 600 seriami obligacji notowanymi jednocześnie. Dla polskich inwestorów indywidualnych Catalyst stanowi unikalną okazję do [dywersyfikacji portfela](/edukacja/dywersyfikacja-portfela) poza rynek akcji — obligacje oferują bardziej przewidywalny strumień dochodów (kupony odsetkowe) przy innym profilu ryzyka niż akcje. W tym artykule szczegółowo wyjaśniamy, czym jest Catalyst, jak działa, jakie rodzaje obligacji są na nim notowane, jak analizować obligacje przed zakupem oraz jakie ryzyka wiążą się z inwestowaniem na tym rynku."
     },
     {
       "type": "heading",
@@ -57,7 +72,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Obligacje korporacyjne to instrumenty dłużne emitowane przez przedsiębiorstwa w celu pozyskania finansowania. Kupując obligację korporacyjną, pożyczasz pieniądze firmie — emitentowi — który zobowiązuje się do wypłacania regularnych odsetek (kuponów) i zwrotu wartości nominalnej w dniu wykupu. Na Catalyst notowane są obligacje emitowane przez spółki z różnych branż: deweloperów (Echo Investment, Ghelamco, Victoria Dom), firmy finansowe (Kruk, Best, PragmaGO), spółki energetyczne (PKN Orlen, PGE, Tauron), banki (mBank, Alior Bank, Bank Pekao) oraz wiele mniejszych podmiotów. Oprocentowanie obligacji korporacyjnych jest zazwyczaj wyższe niż obligacji skarbowych — to premia za wyższe ryzyko kredytowe emitenta. Typowe oprocentowanie to WIBOR 6M plus marża w przedziale 2,5-6,0 punktów procentowych, w zależności od wiarygodności emitenta i zabezpieczeń. Obligacje korporacyjne mogą być zabezpieczone (np. hipoteką na nieruchomości, zastawem na aktywach) lub niezabezpieczone — te drugie są bardziej ryzykowne, ale oferują wyższy kupon."
+      "text": "Obligacje korporacyjne to instrumenty dłużne emitowane przez przedsiębiorstwa w celu pozyskania finansowania. Kupując obligację korporacyjną, pożyczasz pieniądze firmie — emitentowi — który zobowiązuje się do wypłacania regularnych odsetek (kuponów) i zwrotu wartości nominalnej w dniu wykupu. Na Catalyst notowane są obligacje emitowane przez spółki z różnych branż: deweloperów (Echo Investment, Ghelamco, Victoria Dom), firmy finansowe (Kruk, Best, PragmaGO), spółki energetyczne (PKN Orlen, PGE, Tauron), banki (mBank, Alior Bank, Bank Pekao) oraz wiele mniejszych podmiotów. Oprocentowanie obligacji korporacyjnych jest zazwyczaj wyższe niż [obligacji skarbowych](/obligacje) — to premia za wyższe ryzyko kredytowe emitenta. Typowe oprocentowanie to WIBOR 6M plus marża w przedziale 2,5-6,0 punktów procentowych, w zależności od wiarygodności emitenta i zabezpieczeń. Obligacje korporacyjne mogą być zabezpieczone (np. hipoteką na nieruchomości, zastawem na aktywach) lub niezabezpieczone — te drugie są bardziej ryzykowne, ale oferują wyższy kupon."
     },
     {
       "type": "heading",
@@ -163,7 +178,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Ryzyko kredytowe to najpoważniejsze zagrożenie na rynku obligacji korporacyjnych. Oznacza ono, że emitent nie będzie w stanie wypłacić odsetek lub zwrócić wartości nominalnej w dniu wykupu. Na Catalyst dochodziło do licznych przypadków niewykupienia obligacji — najbardziej spektakularnym był upadek GetBack w 2018 roku, który nie wykupił obligacji o łącznej wartości przekraczającej 2,5 miliarda złotych. Straty poniosły tysiące inwestorów indywidualnych, z których wielu zainwestowało oszczędności życia. Inne głośne przypadki to obligacje PCZ (grupa szpitalna), Gant Development (deweloper) czy liczne małe spółki z NewConnect. Aby ograniczyć ryzyko kredytowe, analizuj sprawozdania finansowe emitenta, sprawdzaj wskaźnik dług netto/EBITDA (powyżej 4x to sygnał ostrzegawczy), preferuj obligacje zabezpieczone i dywersyfikuj portfel obligacji — nie lokuj więcej niż 10-15% portfela w obligacjach jednego emitenta."
+      "text": "Ryzyko kredytowe to najpoważniejsze zagrożenie na rynku obligacji korporacyjnych. Oznacza ono, że emitent nie będzie w stanie wypłacić odsetek lub zwrócić wartości nominalnej w dniu wykupu. Na Catalyst dochodziło do licznych przypadków niewykupienia obligacji — najbardziej spektakularnym był upadek GetBack w 2018 roku, który nie wykupił obligacji o łącznej wartości przekraczającej 2,5 miliarda złotych. Straty poniosły tysiące inwestorów indywidualnych, z których wielu zainwestowało oszczędności życia. Inne głośne przypadki to obligacje PCZ (grupa szpitalna), Gant Development (deweloper) czy liczne małe spółki z NewConnect. Aby ograniczyć ryzyko kredytowe, analizuj sprawozdania finansowe emitenta, sprawdzaj wskaźnik dług netto/[EBITDA](/edukacja/wskaznik-ebitda) (powyżej 4x to sygnał ostrzegawczy), preferuj obligacje zabezpieczone i dywersyfikuj portfel obligacji — nie lokuj więcej niż 10-15% portfela w obligacjach jednego emitenta."
     },
     {
       "type": "heading",
@@ -172,7 +187,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Niska płynność to chroniczna bolączka rynku Catalyst. Wiele serii obligacji ma dzienne obroty na poziomie kilku tysięcy złotych lub zerowe — co oznacza, że chcąc sprzedać obligacje przed terminem wykupu, możesz nie znaleźć kupca lub będziesz zmuszony zaakceptować cenę znacznie poniżej wartości godziwej. Spread bid/ask na mniej płynnych seriach może sięgać 5-10%, co de facto pochłania roczny zysk z kuponu. Ryzyko płynności jest szczególnie dotkliwe w momentach kryzysów rynkowych, gdy inwestorzy masowo chcą sprzedawać — jak to miało miejsce podczas pandemii COVID-19 w marcu 2020 roku, kiedy na Catalyst praktycznie zamarł obrót. Rada: kupuj obligacje na Catalyst z intencją trzymania do wykupu, a jeśli potrzebujesz płynności — wybieraj serie dużych, znanych emitentów (PKN Orlen, Kruk, PGE) z najwyższymi obrotami."
+      "text": "Niska płynność to chroniczna bolączka rynku Catalyst. Wiele serii obligacji ma dzienne obroty na poziomie kilku tysięcy złotych lub zerowe — co oznacza, że chcąc sprzedać obligacje przed terminem wykupu, możesz nie znaleźć kupca lub będziesz zmuszony zaakceptować cenę znacznie poniżej wartości godziwej. Spread bid/ask na mniej płynnych seriach może sięgać 5-10%, co de facto pochłania roczny zysk z kuponu. Ryzyko płynności jest szczególnie dotkliwe w momentach kryzysów rynkowych, gdy inwestorzy masowo chcą sprzedawać — jak to miało miejsce podczas pandemii COVID-19 w marcu 2020 roku, kiedy na Catalyst praktycznie zamarł obrót. Rada: kupuj obligacje na Catalyst z intencją trzymania do wykupu, a jeśli potrzebujesz płynności — wybieraj serie dużych, znanych emitentów ([PKN Orlen](/spolka/PKN), Kruk, PGE) z najwyższymi obrotami."
     },
     {
       "type": "heading",
@@ -254,7 +269,7 @@
     },
     {
       "type": "paragraph",
-      "text": "W 2026 roku rynek Catalyst przeszedł istotną ewolucję w porównaniu z okresem sprzed afery GetBack. Zaostrzone regulacje poprawiły transparentność — emitenci muszą spełniać wyższe standardy informacyjne, a dystrybutorzy obligacji podlegają ściślejszemu nadzorowi KNF. Rośnie liczba emitentów z ratingami kredytowymi od polskich agencji (np. EuroRating), co ułatwia inwestorom ocenę ryzyka. Jednocześnie w środowisku stabilizujących się stóp procentowych (stopa referencyjna NBP na poziomie 5,25-5,75% w lutym 2026) obligacje zmiennokuponowe na Catalyst oferują atrakcyjne oprocentowanie — typowo WIBOR 6M (ok. 5,5-6,0%) plus marża 2,5-5,0 pp., co daje łączny kupon rzędu 8-11% rocznie brutto. Po uwzględnieniu 19% podatku Belki efektywna stopa zwrotu to ok. 6,5-9,0% netto — znacząco więcej niż na lokatach czy obligacjach skarbowych detalicznych. Jednak ten wyższy zwrot zawsze idzie w parze z wyższym ryzykiem, co wymaga od inwestora umiejętności analizy i dywersyfikacji."
+      "text": "W 2026 roku rynek Catalyst przeszedł istotną ewolucję w porównaniu z okresem sprzed afery GetBack. Zaostrzone regulacje poprawiły transparentność — emitenci muszą spełniać wyższe standardy informacyjne, a dystrybutorzy obligacji podlegają ściślejszemu nadzorowi KNF. Rośnie liczba emitentów z ratingami kredytowymi od polskich agencji (np. EuroRating), co ułatwia inwestorom ocenę ryzyka. Jednocześnie w środowisku stabilizujących się stóp procentowych (stopa referencyjna NBP na poziomie 5,25-5,75% w lutym 2026) obligacje zmiennokuponowe na Catalyst oferują atrakcyjne oprocentowanie — typowo WIBOR 6M (ok. 5,5-6,0%) plus marża 2,5-5,0 pp., co daje łączny kupon rzędu 8-11% rocznie brutto. Po uwzględnieniu 19% [podatku Belki](/kalkulatory/podatek-belki-pit-38) efektywna stopa zwrotu to ok. 6,5-9,0% netto — znacząco więcej niż na lokatach czy obligacjach skarbowych detalicznych. Jednak ten wyższy zwrot zawsze idzie w parze z wyższym ryzykiem, co wymaga od inwestora umiejętności analizy i dywersyfikacji."
     },
     {
       "type": "paragraph",

@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { useSEO, SITE_URL } from "../lib/seo.js";
 import { fetchEspiFilings } from "../lib/api.js";
 import { ESPI_SEED } from "../data/espi-seed.js";
+import NotFoundPage from "./NotFoundPage.jsx";
 
 const CATEGORIES = ["Wszystkie", "Wyniki", "Dywidenda", "Akcjonariat", "Raport bieżący"];
 
@@ -29,15 +30,19 @@ export default function EspiPage({ theme }) {
     [slug, items]
   );
 
-  useSEO({
-    path: slug ? `/espi/${slug}` : "/espi",
+  const isMissingSlug = Boolean(slug) && !loading && !selectedItem;
+
+  useSEO(!isMissingSlug ? {
+    path: slug && selectedItem ? `/espi/${slug}` : "/espi",
     title: selectedItem
       ? `${selectedItem.title} — Komunikat ESPI/EBI | WIGmarkets.pl`
-      : "Komunikaty ESPI i EBI GPW — raporty bieżące spółek | WIGmarkets.pl",
+      : "Komunikaty ESPI i EBI GPW — raporty bieżące | WIGmarkets.pl",
     description: selectedItem
       ? (selectedItem.description || selectedItem.title)
       : "Oficjalne komunikaty ESPI i EBI spółek notowanych na GPW w Warszawie: wyniki finansowe, dywidendy, zmiany akcjonariatu i raporty bieżące.",
-  });
+  } : null);
+
+  if (isMissingSlug) return <NotFoundPage theme={theme} />;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

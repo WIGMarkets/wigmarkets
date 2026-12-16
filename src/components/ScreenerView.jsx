@@ -27,8 +27,9 @@ const RSI_OPTIONS = [
   { id: "neutral", label: "Neutralny (30–70)" },
 ];
 
-export default function ScreenerView({ stocks, prices, changes, theme, onSelect }) {
+export default function ScreenerView({ stocks, prices, changes, theme, onSelect, initialQuery = "", onQueryChange }) {
   const isMobile = useIsMobile();
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [peMin, setPeMin] = useState("");
   const [peMax, setPeMax] = useState("");
   const [divMin, setDivMin] = useState("");
@@ -61,14 +62,25 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
     ];
   }, [stocks]);
 
+  useEffect(() => {
+    setSearchQuery(initialQuery || "");
+  }, [initialQuery]);
+
   const resetFilters = () => {
+    setSearchQuery("");
+    onQueryChange?.("");
     setPeMin(""); setPeMax(""); setDivMin(""); setCapSize("all");
     setChangeDir("all"); setSectorFilter("all"); setRsiFilter("all");
     setPage(1);
   };
 
   const filtered = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return stocks.filter(s => {
+      if (q) {
+        const hay = `${s.ticker || ""} ${s.name || ""} ${s.sector || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       const peMinN = parseFloat(peMin), peMaxN = parseFloat(peMax);
       if (!isNaN(peMinN) && (s.pe <= 0 || s.pe < peMinN)) return false;
       if (!isNaN(peMaxN) && (s.pe <= 0 || s.pe > peMaxN)) return false;
@@ -100,7 +112,7 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
       if (sortBy === "rsi") { av = rsiData[a.ticker] ?? -1; bv = rsiData[b.ticker] ?? -1; }
       return sortDir === "desc" ? bv - av : av - bv;
     });
-  }, [stocks, peMin, peMax, divMin, capSize, changeDir, sectorFilter, rsiFilter, sortBy, sortDir, prices, changes, rsiData]);
+  }, [stocks, searchQuery, peMin, peMax, divMin, capSize, changeDir, sectorFilter, rsiFilter, sortBy, sortDir, prices, changes, rsiData]);
 
   const noDataCount = useMemo(() =>
     filtered.filter(s => prices[s.ticker] == null || prices[s.ticker] <= 0).length,
@@ -115,8 +127,8 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
     else { setSortBy(col); setSortDir("desc"); }
   };
 
-  const hasActiveFilters = peMin || peMax || divMin || capSize !== "all" || changeDir !== "all" || sectorFilter !== "all" || rsiFilter !== "all";
-  const activeFilterCount = [peMin || peMax, divMin, capSize !== "all", changeDir !== "all", sectorFilter !== "all", rsiFilter !== "all"].filter(Boolean).length;
+  const hasActiveFilters = searchQuery.trim() || peMin || peMax || divMin || capSize !== "all" || changeDir !== "all" || sectorFilter !== "all" || rsiFilter !== "all";
+  const activeFilterCount = [searchQuery.trim(), peMin || peMax, divMin, capSize !== "all", changeDir !== "all", sectorFilter !== "all", rsiFilter !== "all"].filter(Boolean).length;
 
   const colHead = (label, key, right = true) => (
     <th onClick={() => handleSort(key)} style={{ padding: isMobile ? "10px 8px" : "12px 16px", textAlign: right ? "right" : "left", fontSize: 10, color: sortBy === key ? theme.textBright : theme.textSecondary, cursor: "pointer", whiteSpace: "nowrap", userSelect: "none", borderBottom: `2px solid ${sortBy === key ? (theme.accentLine || theme.accent) : theme.border}`, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "var(--font-ui)", transition: "color 0.15s, border-color 0.15s" }}>
@@ -194,6 +206,27 @@ export default function ScreenerView({ stocks, prices, changes, theme, onSelect 
 
         {(!isMobile || filtersOpen) && (
         <>
+        {/* Row 0: Search query (supports /screener?q=...) */}
+        <div style={{ marginBottom: isMobile ? 10 : 14 }}>
+          <label htmlFor="screener-search-input" style={{ display: "block", fontSize: 10, color: theme.textSecondary, marginBottom: 5, fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", fontFamily: "var(--font-ui)" }}>
+            Szukaj spółki, tickera lub sektora
+          </label>
+          <input
+            id="screener-search-input"
+            type="search"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              onQueryChange?.(e.target.value);
+              setPage(1);
+            }}
+            placeholder="np. PKO, Orlen, Banki, CDR…"
+            style={{ ...inputStyle, fontFamily: "var(--font-ui)" }}
+            onFocus={e => { e.target.style.borderColor = theme.accent; e.target.style.boxShadow = `0 0 0 2px ${theme.accent}18`; }}
+            onBlur={e => { e.target.style.borderColor = theme.borderInput; e.target.style.boxShadow = "none"; }}
+          />
+        </div>
+
         {/* Row 1: Numeric inputs */}
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "1fr 1fr 1fr 1fr", gap: isMobile ? 10 : 14, marginBottom: isMobile ? 10 : 14 }}>
           <div>

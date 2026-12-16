@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useSEO } from "../lib/seo.js";
 import { getCommodityBySlug, COMMODITY_PAGES } from "../data/commodities-meta.js";
 import { fetchStooq } from "../lib/api.js";
 import { fmt, changeFmt, changeColor } from "../lib/formatters.js";
 import InteractiveChartCard from "../components/InteractiveChartCard.jsx";
+import NotFoundPage from "./NotFoundPage.jsx";
 
 export default function CommodityDetailPage({ theme }) {
   const { slug } = useParams();
@@ -31,7 +32,7 @@ export default function CommodityDetailPage({ theme }) {
     return () => { cancelled = true; };
   }, [item]);
 
-  if (!item) return <Navigate to="/surowce" replace />;
+  if (!item) return <NotFoundPage theme={theme} />;
 
   const plnPrice = quote?.close != null && usdPln != null ? quote.close * usdPln : null;
 

@@ -1,7 +1,7 @@
 {
   "slug": "rodzaje-zlecen-gieldowych",
   "title": "Rodzaje zleceń giełdowych na GPW — limit, PKC, stop loss i inne",
-  "metaTitle": "Rodzaje zleceń giełdowych na GPW — kompletny poradnik",
+  "metaTitle": "Rodzaje zleceń giełdowych na GPW",
   "metaDescription": "Poznaj wszystkie rodzaje zleceń na GPW: limit, PKC, PCR, stop loss, take profit i trailing stop. Dowiedz się kiedy i jak używać każdego typu zlecenia.",
   "category": "analiza",
   "author": "Redakcja WIGmarkets",
@@ -10,15 +10,27 @@
   "readingTime": 14,
   "featuredImage": "/images/edukacja/zlecenia-gieldowe.webp",
   "featuredImageAlt": "Rodzaje zleceń giełdowych na GPW",
-  "tags": ["zlecenia", "GPW", "limit", "PKC", "stop loss", "take profit"],
-  "relatedSlugs": ["jak-kupic-akcje-krok-po-kroku", "analiza-techniczna-podstawy", "jak-zaczac-inwestowac-na-gpw", "xtb-vs-mbank-vs-bossa"],
+  "tags": [
+    "zlecenia",
+    "GPW",
+    "limit",
+    "PKC",
+    "stop loss",
+    "take profit"
+  ],
+  "relatedSlugs": [
+    "jak-kupic-akcje-krok-po-kroku",
+    "analiza-techniczna-podstawy",
+    "jak-zaczac-inwestowac-na-gpw",
+    "xtb-vs-mbank-vs-bossa"
+  ],
   "ctaType": "screener",
   "ctaText": "Znajdź spółkę i złóż pierwsze zlecenie",
   "ctaLink": "/screener",
   "sections": [
     {
       "type": "paragraph",
-      "text": "Złożenie zlecenia giełdowego to jeden z najważniejszych momentów w procesie inwestowania na Giełdzie Papierów Wartościowych w Warszawie. To właśnie rodzaj wybranego zlecenia decyduje o tym, po jakiej cenie kupisz lub sprzedasz akcje, jak szybko zostanie ono zrealizowane i jakie ryzyko ponosisz w trakcie transakcji. Początkujący inwestorzy często popełniają kosztowne błędy, składając zlecenia bez pełnego zrozumienia ich mechaniki — na przykład używając zlecenia PKC na niepłynnym rynku i kupując akcje po cenie znacznie wyższej niż oczekiwali. Zrozumienie różnic między poszczególnymi typami zleceń to fundament świadomego inwestowania i skutecznego zarządzania ryzykiem. W tym poradniku szczegółowo omówimy każdy typ zlecenia dostępny na GPW — od najprostszego zlecenia z limitem ceny, przez zlecenia rynkowe PKC i PCR, aż po zaawansowane narzędzia ochrony kapitału, takie jak stop loss, stop limit, take profit i trailing stop. Dla każdego typu podamy konkretne przykłady, zastosowania oraz wskazówki, kiedy warto go używać, a kiedy lepiej wybrać inną opcję."
+      "text": "Złożenie zlecenia giełdowego to jeden z najważniejszych momentów w procesie inwestowania na Giełdzie Papierów Wartościowych w Warszawie. To właśnie rodzaj wybranego zlecenia decyduje o tym, po jakiej cenie kupisz lub sprzedasz akcje, jak szybko zostanie ono zrealizowane i jakie ryzyko ponosisz w trakcie transakcji. Początkujący inwestorzy często popełniają kosztowne błędy, składając zlecenia bez pełnego zrozumienia ich mechaniki — na przykład używając zlecenia PKC na niepłynnym rynku i kupując akcje po cenie znacznie wyższej niż oczekiwali. Zrozumienie różnic między poszczególnymi typami zleceń to fundament świadomego inwestowania i skutecznego zarządzania ryzykiem. W tym poradniku szczegółowo omówimy każdy typ zlecenia dostępny na GPW — od najprostszego zlecenia z limitem ceny, przez zlecenia rynkowe PKC i PCR, aż po zaawansowane narzędzia ochrony kapitału, takie jak [stop loss](/edukacja/stop-loss-take-profit), stop limit, take profit i trailing stop. Dla każdego typu podamy konkretne przykłady, zastosowania oraz wskazówki, kiedy warto go używać, a kiedy lepiej wybrać inną opcję."
     },
     {
       "type": "heading",
@@ -27,11 +39,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Zlecenie z limitem ceny (ang. limit order) to najbardziej podstawowy i jednocześnie najpopularniejszy typ zlecenia na GPW. Jego działanie jest intuicyjne: inwestor określa maksymalną cenę, jaką jest gotów zapłacić przy kupnie, lub minimalną cenę, jaką chce uzyskać przy sprzedaży. Zlecenie zostanie zrealizowane tylko wtedy, gdy na rynku pojawi się oferta spełniająca ten warunek cenowy. Jeśli na przykład chcesz kupić akcje spółki PKN Orlen i ich aktualna cena rynkowa wynosi 106,50 zł, możesz złożyć zlecenie kupna z limitem 105,00 zł. Oznacza to, że Twoje zlecenie zostanie zrealizowane wyłącznie wtedy, gdy cena spadnie do poziomu 105 zł lub niższego. Jeśli cena nie osiągnie tego poziomu w okresie ważności zlecenia, transakcja po prostu nie dojdzie do skutku, a Twoje środki pozostaną na rachunku maklerskim."
+      "text": "Zlecenie z limitem ceny (ang. limit order) to najbardziej podstawowy i jednocześnie najpopularniejszy typ zlecenia na GPW. Jego działanie jest intuicyjne: inwestor określa maksymalną cenę, jaką jest gotów zapłacić przy kupnie, lub minimalną cenę, jaką chce uzyskać przy sprzedaży. Zlecenie zostanie zrealizowane tylko wtedy, gdy na rynku pojawi się oferta spełniająca ten warunek cenowy. Jeśli na przykład chcesz kupić akcje spółki [PKN Orlen](/spolka/PKN) i ich aktualna cena rynkowa wynosi 106,50 zł, możesz złożyć zlecenie kupna z limitem 105,00 zł. Oznacza to, że Twoje zlecenie zostanie zrealizowane wyłącznie wtedy, gdy cena spadnie do poziomu 105 zł lub niższego. Jeśli cena nie osiągnie tego poziomu w okresie ważności zlecenia, transakcja po prostu nie dojdzie do skutku, a Twoje środki pozostaną na rachunku maklerskim."
     },
     {
       "type": "paragraph",
-      "text": "Główną zaletą zlecenia z limitem jest pełna kontrola nad ceną transakcji. Nigdy nie zapłacisz więcej (przy kupnie) ani nie sprzedasz taniej (przy sprzedaży), niż sam zdecydowałeś. To szczególnie istotne na mniej płynnych rynkach, gdzie różnica między ofertami kupna i sprzedaży (spread) bywa znacząca — na przykład w segmencie małych spółek z indeksu sWIG80. Wadą tego rozwiązania jest ryzyko, że zlecenie nie zostanie zrealizowane w ogóle lub zostanie zrealizowane tylko częściowo. Jeśli ustalisz limit zbyt daleko od aktualnej ceny rynkowej, możesz przegapić okazję inwestycyjną, bo rynek po prostu nie dotrze do Twojego poziomu cenowego. Dlatego składając zlecenie z limitem, warto analizować bieżący arkusz zleceń (tak zwany level 2) i dostosować limit do realistycznych poziomów cenowych. Zlecenia z limitem są szczególnie polecane, gdy nie zależy Ci na natychmiastowej realizacji, a bardziej na uzyskaniu korzystnej ceny. Sprawdzają się doskonale przy inwestowaniu długoterminowym, gdzie kilka groszy różnicy w cenie zakupu nie ma kluczowego znaczenia dla końcowego wyniku."
+      "text": "Główną zaletą zlecenia z limitem jest pełna kontrola nad ceną transakcji. Nigdy nie zapłacisz więcej (przy kupnie) ani nie sprzedasz taniej (przy sprzedaży), niż sam zdecydowałeś. To szczególnie istotne na mniej płynnych rynkach, gdzie różnica między ofertami kupna i sprzedaży (spread) bywa znacząca — na przykład w segmencie małych spółek z indeksu [sWIG80](/indeksy/swig80). Wadą tego rozwiązania jest ryzyko, że zlecenie nie zostanie zrealizowane w ogóle lub zostanie zrealizowane tylko częściowo. Jeśli ustalisz limit zbyt daleko od aktualnej ceny rynkowej, możesz przegapić okazję inwestycyjną, bo rynek po prostu nie dotrze do Twojego poziomu cenowego. Dlatego składając zlecenie z limitem, warto analizować bieżący arkusz zleceń (tak zwany level 2) i dostosować limit do realistycznych poziomów cenowych. Zlecenia z limitem są szczególnie polecane, gdy nie zależy Ci na natychmiastowej realizacji, a bardziej na uzyskaniu korzystnej ceny. Sprawdzają się doskonale przy inwestowaniu długoterminowym, gdzie kilka groszy różnicy w cenie zakupu nie ma kluczowego znaczenia dla końcowego wyniku."
     },
     {
       "type": "tip",
@@ -44,7 +56,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Zlecenie PKC (Po Każdej Cenie) to typ zlecenia rynkowego, które priorytetowo traktuje szybkość realizacji kosztem kontroli nad ceną. Składając zlecenie PKC, inwestor deklaruje gotowość do kupna lub sprzedaży po dowolnej cenie dostępnej w danym momencie na rynku. Zlecenie PKC jest realizowane natychmiast — przyjmuje najlepsze dostępne oferty z drugiej strony arkusza zleceń, aż do pełnej realizacji całego wolumenu. Oznacza to, że jeśli chcesz kupić 1000 akcji za pomocą PKC, a w arkuszu na najkorzystniejszym poziomie cenowym jest tylko 500 sztuk, pozostałe 500 zostanie zrealizowane po kolejnej, mniej korzystnej cenie. Zlecenie PKC jest najszybszym sposobem na wejście lub wyjście z pozycji. Sprawdza się idealnie na płynnych instrumentach, takich jak akcje spółek z WIG20 — KGHM, PKO BP, CD Projekt — gdzie dzienny obrót sięga milionów złotych, a spread jest minimalny."
+      "text": "Zlecenie PKC (Po Każdej Cenie) to typ zlecenia rynkowego, które priorytetowo traktuje szybkość realizacji kosztem kontroli nad ceną. Składając zlecenie PKC, inwestor deklaruje gotowość do kupna lub sprzedaży po dowolnej cenie dostępnej w danym momencie na rynku. Zlecenie PKC jest realizowane natychmiast — przyjmuje najlepsze dostępne oferty z drugiej strony arkusza zleceń, aż do pełnej realizacji całego wolumenu. Oznacza to, że jeśli chcesz kupić 1000 akcji za pomocą PKC, a w arkuszu na najkorzystniejszym poziomie cenowym jest tylko 500 sztuk, pozostałe 500 zostanie zrealizowane po kolejnej, mniej korzystnej cenie. Zlecenie PKC jest najszybszym sposobem na wejście lub wyjście z pozycji. Sprawdza się idealnie na płynnych instrumentach, takich jak akcje spółek z [WIG20](/indeksy/wig20) — KGHM, PKO BP, CD Projekt — gdzie dzienny obrót sięga milionów złotych, a spread jest minimalny."
     },
     {
       "type": "paragraph",
@@ -74,7 +86,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Stop loss to jedno z najważniejszych narzędzi zarządzania ryzykiem dostępnych dla inwestora giełdowego. Jest to zlecenie warunkowe, które aktywuje się automatycznie, gdy cena instrumentu osiągnie określony przez inwestora poziom. Mechanizm działania jest prosty: ustawiasz cenę aktywacji (tzw. trigger price) — gdy cena rynkowa spadnie do tego poziomu lub poniżej, zlecenie stop loss automatycznie zamienia się w zlecenie sprzedaży i trafia do arkusza zleceń. Dzięki temu inwestor jest chroniony przed dalszymi spadkami, nawet jeśli nie monitoruje rynku w danym momencie. Na przykład kupujesz akcje CD Projekt po 230 zł i chcesz ograniczyć potencjalną stratę do 10%. Ustawiasz stop loss na poziomie 207 zł. Jeśli cena spadnie do 207 zł, zlecenie sprzedaży zostanie automatycznie aktywowane."
+      "text": "Stop loss to jedno z najważniejszych narzędzi zarządzania ryzykiem dostępnych dla inwestora giełdowego. Jest to zlecenie warunkowe, które aktywuje się automatycznie, gdy cena instrumentu osiągnie określony przez inwestora poziom. Mechanizm działania jest prosty: ustawiasz cenę aktywacji (tzw. trigger price) — gdy cena rynkowa spadnie do tego poziomu lub poniżej, zlecenie stop loss automatycznie zamienia się w zlecenie sprzedaży i trafia do arkusza zleceń. Dzięki temu inwestor jest chroniony przed dalszymi spadkami, nawet jeśli nie monitoruje rynku w danym momencie. Na przykład kupujesz akcje [CD Projekt](/spolka/CDR) po 230 zł i chcesz ograniczyć potencjalną stratę do 10%. Ustawiasz stop loss na poziomie 207 zł. Jeśli cena spadnie do 207 zł, zlecenie sprzedaży zostanie automatycznie aktywowane."
     },
     {
       "type": "paragraph",

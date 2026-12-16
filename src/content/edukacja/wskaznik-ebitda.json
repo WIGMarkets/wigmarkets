@@ -1,228 +1,214 @@
 {
   "slug": "wskaznik-ebitda",
-  "title": "Wskaznik EBITDA — jak ocenic zysk operacyjny spolki na GPW?",
-  "metaTitle": "EBITDA — co to jest, wzor, interpretacja i zastosowanie na GPW | WIGmarkets.pl",
-  "metaDescription": "Dowiedz sie czym jest EBITDA, jak ja obliczyc i interpretowac. EV/EBITDA, marza EBITDA, skorygowana EBITDA, krytyka Buffetta. Praktyczne przyklady z GPW.",
+  "title": "Wskaźnik EBITDA — jak ocenić zysk operacyjny spółki na GPW?",
+  "metaTitle": "EBITDA — definicja, wzór i EV/EBITDA na GPW",
+  "metaDescription": "Czym jest EBITDA i jak ją obliczyć? Poznaj wzór, wskaźnik EV/EBITDA, marżę EBITDA, dług netto/EBITDA, skorygowaną EBITDA i przykłady ze spółek GPW.",
   "category": "analiza",
   "author": "Redakcja WIGmarkets",
   "publishDate": "2026-02-26",
-  "updatedDate": "2026-02-26",
+  "updatedDate": "2026-12-16",
   "readingTime": 11,
   "featuredImage": "/images/edukacja/wskaznik-ebitda.webp",
-  "featuredImageAlt": "Wykres slupkowy EBITDA spolek gieldowych na GPW z analiza wskaznikow",
-  "tags": ["EBITDA", "analiza fundamentalna", "EV/EBITDA", "marza EBITDA", "wycena spolek", "GPW", "wskazniki finansowe"],
-  "relatedSlugs": ["jak-czytac-wyniki-finansowe", "wskaznik-pe", "wskazniki-fundamentalne-gpw", "wskaznik-roe", "wskaznik-eps"],
+  "featuredImageAlt": "Wykres słupkowy EBITDA spółek giełdowych na GPW z analizą wskaźników",
+  "tags": [
+    "EBITDA",
+    "analiza fundamentalna",
+    "EV/EBITDA",
+    "marża EBITDA",
+    "wycena spółek",
+    "GPW",
+    "wskaźniki finansowe"
+  ],
+  "relatedSlugs": [
+    "jak-czytac-wyniki-finansowe",
+    "wskaznik-pe",
+    "wskazniki-fundamentalne-gpw",
+    "wskaznik-roe",
+    "wskaznik-eps"
+  ],
   "ctaType": "screener",
-  "ctaText": "Porownaj EBITDA spolek GPW w screenerze",
-  "ctaLink": "/",
+  "ctaText": "Porównaj wskaźniki fundamentalne spółek GPW w screenerze",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "heading",
       "level": 2,
-      "text": "Co to jest EBITDA — pelna nazwa i definicja"
+      "text": "Co to jest EBITDA — pełna nazwa i definicja"
     },
     {
       "type": "paragraph",
-      "text": "EBITDA to skrot od angielskiego Earnings Before Interest, Taxes, Depreciation and Amortization, czyli zysk przed odsetkami, podatkami, amortyzacja srodkow trwalych i amortyzacja wartosci niematerialnych. Jest to jeden z najczesciej uzywanych wskaznikow w analizie fundamentalnej na calym swiecie, rowniez na Gieldzie Papierow Wartosciowych w Warszawie. EBITDA probuje odpowiedziec na fundamentalne pytanie: ile gotowki generuje podstawowa dzialalnosc operacyjna spolki, zanim uwzglednimy koszty finansowania (odsetki od dlugu), obciazenia podatkowe (ktore zaleza od jurysdykcji i optymalizacji), oraz amortyzacje (ktora jest kosztem ksiegowym, a nie rzeczywistym wydatkiem gotowkowym)? Dzieki wyeliminowaniu tych czynnikow EBITDA pozwala porownywac efektywnosc operacyjna spolek niezaleznie od ich struktury kapitalowej, stawek podatkowych i polityki amortyzacyjnej. To wlasnie sprawia, ze EBITDA jest tak popularna wsrod analitykow, bankow inwestycyjnych i funduszy private equity na calym swiecie."
+      "text": "EBITDA to skrót od angielskiego Earnings Before Interest, Taxes, Depreciation and Amortization, czyli zysk przed odsetkami, podatkami, amortyzacją środków trwałych oraz amortyzacją wartości niematerialnych. Jest to jeden z najczęściej stosowanych wskaźników w [analizie fundamentalnej](/edukacja/wskazniki-fundamentalne-gpw) na całym świecie, w tym na Giełdzie Papierów Wartościowych w Warszawie. EBITDA odpowiada na pytanie, ile gotówki operacyjnej generuje podstawowa działalność spółki przed uwzględnieniem kosztów finansowania (odsetek od długu), obciążeń podatkowych oraz amortyzacji (będącej kosztem księgowym, a nie bieżącym wypływem gotówki). Dzięki wyeliminowaniu tych czynników ułatwia porównywanie efektywności operacyjnej spółek o różnej strukturze kapitału, różnych stawkach podatkowych i odmiennych zasadach amortyzacji."
     },
     {
       "type": "info",
-      "text": "EBITDA nie jest miara zdefiniowana w standardach rachunkowosci (MSSF/IFRS ani US GAAP). To wskaznik non-GAAP, co oznacza, ze spolki moga go obliczac nieco inaczej. Dlatego zawsze sprawdzaj, co dokladnie dana spolka wlicza do swojej EBITDA — szczegoly znajdziesz w notach do sprawozdan finansowych."
+      "text": "EBITDA nie jest miarą zdefiniowaną w standardach rachunkowości (MSSF/IFRS ani US GAAP). Jako wskaźnik typu non-GAAP może być kalkulowana z drobnymi różnicami pomiędzy emitentami — zawsze sprawdzaj definicję w notach do sprawozdania finansowego."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Wzor na EBITDA — jak obliczyc krok po kroku"
+      "text": "Wzór na EBITDA — jak obliczyć krok po kroku"
     },
     {
       "type": "paragraph",
-      "text": "Istnieja dwa sposoby obliczenia EBITDA, ktore powinny dac ten sam wynik. Metoda od dolu (bottom-up): EBITDA = Zysk netto + Podatek dochodowy + Odsetki netto + Amortyzacja. Zaczynamy od zysku netto (dol rachunku zyskow i strat) i dodajemy z powrotem trzy kategorie kosztow, ktore EBITDA pomija. Metoda od gory (top-down): EBITDA = Przychody ze sprzedazy - Koszty operacyjne (bez amortyzacji). Zaczynamy od przychodow i odejmujemy tylko koszty bezposrednio zwiazane z dzialalnoscia operacyjna, pomijajac amortyzacje. W praktyce najczesciej stosuje sie uproszczona formule: EBITDA = EBIT + Amortyzacja, gdzie EBIT (Earnings Before Interest and Taxes) to zysk operacyjny, ktory znajdziesz w rachunku zyskow i strat kazdej spolki gieldowej. Amortyzacje rowniez znajdziesz w rachunku przeplywow pienieznych (cash flow statement) lub w notach do sprawozdania finansowego."
+      "text": "Istnieją dwa równoważne sposoby wyliczenia EBITDA. Metoda od dołu (bottom-up): EBITDA = Zysk netto + Podatek dochodowy + Koszty odsetkowe netto + Amortyzacja. Metoda od góry (top-down): EBITDA = Przychody ze sprzedaży − Koszty operacyjne (bez amortyzacji). W praktyce inwestorzy najczęściej stosują uproszczony zapis: EBITDA = EBIT + Amortyzacja, gdzie EBIT to zysk operacyjny z rachunku zysków i strat, a amortyzację znajdziesz w rachunku przepływów pieniężnych lub w nocie objaśniającej. Więcej o strukturze raportów przeczytasz w poradniku [jak czytać wyniki finansowe spółki](/edukacja/jak-czytac-wyniki-finansowe)."
     },
     {
       "type": "paragraph",
-      "text": "Wezmy praktyczny przyklad ze spolki notowanej na GPW. Zalozmy, ze spolka PKN Orlen w danym roku obrotowym wykazala nastepujace pozycje: przychody ze sprzedazy 280 mld zl, zysk operacyjny (EBIT) 18 mld zl, amortyzacja 12 mld zl, koszty odsetkowe netto 2 mld zl, podatek dochodowy 3 mld zl, zysk netto 13 mld zl. EBITDA metoda od gory: 18 mld (EBIT) + 12 mld (amortyzacja) = 30 mld zl. EBITDA metoda od dolu: 13 mld (zysk netto) + 3 mld (podatek) + 2 mld (odsetki) + 12 mld (amortyzacja) = 30 mld zl. Wynik jest identyczny. EBITDA na poziomie 30 mld zl mowi nam, ze podstawowa dzialalnosc operacyjna Orlenu generuje 30 miliardow zlotych przed kosztami finansowania, podatkami i amortyzacja."
+      "text": "Praktyczny przykład: załóżmy, że koncern energetyczno-paliwowy pokroju [PKN Orlen](/spolka/PKN) wykazał w danym roku 280 mld zł przychodów, 18 mld zł zysku operacyjnego (EBIT), 12 mld zł amortyzacji, 2 mld zł kosztów odsetkowych netto, 3 mld zł podatku dochodowego i 13 mld zł zysku netto. Licząc od góry: 18 mld (EBIT) + 12 mld (amortyzacja) = 30 mld zł. Licząc od dołu: 13 + 3 + 2 + 12 = 30 mld zł. Wynik jest identyczny i pokazuje skalę wyniku operacyjnego przed odpisami amortyzacyjnymi oraz obsługą zadłużenia."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Dlaczego EBITDA jest tak popularna — porownywanie spolek i sektorow"
+      "text": "Dlaczego EBITDA jest tak popularna — porównywanie spółek i sektorów"
     },
     {
       "type": "paragraph",
-      "text": "EBITDA zyskala ogromna popularnosc z kilku waznych powodow. Po pierwsze, umozliwia porownywanie spolek o roznej strukturze kapitalowej. Spolka A moze byc finansowana glownie kapitalem wlasnym (niskie odsetki), a spolka B moze miec duzy dlug (wysokie odsetki). Ich zyski netto beda sie roznic z powodu kosztow finansowania, ale EBITDA pokaze, ktora z nich ma lepsza dzialalnosc operacyjna. Po drugie, EBITDA eliminuje wplyw roznych stawek podatkowych. To szczegolnie wazne przy porownywaniu spolek z roznych krajow — polska spolka placi inny podatek niz irlandzka czy amerykanska, ale ich EBITDA jest porownywalna. Po trzecie, EBITDA pomija amortyzacje, ktora jest kosztem ksiegowym zaleznymi od polityki rachunkowej spolki. Dwie identyczne fabryki moga miec rozna amortyzacje w zaleznosci od przyjetetej metody (liniowa, degresywna) i okresu amortyzacji. EBITDA neutralizuje te roznice. Po czwarte, EBITDA jest blizej rzeczywistej gotowki generowanej przez spolke niz zysk netto. Amortyzacja to koszt, ktory nie wiaze sie z wydatkiem gotowkowym — maszyna kupiona 5 lat temu jest amortyzowana co roku, ale pieniadze na nia wydano juz dawno. Dlatego EBITDA jest czesto uzywana jako uproszczone przyblizenie operacyjnych przeplywow pienieznych."
+      "text": "Popularność EBITDA wynika z czterech praktycznych zalet. Po pierwsze, pozwala porównywać spółki o różnej strukturze finansowania — firma bez długu i firma finansowana kredytem mogą mieć różny zysk netto, lecz porównywalną EBITDA. Po drugie, neutralizuje różnice podatkowe pomiędzy krajami. Po trzecie, eliminuje różnice w polityce amortyzacji majątku trwałego. Po czwarte, stanowi szybkie przybliżenie potencjału gotówkowego działalności operacyjnej przed inwestycjami odtworzeniowymi."
     },
     {
       "type": "paragraph",
-      "text": "Na GPW EBITDA jest szczegolnie wazna w sektorach kapitalochlonnych, gdzie amortyzacja stanowi znaczna czesc kosztow: energetyka (PGE, Tauron, Enea), telekomunikacja (Orange Polska, Cyfrowy Polsat), przemysl paliwowy (PKN Orlen), gornictwo (KGHM, JSW). W tych branzach zysk netto moze byc sztucznie zanizone przez ogromne odpisy amortyzacyjne, podczas gdy EBITDA lepiej odzwierciedla realna zdolnosc generowania gotowki. Banki inwestycyjne i fundusze private equity uzywaja EBITDA jako podstawowej miary przy wycenie przejec i fuzji (M&A), poniewaz pozwala ona ocenic wartosc operacyjna biznesu niezaleznie od sposobu jego finansowania."
+      "text": "Na GPW EBITDA ma szczególne znaczenie w sektorach kapitałochłonnych o wysokiej amortyzacji: w energetyce ([PGE](/spolka/PGE), Tauron, Enea), telekomunikacji (Orange Polska, Cyfrowy Polsat), branży paliwowej (PKN Orlen) oraz górnictwie ([KGHM](/spolka/KGH), JSW). W tych branżach duże odpisy amortyzacyjne potrafią mocno obniżać zysk netto, a banki inwestycyjne i fundusze private equity wykorzystują EBITDA jako podstawową miarę przy wycenie przejęć (M&A)."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "EBITDA vs EBIT vs zysk netto — kluczowe roznice"
+      "text": "EBITDA vs EBIT vs zysk netto — kluczowe różnice"
     },
     {
       "type": "paragraph",
-      "text": "Zrozumienie relacji miedzy EBITDA, EBIT i zyskiem netto jest fundamentalne dla analizy finansowej. Kazda z tych miar pokazuje rentownosc spolki na innym poziomie rachunku zyskow i strat. EBITDA (zysk przed odsetkami, podatkami i amortyzacja) to najszersza miara — pokazuje zysk z czystej dzialalnosci operacyjnej, ignorujac wszystkie pozycje pozaoperacyjne. EBIT (zysk operacyjny, Earnings Before Interest and Taxes) rozni sie od EBITDA tym, ze uwzglednia amortyzacje. EBIT = EBITDA - Amortyzacja. EBIT jest bardziej konserwatywna miara, poniewaz amortyzacja, choc nie jest wydatkiem gotowkowym, odzwierciedla realne zuzycie aktywow — maszyny sie zuzywaja, budynki wymagaja remontow, licencje wygasaja. Ignorowanie amortyzacji moze dawac zbyt optymistyczny obraz sytuacji spolki. Zysk netto to koncowy wynik rachunku zyskow i strat — po odjeciu wszystkich kosztow: operacyjnych, amortyzacji, odsetek, podatkow i pozycji jednorazowych. To jest faktyczny zysk, ktory nalezy do akcjonariuszy i z ktorego mozna wyplacic dywidende."
+      "text": "Każda z trzech miar pokazuje rentowność na innym szczeblu rachunku zysków i strat. EBITDA to najszersza miara zysku operacyjnego przed amortyzacją, odsetkami i podatkami. EBIT (zysk operacyjny) uwzględnia już amortyzację (EBIT = EBITDA − Amortyzacja), dzięki czemu lepiej oddaje realne zużycie majątku w spółkach przemysłowych. Zysk netto to wynik końcowy po wszystkich kosztach — to z niego wypłacane są [dywidendy na GPW](/dywidendy) i to na jego podstawie liczy się [wskaźnik P/E](/edukacja/wskaznik-pe)."
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "EBITDA: najlepsza do porownywania efektywnosci operacyjnej miedzy spolkami i sektorami",
-        "EBIT: lepsza od EBITDA gdy amortyzacja jest istotna (spolki kapitalochlonne — sugeruje realne zuzycie aktywow)",
-        "Zysk netto: kluczowy dla akcjonariuszy — to z niego wyplaca sie dywidende i oblicza wskaznik P/E",
-        "Przeplyw pieniezny z dzialalnosci operacyjnej (OCF): najbardziej obiektywna miara gotowki generowanej przez spolke"
+        "EBITDA: porównywanie czystej efektywności operacyjnej między spółkami i rynkami",
+        "EBIT: bardziej konserwatywna miara dla spółek kapitałochłonnych z dużym zużyciem majątku",
+        "Zysk netto: kluczowy dla akcjonariuszy — podstawa dywidendy oraz wskaźnika P/E",
+        "Operacyjne przepływy pieniężne (OCF): obiektywna weryfikacja realnego dopływu gotówki"
       ]
     },
     {
       "type": "paragraph",
-      "text": "Praktyczny przyklad: spolka KGHM moze wykazac EBITDA na poziomie 10 mld zl, ale po odjeciu amortyzacji (np. 4 mld zl) jej EBIT wyniesie 6 mld zl, a po odjeciu odsetek i podatkow zysk netto moze spasc do 3,5 mld zl. Roznica miedzy EBITDA a zyskiem netto (6,5 mld zl) to informacja o tym, ile spolka przeznacza na odtworzenie majatku, obsluge dlugu i podatki. Dla inwestora wazne jest, aby analizowac wszystkie trzy miary jednoczesnie i nie opierac sie wylacznie na EBITDA."
+      "text": "Przykład: spółka surowcowa może wypracować 10 mld zł EBITDA, ale po odjęciu 4 mld zł amortyzacji EBIT spada do 6 mld zł, a po odsetkach i podatkach zysk netto wynosi 3,5 mld zł. Różnica 6,5 mld zł pokazuje skalę amortyzacji, obsługi długu i podatków — dlatego warto zawsze patrzeć na cały przekrój rachunku wyników."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Wskaznik EV/EBITDA — mnoznik wartosci przedsiebiorstwa"
+      "text": "Wskaźnik EV/EBITDA — mnożnik wartości przedsiębiorstwa"
     },
     {
       "type": "paragraph",
-      "text": "EV/EBITDA to jeden z najwazniejszych wskaznikow wyceny w analizie fundamentalnej, czesto preferowany przez profesjonalnych analitykow nad wskaznikiem P/E. EV to Enterprise Value, czyli wartosc przedsiebiorstwa, obliczana jako: EV = Kapitalizacja rynkowa + Dlug netto (dlug odsetkowy minus gotowka i ekwiwalenty). Dlaczego EV, a nie sama kapitalizacja? Poniewaz kupujac cala spolke (np. przy przejieciu), przejmujemy nie tylko jej akcje, ale rowniez jej dlug — i jednoczesnie zyskujemy dostep do jej gotowki. EV odzwierciedla wiec pelna cene przejecia spolki. Wskaznik EV/EBITDA mowi nam, ile razy wartosc calego przedsiebiorstwa przekracza roczna EBITDA. Innymi slowy — za ile lat EBITDA 'splacilby sie' zakup calej firmy. Przyklad: spolka ma kapitalizacje 20 mld zl, dlug netto 5 mld zl i EBITDA 5 mld zl. EV = 20 + 5 = 25 mld zl. EV/EBITDA = 25 / 5 = 5x. Oznacza to, ze cala spolke mozna 'kupic' za rownowartosci pieciu lat jej EBITDA."
+      "text": "EV/EBITDA to jeden z najważniejszych mnożników wyceny w analizie fundamentalnej, często stawiany obok wskaźnika P/E. EV (Enterprise Value, wartość przedsiębiorstwa) obliczamy jako: EV = Kapitalizacja rynkowa + Dług netto (zadłużenie odsetkowe minus gotówka i jej ekwiwalenty). EV pokazuje pełny koszt przejęcia całej firmy wraz z jej zobowiązaniami. Mnożnik EV/EBITDA informuje, ile rocznych zysków EBITDA odpowiada bieżącej wartości przedsiębiorstwa. Jeśli spółka ma kapitalizację 20 mld zł, dług netto 5 mld zł i EBITDA 5 mld zł, to EV wynosi 25 mld zł, a EV/EBITDA = 5,0x."
     },
     {
       "type": "paragraph",
-      "text": "Interpretacja EV/EBITDA na GPW: dla dojrzalych spolek z WIG20 (banki, energetyka, paliwa) typowy przedzial to 4-8x. Spolki wzrostowe (technologie, e-commerce) moga handlowac z EV/EBITDA 12-20x lub wyzej. EV/EBITDA ponizej 6 dla stabilnej spolki czesto sugeruje atrakcyjna wycene. EV/EBITDA powyzej 15 wymaga uzasadnienia w postaci szybkiego wzrostu EBITDA w przyszlosci. Przewaga EV/EBITDA nad P/E: uwzglednia zadluzenie spolki (P/E tego nie robi), eliminuje wplyw amortyzacji i podatkow, lepiej nadaje sie do porownywania spolek miedzynarodowych i spolek o roznej strukturze kapitalowej. Jest to wskaznik numer jeden przy wycenie przejec — jesli fundusz PE chce kupic spolke, patrzy przede wszystkim na EV/EBITDA."
+      "text": "Dla dojrzałych spółek z [WIG20](/indeksy/wig20) (energetyka, paliwa, przemysł) typowe poziomy EV/EBITDA mieszczą się w przedziale 4–8x, podczas gdy szybko rosnące spółki technologiczne i e-commerce osiągają często 12–20x. Przewaga EV/EBITDA nad P/E polega na uwzględnieniu zadłużenia spółki i neutralizacji polityki amortyzacyjnej — co czyni go standardem przy porównaniach międzynarodowych i wycenach transakcyjnych."
     },
     {
       "type": "tip",
-      "text": "Porownujac EV/EBITDA spolek z GPW, pamietaj o roznicach sektorowych. Spolki z branzy IT (np. Asseco, Comarch) handluja z wyzszym EV/EBITDA niz spolki energetyczne (PGE, Tauron), poniewaz maja wyzsze marze, mniejsze nakady inwestycyjne (CAPEX) i lepsze perspektywy wzrostu. Zawsze porownuj w ramach tego samego sektora."
+      "text": "Porównując EV/EBITDA spółek z GPW, zawsze zestawiaj firmy z tego samego sektora. Spółki IT o niskich nakładach inwestycyjnych (CAPEX) naturalnie notowane są z wyższym mnożnikiem niż kapitałochłonna energetyka."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Skorygowana EBITDA (Adjusted EBITDA) — kiedy spolki ja modyfikuja i dlaczego"
+      "text": "Skorygowana EBITDA (Adjusted EBITDA) — kiedy spółki ją modyfikują i dlaczego"
     },
     {
       "type": "paragraph",
-      "text": "Coraz czesciej w raportach finansowych spolek gieldowych pojawia sie pojecie skorygowanej EBITDA (Adjusted EBITDA). Jest to EBITDA pomniejszona lub powiekszona o pozycje, ktore zarzad uwaza za jednorazowe, niegotowkowe lub nieodzwierciedlajace normalnej dzialalnosci operacyjnej. Typowe korekty obejmuja: koszty restrukturyzacji (np. zwolnienia grupowe, zamkniecie zakladow), odpisy aktualizujace wartosc aktywow (np. odpisy na wartosci firmy — goodwill impairment), koszty programow motywacyjnych opartych na akcjach (stock-based compensation), zyski lub straty z tytulu roznic kursowych, koszty zwiazane z przejeciami (M&A transaction costs), jednorazowe kary, ugody sadowe, zdarzenia losowe."
+      "text": "W raportach okresowych coraz częściej pojawia się skorygowana EBITDA (Adjusted EBITDA), czyli EBITDA oczyszczona o zdarzenia uznane przez zarząd za jednorazowe lub niegotówkowe: koszty restrukturyzacji, odpisy wartości firmy (goodwill impairment), programy motywacyjne oparte na akcjach, jednorazowe kary, koszty transakcyjne M&A czy różnice kursowe."
     },
     {
       "type": "paragraph",
-      "text": "Na GPW skorygowana EBITDA jest czesto prezentowana przez spolki technologiczne (Allegro, LiveChat Software), spolki po fuzjach (PKN Orlen po polaczeniu z Lotosem i PGNiG) oraz spolki przechodzace restrukturyzacje. Problem ze skorygowana EBITDA polega na tym, ze spolka sama decyduje, co jest 'jednorazowe'. Jesli co roku pojawiaja sie 'jednorazowe' koszty restrukturyzacji, to czy naprawde sa jednorazowe? Niektorzy krytycy zwracaja uwage, ze skorygowana EBITDA bywa naduzywana do prezentowania lepszych wynikow niz rzeczywiste. Dlatego inwestor powinien zawsze porownywac skorygowana EBITDA z EBITDA raportowana wedlug standardow rachunkowych i pytac: jakie korekty zastosowano, czy sa uzasadnione, czy powtarzaja sie co roku? Jesli roznica miedzy EBITDA a Adjusted EBITDA jest duza i systematyczna, to sygnaal ostrzegawczy."
+      "text": "Ryzyko skorygowanej EBITDA polega na swobodzie definicji. Jeśli „jednorazowe” koszty restrukturyzacji powtarzają się niemal w każdym roku, nie mają już charakteru jednorazowego. Zawsze porównuj Adjusted EBITDA z raportowaną EBITDA i sprawdzaj w komentarzu zarządu listę korekt — duża i powtarzalna rozbieżność jest sygnałem ostrzegawczym."
     },
     {
       "type": "warning",
-      "text": "Jesli spolka konsekwentnie prezentuje skorygowana EBITDA znacznie wyzsza od raportowanej EBITDA, traktuj to jako sygnaal ostrzegawczy. Tzw. EBITDA add-backs (korekty zwiekszajace EBITDA) moga ukrywac realne koszty operacyjne. Zawsze sprawdzaj, jakie pozycje sa korygowane i czy powtarzaja sie w kolejnych kwartaach."
+      "text": "Jeśli spółka regularnie raportuje skorygowaną EBITDA istotnie wyższą od klasycznej EBITDA, zweryfikuj szczegółowo wszystkie korekty (add-backs) — mogą one maskować powtarzalne koszty prowadzenia biznesu."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Marza EBITDA — co mowi o efektywnosci operacyjnej"
+      "text": "Marża EBITDA — co mówi o efektywności operacyjnej"
     },
     {
       "type": "paragraph",
-      "text": "Marza EBITDA to EBITDA wyrazona jako procent przychodow ze sprzedazy: Marza EBITDA = (EBITDA / Przychody ze sprzedazy) x 100%. Marza EBITDA pokazuje, jaki odsetek kazdej zlotowki przychodu zostaje jako zysk operacyjny przed amortyzacja, odsetkami i podatkami. Im wyzsza marza, tym bardziej efektywna operacyjnie jest spolka. Marza EBITDA jest szczegolnie przydatna do porownywania spolek w ramach jednego sektora. Jesli spolka A ma marze EBITDA 25%, a spolka B z tej samej branzy ma 15%, to spolka A jest znacznie bardziej efektywna operacyjnie — z kazdej zlotowki przychodu generuje wiecej gotowki operacyjnej."
-    },
-    {
-      "type": "paragraph",
-      "text": "Typowe marze EBITDA na GPW roznia sie istotnie miedzy sektorami. Gornictwo i wydobycie (KGHM, JSW): marza EBITDA 20-35%, ale mocno cykliczna — zalezna od cen surowcow. W szczycie cyklu miedzi KGHM moze miec marze 40%, a w dolku 15%. Telekomunikacja (Orange Polska, Cyfrowy Polsat): marza EBITDA 30-40% — stabilne, przewidywalne przychody abonamentowe. Bankowosc: EBITDA nie jest typowo stosowana w bankach (ze wzgledu na specyfike modelu biznesowego), zamiast niej uzywa sie wskaznikow jak ROE, NIM czy C/I ratio. Handel detaliczny (Dino, LPP, CCC): marza EBITDA 8-15% — niskie marze, ale duza skala. Technologie i IT (Asseco, LiveChat, CD Projekt): marza EBITDA 20-50% — wysokie marze dzieki niskim kosztom zmiennym i skalowalnosci oprogramowania. Energetyka (PGE, Tauron, Enea): marza EBITDA 15-25%, ale mocno zalezna od regulacji cenowych i cen energii."
-    },
-    {
-      "type": "paragraph",
-      "text": "Trend marzy EBITDA w czasie jest rownie wazny jak jej bezwzgledna wartosc. Rosnaca marza EBITDA sugeruje, ze spolka poprawia efektywnosc operacyjna — rosnie szybciej niz jej koszty lub skutecznie obniza koszty. Spadajaca marza EBITDA moze sygnalizowac rosnaca konkurencje, presje cenowa, wzrost kosztow surowcow lub utrate przewagi konkurencyjnej. Analizujac spolki GPW, zawsze sprawdzaj marze EBITDA z ostatnich 3-5 lat, a nie tylko z ostatniego kwartalu."
+      "text": "Marża EBITDA wyraża zysk EBITDA jako procent przychodów: Marża EBITDA = (EBITDA / Przychody) × 100%. Pokazuje, jaka część każdej złotówki sprzedaży pozostaje w spółce jako zysk operacyjny przed amortyzacją, odsetkami i podatkami. Na GPW poziomy marży silnie zależą od branży: w handlu detalicznym ([Dino Polska](/spolka/DNP), [LPP](/spolka/LPP)) wynoszą zwykle 8–15%, w energetyce 15–25%, w górnictwie cyklicznie 20–35%, w telekomunikacji 30–40%, a w skalowalnym oprogramowaniu nawet 25–50%. Równie ważny jak poziom jest trend marży w horyzoncie 3–5 lat."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Krytyka EBITDA — dlaczego Buffett nazywa ja 'bullshit earnings'"
+      "text": "Krytyka EBITDA — dlaczego Warren Buffett podchodzi do niej sceptycznie"
     },
     {
       "type": "paragraph",
-      "text": "Mimo ogromnej popularnosci, EBITDA ma powaznych krytykow wsrod najbardziej szanowanych inwestorow i analitykow. Najslynniejszym z nich jest Warren Buffett, ktory wielokrotnie krytykowal EBITDA, a jego wieloletni partner biznesowy Charlie Munger nazwaal ja wprost bullshit earnings (bzdurnymi zyskami). Glowne zarzuty wobec EBITDA sa nastepujace. Po pierwsze, amortyzacja to realny koszt. EBITDA ignoruje amortyzacje, traktujac ja jako pozycje niegotowkowa. Ale maszyny sie zuzywaja i trzeba je wymienic. Samochody dostawcze wymagaja wymiany co kilka lat. Serwery trzeba aktualizowac. Te wydatki sa jak najbardziej realne — tylko rozlozone w czasie. Spolka, ktora nie reinwestuje w swoj majatek, w koncu straci zdolnosc operacyjna. Buffett argumentuje, ze pomijanie amortyzacji jest jak udawanie, ze zuzycie nie istnieje."
-    },
-    {
-      "type": "paragraph",
-      "text": "Po drugie, EBITDA nie uwzglednia nakladow inwestycyjnych (CAPEX). Dwie spolki moga miec identyczna EBITDA, ale jedna wymaga minimalnych nakladow na utrzymanie majatku (np. firma programistyczna), a druga musi co roku wydawac miliardy na wymiane sprzetu (np. spolka gornicza). Po odjeciu CAPEX-u ich realne przeplyw wolne (Free Cash Flow) beda drastycznie rozne. Dlatego wielu analitykow preferuje FCF (Free Cash Flow = Przeplywy operacyjne - CAPEX) jako lepsza miare zdolnosci spolki do generowania gotowki. Po trzecie, EBITDA moze maskowac problemy z zadluzeniem. Spolka z ogromnym dlugiem moze miec ladna EBITDA, ale po odjeciu kosztow odsetkowych zostaje niewiele lub nic. EBITDA pomija koszt dlugu, co moze dawac falszywie pozytywny obraz spolki graznacej w problemach finansowych."
-    },
-    {
-      "type": "paragraph",
-      "text": "Po czwarte, EBITDA nie jest standardem rachunkowosci. Jak wspomnielismy wczesniej, kazda spolka moze ja liczyc nieco inaczej, a skorygowana EBITDA daje jeszcze wiecej swobody. To otwiera drzwi do prezentowania wynikow w najkorzystniejszym swietle. Seth Klarman, legendarny inwestor i autor ksiazki Margin of Safety, pisal: 'EBITDA zyskala popularnosc w latach 80-tych podczas fali wykupow lewrowanych (LBO), gdy uzytkowana byla do uzasadniania przejec spolek o waatpliwej zdolnosci obslugi dlugu. Od tamtej pory stala sie narzedziem marketingowym dla spolek, ktore chca wygladdac lepiej niz sa.' Krytyka nie oznacza, ze EBITDA jest bezuzyteczna — ale ze nie powinna byc jedyna miara, na ktorej opieramy decyzje inwestycyjne."
+      "text": "Mimo powszechnego użycia EBITDA ma znanych krytyków, na czele z Warrenem Buffettem i Charliem Mungerem. Po pierwsze, amortyzacja odzwierciedla realne zużycie maszyn, instalacji i infrastruktury, które wcześniej czy później trzeba odtworzyć. Po drugie, EBITDA pomija nakłady inwestycyjne (CAPEX) — dwie spółki o identycznej EBITDA mogą generować skrajnie różne wolne przepływy pieniężne (FCF = OCF − CAPEX). Po trzecie, EBITDA ignoruje koszt obsługi długu, przez co silnie zadłużona firma może sprawiać wrażenie zdrowej operacyjnie, mimo że większość gotówki pochłaniają odsetki. Dlatego EBITDA najlepiej łączyć z analizą FCF i bilansu."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Praktyczne przyklady EBITDA spolek z GPW"
+      "text": "Praktyczne przykłady EBITDA spółek z GPW"
     },
     {
       "type": "paragraph",
-      "text": "Przyjrzyjmy sie, jak EBITDA wyglada w praktyce dla kilku roznych typow spolek notowanych na GPW, aby zobaczyc, dlaczego kontekst sektorowy jest tak wazny. PKN Orlen — gigant paliwowo-energetyczny. Orlen po polaczeniu z Lotosem i PGNiG generuje EBITDA rzedu 30-40 mld zl rocznie. Ale jednoczesnie jego roczne naklady inwestycyjne (CAPEX) siegaja 15-20 mld zl, a amortyzacja wynosi kilkanascie miliardow. Roznica miedzy EBITDA a wolnym przeplywem gotowki (FCF) jest ogromna. Patrzac tylko na EBITDA, Orlen wyglada swietnie. Ale po odjeciu CAPEX-u i odsetek, obraz jest mniej imponujacy. To klasyczny przyklad spolki kapitalochlonnej, gdzie EBITDA moze byc mylaca."
-    },
-    {
-      "type": "paragraph",
-      "text": "LiveChat Software — spolka technologiczna typu SaaS. LiveChat ma marze EBITDA rzedu 50-60%, co jest jednym z najwyzszych poziomow na calej GPW. Jednoczesnie jej CAPEX jest minimalny (oprogramowanie nie wymaga fabryk ani ciezkiego sprzetu), wiec EBITDA jest bardzo bliiska wolnemu przeplywowi gotowki. W tym przypadku EBITDA jest doskonalym przyblizeniem realnej gotowki generowanej przez biznes. Dino Polska — siec supermarketow. Dino ma marze EBITDA okolo 10-12%, co jest typowe dla handlu detalicznego. Ale spolka intensywnie inwestuje w otwarcia nowych sklepow (CAPEX rzedu 2-3 mld zl rocznie), wiec jej FCF jest znacznie nizszy od EBITDA. Inwestor musi zrozumiec, ze wysoki CAPEX Dino jest inwestycja we wzrost, a nie kosztem utrzymania — co zmienia interpretacje."
-    },
-    {
-      "type": "paragraph",
-      "text": "KGHM — spolka gornicza. EBITDA KGHM jest silnie uzalezniona od cen miedzi i srebra na rynkach swiatowych. W roku wysokich cen surowcow EBITDA moze wyniesc 12-15 mld zl, a w roku niskich cen spasc do 5-7 mld zl. Jednoczesnie KGHM ma bardzo wysoki CAPEX zwiazany z utrzymaniem kopalni i projektami rozwojowymi. Dla spolek surowcowych EBITDA jest szczegolnie cykliczna i nalezy analizowac ja w kontekscie calego cyklu koniunkturalnego, a nie jednego roku. Te przyklady pokazuja, ze ta sama wartosc EBITDA moze oznaczac cos zupelnie innego w zaleznosci od sektora, poziomu CAPEX-u i modelu biznesowego spolki."
+      "text": "Kontekst sektorowy doskonale widać na przykładzie spółek z warszawskiej giełdy. PKN Orlen generuje dziesiątki miliardów złotych EBITDA rocznie, lecz równocześnie ponosi kilkunastomiliardowy CAPEX na energetykę i rafinerie — różnica między EBITDA a FCF jest ogromna. Spółki SaaS o lekkim majątku (niski CAPEX) zamieniają znaczną część EBITDA bezpośrednio w wolną gotówkę. Dino Polska osiąga marżę EBITDA typową dla handlu detalicznego, ale wysoki CAPEX wynika tam z otwierania nowych sklepów (inwestycji rozwojowych), a nie z kosztów utrzymania. Z kolei w KGHM wynik EBITDA waha się silnie w rytm globalnych cen [miedzi](/surowce/miedz) i [srebra](/surowce/cena-srebra), dlatego należy go oceniać przez cały cykl surowcowy."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Kiedy EBITDA jest przydatna, a kiedy mylaca"
+      "text": "Kiedy EBITDA jest przydatna, a kiedy myląca"
     },
     {
       "type": "paragraph",
-      "text": "EBITDA jest szczegolnie przydatna w nastepujacych sytuacjach. Porownywanie spolek z roznych krajow — eliminuje roznice podatkowe i roznice w standardach amortyzacji. Wycena przejec i fuzji (M&A) — EV/EBITDA jest standardowym mnoznikiem przy transakcjach. Analiza spolek o duzej amortyzacji — gdzie zysk netto jest sztucznie zanizone przez koszty ksiegowe. Porownywanie spolek o roznej strukturze kapitalowej — jedna finansowana dlugiem, druga kapitalem wlasnym. Analiza trendow operacyjnych — czy podstawowa dzialalnosc spolki poprawia sie czy pogarsza, niezaleznie od decyzji finansowych i podatkowych."
-    },
-    {
-      "type": "paragraph",
-      "text": "EBITDA moze byc mylaca lub niewystarczajaca w nastepujacych przypadkach. Spolki z ogromnym CAPEX-em — gdzie roznica miedzy EBITDA a FCF jest przepastna (gornictwo, energetyka, telekomunikacja). Spolki silnie zadluzone — EBITDA ignoruje koszt dlugu, ktory moze pochlaniac wiekszosc gotowki. Spolki z duza iloscia jednorazowych korektskoregowanej EBITDA — jesli co roku sa 'jednorazowe' odpisy, to EBITDA nie odzwierciedla realnych kosztow. Banki i instytucje finansowe — EBITDA nie ma sensu dla bankow, gdzie odsetki sa czescia podstawowej dzialalnosci, a nie kosztem finansowania. Spolki na wczesnym etapie rozwoju — ktore jeszcze nie generuja stabilnej EBITDA i wymagaja innych metod wyceny."
+      "text": "EBITDA sprawdza się najlepiej przy porównywaniu spółek z tego samego sektora (zwłaszcza międzynarodowo), w wycenach przejęć (EV/EBITDA) oraz przy ocenie spółek o wysokiej amortyzacji. Bywa natomiast myląca w firmach z ogromnym CAPEX-em odtworzeniowym, w spółkach silnie zadłużonych, przy agresywnych korektach Adjusted EBITDA oraz w sektorze bankowym, gdzie odsetki są rdzeniem modelu biznesowego — w bankach zamiast EBITDA stosuje się [wskaźnik ROE](/edukacja/wskaznik-roe), P/BV i marżę odsetkową NIM."
     },
     {
       "type": "tip",
-      "text": "Zlota zasada: nigdy nie analizuj EBITDA w oderwaniu od innych wskaznikow. Zawsze sprawdzaj jednoczesnie: (1) EBITDA i jej trend, (2) marze EBITDA w porownaniu z branza, (3) EV/EBITDA w porownaniu z konkurencja, (4) roznice miedzy EBITDA a FCF (wolny przeplyw gotowki), (5) poziom zadluzenia (dlug netto / EBITDA). Dopiero te piec elementow razem daja pelny obraz sytuacji finansowej spolki."
+      "text": "Złota zasada: zawsze sprawdzaj pięć elementów jednocześnie — (1) trend EBITDA, (2) marżę EBITDA na tle branży, (3) mnożnik EV/EBITDA, (4) relację EBITDA do wolnych przepływów gotówki (FCF) oraz (5) wskaźnik Dług netto / EBITDA."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Wskaznik dlug netto / EBITDA — ocena zdolnosci splaty dlugu"
+      "text": "Wskaźnik Dług netto / EBITDA — ocena zdolności spłaty długu"
     },
     {
       "type": "paragraph",
-      "text": "Jednym z najczesciej uzywanych zastosowan EBITDA jest wskaznik dlug netto / EBITDA, ktory mierzy zdolnosc spolki do splaty zadluzenia z generowanej gotowki operacyjnej. Oblicza sie go jako: Dlug netto / EBITDA = (Calkowity dlug odsetkowy - Gotowka i ekwiwalenty) / EBITDA. Wynik mowi nam, ile lat zajaloby spolce splata calego dlugu netto, gdyby przeznaczyla na to cala EBITDA. Generalnie przyjmuje sie nastepujace progi: ponizej 1x — spolka ma bardzo niskie zadluzenie, silna pozycja finansowa. 1-2x — komfortowy poziom zadluzenia, pelna zdolnosc obslugi dlugu. 2-3x — umiarkowane zadluzenie, akceptowalne dla wiekszosci branz. 3-4x — podwyzszone zadluzenie, wymaga monitorowania. Powyzej 4x — wysokie zadluzenie, ryzyko problemow ze splata, szczegolnie w trudniejszych okresach rynkowych. Na GPW spolki z WIG20 zazwyczaj utrzymuja dlug netto / EBITDA w przedziale 1-3x. Spolki z wyzszym wskaznikiem (np. po duzych przejeciach) sa wnikliwiej analizowane przez rynek i agencje ratingowe. Wskaznik ten jest szczegolnie wazny dla obligatariuszy i kredytodawcow spolki, poniewaz bezposrednio mierzy zdolnosc obslugi zobowiazan."
+      "text": "Jednym z najbardziej praktycznych zastosowań EBITDA jest wskaźnik Dług netto / EBITDA = (Zadłużenie odsetkowe − Gotówka) / EBITDA. Pokazuje on, ile lat rocznej EBITDA potrzeba do spłaty zadłużenia netto. Poniżej 1x oznacza bardzo bezpieczny bilans, 1–2x to komfortowy poziom, 2–3x umiarkowane zadłużenie akceptowalne w większości sektorów, 3–4x poziom podwyższony wymagający czujności, a powyżej 4x wysokie ryzyko finansowe w razie spowolnienia koniunktury."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Podsumowanie — jak uzywac EBITDA w praktyce inwestycyjnej"
+      "text": "Podsumowanie — jak używać EBITDA w praktyce inwestycyjnej"
     },
     {
       "type": "paragraph",
-      "text": "EBITDA to potezne narzedzie analizy fundamentalnej, ktore pozwala ocenic operacyjna efektywnosc spolki i porownywac firmy na rownych zasadach. Jednak jak kazde narzedzie, ma swoje ograniczenia i wymaga kontekstu. Kluczowe zasady stosowania EBITDA: (1) Uzywaj EBITDA do porownywania efektywnosci operacyjnej spolek w ramach jednego sektora. (2) Zawsze analizuj wskaznik EV/EBITDA zamiast samej EBITDA — mnoznik daje informacje o wycenie. (3) Sprawdzaj marze EBITDA i jej trend w czasie — rosnaca marza to pozytywny sygnaal. (4) Porownuj EBITDA z wolnym przeplywem gotowki (FCF) — duza roznica to sygnaal ostrzegawczy. (5) Monitoruj wskaznik dlug netto / EBITDA — okrela zdolnosc splaty zobowiazan. (6) Badz sceptyczny wobec skorygowanej EBITDA — sprawdzaj, co dokladnie jest korygowane. (7) Nie uzywaj EBITDA jako jedynego wskaznika — lacacz ja z P/E, ROE, FCF i analiza bilansu. Pamietaj slowa Charliego Mungera: 'Za kazdym razem, gdy slyszysz EBITDA, zastap to w glowie slowami bullshit earnings i sprawdz, ile gotowki spolka naprawde generuje.' To przesada, ale zdrowa dawka sceptycyzmu wobec kazdego pojedynczego wskaznika czyni z ciebie lepszego inwestora."
+      "text": "EBITDA to użyteczne narzędzie oceny efektywności operacyjnej, pod warunkiem że stanowi element szerszej analizy. Porównuj spółki w ramach tego samego sektora, korzystaj z mnożnika EV/EBITDA i marży EBITDA, kontroluj relację Dług netto / EBITDA oraz zawsze konfrontuj wynik EBITDA z wolnymi przepływami pieniężnymi (FCF) i [zyskiem na akcję EPS](/edukacja/wskaznik-eps). Zestawienie wskaźników największych spółek sprawdzisz w naszych [analizach fundamentalnych GPW](/analizy)."
     },
     {
       "type": "warning",
-      "text": "EBITDA i wskazniki na niej oparte (EV/EBITDA, dlug netto/EBITDA, marza EBITDA) nie stanowia rekomendacji inwestycyjnej. Decyzje inwestycyjne powinny byc podejmowane na podstawie kompleksowej analizy fundamentalnej, uwzgledniajacej wiele wskaznikow, sytuacje makroekonomiczna i indywidualny profil ryzyka inwestora."
+      "text": "EBITDA oraz wskaźniki na niej oparte (EV/EBITDA, Dług netto / EBITDA, marża EBITDA) mają charakter wyłącznie informacyjno-edukacyjny i nie stanowią rekomendacji inwestycyjnej."
     }
   ],
   "faq": [
     {
-      "question": "Czym rozni sie EBITDA od zysku netto?",
-      "answer": "EBITDA to zysk przed odsetkami, podatkami i amortyzacja — pokazuje efektywnosc podstawowej dzialalnosci operacyjnej spolki, eliminujac wplyw struktury finansowania, obciazen podatkowych i polityki amortyzacyjnej. Zysk netto to koncowy wynik po odjeciu wszystkich kosztow, wlacznie z odsetkami, podatkami, amortyzacja i pozycjami jednorazowymi. EBITDA jest zazwyczaj wyzsza od zysku netto i jest czesciej uzywana do porownywania spolek miedzy soba, natomiast zysk netto jest kluczowy dla akcjonariuszy, poniewaz z niego wyplaca sie dywidendy i oblicza wskaznik P/E (cena/zysk)."
+      "question": "Czym różni się EBITDA od zysku netto?",
+      "answer": "EBITDA to zysk przed odsetkami, podatkami i amortyzacją — odzwierciedla efektywność działalności operacyjnej niezależnie od struktury długu i podatków. Zysk netto to wynik końcowy po wszystkich kosztach i podatkach, z którego wypłacane są dywidendy i obliczany jest wskaźnik P/E."
     },
     {
-      "question": "Jaki poziom EV/EBITDA jest dobry dla spolek z GPW?",
-      "answer": "Nie ma jednego uniwersalnego poziomu — wszystko zalezy od sektora i perspektyw wzrostu. Dla dojrzalych spolek z WIG20 (banki, energetyka, paliwa) typowy przedzial to 4-8x. Spolki wzrostowe (technologie, e-commerce) moga handlowac z EV/EBITDA 12-20x. EV/EBITDA ponizej 6x dla stabilnej, zyskownej spolki czesto sugeruje atrakcyjna wycene. EV/EBITDA powyzej 15x wymaga uzasadnienia w postaci szybkiego oczekiwanego wzrostu. Zawsze porownuj EV/EBITDA w ramach tego samego sektora i z historyczna mediana danej spolki."
+      "question": "Jaki poziom EV/EBITDA jest dobry dla spółek z GPW?",
+      "answer": "Zależy od sektora i tempa wzrostu: dla dojrzałych spółek z WIG20 (paliwa, energetyka, przemysł) typowy zakres to 4–8x, a dla szybko rosnących spółek technologicznych 12–20x. Zawsze porównuj EV/EBITDA z konkurencją z tej samej branży oraz historyczną medianą spółki."
     },
     {
       "question": "Dlaczego Warren Buffett krytykuje EBITDA?",
-      "answer": "Warren Buffett i Charlie Munger krytykuja EBITDA glownie dlatego, ze pomija amortyzacje — ktora wedlug nich odzwierciedla realne zuzycie aktywow wymagajace przyszlych wydatkow na ich odtworzenie. Buffett argumentuje, ze EBITDA moze dawac falszywie optymistyczny obraz spolki, ignorujac koszty utrzymania majatku (CAPEX), obsluge dlugu i podatki. Preferuje analize opart na wolnym przplywie gotowki (Free Cash Flow), ktory lepiej odzwierciedla realna zdolnosc spolki do generowania gotowki dla akcjonariuszy. Nie oznacza to, ze EBITDA jest bezuzyteczna — ale nie powinna byc jedynym wskaznikiem decyzji inwestycyjnych."
+      "answer": "Warren Buffett i Charlie Munger zwracają uwagę, że EBITDA pomija amortyzację (realne zużycie aktywów wymagające przyszłego CAPEX-u), koszty odsetkowe długu oraz podatki. Dlatego oprócz EBITDA zalecają analizę wolnych przepływów pieniężnych (Free Cash Flow)."
     },
     {
-      "question": "Czym jest skorygowana EBITDA i czy mozna jej ufac?",
-      "answer": "Skorygowana EBITDA (Adjusted EBITDA) to EBITDA pomniejszona lub powiekszona o pozycje, ktore zarzad uwaza za jednorazowe lub nieodzwierciedlajace normalnej dzialalnosci — np. koszty restrukturyzacji, odpisy na wartosc firmy, koszty przejec. Mozna jej ufac warunkowo: sprawdz, czy korekty sa uzasadnione i czy nie powtarzaja sie co roku. Jesli spolka regularnie wykazuje duza roznice miedzy EBITDA raportowana a skorygowana, moze to byc sygnal, ze zarzad prezentuje wyniki w najkorzystniejszym swietle. Zawsze porownuj obie wartosci i analizuj konkretne pozycje korygowane."
+      "question": "Czym jest skorygowana EBITDA i czy można jej ufać?",
+      "answer": "Skorygowana EBITDA (Adjusted EBITDA) eliminuje pozycje uznane przez zarząd za jednorazowe (np. restrukturyzacje czy odpisy). Warto jej ufać warunkowo: zawsze sprawdź listę korekt i porównaj ją z raportowaną EBITDA — powtarzające się co roku „jednorazowe” koszty są sygnałem ostrzegawczym."
     },
     {
-      "question": "Czy EBITDA nadaje sie do analizy bankow na GPW?",
-      "answer": "Nie — EBITDA nie jest odpowiednim wskaznikiem dla bankow i instytucji finansowych. W bankach odsetki sa czescia podstawowej dzialalnosci operacyjnej (bank zarabia na roznicy miedzy oprocentowaniem kredytow a depozytow), a nie kosztem finansowania. Dlatego wyelminiowanie odsetek z rachunku zyskow i strat banku nie ma sensu. Dla bankow na GPW (PKO BP, Pekao, mBank, Santander) stosuje sie inne wskazniki: P/E, P/BV (cena do wartosci ksiegowej), ROE (zwrot z kapitalu wlasnego), NIM (marza odsetkowa netto) oraz wskaznik kosztow do dochodow (C/I ratio)."
+      "question": "Czy EBITDA nadaje się do analizy banków na GPW?",
+      "answer": "Nie. W bankach przychody i koszty odsetkowe są podstawą działalności operacyjnej, dlatego wyłączanie odsetek z wyniku nie ma sensu. Do wyceny banków na GPW stosuje się P/E, P/BV, ROE, ROA, marżę odsetkową netto (NIM) oraz wskaźnik kosztów do dochodów (C/I)."
     }
   ]
 }

@@ -6,6 +6,7 @@ import { fetchStooq, fetchFundamentals } from "../lib/api.js";
 import { fmt, changeFmt, changeColor } from "../lib/formatters.js";
 import InteractiveChartCard from "../components/InteractiveChartCard.jsx";
 import CommunityPulse from "../components/CommunityPulse.jsx";
+import NotFoundPage from "./NotFoundPage.jsx";
 
 export default function UsStockDetailPage({ theme }) {
   const { ticker } = useParams();
@@ -38,7 +39,8 @@ export default function UsStockDetailPage({ theme }) {
     return () => { cancelled = true; };
   }, [stock]);
 
-  if (!stock) return <Navigate to="/akcje-usa" replace />;
+  if (stock && ticker && ticker !== stock.ticker) return <Navigate to={`/akcje-usa/${stock.ticker}`} replace />;
+  if (!stock) return <NotFoundPage theme={theme} />;
 
   const qData = fundamentals?.quote || {};
   const plnPrice = quote?.close != null && usdPln != null ? quote.close * usdPln : null;

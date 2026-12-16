@@ -1,8 +1,8 @@
 {
   "slug": "dywersyfikacja-portfela",
   "title": "Dywersyfikacja portfela — jak skutecznie rozłożyć ryzyko inwestycyjne",
-  "metaTitle": "Dywersyfikacja portfela inwestycyjnego — kompletny poradnik 2026",
-  "metaDescription": "Czym jest dywersyfikacja portfela i jak ją wdrożyć? Poznaj rodzaje dywersyfikacji, korelację aktywów, optymalną liczbę spółek, rebalancing i modelowe portfele dla polskiego inwestora.",
+  "metaTitle": "Dywersyfikacja portfela — poradnik GPW",
+  "metaDescription": "Czym jest dywersyfikacja portfela i jak ją wdrożyć? Poznaj rodzaje dywersyfikacji, korelację aktywów, optymalną liczbę spółek, rebalancing i modelowe.",
   "category": "strategia",
   "author": "Redakcja WIGmarkets",
   "publishDate": "2026-02-26",
@@ -10,8 +10,23 @@
   "readingTime": 14,
   "featuredImage": "/images/edukacja/dywersyfikacja-portfela.webp",
   "featuredImageAlt": "Dywersyfikacja portfela inwestycyjnego — rozłożenie ryzyka między klasy aktywów",
-  "tags": ["dywersyfikacja", "portfel inwestycyjny", "ryzyko", "korelacja", "alokacja aktywów", "GPW", "rebalancing", "ETF"],
-  "relatedSlugs": ["jak-budowac-portfel-inwestycyjny", "etf-na-gpw", "ryzyko-inwestycyjne", "obligacje-skarbowe-2026", "inwestowanie-zloto-surowce"],
+  "tags": [
+    "dywersyfikacja",
+    "portfel inwestycyjny",
+    "ryzyko",
+    "korelacja",
+    "alokacja aktywów",
+    "GPW",
+    "rebalancing",
+    "ETF"
+  ],
+  "relatedSlugs": [
+    "jak-budowac-portfel-inwestycyjny",
+    "etf-na-gpw",
+    "ryzyko-inwestycyjne",
+    "obligacje-skarbowe",
+    "inwestowanie-zloto-surowce"
+  ],
   "ctaType": "screener",
   "ctaText": "Sprawdź spółki z różnych sektorów GPW w naszym screenerze",
   "ctaLink": "/screener",
@@ -35,7 +50,7 @@
     },
     {
       "type": "paragraph",
-      "text": "W praktyce dywersyfikacja działa, ponieważ różne aktywa reagują na wydarzenia rynkowe w różny sposób. Gdy akcje spółek technologicznych spadają z powodu podwyżek stóp procentowych, obligacje skarbowe mogą zyskiwać na wartości. Gdy ceny ropy naftowej rosną i uderzają w zyski linii lotniczych, jednocześnie podnoszą wyceny spółek naftowych. Gdy złoty się osłabia, inwestycje denominowane w dolarach lub euro zyskują na wartości w przeliczeniu na PLN. To właśnie dzięki tym rozbieżnościom zdywersyfikowany portfel zachowuje się stabilniej niż pojedyncza inwestycja."
+      "text": "W praktyce dywersyfikacja działa, ponieważ różne aktywa reagują na wydarzenia rynkowe w różny sposób. Gdy akcje spółek technologicznych spadają z powodu podwyżek stóp procentowych, [obligacje skarbowe](/obligacje) mogą zyskiwać na wartości. Gdy ceny ropy naftowej rosną i uderzają w zyski linii lotniczych, jednocześnie podnoszą wyceny spółek naftowych. Gdy złoty się osłabia, inwestycje denominowane w dolarach lub euro zyskują na wartości w przeliczeniu na PLN. To właśnie dzięki tym rozbieżnościom zdywersyfikowany portfel zachowuje się stabilniej niż pojedyncza inwestycja."
     },
     {
       "type": "info",
@@ -57,7 +72,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Podstawowy i najważniejszy poziom dywersyfikacji to podział kapitału między różne klasy aktywów: akcje, obligacje, surowce, nieruchomości i gotówkę. Każda klasa ma inny profil ryzyka i zwrotu oraz inaczej reaguje na cykle gospodarcze. Akcje oferują najwyższy długoterminowy potencjał wzrostu, ale podlegają największym wahaniom — indeks WIG20 potrafił stracić ponad 50% w ciągu roku podczas kryzysu z 2008 roku. Obligacje skarbowe dają stabilny, przewidywalny dochód odsetkowy i często zyskują na wartości, gdy akcje spadają. Surowce — złoto, srebro, ropa — stanowią zabezpieczenie przed inflacją i kryzysami geopolitycznymi. Nieruchomości (przez REIT-y lub fundusze) generują regularne przychody z najmu. Gotówka i lokaty zapewniają płynność i bezpieczeństwo, choć przy niskim zwrocie."
+      "text": "Podstawowy i najważniejszy poziom dywersyfikacji to podział kapitału między różne klasy aktywów: akcje, obligacje, surowce, nieruchomości i gotówkę. Każda klasa ma inny profil ryzyka i zwrotu oraz inaczej reaguje na cykle gospodarcze. Akcje oferują najwyższy długoterminowy potencjał wzrostu, ale podlegają największym wahaniom — indeks [WIG20](/indeksy/wig20) potrafił stracić ponad 50% w ciągu roku podczas kryzysu z 2008 roku. Obligacje skarbowe dają stabilny, przewidywalny dochód odsetkowy i często zyskują na wartości, gdy akcje spadają. Surowce — złoto, srebro, ropa — stanowią zabezpieczenie przed inflacją i kryzysami geopolitycznymi. Nieruchomości (przez REIT-y lub fundusze) generują regularne przychody z najmu. Gotówka i lokaty zapewniają płynność i bezpieczeństwo, choć przy niskim zwrocie."
     },
     {
       "type": "heading",
@@ -97,7 +112,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Dla dywersyfikacji najcenniejsze są aktywa o niskiej lub ujemnej korelacji. Jeśli kupisz akcje PKO BP i Pekao SA, masz dwie różne spółki — ale obie są dużymi polskimi bankami, silnie skorelowanymi ze sobą (korelacja bliska +0,8 lub wyższa). Gdy sektor bankowy spada, obie spółki spadają jednocześnie. Taka dywersyfikacja jest pozorna. Znacznie skuteczniejsze jest połączenie np. akcji bankowych z obligacjami skarbowymi (korelacja bliska 0 lub ujemna), złotem (historycznie niska korelacja z akcjami) czy ETF-em na rynek amerykański (częściowo nieskorelowany z GPW). To właśnie niska korelacja między składnikami portfela sprawia, że całkowite ryzyko portfela jest mniejsze niż suma ryzyk poszczególnych elementów — efekt, który Markowitz nazwał 'efektywną granicą portfeli'."
+      "text": "Dla dywersyfikacji najcenniejsze są aktywa o niskiej lub ujemnej korelacji. Jeśli kupisz akcje [PKO BP](/spolka/PKO) i Pekao SA, masz dwie różne spółki — ale obie są dużymi polskimi bankami, silnie skorelowanymi ze sobą (korelacja bliska +0,8 lub wyższa). Gdy sektor bankowy spada, obie spółki spadają jednocześnie. Taka dywersyfikacja jest pozorna. Znacznie skuteczniejsze jest połączenie np. akcji bankowych z obligacjami skarbowymi (korelacja bliska 0 lub ujemna), złotem (historycznie niska korelacja z akcjami) czy ETF-em na rynek amerykański (częściowo nieskorelowany z GPW). To właśnie niska korelacja między składnikami portfela sprawia, że całkowite ryzyko portfela jest mniejsze niż suma ryzyk poszczególnych elementów — efekt, który Markowitz nazwał 'efektywną granicą portfeli'."
     },
     {
       "type": "tip",
@@ -139,11 +154,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Drugim problemem jest brak ekspozycji na kluczowe globalne sektory. Na GPW praktycznie nie ma spółek z sektora technologicznego o globalnej skali (jedynym wyjątkiem jest CD Projekt, ale to jedna firma). Brakuje też biotechnologii, półprzewodników, cloud computingu, sztucznej inteligencji — sektorów, które napędzają wzrost globalnych rynków akcji od dekady. Inwestor ograniczony do GPW nie ma możliwości zbudowania portfela odzwierciedlającego strukturę globalnej gospodarki."
+      "text": "Drugim problemem jest brak ekspozycji na kluczowe globalne sektory. Na GPW praktycznie nie ma spółek z sektora technologicznego o globalnej skali (jedynym wyjątkiem jest [CD Projekt](/spolka/CDR), ale to jedna firma). Brakuje też biotechnologii, półprzewodników, cloud computingu, sztucznej inteligencji — sektorów, które napędzają wzrost globalnych rynków akcji od dekady. Inwestor ograniczony do GPW nie ma możliwości zbudowania portfela odzwierciedlającego strukturę globalnej gospodarki."
     },
     {
       "type": "paragraph",
-      "text": "Trzecie wyzwanie to płynność. Spółki z WIG20 i mWIG40 mają wystarczającą płynność dla inwestora indywidualnego, ale wiele spółek z sWIG80 i NewConnect handluje się w tak małych wolumenach, że kupno lub sprzedaż nawet kilkudziesięciu tysięcy złotych może istotnie wpłynąć na kurs. Niska płynność oznacza również wyższe spready (różnice między ceną kupna i sprzedaży), co generuje ukryte koszty transakcyjne."
+      "text": "Trzecie wyzwanie to płynność. Spółki z WIG20 i [mWIG40](/indeksy/mwig40) mają wystarczającą płynność dla inwestora indywidualnego, ale wiele spółek z sWIG80 i NewConnect handluje się w tak małych wolumenach, że kupno lub sprzedaż nawet kilkudziesięciu tysięcy złotych może istotnie wpłynąć na kurs. Niska płynność oznacza również wyższe spready (różnice między ceną kupna i sprzedaży), co generuje ukryte koszty transakcyjne."
     },
     {
       "type": "warning",

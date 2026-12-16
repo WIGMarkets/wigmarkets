@@ -1,8 +1,8 @@
 {
   "slug": "podatek-belki-pit-38",
   "title": "Podatek Belki i PIT-38 — jak rozliczyć zyski z giełdy",
-  "metaTitle": "Podatek Belki i PIT-38 — rozliczenie zysków z GPW",
-  "metaDescription": "Jak rozliczyć podatek od zysków giełdowych? Dowiedz się czym jest podatek Belki, jak wypełnić PIT-38 krok po kroku i jak legalnie obniżyć podatek z IKE/IKZE.",
+  "metaTitle": "Podatek Belki i PIT-38 — rozliczenie GPW",
+  "metaDescription": "Jak rozliczyć podatek od zysków giełdowych? Dowiedz się czym jest podatek Belki, jak wypełnić PIT-38 krok po kroku i jak legalnie obniżyć podatek z.",
   "category": "podstawy",
   "author": "Redakcja WIGmarkets",
   "publishDate": "2026-02-20",
@@ -10,15 +10,26 @@
   "readingTime": 13,
   "featuredImage": "/images/edukacja/podatek-belki.webp",
   "featuredImageAlt": "Podatek Belki i rozliczenie PIT-38",
-  "tags": ["podatek", "Belka", "PIT-38", "rozliczenie", "podatek od zysków kapitałowych"],
-  "relatedSlugs": ["jak-zaczac-inwestowac-na-gpw", "ike-vs-ikze", "jak-kupic-akcje-krok-po-kroku", "spolki-dywidendowe-gpw"],
+  "tags": [
+    "podatek",
+    "Belka",
+    "PIT-38",
+    "rozliczenie",
+    "podatek od zysków kapitałowych"
+  ],
+  "relatedSlugs": [
+    "jak-zaczac-inwestowac-na-gpw",
+    "ike-vs-ikze",
+    "jak-kupic-akcje-krok-po-kroku",
+    "spolki-dywidendowe-gpw"
+  ],
   "ctaType": "screener",
   "ctaText": "Sprawdź swoje spółki na WIGmarkets",
   "ctaLink": "/screener",
   "sections": [
     {
       "type": "paragraph",
-      "text": "Każdy inwestor, który osiąga zyski na giełdzie, musi zmierzyć się z kwestią podatków. W Polsce obowiązuje 19-procentowy podatek od zysków kapitałowych, potocznie nazywany podatkiem Belki. Jest to temat, który budzi wiele pytań i wątpliwości, szczególnie wśród osób, które dopiero zaczynają swoją przygodę z inwestowaniem. W tym artykule wyjaśnimy wszystko, co musisz wiedzieć o podatku od zysków giełdowych: czym dokładnie jest podatek Belki, kiedy musisz go zapłacić, jak krok po kroku wypełnić deklarację PIT-38, jak kompensować straty z zyskami oraz jak legalnie uniknąć lub obniżyć podatek, korzystając z rachunków IKE i IKZE. Niezależnie od tego, czy zarobiłeś na giełdzie 100 zł czy 100 000 zł, ten poradnik pomoże Ci prawidłowo rozliczyć się z fiskusem."
+      "text": "Każdy inwestor, który osiąga zyski na giełdzie, musi zmierzyć się z kwestią podatków. W Polsce obowiązuje 19-procentowy podatek od zysków kapitałowych, potocznie nazywany podatkiem Belki. Jest to temat, który budzi wiele pytań i wątpliwości, szczególnie wśród osób, które dopiero zaczynają swoją przygodę z inwestowaniem. W tym artykule wyjaśnimy wszystko, co musisz wiedzieć o podatku od zysków giełdowych: czym dokładnie jest podatek Belki, kiedy musisz go zapłacić, jak krok po kroku wypełnić deklarację PIT-38, jak kompensować straty z zyskami oraz jak legalnie uniknąć lub obniżyć podatek, korzystając z rachunków [IKE i IKZE](/kalkulator-ike-ikze-oki). Niezależnie od tego, czy zarobiłeś na giełdzie 100 zł czy 100 000 zł, ten poradnik pomoże Ci prawidłowo rozliczyć się z fiskusem."
     },
     {
       "type": "heading",
@@ -110,7 +121,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Jednym z najważniejszych mechanizmów podatkowych, o których powinien wiedzieć każdy inwestor giełdowy, jest możliwość kompensacji strat z zyskami. Jeśli w danym roku podatkowym poniesiesz stratę na jednych transakcjach, a zysk na innych, Twoja podstawa opodatkowania to różnica netto. Na przykład, jeśli zarobiłeś 5 000 zł na sprzedaży akcji PKN Orlen, ale straciłeś 3 000 zł na akcjach innej spółki, Twój dochód podlegający opodatkowaniu wynosi 2 000 zł (nie 5 000 zł). Podatek zapłacisz tylko od 2 000 zł, co daje 380 zł zamiast 950 zł. Kompensacja następuje automatycznie w ramach jednego roku podatkowego — broker uwzględnia ją w PIT-8C."
+      "text": "Jednym z najważniejszych mechanizmów podatkowych, o których powinien wiedzieć każdy inwestor giełdowy, jest możliwość kompensacji strat z zyskami. Jeśli w danym roku podatkowym poniesiesz stratę na jednych transakcjach, a zysk na innych, Twoja podstawa opodatkowania to różnica netto. Na przykład, jeśli zarobiłeś 5 000 zł na sprzedaży akcji [PKN Orlen](/spolka/PKN), ale straciłeś 3 000 zł na akcjach innej spółki, Twój dochód podlegający opodatkowaniu wynosi 2 000 zł (nie 5 000 zł). Podatek zapłacisz tylko od 2 000 zł, co daje 380 zł zamiast 950 zł. Kompensacja następuje automatycznie w ramach jednego roku podatkowego — broker uwzględnia ją w PIT-8C."
     },
     {
       "type": "paragraph",
@@ -144,11 +155,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Jeśli inwestujesz w spółki dywidendowe na GPW, musisz wiedzieć, że dywidendy podlegają opodatkowaniu na odrębnych zasadach niż zyski ze sprzedaży akcji. Od dywidendy wypłacanej przez polską spółkę pobierany jest 19% zryczałtowany podatek dochodowy, który jest automatycznie potrącany przez spółkę wypłacającą dywidendę (tzw. podatek u źródła). Oznacza to, że kwota, która trafia na Twój rachunek maklerski, jest już pomniejszona o podatek — nie musisz samodzielnie rozliczać tego podatku w PIT-38. Na przykład, jeśli spółka deklaruje dywidendę w wysokości 5 zł na akcję, na Twój rachunek trafi 4,05 zł (5 zł minus 19% = 0,95 zł podatku). Dywidendy nie są uwzględniane w PIT-38, ponieważ podatek jest już pobrany u źródła."
+      "text": "Jeśli inwestujesz w [spółki dywidendowe](/dywidendy) na GPW, musisz wiedzieć, że dywidendy podlegają opodatkowaniu na odrębnych zasadach niż zyski ze sprzedaży akcji. Od dywidendy wypłacanej przez polską spółkę pobierany jest 19% zryczałtowany podatek dochodowy, który jest automatycznie potrącany przez spółkę wypłacającą dywidendę (tzw. podatek u źródła). Oznacza to, że kwota, która trafia na Twój rachunek maklerski, jest już pomniejszona o podatek — nie musisz samodzielnie rozliczać tego podatku w PIT-38. Na przykład, jeśli spółka deklaruje dywidendę w wysokości 5 zł na akcję, na Twój rachunek trafi 4,05 zł (5 zł minus 19% = 0,95 zł podatku). Dywidendy nie są uwzględniane w PIT-38, ponieważ podatek jest już pobrany u źródła."
     },
     {
       "type": "paragraph",
-      "text": "Warto jednak wiedzieć, że dywidendy otrzymywane na rachunku IKE lub IKZE nie podlegają podatkowi u źródła — trafiają na rachunek w pełnej kwocie (brutto), co oznacza dodatkową korzyść w wysokości 19% od każdej dywidendy. Na przestrzeni lat reinwestowane dywidendy brutto generują znacząco wyższy zwrot niż dywidendy netto, dzięki efektowi procentu składanego. To kolejny argument za korzystaniem z rachunków IKE/IKZE, szczególnie dla inwestorów stosujących strategię dywidendową. Jeśli interesują Cię spółki dywidendowe na GPW, sprawdź nasz ranking spółek dywidendowych."
+      "text": "Warto jednak wiedzieć, że dywidendy otrzymywane na rachunku IKE lub IKZE nie podlegają podatkowi u źródła — trafiają na rachunek w pełnej kwocie (brutto), co oznacza dodatkową korzyść w wysokości 19% od każdej dywidendy. Na przestrzeni lat reinwestowane dywidendy brutto generują znacząco wyższy zwrot niż dywidendy netto, dzięki efektowi [procentu składanego](/kalkulatory/procent-skladany). To kolejny argument za korzystaniem z rachunków IKE/IKZE, szczególnie dla inwestorów stosujących strategię dywidendową. Jeśli interesują Cię spółki dywidendowe na GPW, sprawdź nasz ranking spółek dywidendowych."
     },
     {
       "type": "heading",

@@ -2,7 +2,7 @@
   {
     "slug": "analiza-techniczna-podstawy",
     "title": "Analiza techniczna — podstawy dla początkujących",
-    "metaTitle": "Analiza techniczna giełda — podstawy i wskaźniki | WIGmarkets.pl",
+    "metaTitle": "Analiza techniczna — podstawy i wskaźniki",
     "metaDescription": "Poznaj podstawy analizy technicznej: jak czytać wykresy, wskaźniki RSI, MACD, średnie kroczące. Praktyczny poradnik dla inwestorów GPW.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
@@ -28,12 +28,12 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź wskaźniki techniczne spółek GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "bollinger-bands",
     "title": "Wstęgi Bollingera — jak mierzyć zmienność i znajdować sygnały",
-    "metaTitle": "Wstęgi Bollingera — zmienność i sygnały | Poradnik GPW",
+    "metaTitle": "Wstęgi Bollingera — zmienność i sygnały",
     "metaDescription": "Poznaj wstęgi Bollingera: wzór, interpretacja squeeze i bounce, wskaźnik %B i Bandwidth, łączenie z RSI oraz praktyczne przykłady ze spółek GPW.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
@@ -61,12 +61,12 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź zmienność i wskaźniki techniczne spółek GPW w naszym screenerze",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "co-to-jest-gpw",
     "title": "Co to jest GPW? Historia i zasady działania Giełdy Papierów Wartościowych",
-    "metaTitle": "Co to jest GPW? Giełda Papierów Wartościowych w Warszawie — historia i działanie | WIGmarkets.pl",
+    "metaTitle": "Co to jest GPW? Jak działa polska giełda?",
     "metaDescription": "Dowiedz się czym jest GPW — Giełda Papierów Wartościowych w Warszawie. Historia od 1991 roku, sesja giełdowa, indeksy WIG, WIG20, mWIG40, regulacje KNF.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
@@ -91,13 +91,13 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź aktualne notowania spółek GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "czym-jest-dywidenda",
     "title": "Czym jest dywidenda i jak na niej zarabiać?",
-    "metaTitle": "Czym jest dywidenda? Poradnik inwestora GPW 2026",
-    "metaDescription": "Dywidenda krok po kroku: jak działa na GPW, jak obliczyć stopę dywidendową, daty ex-dividend, podatek Belki, IKE/IKZE, DRIP i budowa portfela dywidendowego.",
+    "metaTitle": "Czym jest dywidenda? Poradnik GPW",
+    "metaDescription": "Dywidenda krok po kroku: jak działa na GPW, jak obliczyć stopę dywidendową, daty ex-dividend, podatek Belki, IKE/IKZE, DRIP i budowa portfela.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-23",
@@ -130,8 +130,8 @@
   {
     "slug": "depozyt-dzwignia-finansowa",
     "title": "Depozyt zabezpieczający i dźwignia finansowa — kompletny przewodnik",
-    "metaTitle": "Depozyt zabezpieczający i dźwignia finansowa — poradnik GPW",
-    "metaDescription": "Czym jest dźwignia finansowa i depozyt zabezpieczający? Jak działa margin call? Poznaj mechanizm leverage na GPW — futures, forex, CFD. Praktyczne przykłady z obliczeniami.",
+    "metaTitle": "Depozyt zabezpieczający i dźwignia GPW",
+    "metaDescription": "Czym jest dźwignia finansowa i depozyt zabezpieczający? Jak działa margin call? Poznaj mechanizm leverage na GPW — futures, forex, CFD.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-26",
@@ -162,8 +162,8 @@
   {
     "slug": "dywersyfikacja-portfela",
     "title": "Dywersyfikacja portfela — jak skutecznie rozłożyć ryzyko inwestycyjne",
-    "metaTitle": "Dywersyfikacja portfela inwestycyjnego — kompletny poradnik 2026",
-    "metaDescription": "Czym jest dywersyfikacja portfela i jak ją wdrożyć? Poznaj rodzaje dywersyfikacji, korelację aktywów, optymalną liczbę spółek, rebalancing i modelowe portfele dla polskiego inwestora.",
+    "metaTitle": "Dywersyfikacja portfela — poradnik GPW",
+    "metaDescription": "Czym jest dywersyfikacja portfela i jak ją wdrożyć? Poznaj rodzaje dywersyfikacji, korelację aktywów, optymalną liczbę spółek, rebalancing i modelowe.",
     "category": "strategia",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-26",
@@ -185,7 +185,7 @@
       "jak-budowac-portfel-inwestycyjny",
       "etf-na-gpw",
       "ryzyko-inwestycyjne",
-      "obligacje-skarbowe-2026",
+      "obligacje-skarbowe",
       "inwestowanie-zloto-surowce"
     ],
     "ctaType": "screener",
@@ -195,7 +195,7 @@
   {
     "slug": "etf-na-gpw",
     "title": "ETF na GPW — co warto wiedzieć w 2026",
-    "metaTitle": "ETF na GPW — jak inwestować w fundusze ETF w Polsce 2026 | WIGmarkets.pl",
+    "metaTitle": "ETF na GPW — jak inwestować w Polsce?",
     "metaDescription": "Dowiedz się czym są ETF-y, jakie ETF-y są dostępne na GPW, jak działają i dlaczego warto je uwzględnić w portfelu. Kompletny poradnik 2026.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
@@ -222,13 +222,13 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź notowania ETF-ów na GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "formacje-cenowe",
     "title": "Formacje cenowe — rozpoznawanie wzorców na wykresach giełdowych",
-    "metaTitle": "Formacje cenowe na giełdzie — kompletny przewodnik | WIGmarkets.pl",
-    "metaDescription": "Poznaj najważniejsze formacje cenowe: głowa i ramiona, podwójny szczyt, trójkąty, flagi, kliny i inne. Praktyczny poradnik rozpoznawania wzorców na wykresach GPW.",
+    "metaTitle": "Formacje cenowe na giełdzie — poradnik",
+    "metaDescription": "Poznaj najważniejsze formacje cenowe: głowa i ramiona, podwójny szczyt, trójkąty, flagi, kliny i inne. Praktyczny poradnik rozpoznawania wzorców na.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-26",
@@ -254,13 +254,13 @@
     ],
     "ctaType": "screener",
     "ctaText": "Analizuj wykresy spółek GPW w screenerze",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "growth-investing",
     "title": "Growth investing — jak inwestować w spółki wzrostowe na GPW",
-    "metaTitle": "Growth investing — spółki wzrostowe na GPW",
-    "metaDescription": "Poznaj strategię growth investing: jak identyfikować spółki wzrostowe, kluczowe wskaźniki (PEG, EPS growth, revenue growth), podejście GARP, ryzyka i przykłady z GPW.",
+    "metaTitle": "Growth investing — spółki wzrostowe GPW",
+    "metaDescription": "Poznaj strategię growth investing: jak identyfikować spółki wzrostowe, kluczowe wskaźniki (PEG, EPS growth, revenue growth), podejście GARP, ryzyka i.",
     "category": "strategia",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-26",
@@ -286,12 +286,12 @@
     ],
     "ctaType": "screener",
     "ctaText": "Znajdź spółki wzrostowe w screenerze GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "ike-vs-ikze",
     "title": "IKE vs IKZE — różnice, limity i który wybrać w 2026",
-    "metaTitle": "IKE vs IKZE — różnice, limity i porównanie 2026",
+    "metaTitle": "IKE vs IKZE — limity, różnice i wybór",
     "metaDescription": "IKE czy IKZE — co wybrać? Porównanie limitów wpłat, ulg podatkowych i warunków wypłaty w 2026 roku. Dowiedz się który rachunek emerytalny jest lepszy.",
     "category": "strategia",
     "author": "Redakcja WIGmarkets",
@@ -320,7 +320,7 @@
   {
     "slug": "ile-pieniedzy-zeby-zaczac",
     "title": "Ile pieniędzy potrzebujesz, żeby zacząć inwestować",
-    "metaTitle": "Ile pieniędzy potrzeba do inwestowania na GPW? Minimum 2026 | WIGmarkets.pl",
+    "metaTitle": "Ile pieniędzy na start na giełdzie GPW?",
     "metaDescription": "Ile pieniędzy potrzebujesz żeby zacząć inwestować na giełdzie? Minimalne kwoty, prowizje i przykłady portfeli dla różnych budżetów.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
@@ -348,13 +348,13 @@
     ],
     "ctaType": "screener",
     "ctaText": "Zacznij monitorować rynek GPW za darmo",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "inwestowanie-kontrarianskie",
     "title": "Inwestowanie kontrariańskie — jak zarabiać idąc pod prąd",
-    "metaTitle": "Inwestowanie kontrariańskie — strategia pod prąd na GPW",
-    "metaDescription": "Poznaj strategię kontrariańską: psychologia tłumu, Fear & Greed Index, wskaźniki sentymentu, pułapki wartości vs prawdziwe okazje i praktyczne zastosowanie na GPW.",
+    "metaTitle": "Inwestowanie kontrariańskie na GPW",
+    "metaDescription": "Poznaj strategię kontrariańską: psychologia tłumu, Fear & Greed Index, wskaźniki sentymentu, pułapki wartości vs prawdziwe okazje i praktyczne.",
     "category": "strategia",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-26",
@@ -380,12 +380,12 @@
     ],
     "ctaType": "screener",
     "ctaText": "Znajdź kontrariańskie okazje w screenerze GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "inwestowanie-zloto-surowce",
     "title": "Inwestowanie w złoto i surowce — czy warto w 2026?",
-    "metaTitle": "Inwestowanie w złoto i surowce 2026 | Poradnik GPW",
+    "metaTitle": "Inwestowanie w złoto i surowce — poradnik",
     "metaDescription": "Jak inwestować w złoto i surowce w Polsce? Fizyczne złoto, ETF, KGHM, kontrakty terminowe. Ile złota w portfelu, ryzyka, podatki i najlepsze metody w 2026.",
     "category": "strategia",
     "author": "Redakcja WIGmarkets",
@@ -411,13 +411,13 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź spółki surowcowe na GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "ipo-debiuty-gieldowe",
     "title": "IPO i debiuty giełdowe — jak spółki wchodzą na GPW i jak w tym uczestniczyć?",
-    "metaTitle": "IPO na GPW — co to jest, jak uczestniczyć w debiucie giełdowym? | WIGmarkets.pl",
-    "metaDescription": "Czym jest IPO (pierwsza oferta publiczna)? Jak przebiega debiut giełdowy na GPW krok po kroku, jak zapisać się na akcje, jakie są ryzyka i najsłynniejsze IPO w Polsce.",
+    "metaTitle": "IPO na GPW — jak zapisać się na debiut?",
+    "metaDescription": "Czym jest IPO (pierwsza oferta publiczna)? Jak przebiega debiut giełdowy na GPW krok po kroku, jak zapisać się na akcje, jakie są ryzyka i.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-26",
@@ -443,12 +443,12 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź notowania spółek, które niedawno zadebiutowały na GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "jak-budowac-portfel-inwestycyjny",
     "title": "Jak zbudować portfel inwestycyjny — dywersyfikacja i alokacja aktywów",
-    "metaTitle": "Jak zbudować portfel inwestycyjny — poradnik 2026",
+    "metaTitle": "Jak zbudować portfel inwestycyjny?",
     "metaDescription": "Jak zbudować zdywersyfikowany portfel inwestycyjny? Poznaj zasady alokacji aktywów, modele portfeli i strategie rebalancingu dla inwestorów na GPW.",
     "category": "strategia",
     "author": "Redakcja WIGmarkets",
@@ -466,7 +466,7 @@
     ],
     "relatedSlugs": [
       "etf-na-gpw",
-      "obligacje-skarbowe-2026",
+      "obligacje-skarbowe",
       "ike-vs-ikze",
       "spolki-dywidendowe-gpw"
     ],
@@ -477,7 +477,7 @@
   {
     "slug": "jak-czytac-wyniki-finansowe",
     "title": "Jak czytać wyniki finansowe spółki giełdowej",
-    "metaTitle": "Jak czytać wyniki finansowe spółki — analiza bilansu | WIGmarkets.pl",
+    "metaTitle": "Jak czytać wyniki finansowe spółki GPW?",
     "metaDescription": "Naucz się czytać sprawozdania finansowe spółek GPW: bilans, rachunek zysków i strat, cash flow. Poradnik dla inwestora indywidualnego.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
@@ -504,13 +504,13 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź wskaźniki finansowe spółek GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "jak-dziala-sesja-gieldowa",
     "title": "Jak działa sesja giełdowa — fazy notowań krok po kroku",
-    "metaTitle": "Sesja giełdowa GPW — fazy notowań i godziny handlu",
-    "metaDescription": "Poznaj fazy sesji giełdowej na GPW: pre-opening, fixing, notowania ciągłe, dogrywka. Godziny handlu, mechanizm kojarzenia zleceń i wskazówki dla inwestorów.",
+    "metaTitle": "Sesja giełdowa GPW — fazy i godziny",
+    "metaDescription": "Poznaj fazy sesji giełdowej na GPW: pre-opening, fixing, notowania ciągłe, dogrywka. Godziny handlu, mechanizm kojarzenia zleceń i wskazówki dla.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-23",
@@ -534,13 +534,13 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź aktualne notowania spółek GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "jak-kupic-akcje-krok-po-kroku",
     "title": "Jak kupić akcje na GPW — krok po kroku dla początkujących",
-    "metaTitle": "Jak kupić akcje na GPW — poradnik krok po kroku 2026",
-    "metaDescription": "Dowiedz się jak kupić pierwsze akcje na Giełdzie Papierów Wartościowych krok po kroku. Od otwarcia konta maklerskiego po złożenie pierwszego zlecenia na GPW.",
+    "metaTitle": "Jak kupić akcje na GPW? Krok po kroku",
+    "metaDescription": "Dowiedz się jak kupić pierwsze akcje na Giełdzie Papierów Wartościowych krok po kroku. Od otwarcia konta maklerskiego po złożenie pierwszego zlecenia na.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-20",
@@ -568,7 +568,7 @@
   {
     "slug": "jak-zaczac-inwestowac-na-gpw",
     "title": "Jak zacząć inwestować na giełdzie — poradnik 2026",
-    "metaTitle": "Jak zacząć inwestować na giełdzie GPW? Poradnik 2026 | WIGmarkets.pl",
+    "metaTitle": "Jak zacząć inwestować na GPW? Poradnik",
     "metaDescription": "Dowiedz się jak zacząć inwestować na GPW krok po kroku. Poradnik dla początkujących — konto maklerskie, pierwsza transakcja, podstawowe strategie.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
@@ -592,13 +592,13 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź aktualne notowania spółek na GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "kiedy-sprzedac-akcje",
     "title": "Kiedy sprzedać akcje — najtrudniejsza decyzja inwestora",
-    "metaTitle": "Kiedy sprzedać akcje? Sygnały sprzedaży i strategie wyjścia",
-    "metaDescription": "Kiedy sprzedać akcje na GPW? Poznaj sygnały fundamentalne i techniczne, efekt dyspozycji, trailing stop, częściową sprzedaż i checklistę decyzji. Praktyczny poradnik.",
+    "metaTitle": "Kiedy sprzedać akcje? Strategie wyjścia",
+    "metaDescription": "Kiedy sprzedać akcje na GPW? Poznaj sygnały fundamentalne i techniczne, efekt dyspozycji, trailing stop, częściową sprzedaż i checklistę decyzji.",
     "category": "strategia",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-26",
@@ -630,7 +630,7 @@
   {
     "slug": "kontrakty-terminowe",
     "title": "Czym są kontrakty terminowe i jak działają na GPW?",
-    "metaTitle": "Kontrakty terminowe GPW — jak działają? Poradnik",
+    "metaTitle": "Kontrakty terminowe GPW — jak działają?",
     "metaDescription": "Dowiedz się czym są kontrakty terminowe, jak działa FW20, system depozytów zabezpieczających, dźwignia i rozliczenie. Praktyczny poradnik inwestora GPW.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
@@ -653,12 +653,12 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź narzędzia do analizy spółek GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "momentum-investing",
     "title": "Momentum investing — jak zarabiać na trendach",
-    "metaTitle": "Momentum investing — zarabianie na trendach GPW",
+    "metaTitle": "Momentum investing — strategia trendów",
     "metaDescription": "Poznaj strategię momentum investing: jak mierzyć momentum, wskaźniki ROC, RSI, MACD, dual momentum Gary'ego Antonacciego i praktyczne zastosowanie na GPW.",
     "category": "strategia",
     "author": "Redakcja WIGmarkets",
@@ -682,12 +682,12 @@
     ],
     "ctaType": "screener",
     "ctaText": "Znajdź spółki z silnym momentum w screenerze",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "najlepsze-aplikacje-do-inwestowania",
     "title": "Najlepsze aplikacje do inwestowania w Polsce — ranking 2026",
-    "metaTitle": "Najlepsze aplikacje do inwestowania — ranking 2026",
+    "metaTitle": "Najlepsze aplikacje do inwestowania GPW",
     "metaDescription": "Ranking najlepszych aplikacji do inwestowania w Polsce 2026. XTB, mBank, Bossa, Revolut i eToro — porównanie prowizji, UX i dostępnych rynków.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
@@ -718,7 +718,7 @@
   {
     "slug": "najlepsze-konto-maklerskie",
     "title": "Najlepsze konto maklerskie 2026 — porównanie",
-    "metaTitle": "Najlepsze konto maklerskie w Polsce 2026 — ranking | WIGmarkets.pl",
+    "metaTitle": "Najlepsze konto maklerskie — porównanie",
     "metaDescription": "Porównanie najlepszych kont maklerskich w Polsce 2026. Prowizje, platformy, IKE/IKZE — który broker wybrać na GPW i giełdy zagraniczne?",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
@@ -744,12 +744,12 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź notowania spółek GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "newconnect-rynek",
     "title": "NewConnect — czym jest rynek małych spółek na GPW?",
-    "metaTitle": "NewConnect — rynek małych spółek GPW | Poradnik",
+    "metaTitle": "NewConnect — rynek małych spółek GPW",
     "metaDescription": "Czym jest NewConnect? Alternatywny rynek GPW dla małych spółek — jak inwestować, jakie są ryzyka, sektory, indeksy NCIndex i różnice vs rynek główny.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
@@ -771,17 +771,17 @@
     ],
     "ctaType": "screener",
     "ctaText": "Przejrzyj spółki GPW w naszym screenerze i znajdź najciekawsze walory",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
-    "slug": "obligacje-skarbowe-2026",
-    "title": "Obligacje skarbowe 2026 — rodzaje, oprocentowanie i czy warto kupić",
-    "metaTitle": "Obligacje skarbowe 2026 — rodzaje i oprocentowanie",
+    "slug": "obligacje-skarbowe",
+    "title": "Obligacje skarbowe — rodzaje, oprocentowanie i jak kupić?",
+    "metaTitle": "Obligacje skarbowe — rodzaje i odsetki",
     "metaDescription": "Kompletny przewodnik po obligacjach skarbowych w 2026 roku. Rodzaje (OTS, ROR, COI, EDO), oprocentowanie, jak kupić i czy warto inwestować w obligacje.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-20",
-    "updatedDate": "2026-02-20",
+    "updatedDate": "2026-12-16",
     "readingTime": 14,
     "featuredImage": "/images/edukacja/obligacje-skarbowe.webp",
     "featuredImageAlt": "Obligacje skarbowe w Polsce — rodzaje i oprocentowanie",
@@ -806,8 +806,8 @@
   {
     "slug": "podatek-belki-pit-38",
     "title": "Podatek Belki i PIT-38 — jak rozliczyć zyski z giełdy",
-    "metaTitle": "Podatek Belki i PIT-38 — rozliczenie zysków z GPW",
-    "metaDescription": "Jak rozliczyć podatek od zysków giełdowych? Dowiedz się czym jest podatek Belki, jak wypełnić PIT-38 krok po kroku i jak legalnie obniżyć podatek z IKE/IKZE.",
+    "metaTitle": "Podatek Belki i PIT-38 — rozliczenie GPW",
+    "metaDescription": "Jak rozliczyć podatek od zysków giełdowych? Dowiedz się czym jest podatek Belki, jak wypełnić PIT-38 krok po kroku i jak legalnie obniżyć podatek z.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-20",
@@ -835,8 +835,8 @@
   {
     "slug": "prawa-poboru-emisja-akcji",
     "title": "Prawa poboru i emisja akcji na GPW — jak działają i co oznaczają dla inwestora?",
-    "metaTitle": "Prawa poboru i emisja akcji na GPW — przewodnik dla inwestora | WIGmarkets.pl",
-    "metaDescription": "Dowiedz się czym są prawa poboru, jak przebiega emisja nowych akcji na GPW, jak uniknąć rozwodnienia i jak handlować prawami poboru na giełdzie. Praktyczne przykłady i kalkulacje.",
+    "metaTitle": "Prawa poboru i emisja akcji na GPW",
+    "metaDescription": "Dowiedz się czym są prawa poboru, jak przebiega emisja nowych akcji na GPW, jak uniknąć rozwodnienia i jak handlować prawami poboru na giełdzie.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-26",
@@ -868,7 +868,7 @@
   {
     "slug": "rodzaje-zlecen-gieldowych",
     "title": "Rodzaje zleceń giełdowych na GPW — limit, PKC, stop loss i inne",
-    "metaTitle": "Rodzaje zleceń giełdowych na GPW — kompletny poradnik",
+    "metaTitle": "Rodzaje zleceń giełdowych na GPW",
     "metaDescription": "Poznaj wszystkie rodzaje zleceń na GPW: limit, PKC, PCR, stop loss, take profit i trailing stop. Dowiedz się kiedy i jak używać każdego typu zlecenia.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
@@ -898,8 +898,8 @@
   {
     "slug": "rynek-catalyst-obligacje",
     "title": "Rynek Catalyst — jak inwestować w obligacje na GPW",
-    "metaTitle": "Rynek Catalyst — obligacje korporacyjne, komunalne i skarbowe na GPW | WIGmarkets.pl",
-    "metaDescription": "Kompletny przewodnik po rynku Catalyst na GPW. Rodzaje obligacji, kluczowe wskaźniki (YTM, duration, kupon), ryzyka, praktyczne porady i porównanie z obligacjami skarbowymi.",
+    "metaTitle": "Rynek Catalyst — obligacje na GPW",
+    "metaDescription": "Kompletny przewodnik po rynku Catalyst na GPW. Rodzaje obligacji, kluczowe wskaźniki (YTM, duration, kupon), ryzyka, praktyczne porady i porównanie z.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-26",
@@ -918,7 +918,7 @@
       "rynek dłużny"
     ],
     "relatedSlugs": [
-      "obligacje-skarbowe-2026",
+      "obligacje-skarbowe",
       "co-to-jest-gpw",
       "jak-zaczac-inwestowac-na-gpw",
       "ile-pieniedzy-zeby-zaczac",
@@ -931,8 +931,8 @@
   {
     "slug": "ryzyko-inwestycyjne",
     "title": "Ryzyko inwestycyjne — rodzaje, pomiar i zarządzanie ryzykiem na giełdzie",
-    "metaTitle": "Ryzyko inwestycyjne — rodzaje ryzyka i jak nim zarządzać | 2026",
-    "metaDescription": "Czym jest ryzyko inwestycyjne? Poznaj rodzaje ryzyka systematycznego i specyficznego, metody pomiaru (beta, VaR, max drawdown) oraz strategie zarządzania ryzykiem na GPW.",
+    "metaTitle": "Ryzyko inwestycyjne — rodzaje i kontrola",
+    "metaDescription": "Czym jest ryzyko inwestycyjne? Poznaj rodzaje ryzyka systematycznego i specyficznego, metody pomiaru (beta, VaR, max drawdown) oraz strategie.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-26",
@@ -962,7 +962,7 @@
   {
     "slug": "sezon-wynikow-gpw",
     "title": "Sezon wyników na GPW — kalendarz, jak czytać raporty i na co zwracać uwagę",
-    "metaTitle": "Sezon wyników na GPW — kalendarz i poradnik 2026",
+    "metaTitle": "Sezon wyników na GPW — kalendarz i zasady",
     "metaDescription": "Dowiedz się wszystkiego o sezonie wyników na GPW: kalendarz raportów kwartalnych, jak czytać wyniki finansowe i na co zwracać uwagę. Praktyczny poradnik.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
@@ -991,7 +991,7 @@
   {
     "slug": "short-selling",
     "title": "Czym jest short selling i jak działa krótka sprzedaż?",
-    "metaTitle": "Short selling — krótka sprzedaż na GPW | Poradnik",
+    "metaTitle": "Short selling — krótka sprzedaż na GPW",
     "metaDescription": "Czym jest krótka sprzedaż (short selling) i jak działa na GPW? Poznaj mechanizm, ryzyka, koszty, regulacje KNF i praktyczne wskazówki dla inwestorów.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
@@ -1013,13 +1013,13 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź aktualne notowania spółek na GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "spolki-dywidendowe-gpw",
     "title": "Spółki dywidendowe GPW — najlepsze dywidendy w Polsce 2026",
-    "metaTitle": "Najlepsze spółki dywidendowe GPW 2026 — ranking i poradnik | WIGmarkets.pl",
-    "metaDescription": "Ranking najlepszych spółek dywidendowych na GPW: PKN Orlen, PZU, KGHM, Asseco i inne. Jak liczyć stopę dywidendową, DRIP, podatek Belki od dywidend, IKE/IKZE.",
+    "metaTitle": "Spółki dywidendowe GPW — jak wybierać?",
+    "metaDescription": "Ranking najlepszych spółek dywidendowych na GPW: PKN Orlen, PZU, KGHM, Asseco i inne. Jak liczyć stopę dywidendową, DRIP, podatek Belki od dywidend.",
     "category": "strategia",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-20",
@@ -1045,12 +1045,12 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź aktualne notowania spółek dywidendowych GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "srednie-kroczace-sma-ema",
     "title": "Średnie kroczące SMA i EMA — praktyczny poradnik",
-    "metaTitle": "Średnie kroczące SMA i EMA — poradnik dla inwestorów",
+    "metaTitle": "Średnie kroczące SMA i EMA — poradnik",
     "metaDescription": "Czym są średnie kroczące SMA i EMA? Poznaj wzory, praktyczne obliczenia, sygnały Golden Cross i Death Cross oraz strategie inwestycyjne na giełdzie GPW.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
@@ -1074,12 +1074,12 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź sygnały średnich kroczących na GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "stop-loss-take-profit",
     "title": "Stop loss i take profit — jak zarządzać ryzykiem",
-    "metaTitle": "Stop loss i take profit — zarządzanie ryzykiem",
+    "metaTitle": "Stop loss i take profit — poradnik GPW",
     "metaDescription": "Czym jest stop loss i take profit? Jak ustawiać zlecenia obronne na GPW? Poznaj zasadę R:R, trailing stop i position sizing. Poradnik zarządzania ryzykiem.",
     "category": "strategia",
     "author": "Redakcja WIGmarkets",
@@ -1103,13 +1103,13 @@
     ],
     "ctaType": "screener",
     "ctaText": "Analizuj spółki GPW przed ustawieniem zleceń",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "strategia-dca",
     "title": "DCA — jak automatycznie budować portfel bez stresu",
-    "metaTitle": "Strategia DCA — regularne inwestowanie | Poradnik",
-    "metaDescription": "Czym jest DCA (Dollar Cost Averaging)? Poznaj strategię regularnego inwestowania, która eliminuje stres i buduje portfel na GPW. Przykłady, kalkulacje, ETF-y.",
+    "metaTitle": "Strategia DCA — regularne inwestowanie",
+    "metaDescription": "Czym jest DCA (Dollar Cost Averaging)? Poznaj strategię regularnego inwestowania, która eliminuje stres i buduje portfel na GPW.",
     "category": "strategia",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-23",
@@ -1132,17 +1132,17 @@
     ],
     "ctaType": "screener",
     "ctaText": "Znajdź spółki do regularnego inwestowania",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "swing-trading",
-    "title": "Swing trading — strategia handlu na GPW dla aktywnych inwestorow",
-    "metaTitle": "Swing trading na GPW — kompletny przewodnik po strategii",
-    "metaDescription": "Czym jest swing trading? Jak identyfikowac swing highs i lows, kiedy wchodzic i wychodzic z pozycji, jakie narzedzia stosowac na GPW. Praktyczny poradnik z przykladami.",
+    "title": "Swing trading — strategia handlu na GPW dla aktywnych inwestorów",
+    "metaTitle": "Swing trading na GPW — strategia i zasady",
+    "metaDescription": "Czym jest swing trading na GPW? Jak wyznaczać swing highs i lows, dobierać spółki, zarządzać ryzykiem oraz ustawiać stop loss. Praktyczny poradnik.",
     "category": "strategia",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-26",
-    "updatedDate": "2026-02-26",
+    "updatedDate": "2026-12-16",
     "readingTime": 14,
     "featuredImage": "/images/edukacja/swing-trading.webp",
     "featuredImageAlt": "Swing trading — wykres cenowy z zaznaczonymi swing highs i swing lows na GPW",
@@ -1151,8 +1151,8 @@
       "strategia",
       "analiza techniczna",
       "GPW",
-      "zarzadzanie ryzykiem",
-      "wsparcie i opor",
+      "zarządzanie ryzykiem",
+      "wsparcie i opór",
       "trading"
     ],
     "relatedSlugs": [
@@ -1163,13 +1163,13 @@
       "momentum-investing"
     ],
     "ctaType": "screener",
-    "ctaText": "Znajdz spolki GPW idealne do swing tradingu w screenerze",
+    "ctaText": "Znajdź spółki GPW do swing tradingu w screenerze",
     "ctaLink": "/screener"
   },
   {
     "slug": "value-investing-gpw",
     "title": "Value investing na GPW — jak znaleźć niedowartościowane spółki",
-    "metaTitle": "Value investing na GPW — znajdź tanie spółki",
+    "metaTitle": "Value investing na GPW — spółki wartościowe",
     "metaDescription": "Poznaj strategię value investing na GPW: margines bezpieczeństwa, kluczowe wskaźniki P/E, P/BV, EV/EBITDA, pułapki wartości i screening spółek.",
     "category": "strategia",
     "author": "Redakcja WIGmarkets",
@@ -1193,12 +1193,12 @@
     ],
     "ctaType": "screener",
     "ctaText": "Szukaj niedowartościowanych spółek w screenerze GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "wig20-mwig40-swig80",
     "title": "WIG20 vs mWIG40 vs sWIG80 — czym się różnią indeksy",
-    "metaTitle": "WIG20, mWIG40, sWIG80 — różnice i jak inwestować | WIGmarkets.pl",
+    "metaTitle": "WIG20, mWIG40, sWIG80 — różnice indeksów",
     "metaDescription": "Wyjaśniamy czym różnią się indeksy WIG20, mWIG40 i sWIG80. Które spółki wchodzą w skład, jak są ważone i jak w nie inwestować przez ETF.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
@@ -1224,12 +1224,12 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź skład i notowania indeksów GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "wolumen-obrotu",
     "title": "Wolumen obrotu — jak czytać i interpretować wolumen na giełdzie",
-    "metaTitle": "Wolumen obrotu na giełdzie — interpretacja i wskaźniki | WIGmarkets.pl",
+    "metaTitle": "Wolumen obrotu na giełdzie — poradnik",
     "metaDescription": "Dowiedz się czym jest wolumen obrotu, jak go interpretować w analizie technicznej, poznaj wskaźniki OBV i VWAP oraz naucz się czytać wolumen na GPW.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
@@ -1256,28 +1256,28 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź wolumen i płynność spółek GPW w screenerze",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "wskaznik-ebitda",
-    "title": "Wskaznik EBITDA — jak ocenic zysk operacyjny spolki na GPW?",
-    "metaTitle": "EBITDA — co to jest, wzor, interpretacja i zastosowanie na GPW | WIGmarkets.pl",
-    "metaDescription": "Dowiedz sie czym jest EBITDA, jak ja obliczyc i interpretowac. EV/EBITDA, marza EBITDA, skorygowana EBITDA, krytyka Buffetta. Praktyczne przyklady z GPW.",
+    "title": "Wskaźnik EBITDA — jak ocenić zysk operacyjny spółki na GPW?",
+    "metaTitle": "EBITDA — definicja, wzór i EV/EBITDA na GPW",
+    "metaDescription": "Czym jest EBITDA i jak ją obliczyć? Poznaj wzór, wskaźnik EV/EBITDA, marżę EBITDA, dług netto/EBITDA, skorygowaną EBITDA i przykłady ze spółek GPW.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-26",
-    "updatedDate": "2026-02-26",
+    "updatedDate": "2026-12-16",
     "readingTime": 11,
     "featuredImage": "/images/edukacja/wskaznik-ebitda.webp",
-    "featuredImageAlt": "Wykres slupkowy EBITDA spolek gieldowych na GPW z analiza wskaznikow",
+    "featuredImageAlt": "Wykres słupkowy EBITDA spółek giełdowych na GPW z analizą wskaźników",
     "tags": [
       "EBITDA",
       "analiza fundamentalna",
       "EV/EBITDA",
-      "marza EBITDA",
-      "wycena spolek",
+      "marża EBITDA",
+      "wycena spółek",
       "GPW",
-      "wskazniki finansowe"
+      "wskaźniki finansowe"
     ],
     "relatedSlugs": [
       "jak-czytac-wyniki-finansowe",
@@ -1287,28 +1287,28 @@
       "wskaznik-eps"
     ],
     "ctaType": "screener",
-    "ctaText": "Porownaj EBITDA spolek GPW w screenerze",
-    "ctaLink": "/"
+    "ctaText": "Porównaj wskaźniki fundamentalne spółek GPW w screenerze",
+    "ctaLink": "/screener"
   },
   {
     "slug": "wskaznik-eps",
-    "title": "Wskaznik EPS — zysk na akcje, kluczowy wskaznik dla inwestora",
-    "metaTitle": "Wskaznik EPS (zysk na akcje) — jak go obliczac i interpretowac? Poradnik 2026 | WIGmarkets.pl",
-    "metaDescription": "Dowiedz sie czym jest wskaznik EPS (Earnings Per Share), jak go obliczac, czym rozni sie basic EPS od diluted EPS i jak wykorzystac go w analizie spolek GPW.",
+    "title": "Wskaźnik EPS — zysk na akcję i jego interpretacja na GPW",
+    "metaTitle": "Wskaźnik EPS — jak obliczyć zysk na akcję?",
+    "metaDescription": "Czym jest wskaźnik EPS (zysk na akcję), jak go obliczyć i czym różni się basic EPS od diluted EPS? Poznaj związek EPS z P/E oraz przykłady z GPW.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-26",
-    "updatedDate": "2026-02-26",
+    "updatedDate": "2026-12-16",
     "readingTime": 14,
     "featuredImage": "/images/edukacja/wskaznik-eps.webp",
-    "featuredImageAlt": "Wykres zysku na akcje EPS spolki gieldowej na GPW",
+    "featuredImageAlt": "Wykres zysku na akcję EPS spółki giełdowej na GPW",
     "tags": [
       "EPS",
-      "zysk na akcje",
+      "zysk na akcję",
       "analiza fundamentalna",
-      "wskazniki",
+      "wskaźniki",
       "GPW",
-      "wycena spolek",
+      "wycena spółek",
       "Earnings Per Share"
     ],
     "relatedSlugs": [
@@ -1319,13 +1319,13 @@
       "wskaznik-roe"
     ],
     "ctaType": "screener",
-    "ctaText": "Sprawdz EPS spolek GPW w screenerze",
-    "ctaLink": "/"
+    "ctaText": "Sprawdź wskaźniki zyskowności spółek GPW w screenerze",
+    "ctaLink": "/screener"
   },
   {
     "slug": "wskaznik-macd",
     "title": "MACD — jak czytać sygnały kupna i sprzedaży",
-    "metaTitle": "MACD — sygnały kupna i sprzedaży | Poradnik GPW",
+    "metaTitle": "Wskaźnik MACD — sygnały i interpretacja",
     "metaDescription": "Poznaj wskaźnik MACD: jak działa linia MACD, linia sygnału i histogram. Sygnały kupna i sprzedaży, dywergencje i praktyczne przykłady ze spółek GPW.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
@@ -1349,13 +1349,13 @@
     ],
     "ctaType": "screener",
     "ctaText": "Analizuj wskaźniki techniczne spółek GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "wskaznik-pe",
     "title": "Wskaźnik P/E — jak interpretować cenę do zysku na GPW?",
-    "metaTitle": "Wskaźnik P/E (cena/zysk) — jak analizować spółki GPW? Poradnik 2026 | WIGmarkets.pl",
-    "metaDescription": "Dowiedz się czym jest wskaźnik P/E (Price-to-Earnings), jak go obliczyć, interpretować i jak stosować w analizie spółek GPW. Trailing vs forward P/E, PEG ratio.",
+    "metaTitle": "Wskaźnik P/E (C/Z) — jak analizować GPW?",
+    "metaDescription": "Dowiedz się czym jest wskaźnik P/E (Price-to-Earnings), jak go obliczyć, interpretować i jak stosować w analizie spółek GPW.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-20",
@@ -1378,25 +1378,25 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź wskaźniki P/E spółek GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "wskaznik-roe",
-    "title": "Wskaznik ROE — jak ocenic rentownosc spolki",
-    "metaTitle": "Wskaznik ROE — rentownosc spolki | Poradnik GPW",
-    "metaDescription": "Dowiedz sie czym jest wskaznik ROE (Return on Equity), jak go obliczac i interpretowac. Analiza DuPont, porownanie sektorow GPW, pulapka dzwigni finansowej.",
+    "title": "Wskaźnik ROE — jak ocenić rentowność kapitału spółki?",
+    "metaTitle": "Wskaźnik ROE — wzór, analiza DuPont i GPW",
+    "metaDescription": "Czym jest wskaźnik ROE (Return on Equity), jak go obliczyć i interpretować? Poznaj analizę DuPont, ROE vs ROA, pułapkę długu i przykłady z GPW.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-23",
-    "updatedDate": "2026-02-23",
+    "updatedDate": "2026-12-16",
     "readingTime": 19,
     "featuredImage": "/images/edukacja/wskaznik-roe.webp",
-    "featuredImageAlt": "Wykres rentownosci kapitalow wlasnych spolek gieldowych na GPW",
+    "featuredImageAlt": "Wykres rentowności kapitałów własnych spółek giełdowych na GPW",
     "tags": [
       "ROE",
-      "rentownosc",
+      "rentowność",
       "analiza fundamentalna",
-      "wskazniki",
+      "wskaźniki",
       "GPW"
     ],
     "relatedSlugs": [
@@ -1406,13 +1406,13 @@
       "spolki-dywidendowe-gpw"
     ],
     "ctaType": "screener",
-    "ctaText": "Porownaj ROE spolek GPW w screenerze",
-    "ctaLink": "/"
+    "ctaText": "Porównaj wskaźniki fundamentalne spółek GPW w screenerze",
+    "ctaLink": "/screener"
   },
   {
     "slug": "wskaznik-rsi",
     "title": "Wskaźnik RSI — jak rozpoznać wykupienie i wyprzedanie",
-    "metaTitle": "Wskaźnik RSI — wykupienie i wyprzedanie | Poradnik",
+    "metaTitle": "Wskaźnik RSI — wykupienie i wyprzedanie",
     "metaDescription": "Dowiedz się czym jest wskaźnik RSI, jak interpretować strefy wykupienia i wyprzedania, jak rozpoznawać dywergencje i stosować RSI w praktyce na GPW.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
@@ -1436,12 +1436,12 @@
     ],
     "ctaType": "screener",
     "ctaText": "Sprawdź wskaźniki techniczne spółek GPW w naszym screenerze",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "wskazniki-fundamentalne-gpw",
     "title": "Najważniejsze wskaźniki fundamentalne — P/E, P/BV, ROE i inne",
-    "metaTitle": "Wskaźniki fundamentalne GPW — P/E, P/BV, ROE",
+    "metaTitle": "Wskaźniki fundamentalne GPW — przegląd",
     "metaDescription": "Poznaj najważniejsze wskaźniki analizy fundamentalnej: P/E, P/BV, ROE, EPS i inne. Jak je interpretować i stosować przy wyborze spółek na GPW?",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
@@ -1471,7 +1471,7 @@
   {
     "slug": "wykres-swiecowy-formacje",
     "title": "Jak czytać wykres świecowy — formacje i sygnały",
-    "metaTitle": "Wykres świecowy — formacje i sygnały | Poradnik",
+    "metaTitle": "Wykres świecowy — formacje i sygnały",
     "metaDescription": "Poznaj formacje świecowe: Doji, Młot, Engulfing, Morning Star i inne. Praktyczny poradnik czytania wykresów candlestick dla inwestorów GPW.",
     "category": "analiza",
     "author": "Redakcja WIGmarkets",
@@ -1495,13 +1495,13 @@
     ],
     "ctaType": "screener",
     "ctaText": "Analizuj wykresy spółek GPW",
-    "ctaLink": "/"
+    "ctaLink": "/screener"
   },
   {
     "slug": "xtb-vs-mbank-vs-bossa",
     "title": "XTB vs mBank vs Bossa — który dom maklerski wybrać w 2026?",
-    "metaTitle": "XTB vs mBank vs Bossa — porównanie brokerów 2026",
-    "metaDescription": "Szczegółowe porównanie brokerów XTB, mBank eMakler i DM BOŚ Bossa w 2026. Prowizje, platformy, IKE/IKZE — który dom maklerski wybrać do inwestowania na GPW?",
+    "metaTitle": "XTB vs mBank vs Bossa — porównanie kont",
+    "metaDescription": "Szczegółowe porównanie brokerów XTB, mBank eMakler i DM BOŚ Bossa w 2026. Prowizje, platformy, IKE/IKZE — który dom maklerski wybrać do inwestowania na.",
     "category": "podstawy",
     "author": "Redakcja WIGmarkets",
     "publishDate": "2026-02-20",

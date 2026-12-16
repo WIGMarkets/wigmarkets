@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "functions": {
     "api/fear-greed.js": {
       "includeFiles": "data/fear-greed-history.json"
@@ -22,13 +23,118 @@
       "statusCode": 301
     },
     {
+      "source": "/spolka/CCC/(.*)",
+      "destination": "/spolka/MDV/$1",
+      "statusCode": 301
+    },
+    {
       "source": "/spolka/SPL",
       "destination": "/spolka/EBP",
       "statusCode": 301
     },
     {
-      "source": "/spolka/SPL/analiza",
-      "destination": "/spolka/EBP/analiza",
+      "source": "/spolka/SPL/(.*)",
+      "destination": "/spolka/EBP/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/XAU",
+      "destination": "/surowce/cena-zlota",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/XAG",
+      "destination": "/surowce/cena-srebra",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/CL",
+      "destination": "/surowce/ropa-naftowa-wti",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/NG",
+      "destination": "/surowce/gaz-ziemny",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/HG",
+      "destination": "/surowce/miedz",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/WEAT",
+      "destination": "/surowce/pszenica",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/CORN",
+      "destination": "/surowce/kukurydza",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/SOY",
+      "destination": "/surowce/soja",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/XPT",
+      "destination": "/surowce/platyna",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/XPD",
+      "destination": "/surowce/pallad",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/EURPLN",
+      "destination": "/waluty/kurs-euro-eur-pln",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/USDPLN",
+      "destination": "/waluty/kurs-dolara-usd-pln",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/CHFPLN",
+      "destination": "/waluty/kurs-franka-chf-pln",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/GBPPLN",
+      "destination": "/waluty/kurs-funta-gbp-pln",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/CZKPLN",
+      "destination": "/waluty/kurs-korony-czeskiej-czk-pln",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/NOKPLN",
+      "destination": "/waluty/kurs-korony-norweskiej-nok-pln",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/SEKPLN",
+      "destination": "/waluty/kurs-korony-szwedzkiej-sek-pln",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/JPYPLN",
+      "destination": "/waluty/kurs-jena-jpy-pln",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/EURUSD",
+      "destination": "/waluty/eur-usd",
+      "statusCode": 301
+    },
+    {
+      "source": "/spolka/GBPUSD",
+      "destination": "/waluty/gbp-usd",
       "statusCode": 301
     },
     {
@@ -45,15 +151,35 @@
       "source": "/indeks",
       "destination": "/fear-greed",
       "statusCode": 301
+    },
+    {
+      "source": "/edukacja/obligacje-skarbowe-2026",
+      "destination": "/edukacja/obligacje-skarbowe",
+      "statusCode": 301
+    },
+    {
+      "source": "/autor/marek-kowalczyk",
+      "destination": "/redakcja",
+      "statusCode": 301
+    },
+    {
+      "source": "/autor/anna-zielinska",
+      "destination": "/redakcja",
+      "statusCode": 301
+    },
+    {
+      "source": "/autor/tomasz-nowakowski",
+      "destination": "/redakcja",
+      "statusCode": 301
     }
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/spolki", "destination": "/index.html" },
     { "source": "/spolka/(.*)", "destination": "/index.html" },
     { "source": "/dywidendy", "destination": "/index.html" },
     { "source": "/dywidendy/(.*)", "destination": "/index.html" },
     { "source": "/fear-greed", "destination": "/index.html" },
-    { "source": "/indeks", "destination": "/index.html" },
     { "source": "/wiadomosci", "destination": "/index.html" },
     { "source": "/wiadomosci/(.*)", "destination": "/index.html" },
     { "source": "/espi", "destination": "/index.html" },
@@ -115,6 +241,13 @@
       "source": "/embed/(.*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, follow" }
+      ]
+    },
+    {
+      "source": "/rss.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=600, s-maxage=1800" }
       ]
     }
   ]

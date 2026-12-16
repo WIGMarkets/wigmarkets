@@ -1,7 +1,7 @@
 {
   "slug": "wskaznik-rsi",
   "title": "Wskaźnik RSI — jak rozpoznać wykupienie i wyprzedanie",
-  "metaTitle": "Wskaźnik RSI — wykupienie i wyprzedanie | Poradnik",
+  "metaTitle": "Wskaźnik RSI — wykupienie i wyprzedanie",
   "metaDescription": "Dowiedz się czym jest wskaźnik RSI, jak interpretować strefy wykupienia i wyprzedania, jak rozpoznawać dywergencje i stosować RSI w praktyce na GPW.",
   "category": "analiza",
   "author": "Redakcja WIGmarkets",
@@ -10,11 +10,22 @@
   "readingTime": 9,
   "featuredImage": "/images/edukacja/wskaznik-rsi.webp",
   "featuredImageAlt": "Wykres wskaźnika RSI z zaznaczonymi strefami wykupienia i wyprzedania",
-  "tags": ["RSI", "analiza techniczna", "wskaźniki", "oscylatory", "GPW"],
-  "relatedSlugs": ["wskazniki-fundamentalne-gpw", "analiza-techniczna-podstawy", "wskaznik-macd", "srednie-kroczace-sma-ema"],
+  "tags": [
+    "RSI",
+    "analiza techniczna",
+    "wskaźniki",
+    "oscylatory",
+    "GPW"
+  ],
+  "relatedSlugs": [
+    "wskazniki-fundamentalne-gpw",
+    "analiza-techniczna-podstawy",
+    "wskaznik-macd",
+    "srednie-kroczace-sma-ema"
+  ],
   "ctaType": "screener",
   "ctaText": "Sprawdź wskaźniki techniczne spółek GPW w naszym screenerze",
-  "ctaLink": "/",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "heading",
@@ -61,7 +72,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Stosowanie RSI na spółkach notowanych na Giełdzie Papierów Wartościowych w Warszawie wymaga uwzględnienia specyfiki polskiego rynku. Na GPW mamy do czynienia z różną płynnością instrumentów — spółki z WIG20 jak PKO BP, PKN Orlen czy CD Projekt mają duże obroty i RSI generuje tam bardziej wiarygodne sygnały niż na mniej płynnych spółkach z sWIG80. Podstawowe sygnały kupna i sprzedaży bazujące na RSI to: sygnał kupna pojawia się, gdy RSI spada poniżej 30 (wchodzi w strefę wyprzedania), a następnie wraca powyżej 30 — to moment, w którym presja sprzedażowa zaczyna słabnąć. Sygnał sprzedaży pojawia się, gdy RSI wzrasta powyżej 70 (wchodzi w strefę wykupienia), a następnie spada poniżej 70 — popyt się wyczerpuje i cena może zacząć spadać. Ważna uwaga: sam fakt, że RSI przekroczył 70, nie jest automatycznym sygnałem sprzedaży. W silnych trendach wzrostowych RSI może utrzymywać się powyżej 70 przez wiele sesji, a sprzedaż tylko dlatego, że RSI jest wysoki, może prowadzić do zbyt wczesnego wychodzenia z zyskownych pozycji. Analogicznie, RSI poniżej 30 w silnym trendzie spadkowym nie gwarantuje natychmiastowego odbicia. Dlatego doświadczeni inwestorzy na GPW nie stosują RSI jako samodzielnego narzędzia decyzyjnego, lecz łączą go z innymi wskaźnikami, analizą wolumenu i kontekstem fundamentalnym spółki."
+      "text": "Stosowanie RSI na spółkach notowanych na Giełdzie Papierów Wartościowych w Warszawie wymaga uwzględnienia specyfiki polskiego rynku. Na GPW mamy do czynienia z różną płynnością instrumentów — spółki z [WIG20](/indeksy/wig20) jak PKO BP, PKN Orlen czy CD Projekt mają duże obroty i RSI generuje tam bardziej wiarygodne sygnały niż na mniej płynnych spółkach z sWIG80. Podstawowe sygnały kupna i sprzedaży bazujące na RSI to: sygnał kupna pojawia się, gdy RSI spada poniżej 30 (wchodzi w strefę wyprzedania), a następnie wraca powyżej 30 — to moment, w którym presja sprzedażowa zaczyna słabnąć. Sygnał sprzedaży pojawia się, gdy RSI wzrasta powyżej 70 (wchodzi w strefę wykupienia), a następnie spada poniżej 70 — popyt się wyczerpuje i cena może zacząć spadać. Ważna uwaga: sam fakt, że RSI przekroczył 70, nie jest automatycznym sygnałem sprzedaży. W silnych trendach wzrostowych RSI może utrzymywać się powyżej 70 przez wiele sesji, a sprzedaż tylko dlatego, że RSI jest wysoki, może prowadzić do zbyt wczesnego wychodzenia z zyskownych pozycji. Analogicznie, RSI poniżej 30 w silnym trendzie spadkowym nie gwarantuje natychmiastowego odbicia. Dlatego doświadczeni inwestorzy na GPW nie stosują RSI jako samodzielnego narzędzia decyzyjnego, lecz łączą go z innymi wskaźnikami, analizą wolumenu i kontekstem fundamentalnym spółki."
     },
     {
       "type": "tip",
@@ -74,7 +85,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Dywergencje RSI są uważane przez wielu analityków technicznych za jedne z najsilniejszych sygnałów generowanych przez ten wskaźnik — znacznie potężniejsze niż samo przekroczenie poziomów 30 lub 70. Dywergencja występuje wtedy, gdy kierunek ruchu ceny nie jest potwierdzony przez kierunek ruchu RSI. Dywergencja bycza (bullish divergence) pojawia się, gdy cena tworzy nowy dołek (niższy niż poprzedni), ale RSI tworzy wyższy dołek — nie potwierdza nowego minimum cenowego. To rozbieżność sugeruje, że mimo nowej niskiej ceny impet spadkowy słabnie i byki zaczynają przejmować kontrolę. Dywergencja bycza jest potencjalnym sygnałem odwrócenia trendu spadkowego i często poprzedza wzrost kursu. Przykład z GPW: jeśli kurs PKN Orlen spadł do 55 zł w styczniu przy RSI 25, a następnie w marcu spadł do 52 zł, ale RSI wynosi 32 — mamy dywergencję byczą. Dywergencja niedźwiedzia (bearish divergence) to sytuacja odwrotna: cena tworzy nowy szczyt (wyższy niż poprzedni), ale RSI tworzy niższy szczyt. Mimo wzrostu ceny impet wzrostowy słabnie — byki tracą siłę. To ostrzeżenie przed potencjalnym odwróceniem trendu wzrostowego. Dywergencje nie gwarantują natychmiastowego odwrócenia trendu — cena może jeszcze przez pewien czas kontynuować dotychczasowy ruch. Jednak statystycznie dywergencje RSI mają znacznie wyższą skuteczność niż zwykłe sygnały z poziomów 30/70, szczególnie na płynnych instrumentach z GPW."
+      "text": "Dywergencje RSI są uważane przez wielu analityków technicznych za jedne z najsilniejszych sygnałów generowanych przez ten wskaźnik — znacznie potężniejsze niż samo przekroczenie poziomów 30 lub 70. Dywergencja występuje wtedy, gdy kierunek ruchu ceny nie jest potwierdzony przez kierunek ruchu RSI. Dywergencja bycza (bullish divergence) pojawia się, gdy cena tworzy nowy dołek (niższy niż poprzedni), ale RSI tworzy wyższy dołek — nie potwierdza nowego minimum cenowego. To rozbieżność sugeruje, że mimo nowej niskiej ceny impet spadkowy słabnie i byki zaczynają przejmować kontrolę. Dywergencja bycza jest potencjalnym sygnałem odwrócenia trendu spadkowego i często poprzedza wzrost kursu. Przykład z GPW: jeśli kurs [PKN Orlen](/spolka/PKN) spadł do 55 zł w styczniu przy RSI 25, a następnie w marcu spadł do 52 zł, ale RSI wynosi 32 — mamy dywergencję byczą. Dywergencja niedźwiedzia (bearish divergence) to sytuacja odwrotna: cena tworzy nowy szczyt (wyższy niż poprzedni), ale RSI tworzy niższy szczyt. Mimo wzrostu ceny impet wzrostowy słabnie — byki tracą siłę. To ostrzeżenie przed potencjalnym odwróceniem trendu wzrostowego. Dywergencje nie gwarantują natychmiastowego odwrócenia trendu — cena może jeszcze przez pewien czas kontynuować dotychczasowy ruch. Jednak statystycznie dywergencje RSI mają znacznie wyższą skuteczność niż zwykłe sygnały z poziomów 30/70, szczególnie na płynnych instrumentach z GPW."
     },
     {
       "type": "warning",
@@ -96,7 +107,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Inwestorzy, zwłaszcza początkujący na GPW, popełniają szereg typowych błędów przy korzystaniu z RSI, które mogą prowadzić do strat finansowych. Pierwszy i najczęstszy błąd to traktowanie RSI jako samodzielnego narzędzia decyzyjnego. RSI powinien być jednym z elementów analizy, nie jedynym — sygnał RSI wymaga potwierdzenia innymi narzędziami, takimi jak analiza wolumenu, formacje cenowe, średnie kroczące czy kontekst fundamentalny. Drugi błąd to automatyczna sprzedaż przy RSI > 70 i kupno przy RSI < 30 bez uwzględnienia kontekstu trendu. Jak omówiliśmy wcześniej, w silnych trendach RSI może utrzymywać się w strefach ekstremalnych przez długi czas. Trzeci błąd to ignorowanie dywergencji — wielu inwestorów skupia się wyłącznie na poziomach 30 i 70, pomijając dywergencje, które są znacznie silniejszymi sygnałami. Czwarty błąd to stosowanie RSI na zbyt krótkich interwałach (1-minutowe, 5-minutowe) bez odpowiedniego doświadczenia — na niskich interwałach RSI generuje dużo szumu i fałszywych sygnałów, co jest szczególnie problematyczne na mniej płynnych spółkach z GPW. Piąty błąd to brak zarządzania ryzykiem — nawet dobry sygnał RSI może nie zadziałać w konkretnym przypadku, dlatego zawsze należy stosować zlecenia stop-loss. Szósty błąd to optymalizacja wsteczna (curve fitting) — dobieranie niestandardowych parametrów RSI tak, aby pasowały do historycznych danych, co nie gwarantuje skuteczności w przyszłości."
+      "text": "Inwestorzy, zwłaszcza początkujący na GPW, popełniają szereg typowych błędów przy korzystaniu z RSI, które mogą prowadzić do strat finansowych. Pierwszy i najczęstszy błąd to traktowanie RSI jako samodzielnego narzędzia decyzyjnego. RSI powinien być jednym z elementów analizy, nie jedynym — sygnał RSI wymaga potwierdzenia innymi narzędziami, takimi jak analiza wolumenu, formacje cenowe, średnie kroczące czy kontekst fundamentalny. Drugi błąd to automatyczna sprzedaż przy RSI > 70 i kupno przy RSI < 30 bez uwzględnienia kontekstu trendu. Jak omówiliśmy wcześniej, w silnych trendach RSI może utrzymywać się w strefach ekstremalnych przez długi czas. Trzeci błąd to ignorowanie dywergencji — wielu inwestorów skupia się wyłącznie na poziomach 30 i 70, pomijając dywergencje, które są znacznie silniejszymi sygnałami. Czwarty błąd to stosowanie RSI na zbyt krótkich interwałach (1-minutowe, 5-minutowe) bez odpowiedniego doświadczenia — na niskich interwałach RSI generuje dużo szumu i fałszywych sygnałów, co jest szczególnie problematyczne na mniej płynnych spółkach z GPW. Piąty błąd to brak zarządzania ryzykiem — nawet dobry sygnał RSI może nie zadziałać w konkretnym przypadku, dlatego zawsze należy stosować zlecenia [stop-loss](/edukacja/stop-loss-take-profit). Szósty błąd to optymalizacja wsteczna (curve fitting) — dobieranie niestandardowych parametrów RSI tak, aby pasowały do historycznych danych, co nie gwarantuje skuteczności w przyszłości."
     },
     {
       "type": "list",
@@ -117,7 +128,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Największą skuteczność RSI osiąga w połączeniu z innymi wskaźnikami analizy technicznej, tworząc system potwierdzania sygnałów, który redukuje liczbę fałszywych alarmów. Najpopularniejsza kombinacja to RSI + MACD. RSI mierzy wykupienie i wyprzedanie, MACD identyfikuje kierunek i siłę trendu. Silny sygnał kupna pojawia się, gdy RSI wychodzi ze strefy wyprzedania (wraca powyżej 30), a jednocześnie linia MACD przecina linię sygnału od dołu. Obie warunki spełnione jednocześnie dają sygnał o znacznie wyższej wiarygodności niż każdy z nich osobno. Druga popularna kombinacja to RSI + średnie kroczące (SMA/EMA). Inwestor może używać SMA 200 do określenia głównego trendu — jeśli cena jest powyżej SMA 200 (trend wzrostowy), uwzględnia tylko sygnały kupna z RSI (wyjścia ze strefy wyprzedania). Jeśli cena jest poniżej SMA 200 (trend spadkowy), uwzględnia tylko sygnały sprzedaży z RSI (wyjścia ze strefy wykupienia). To eliminuje sygnały 'pod prąd' głównego trendu, które statystycznie mają niższą skuteczność. Trzecia kombinacja to RSI + Bollinger Bands. Gdy cena dotyka dolnej wstęgi Bollingera i jednocześnie RSI jest w strefie wyprzedania, to podwójne potwierdzenie potencjalnego punktu zwrotnego. Każda z tych kombinacji działa dobrze na płynnych spółkach GPW z WIG20 i mWIG40. Więcej o wskaźnikach fundamentalnych, które mogą uzupełniać analizę techniczną, przeczytasz w naszym artykule o wskaźnikach fundamentalnych na GPW."
+      "text": "Największą skuteczność RSI osiąga w połączeniu z innymi wskaźnikami analizy technicznej, tworząc system potwierdzania sygnałów, który redukuje liczbę fałszywych alarmów. Najpopularniejsza kombinacja to RSI + MACD. RSI mierzy wykupienie i wyprzedanie, MACD identyfikuje kierunek i siłę trendu. Silny sygnał kupna pojawia się, gdy RSI wychodzi ze strefy wyprzedania (wraca powyżej 30), a jednocześnie linia MACD przecina linię sygnału od dołu. Obie warunki spełnione jednocześnie dają sygnał o znacznie wyższej wiarygodności niż każdy z nich osobno. Druga popularna kombinacja to RSI + średnie kroczące (SMA/EMA). Inwestor może używać SMA 200 do określenia głównego trendu — jeśli cena jest powyżej SMA 200 (trend wzrostowy), uwzględnia tylko sygnały kupna z RSI (wyjścia ze strefy wyprzedania). Jeśli cena jest poniżej SMA 200 (trend spadkowy), uwzględnia tylko sygnały sprzedaży z RSI (wyjścia ze strefy wykupienia). To eliminuje sygnały 'pod prąd' głównego trendu, które statystycznie mają niższą skuteczność. Trzecia kombinacja to RSI + Bollinger Bands. Gdy cena dotyka dolnej wstęgi Bollingera i jednocześnie RSI jest w strefie wyprzedania, to podwójne potwierdzenie potencjalnego punktu zwrotnego. Każda z tych kombinacji działa dobrze na płynnych spółkach GPW z WIG20 i [mWIG40](/indeksy/mwig40). Więcej o wskaźnikach fundamentalnych, które mogą uzupełniać analizę techniczną, przeczytasz w naszym artykule o wskaźnikach fundamentalnych na GPW."
     },
     {
       "type": "info",
@@ -130,7 +141,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Przyjrzyjmy się kilku praktycznym przykładom zastosowania RSI na polskich spółkach giełdowych, aby zobaczyć jak wskaźnik zachowuje się w realnych warunkach rynkowych. CD Projekt (CDR) to spółka o dużej zmienności, co czyni ją doskonałym przedmiotem analizy RSI. Po premierze dużych gier kurs CDR potrafi gwałtownie rosnąć, wypychając RSI powyżej 80, a następnie korygować, sprowadzając RSI poniżej 30. Historycznie, wejścia przy RSI poniżej 25 na CDR dawały bardzo dobre punkty zakupu dla cierpliwych inwestorów, pod warunkiem że fundamenty spółki pozostawały mocne. PKN Orlen to spółka cykliczna, silnie powiązana z cenami ropy naftowej. RSI na PKN Orlen dobrze koreluje z cyklami cen surowców energetycznych — gdy ropa gwałtownie tanieje, RSI Orlenu spada poniżej 30, a historycznie te momenty okazywały się dobrymi punktami zakupu na okres 6-12 miesięcy. Dywergencje bycze na RSI Orlenu wielokrotnie poprawnie identyfikowały lokalne dna cenowe. PKO BP, jako największy bank w Polsce, ma kurs silnie powiązany ze stopami procentowymi i nastrojami na rynku bankowym. RSI na PKO BP zachowuje się relatywnie stabilnie w porównaniu do CDR, rzadziej osiągając skrajne wartości. Dla PKO BP warto obserwować RSI na interwale tygodniowym — sygnały na tym interwale mają większą wagę i historycznie dawały lepsze wyniki niż sygnały dzienne. Pamiętaj jednak, że każdy przykład historyczny opisuje przeszłość i nie gwarantuje powtórzenia się takiego samego scenariusza w przyszłości."
+      "text": "Przyjrzyjmy się kilku praktycznym przykładom zastosowania RSI na polskich spółkach giełdowych, aby zobaczyć jak wskaźnik zachowuje się w realnych warunkach rynkowych. CD Projekt (CDR) to spółka o dużej zmienności, co czyni ją doskonałym przedmiotem analizy RSI. Po premierze dużych gier kurs CDR potrafi gwałtownie rosnąć, wypychając RSI powyżej 80, a następnie korygować, sprowadzając RSI poniżej 30. Historycznie, wejścia przy RSI poniżej 25 na CDR dawały bardzo dobre punkty zakupu dla cierpliwych inwestorów, pod warunkiem że fundamenty spółki pozostawały mocne. PKN Orlen to spółka cykliczna, silnie powiązana z cenami ropy naftowej. RSI na PKN Orlen dobrze koreluje z cyklami cen surowców energetycznych — gdy ropa gwałtownie tanieje, RSI Orlenu spada poniżej 30, a historycznie te momenty okazywały się dobrymi punktami zakupu na okres 6-12 miesięcy. Dywergencje bycze na RSI Orlenu wielokrotnie poprawnie identyfikowały lokalne dna cenowe. [PKO BP](/spolka/PKO), jako największy bank w Polsce, ma kurs silnie powiązany ze stopami procentowymi i nastrojami na rynku bankowym. RSI na PKO BP zachowuje się relatywnie stabilnie w porównaniu do CDR, rzadziej osiągając skrajne wartości. Dla PKO BP warto obserwować RSI na interwale tygodniowym — sygnały na tym interwale mają większą wagę i historycznie dawały lepsze wyniki niż sygnały dzienne. Pamiętaj jednak, że każdy przykład historyczny opisuje przeszłość i nie gwarantuje powtórzenia się takiego samego scenariusza w przyszłości."
     },
     {
       "type": "heading",
@@ -172,31 +183,56 @@
         "questions": [
           {
             "question": "Kto opracował wskaźnik RSI i w którym roku?",
-            "options": ["John Bollinger, 1983", "J. Welles Wilder, 1978", "Gerald Appel, 1979", "Larry Williams, 1985"],
+            "options": [
+              "John Bollinger, 1983",
+              "J. Welles Wilder, 1978",
+              "Gerald Appel, 1979",
+              "Larry Williams, 1985"
+            ],
             "correct": 1,
             "explanation": "RSI (Relative Strength Index) został opracowany przez J. Wellesa Wildera i przedstawiony w 1978 roku w książce 'New Concepts in Technical Trading Systems'."
           },
           {
             "question": "RSI spółki wynosi 75. Co to oznacza?",
-            "options": ["Spółka jest wyprzedana", "Spółka jest w strefie neutralnej", "Spółka jest w strefie wykupienia", "Cena wzrosła o 75%"],
+            "options": [
+              "Spółka jest wyprzedana",
+              "Spółka jest w strefie neutralnej",
+              "Spółka jest w strefie wykupienia",
+              "Cena wzrosła o 75%"
+            ],
             "correct": 2,
             "explanation": "RSI powyżej 70 oznacza, że instrument znajduje się w strefie wykupienia — wzrosty dominowały w ostatnich sesjach na tyle silnie, że istnieje potencjał do korekty. Nie jest to jednak automatyczny sygnał sprzedaży."
           },
           {
             "question": "Co to jest dywergencja bycza na RSI?",
-            "options": ["RSI rośnie razem z ceną", "Cena tworzy nowy szczyt, a RSI nie", "Cena tworzy niższy dołek, ale RSI tworzy wyższy dołek", "RSI spada poniżej 30"],
+            "options": [
+              "RSI rośnie razem z ceną",
+              "Cena tworzy nowy szczyt, a RSI nie",
+              "Cena tworzy niższy dołek, ale RSI tworzy wyższy dołek",
+              "RSI spada poniżej 30"
+            ],
             "correct": 2,
             "explanation": "Dywergencja bycza (bullish divergence) występuje, gdy cena tworzy nowy, niższy dołek, ale RSI tworzy wyższy dołek. Sugeruje to osłabienie impetu spadkowego i potencjalne odwrócenie trendu w górę."
           },
           {
             "question": "Jaki jest standardowy okres obliczania RSI?",
-            "options": ["7 sesji", "10 sesji", "14 sesji", "21 sesji"],
+            "options": [
+              "7 sesji",
+              "10 sesji",
+              "14 sesji",
+              "21 sesji"
+            ],
             "correct": 2,
             "explanation": "Standardowy okres RSI zaproponowany przez Wildera to 14 sesji. Jest to domyślne ustawienie na większości platform analitycznych i w większości przypadków daje optymalne rezultaty."
           },
           {
             "question": "W jakim typie rynku klasyczny RSI (30/70) działa najlepiej?",
-            "options": ["W silnym trendzie wzrostowym", "W silnym trendzie spadkowym", "W konsolidacji (rynku bocznym)", "Działa jednakowo w każdych warunkach"],
+            "options": [
+              "W silnym trendzie wzrostowym",
+              "W silnym trendzie spadkowym",
+              "W konsolidacji (rynku bocznym)",
+              "Działa jednakowo w każdych warunkach"
+            ],
             "correct": 2,
             "explanation": "Klasyczny RSI z poziomami 30/70 najlepiej działa w konsolidacji (range-bound market), gdzie cena oscyluje w określonym przedziale. W silnych trendach RSI może długo utrzymywać się w strefach ekstremalnych, generując fałszywe sygnały."
           }

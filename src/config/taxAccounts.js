@@ -388,7 +388,7 @@ export function calculateTaxComparison(rawInputs = {}) {
 
 export const TAX_CALC_SEO = {
   path: "/kalkulator-ike-ikze-oki",
-  title: "Kalkulator IKE, IKZE i OKI 2027 — limity, podatek Belki i porównanie | WIGmarkets.pl",
+  title: "Kalkulator IKE, IKZE i OKI 2027 — podatek | WIGmarkets.pl",
   description:
     "Oblicz ile zaoszczędzisz na podatku Belki. Interaktywny kalkulator i porównanie IKE, IKZE (limity 2026 i 2027) oraz nowego OKI 2027 dla inwestorów GPW.",
   h1: "Kalkulator IKE, IKZE i OKI 2027",

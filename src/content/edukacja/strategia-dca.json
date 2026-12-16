@@ -1,8 +1,8 @@
 {
   "slug": "strategia-dca",
   "title": "DCA — jak automatycznie budować portfel bez stresu",
-  "metaTitle": "Strategia DCA — regularne inwestowanie | Poradnik",
-  "metaDescription": "Czym jest DCA (Dollar Cost Averaging)? Poznaj strategię regularnego inwestowania, która eliminuje stres i buduje portfel na GPW. Przykłady, kalkulacje, ETF-y.",
+  "metaTitle": "Strategia DCA — regularne inwestowanie",
+  "metaDescription": "Czym jest DCA (Dollar Cost Averaging)? Poznaj strategię regularnego inwestowania, która eliminuje stres i buduje portfel na GPW.",
   "category": "strategia",
   "author": "Redakcja WIGmarkets",
   "publishDate": "2026-02-23",
@@ -10,15 +10,26 @@
   "readingTime": 18,
   "featuredImage": "/images/edukacja/strategia-dca.webp",
   "featuredImageAlt": "Strategia DCA — regularne inwestowanie na GPW",
-  "tags": ["DCA", "Dollar Cost Averaging", "strategia", "portfel", "GPW"],
-  "relatedSlugs": ["jak-budowac-portfel-inwestycyjny", "etf-na-gpw", "ile-pieniedzy-zeby-zaczac", "ike-vs-ikze"],
+  "tags": [
+    "DCA",
+    "Dollar Cost Averaging",
+    "strategia",
+    "portfel",
+    "GPW"
+  ],
+  "relatedSlugs": [
+    "jak-budowac-portfel-inwestycyjny",
+    "etf-na-gpw",
+    "ile-pieniedzy-zeby-zaczac",
+    "ike-vs-ikze"
+  ],
   "ctaType": "screener",
   "ctaText": "Znajdź spółki do regularnego inwestowania",
-  "ctaLink": "/",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "paragraph",
-      "text": "Jednym z największych wyzwań dla inwestorów indywidualnych jest pytanie: kiedy kupić? Strach przed kupnem na szczycie paraliżuje wielu początkujących, a próba wyczucia idealnego momentu wejścia na rynek kończy się zwykle gorszymi wynikami niż systematyczne, regularne inwestowanie. Odpowiedzią na ten problem jest strategia DCA — Dollar Cost Averaging, czyli uśrednianie ceny zakupu. To podejście, które od dekad stosują najskuteczniejsi inwestorzy indywidualni na całym świecie, a które doskonale sprawdza się na polskim rynku kapitałowym. W tym artykule szczegółowo wyjaśniamy, czym jest DCA, jak działa w praktyce, kiedy warto ją stosować, a kiedy inne podejścia mogą być lepsze. Pokażemy konkretne kalkulacje dla polskiego inwestora, omówimy połączenie DCA z ETF-ami na GPW oraz kontami IKE i IKZE, a także podpowiemy, jak krok po kroku wdrożyć tę strategię u popularnych polskich brokerów."
+      "text": "Jednym z największych wyzwań dla inwestorów indywidualnych jest pytanie: kiedy kupić? Strach przed kupnem na szczycie paraliżuje wielu początkujących, a próba wyczucia idealnego momentu wejścia na rynek kończy się zwykle gorszymi wynikami niż systematyczne, regularne inwestowanie. Odpowiedzią na ten problem jest strategia DCA — Dollar Cost Averaging, czyli uśrednianie ceny zakupu. To podejście, które od dekad stosują najskuteczniejsi inwestorzy indywidualni na całym świecie, a które doskonale sprawdza się na polskim rynku kapitałowym. W tym artykule szczegółowo wyjaśniamy, czym jest DCA, jak działa w praktyce, kiedy warto ją stosować, a kiedy inne podejścia mogą być lepsze. Pokażemy konkretne kalkulacje dla polskiego inwestora, omówimy połączenie DCA z ETF-ami na GPW oraz kontami [IKE i IKZE](/kalkulator-ike-ikze-oki), a także podpowiemy, jak krok po kroku wdrożyć tę strategię u popularnych polskich brokerów."
     },
     {
       "type": "heading",
@@ -83,7 +94,7 @@
     },
     {
       "type": "paragraph",
-      "text": "ETF-y (fundusze indeksowe notowane na giełdzie) są idealnym instrumentem do realizacji strategii DCA, szczególnie na polskim rynku. Dlaczego? Po pierwsze, ETF-y zapewniają natychmiastową dywersyfikację — kupując jednostkę Beta ETF WIG20TR, inwestujesz automatycznie w 20 największych spółek GPW, co eliminuje ryzyko specyficzne dla pojedynczej spółki. Po drugie, ETF-y mają niskie koszty zarządzania — TER (Total Expense Ratio) Beta ETF WIG20TR wynosi około 0,35% rocznie, a Beta ETF S&P 500 PLN jedynie 0,15%. Po trzecie, ETF-y nie wymagają analizy fundamentalnej poszczególnych spółek — indeks sam dba o dobór i ważenie składników. Na GPW w 2026 roku dostępne są ETF-y doskonale nadające się do DCA: Beta ETF WIG20TR (ekspozycja na polskie blue chipy), Beta ETF mWIG40TR (polskie średnie spółki), Beta ETF S&P 500 PLN (500 największych spółek USA), Beta ETF Nasdaq-100 PLN (spółki technologiczne USA) oraz Beta ETF DAX TR PLN (największe spółki niemieckie). Prosty portfel DCA może składać się z dwóch ETF-ów — np. 60% Beta ETF WIG20TR i 40% Beta ETF S&P 500 PLN — co daje ekspozycję zarówno na polski, jak i amerykański rynek akcji."
+      "text": "ETF-y (fundusze indeksowe notowane na giełdzie) są idealnym instrumentem do realizacji strategii DCA, szczególnie na polskim rynku. Dlaczego? Po pierwsze, ETF-y zapewniają natychmiastową dywersyfikację — kupując jednostkę Beta ETF WIG20TR, inwestujesz automatycznie w 20 największych spółek GPW, co eliminuje ryzyko specyficzne dla pojedynczej spółki. Po drugie, ETF-y mają niskie koszty zarządzania — TER (Total Expense Ratio) Beta ETF WIG20TR wynosi około 0,35% rocznie, a Beta ETF S&P 500 PLN jedynie 0,15%. Po trzecie, ETF-y nie wymagają [analizy fundamentalnej](/analizy) poszczególnych spółek — indeks sam dba o dobór i ważenie składników. Na GPW w 2026 roku dostępne są ETF-y doskonale nadające się do DCA: Beta ETF WIG20TR (ekspozycja na polskie blue chipy), Beta ETF mWIG40TR (polskie średnie spółki), Beta ETF S&P 500 PLN (500 największych spółek USA), Beta ETF Nasdaq-100 PLN (spółki technologiczne USA) oraz Beta ETF DAX TR PLN (największe spółki niemieckie). Prosty portfel DCA może składać się z dwóch ETF-ów — np. 60% Beta ETF WIG20TR i 40% Beta ETF S&P 500 PLN — co daje ekspozycję zarówno na polski, jak i amerykański rynek akcji."
     },
     {
       "type": "paragraph",
@@ -96,11 +107,11 @@
     },
     {
       "type": "paragraph",
-      "text": "Strategia DCA może być stosowana nie tylko z ETF-ami, ale również z akcjami pojedynczych spółek GPW. Wymaga to jednak kilku dodatkowych rozważań. Po pierwsze, DCA z pojedynczą spółką nie eliminuje ryzyka specyficznego — jeśli spółka ma fundamentalne problemy, regularne dokupowanie jej akcji może prowadzić do powiększania stratnej pozycji. To zjawisko nazywane jest potocznie 'łapaniem spadającego noża' i jest jednym z największych zagrożeń przy DCA na akcjach. Dlatego DCA z pojedynczymi spółkami ma sens tylko dla firm o silnych fundamentach, stabilnym modelu biznesowym i perspektywach długoterminowego wzrostu. Na GPW do tej kategorii należą typowo duże spółki dywidendowe z WIG20 — PKO BP, PZU, KGHM, Dino Polska czy Orlen — które mają ugruntowaną pozycję rynkową, generują stabilne przepływy pieniężne i regularnie wypłacają dywidendy. Unikaj DCA na spółkach spekulacyjnych, zadłużonych, stratnych lub z mWIG40/sWIG80 bez solidnej historii wyników finansowych."
+      "text": "Strategia DCA może być stosowana nie tylko z ETF-ami, ale również z akcjami pojedynczych spółek GPW. Wymaga to jednak kilku dodatkowych rozważań. Po pierwsze, DCA z pojedynczą spółką nie eliminuje ryzyka specyficznego — jeśli spółka ma fundamentalne problemy, regularne dokupowanie jej akcji może prowadzić do powiększania stratnej pozycji. To zjawisko nazywane jest potocznie 'łapaniem spadającego noża' i jest jednym z największych zagrożeń przy DCA na akcjach. Dlatego DCA z pojedynczymi spółkami ma sens tylko dla firm o silnych fundamentach, stabilnym modelu biznesowym i perspektywach długoterminowego wzrostu. Na GPW do tej kategorii należą typowo duże spółki dywidendowe z [WIG20](/indeksy/wig20) — PKO BP, PZU, KGHM, Dino Polska czy Orlen — które mają ugruntowaną pozycję rynkową, generują stabilne przepływy pieniężne i regularnie wypłacają dywidendy. Unikaj DCA na spółkach spekulacyjnych, zadłużonych, stratnych lub z mWIG40/sWIG80 bez solidnej historii wyników finansowych."
     },
     {
       "type": "paragraph",
-      "text": "Jeśli decydujesz się na DCA z akcjami, rozważ dywersyfikację między co najmniej 5-8 spółek z różnych sektorów. Możesz na przykład inwestować 500 PLN miesięcznie, rotując między spółkami: w styczniu kupujesz PKO BP, w lutym KGHM, w marcu Dino, w kwietniu PZU itd. Po pięciu miesiącach wracasz do PKO BP. Taki system pozwala stopniowo budować zdywersyfikowany portfel nawet przy relatywnie niewielkich kwotach. Alternatywnie, jeśli dysponujesz wyższą kwotą (np. 2 000-3 000 PLN miesięcznie), możesz kupować akcje kilku spółek jednocześnie w każdym miesiącu. Kluczowe jest, aby regularnie monitorować fundamenty wybranych spółek — co kwartał sprawdzaj wyniki finansowe, zadłużenie i perspektywy wzrostu. Jeśli fundamenty spółki istotnie się pogorszą, lepiej wycofać ją z programu DCA niż kontynuować regularne zakupy z nadzieją na odbicie."
+      "text": "Jeśli decydujesz się na DCA z akcjami, rozważ dywersyfikację między co najmniej 5-8 spółek z różnych sektorów. Możesz na przykład inwestować 500 PLN miesięcznie, rotując między spółkami: w styczniu kupujesz [PKO BP](/spolka/PKO), w lutym KGHM, w marcu Dino, w kwietniu PZU itd. Po pięciu miesiącach wracasz do PKO BP. Taki system pozwala stopniowo budować zdywersyfikowany portfel nawet przy relatywnie niewielkich kwotach. Alternatywnie, jeśli dysponujesz wyższą kwotą (np. 2 000-3 000 PLN miesięcznie), możesz kupować akcje kilku spółek jednocześnie w każdym miesiącu. Kluczowe jest, aby regularnie monitorować fundamenty wybranych spółek — co kwartał sprawdzaj wyniki finansowe, zadłużenie i perspektywy wzrostu. Jeśli fundamenty spółki istotnie się pogorszą, lepiej wycofać ją z programu DCA niż kontynuować regularne zakupy z nadzieją na odbicie."
     },
     {
       "type": "warning",
@@ -113,7 +124,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Połączenie strategii DCA z kontami IKE (Indywidualne Konto Emerytalne) i IKZE (Indywidualne Konto Zabezpieczenia Emerytalnego) to jedno z najmądrzejszych posunięć finansowych, jakie może wykonać polski inwestor indywidualny. IKE oferuje zwolnienie z 19% podatku Belki od zysków kapitałowych po osiągnięciu 60. roku życia (lub 55. przy wcześniejszej emeryturze) i spełnieniu warunku wpłat w co najmniej pięciu dowolnych latach. IKZE pozwala odliczyć wpłaty od podstawy opodatkowania podatkiem dochodowym (co daje natychmiastowy zwrot podatkowy), a przy wypłacie po 65. roku życia obowiązuje ryczałtowy podatek jedynie 10% zamiast standardowych 19%. Limity wpłat na 2026 rok wynoszą 28 260 PLN na IKE i 11 304 PLN na IKZE (16 956 PLN dla samozatrudnionych)."
+      "text": "Połączenie strategii DCA z kontami IKE (Indywidualne Konto Emerytalne) i IKZE (Indywidualne Konto Zabezpieczenia Emerytalnego) to jedno z najmądrzejszych posunięć finansowych, jakie może wykonać polski inwestor indywidualny. IKE oferuje zwolnienie z 19% [podatku Belki](/kalkulatory/podatek-belki-pit-38) od zysków kapitałowych po osiągnięciu 60. roku życia (lub 55. przy wcześniejszej emeryturze) i spełnieniu warunku wpłat w co najmniej pięciu dowolnych latach. IKZE pozwala odliczyć wpłaty od podstawy opodatkowania podatkiem dochodowym (co daje natychmiastowy zwrot podatkowy), a przy wypłacie po 65. roku życia obowiązuje ryczałtowy podatek jedynie 10% zamiast standardowych 19%. Limity wpłat na 2026 rok wynoszą 28 260 PLN na IKE i 11 304 PLN na IKZE (16 956 PLN dla samozatrudnionych)."
     },
     {
       "type": "paragraph",

@@ -1,9 +1,10 @@
 import { useMemo } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useSEO, SITE_URL } from "../lib/seo.js";
-import { getSectorBySlug, getAllSectors } from "../data/sectors.js";
+import { getSectorBySlug, getAllSectors, isIndexableSector } from "../data/sectors.js";
 import { fmt, fmtCap, changeFmt, changeColor } from "../lib/formatters.js";
 import StockLogo from "../components/StockLogo.jsx";
+import NotFoundPage from "./NotFoundPage.jsx";
 
 export default function SectorDetailPage({ theme, liveStocks = [], prices = {}, changes = {} }) {
   const { slug } = useParams();
@@ -11,8 +12,9 @@ export default function SectorDetailPage({ theme, liveStocks = [], prices = {}, 
 
   useSEO(sector ? {
     path: `/sektory/${sector.slug}`,
-    title: `Sektor ${sector.name} GPW — lista spółek, kursy, wycena | WIGmarkets.pl`,
+    title: `Sektor ${sector.name} GPW — lista spółek | WIGmarkets.pl`,
     description: `Wszystkie spółki z sektora ${sector.name} na GPW (${sector.companies.length} firm): aktualne kursy, kapitalizacja, wskaźnik P/E oraz stopa dywidendy.`,
+    robots: isIndexableSector(sector) ? undefined : "noindex, follow",
   } : null);
 
   const rows = useMemo(() => {
@@ -33,7 +35,7 @@ export default function SectorDetailPage({ theme, liveStocks = [], prices = {}, 
       .sort((a, b) => (b.cap || 0) - (a.cap || 0));
   }, [sector, liveStocks, prices, changes]);
 
-  if (!sector) return <Navigate to="/sektory" replace />;
+  if (!sector) return <NotFoundPage theme={theme} />;
 
   const totalCap = rows.reduce((acc, r) => acc + (r.cap || 0), 0);
   const peList = rows.filter((r) => r.pe > 0 && r.pe < 100).map((r) => r.pe);

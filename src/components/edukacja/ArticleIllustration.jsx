@@ -2487,6 +2487,7 @@ const ILLUSTRATIONS = {
   "jak-kupic-akcje-krok-po-kroku": IllustKupnoAkcji,
   "podatek-belki-pit-38": IllustPodatekBelki,
   "ike-vs-ikze": IllustIkeVsIkze,
+  "obligacje-skarbowe": IllustObligacje,
   "obligacje-skarbowe-2026": IllustObligacje,
   "najlepsze-aplikacje-do-inwestowania": IllustAplikacje,
   "wskazniki-fundamentalne-gpw": IllustWskaznikiGPW,

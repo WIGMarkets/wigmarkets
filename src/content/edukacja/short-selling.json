@@ -1,7 +1,7 @@
 {
   "slug": "short-selling",
   "title": "Czym jest short selling i jak działa krótka sprzedaż?",
-  "metaTitle": "Short selling — krótka sprzedaż na GPW | Poradnik",
+  "metaTitle": "Short selling — krótka sprzedaż na GPW",
   "metaDescription": "Czym jest krótka sprzedaż (short selling) i jak działa na GPW? Poznaj mechanizm, ryzyka, koszty, regulacje KNF i praktyczne wskazówki dla inwestorów.",
   "category": "podstawy",
   "author": "Redakcja WIGmarkets",
@@ -10,11 +10,20 @@
   "readingTime": 15,
   "featuredImage": "/images/edukacja/short-selling.webp",
   "featuredImageAlt": "Short selling — krótka sprzedaż akcji na GPW",
-  "tags": ["short selling", "krótka sprzedaż", "GPW", "inwestowanie"],
-  "relatedSlugs": ["rodzaje-zlecen-gieldowych", "analiza-techniczna-podstawy", "kontrakty-terminowe"],
+  "tags": [
+    "short selling",
+    "krótka sprzedaż",
+    "GPW",
+    "inwestowanie"
+  ],
+  "relatedSlugs": [
+    "rodzaje-zlecen-gieldowych",
+    "analiza-techniczna-podstawy",
+    "kontrakty-terminowe"
+  ],
   "ctaType": "screener",
   "ctaText": "Sprawdź aktualne notowania spółek na GPW",
-  "ctaLink": "/",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "paragraph",
@@ -70,7 +79,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Na polskim rynku kapitałowym istnieje kilka sposobów na zajęcie pozycji krótkiej, choć bezpośrednia krótka sprzedaż akcji na GPW jest dostępna w ograniczonym zakresie — głównie dla inwestorów instytucjonalnych i klientów brokerów oferujących usługę pożyczek papierów wartościowych. Najpopularniejszym instrumentem umożliwiającym grę na spadki są kontrakty terminowe (futures) na indeksy WIG20 oraz na akcje wybranych blue chipów. Kontrakty terminowe nie wymagają pożyczania akcji — inwestor po prostu otwiera pozycję krótką na kontrakcie, wpłacając depozyt zabezpieczający wynoszący zazwyczaj kilkanaście procent wartości kontraktu. Drugim popularnym instrumentem są kontrakty CFD (Contract for Difference), oferowane przez brokerów takich jak XTB czy TMS Brokers. CFD pozwalają na shortowanie szerokiego wachlarza instrumentów — akcji, indeksów, surowców — z dźwignią finansową, ale są instrumentem pozagiełdowym (OTC), co wiąże się z dodatkowym ryzykiem kontrahenta. Opcje put to kolejna alternatywa: kupno opcji put daje prawo do sprzedaży instrumentu bazowego po ustalonej cenie, co w praktyce pozwala zarabiać na spadkach. Na GPW opcje są jednak dostępne głównie na indeks WIG20 i mają ograniczoną płynność. Wreszcie, niektóre ETF-y typu inverse (odwrotne) pozwalają zarabiać na spadkach indeksów bez konieczności otwierania pozycji krótkiej — na polskim rynku ich dostępność jest jednak niewielka."
+      "text": "Na polskim rynku kapitałowym istnieje kilka sposobów na zajęcie pozycji krótkiej, choć bezpośrednia krótka sprzedaż akcji na GPW jest dostępna w ograniczonym zakresie — głównie dla inwestorów instytucjonalnych i klientów brokerów oferujących usługę pożyczek papierów wartościowych. Najpopularniejszym instrumentem umożliwiającym grę na spadki są kontrakty terminowe (futures) na indeksy [WIG20](/indeksy/wig20) oraz na akcje wybranych blue chipów. Kontrakty terminowe nie wymagają pożyczania akcji — inwestor po prostu otwiera pozycję krótką na kontrakcie, wpłacając depozyt zabezpieczający wynoszący zazwyczaj kilkanaście procent wartości kontraktu. Drugim popularnym instrumentem są kontrakty CFD (Contract for Difference), oferowane przez brokerów takich jak XTB czy TMS Brokers. CFD pozwalają na shortowanie szerokiego wachlarza instrumentów — akcji, indeksów, surowców — z dźwignią finansową, ale są instrumentem pozagiełdowym (OTC), co wiąże się z dodatkowym ryzykiem kontrahenta. Opcje put to kolejna alternatywa: kupno opcji put daje prawo do sprzedaży instrumentu bazowego po ustalonej cenie, co w praktyce pozwala zarabiać na spadkach. Na GPW opcje są jednak dostępne głównie na indeks WIG20 i mają ograniczoną płynność. Wreszcie, niektóre ETF-y typu inverse (odwrotne) pozwalają zarabiać na spadkach indeksów bez konieczności otwierania pozycji krótkiej — na polskim rynku ich dostępność jest jednak niewielka."
     },
     {
       "type": "list",
@@ -152,7 +161,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Jeśli rozważasz wykorzystanie krótkiej sprzedaży w swojej strategii inwestycyjnej, musisz podejść do tego tematu z najwyższą ostrożnością i odpowiednim przygotowaniem. Przede wszystkim upewnij się, że doskonale rozumiesz mechanizm krótkiej sprzedaży i związane z nią ryzyka — nie shortuj, jeśli nie potrafisz precyzyjnie wyjaśnić, co to jest margin call, short squeeze i buy-in. Zacznij od instrumentów pochodnych, takich jak kontrakty terminowe na WIG20, które dają ekspozycję na spadki bez konieczności pożyczania akcji i mają przejrzyste zasady margin. Zawsze stosuj zlecenia stop loss — przy krótkiej sprzedaży jest to absolutna konieczność, ponieważ straty mogą narastać nieograniczenie. Nigdy nie shortuj więcej niż niewielki procent swojego portfela — nawet doświadczeni traderzy rzadko przeznaczają na pozycje krótkie więcej niż 5-10% kapitału. Unikaj shortowania spółek z niskim free float i wysokim short interest — to idealne warunki do short squeeze. Zwracaj szczególną uwagę na kalendarz wydarzeń korporacyjnych — wyniki kwartalne, walne zgromadzenia, informacje o przejęciach mogą spowodować gwałtowne ruchy kursowe przeciwko Twojej pozycji. Pamiętaj o kosztach — opłaty za pożyczkę, depozyt zabezpieczający i prowizje mogą pochłonąć znaczną część potencjalnego zysku. Na GPW bezpośrednia krótka sprzedaż akcji jest dostępna głównie przez kontrakty terminowe i CFD, więc zapoznaj się dokładnie z warunkami oferowanymi przez Twojego brokera."
+      "text": "Jeśli rozważasz wykorzystanie krótkiej sprzedaży w swojej strategii inwestycyjnej, musisz podejść do tego tematu z najwyższą ostrożnością i odpowiednim przygotowaniem. Przede wszystkim upewnij się, że doskonale rozumiesz mechanizm krótkiej sprzedaży i związane z nią ryzyka — nie shortuj, jeśli nie potrafisz precyzyjnie wyjaśnić, co to jest margin call, short squeeze i buy-in. Zacznij od instrumentów pochodnych, takich jak kontrakty terminowe na WIG20, które dają ekspozycję na spadki bez konieczności pożyczania akcji i mają przejrzyste zasady margin. Zawsze stosuj zlecenia [stop loss](/edukacja/stop-loss-take-profit) — przy krótkiej sprzedaży jest to absolutna konieczność, ponieważ straty mogą narastać nieograniczenie. Nigdy nie shortuj więcej niż niewielki procent swojego portfela — nawet doświadczeni traderzy rzadko przeznaczają na pozycje krótkie więcej niż 5-10% kapitału. Unikaj shortowania spółek z niskim free float i wysokim short interest — to idealne warunki do short squeeze. Zwracaj szczególną uwagę na kalendarz wydarzeń korporacyjnych — wyniki kwartalne, walne zgromadzenia, informacje o przejęciach mogą spowodować gwałtowne ruchy kursowe przeciwko Twojej pozycji. Pamiętaj o kosztach — opłaty za pożyczkę, depozyt zabezpieczający i prowizje mogą pochłonąć znaczną część potencjalnego zysku. Na GPW bezpośrednia krótka sprzedaż akcji jest dostępna głównie przez kontrakty terminowe i CFD, więc zapoznaj się dokładnie z warunkami oferowanymi przez Twojego brokera."
     },
     {
       "type": "list",

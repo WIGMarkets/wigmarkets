@@ -7,6 +7,7 @@ const FOOTER_COLUMNS = [
     title: "Rynki",
     links: [
       { to: "/", label: "Akcje GPW" },
+      { to: "/spolki", label: "Spółki GPW A–Z" },
       { to: "/indeksy", label: "Indeksy giełdowe" },
       { to: "/heatmapa", label: "Heatmapa GPW" },
       { to: "/sektory", label: "Sektory GPW" },
@@ -151,6 +152,10 @@ export default function Footer({ theme }) {
             Treści i notowania publikowane w serwisie mają charakter wyłącznie informacyjno-edukacyjny i nie stanowią rekomendacji inwestycyjnej w rozumieniu przepisów prawa (rozporządzenie MAR / KNF).{" "}
             <a href="/sitemap.xml" style={{ color: theme.textSecondary, textDecoration: "none" }}>
               Mapa strony
+            </a>
+            {" · "}
+            <a href="/rss.xml" style={{ color: theme.textSecondary, textDecoration: "none" }}>
+              RSS
             </a>
           </div>
         </div>

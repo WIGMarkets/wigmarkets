@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { Link } from "react-router-dom";
 import ArticleIllustration from "./ArticleIllustration.jsx";
 import Icon from "./Icon.jsx";
 
@@ -10,8 +11,14 @@ export default memo(function ArticleCard({ article, theme, onNavigate, compact =
   const catLabel = CATEGORY_LABELS[article.category] || article.category;
 
   return (
-    <article
-      onClick={() => onNavigate(article.slug)}
+    <Link
+      to={`/edukacja/${article.slug}`}
+      onClick={(e) => {
+        if (onNavigate && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+          e.preventDefault();
+          onNavigate(article.slug);
+        }
+      }}
       style={{
         background: theme.bgCard,
         border: `1px solid ${theme.border}`,
@@ -21,6 +28,8 @@ export default memo(function ArticleCard({ article, theme, onNavigate, compact =
         transition: "border-color 0.2s, transform 0.15s",
         display: "flex",
         flexDirection: "column",
+        textDecoration: "none",
+        color: "inherit",
       }}
       onMouseEnter={e => {
         e.currentTarget.style.borderColor = catColor;
@@ -43,7 +52,7 @@ export default memo(function ArticleCard({ article, theme, onNavigate, compact =
           />
         </div>
       )}
-      <div style={{ padding: compact ? "12px 14px" : "16px 20px", flex: 1, display: "flex", flexDirection: "column", gap: 8 }}>
+      <article style={{ padding: compact ? "12px 14px" : "16px 20px", flex: 1, display: "flex", flexDirection: "column", gap: 8 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <span style={{
             background: `${catColor}22`,
@@ -75,7 +84,7 @@ export default memo(function ArticleCard({ article, theme, onNavigate, compact =
           <span style={{ fontSize: 11, color: theme.textSecondary }}>{article.publishDate}</span>
           <span style={{ fontSize: 12, color: catColor, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>Czytaj <Icon name="arrow-right" size={14} /></span>
         </div>
-      </div>
-    </article>
+      </article>
+    </Link>
   );
 })

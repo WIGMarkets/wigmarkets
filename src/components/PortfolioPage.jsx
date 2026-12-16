@@ -1,8 +1,8 @@
 import { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { fmt } from "../lib/formatters.js";
-import { useSEO } from "../lib/seo.js";
+import { useSEO, SITE_URL } from "../lib/seo.js";
 import StockLogo from "./StockLogo.jsx";
 import Icon from "./edukacja/Icon.jsx";
 
@@ -27,8 +27,8 @@ export default function PortfolioPage({ theme, prices, allInstruments }) {
 
   useSEO({
     path: "/portfolio",
-    title: "Portfel inwestycyjny GPW — śledzenie zysków — WIGmarkets.pl",
-    description: "Monitoruj swój portfel akcji GPW, surowców i walut w czasie rzeczywistym. Śledź wycenę pozycji, zysk i zmianę dzienną.",
+    title: "Portfel akcji GPW — śledzenie zysków | WIGmarkets.pl",
+    description: "Darmowy tracker portfela akcji GPW, surowców i walut w czasie rzeczywistym bez zakładania konta. Monitoruj wycenę pozycji, zysk i zwrot procentowy.",
   });
 
   const updatePositions = (next) => { setPositions(next); save(next); };
@@ -95,8 +95,8 @@ export default function PortfolioPage({ theme, prices, allInstruments }) {
     <div style={{ color: theme.text, fontFamily: "var(--font-ui)" }}>
       <div style={{ maxWidth: 900, margin: "0 auto", padding: isMobile ? "16px 14px" : "28px 32px" }}>
         <div style={{ marginBottom: 20 }}>
-          <h1 style={{ fontSize: isMobile ? 22 : 28, fontWeight: 800, color: theme.textBright, margin: "0 0 4px" }}>Portfolio</h1>
-          <p style={{ fontSize: 13, color: theme.textSecondary, margin: 0 }}>Śledź swoje pozycje w czasie rzeczywistym</p>
+          <h1 style={{ fontSize: isMobile ? 22 : 28, fontWeight: 800, color: theme.textBright, margin: "0 0 4px" }}>Portfel inwestycyjny GPW</h1>
+          <p style={{ fontSize: 13.5, color: theme.textSecondary, margin: 0 }}>Śledź wycenę akcji GPW, zysk/stratę i zwrot procentowy w czasie rzeczywistym — bez rejestracji.</p>
         </div>
 
         {/* Summary bar */}
@@ -192,6 +192,41 @@ export default function PortfolioPage({ theme, prices, allInstruments }) {
             })}
           </div>
         )}
+
+        {/* Helpful SEO / explainer section */}
+        <section style={{ marginTop: 32, background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: isMobile ? 16 : 22 }}>
+          <h2 style={{ fontSize: 17, fontWeight: 700, color: theme.textBright, margin: "0 0 10px" }}>
+            Jak działa darmowy tracker portfela GPW?
+          </h2>
+          <p style={{ fontSize: 13.5, color: theme.textSecondary, lineHeight: 1.65, margin: "0 0 12px" }}>
+            Narzędzie Portfel w WIGmarkets.pl pozwala na bieżąco monitorować wycenę posiadanych akcji z Giełdy Papierów Wartościowych w Warszawie (391 spółek), par walutowych i surowców. Wpisz ticker (np. PKO, PKN, CDR, DNP), liczbę sztuk oraz średnią cenę zakupu, aby natychmiast obliczyć wartość rynkową, zysk kwotowy w PLN oraz procentową stopę zwrotu.
+          </p>
+          <p style={{ fontSize: 13.5, color: theme.textSecondary, lineHeight: 1.65, margin: "0 0 14px" }}>
+            Wszystkie pozycje zapisywane są wyłącznie lokalnie w pamięci Twojej przeglądarki (<code>localStorage</code>) — nie wymagamy logowania ani przekazywania danych finansowych na zewnętrzne serwery.
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, fontSize: 13 }}>
+            <Link to="/kalkulator-ike-ikze-oki" style={{ color: theme.accent, textDecoration: "none", fontWeight: 600 }}>Kalkulator IKE / IKZE / OKI →</Link>
+            <Link to="/kalkulatory/podatek-belki-pit-38" style={{ color: theme.accent, textDecoration: "none", fontWeight: 600 }}>Kalkulator podatku Belki PIT-38 →</Link>
+            <Link to="/dywidendy" style={{ color: theme.accent, textDecoration: "none", fontWeight: 600 }}>Kalendarz dywidend GPW →</Link>
+            <Link to="/spolki" style={{ color: theme.accent, textDecoration: "none", fontWeight: 600 }}>Pełna lista spółek GPW A–Z →</Link>
+          </div>
+        </section>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebApplication",
+              name: "Portfel inwestycyjny GPW — WIGmarkets.pl",
+              url: `${SITE_URL}/portfolio`,
+              applicationCategory: "FinanceApplication",
+              operatingSystem: "All",
+              inLanguage: "pl-PL",
+              offers: { "@type": "Offer", price: "0", priceCurrency: "PLN" },
+            }),
+          }}
+        />
 
       </div>
     </div>

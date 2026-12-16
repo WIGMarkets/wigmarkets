@@ -7,7 +7,9 @@ import {
   formatPolishDate,
   formatShortDate,
 } from "../content/sesje/sessions.js";
-import { SITE_URL, DEFAULT_OG_IMAGE, setPageSEO } from "../lib/seo.js";
+import { SITE_URL, getPageOgImage, setPageSEO } from "../lib/seo.js";
+import { buildPublisherJsonLd, getAuthorBySlug, buildAuthorJsonLd } from "../config/editorial.js";
+import NotFoundPage from "./NotFoundPage.jsx";
 import { fmt } from "../lib/formatters.js";
 import Breadcrumbs from "../components/edukacja/Breadcrumbs.jsx";
 import FAQSection from "../components/edukacja/FAQSection.jsx";
@@ -49,18 +51,19 @@ function injectSessionSchema(session) {
     document.head.appendChild(s);
   };
 
+  const ogImg = getPageOgImage(session.title, "Podsumowanie sesji GPW");
   addScript("session-news-schema", {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: session.title,
     description: session.metaDescription,
     url: pageUrl,
-    image: DEFAULT_OG_IMAGE,
+    image: ogImg,
     datePublished: session.generatedAt || `${session.date}T17:20:00+01:00`,
     dateModified: session.generatedAt || `${session.date}T17:20:00+01:00`,
     inLanguage: "pl-PL",
-    author: { "@type": "Organization", name: "Redakcja WIGmarkets" },
-    publisher: { "@type": "Organization", name: "WIGmarkets.pl", url: SITE_URL },
+    author: buildAuthorJsonLd(getAuthorBySlug("redakcja-gpw")),
+    publisher: buildPublisherJsonLd(),
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
   });
 
@@ -119,11 +122,24 @@ export default function SessionDetailPage({ theme }) {
 
   useEffect(() => {
     if (!session) return;
+    const pubTime = session.generatedAt || `${session.date}T17:20:00+01:00`;
+    const wig20Row = Array.isArray(session.indices)
+      ? session.indices.find((i) => i.code === "WIG20")
+      : null;
+    const datePl = session.date.split("-").reverse().join(".");
+    const compactTitle = wig20Row?.changePct != null
+      ? `Sesja GPW ${datePl}: WIG20 ${fmtPct(wig20Row.changePct)} | WIGmarkets.pl`
+      : `Podsumowanie sesji GPW ${datePl} | WIGmarkets.pl`;
+    const pageTitle =
+      session.metaTitle && session.metaTitle.length <= 65 ? session.metaTitle : compactTitle;
     setPageSEO({
       path: `/podsumowanie-sesji/${session.date}`,
-      title: session.metaTitle || `${session.title} — WIGmarkets.pl`,
+      title: pageTitle,
       description: session.metaDescription,
+      image: getPageOgImage(session.title, "Podsumowanie sesji GPW"),
       type: "article",
+      publishedTime: pubTime,
+      modifiedTime: pubTime,
     });
     injectSessionSchema(session);
     window.scrollTo(0, 0);
@@ -152,50 +168,7 @@ export default function SessionDetailPage({ theme }) {
   }
 
   if (notFound || !session) {
-    return (
-      <div
-        style={{
-          minHeight: "50vh",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 14,
-          padding: 24,
-          textAlign: "center",
-        }}
-      >
-        <div style={{ color: theme.textSecondary }}>
-          <Icon name="calendar" size={44} />
-        </div>
-        <h1 style={{ margin: 0, fontSize: 22, fontWeight: 700, color: theme.textBright }}>
-          Brak podsumowania dla wybranej daty
-        </h1>
-        <p style={{ margin: 0, fontSize: 14, color: theme.textSecondary, maxWidth: 460 }}>
-          Raport dla daty {date || "b.d."} nie istnieje (dzień bez sesji lub brak archiwum).
-        </p>
-        <a
-          href="/podsumowanie-sesji"
-          onClick={(e) => {
-            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-              e.preventDefault();
-              navigate("/podsumowanie-sesji");
-            }
-          }}
-          style={{
-            padding: "10px 18px",
-            borderRadius: 8,
-            background: theme.accent,
-            color: "#ffffff",
-            fontWeight: 600,
-            fontSize: 14,
-            textDecoration: "none",
-          }}
-        >
-          Wróć do archiwum sesji
-        </a>
-      </div>
-    );
+    return <NotFoundPage theme={theme} />;
   }
 
   const { prev, next } = getAdjacentSessions(session.date);

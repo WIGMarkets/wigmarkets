@@ -1,7 +1,7 @@
 {
   "slug": "jak-budowac-portfel-inwestycyjny",
   "title": "Jak zbudować portfel inwestycyjny — dywersyfikacja i alokacja aktywów",
-  "metaTitle": "Jak zbudować portfel inwestycyjny — poradnik 2026",
+  "metaTitle": "Jak zbudować portfel inwestycyjny?",
   "metaDescription": "Jak zbudować zdywersyfikowany portfel inwestycyjny? Poznaj zasady alokacji aktywów, modele portfeli i strategie rebalancingu dla inwestorów na GPW.",
   "category": "strategia",
   "author": "Redakcja WIGmarkets",
@@ -10,8 +10,19 @@
   "readingTime": 15,
   "featuredImage": "/images/edukacja/portfel-inwestycyjny.webp",
   "featuredImageAlt": "Budowanie portfela inwestycyjnego — dywersyfikacja",
-  "tags": ["portfel", "dywersyfikacja", "alokacja aktywów", "strategia", "ryzyko"],
-  "relatedSlugs": ["etf-na-gpw", "obligacje-skarbowe-2026", "ike-vs-ikze", "spolki-dywidendowe-gpw"],
+  "tags": [
+    "portfel",
+    "dywersyfikacja",
+    "alokacja aktywów",
+    "strategia",
+    "ryzyko"
+  ],
+  "relatedSlugs": [
+    "etf-na-gpw",
+    "obligacje-skarbowe",
+    "ike-vs-ikze",
+    "spolki-dywidendowe-gpw"
+  ],
   "ctaType": "screener",
   "ctaText": "Dobierz spółki do portfela z naszym screenerem",
   "ctaLink": "/screener",
@@ -52,7 +63,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Każda klasa aktywów ma inny profil ryzyka i oczekiwanego zwrotu. Akcje oferują najwyższy potencjał wzrostu, ale wiążą się z największą zmiennością — na GPW indeks WIG20 potrafił spaść o 50% w ciągu roku, ale również wzrosnąć o 80% w dwa lata. Obligacje skarbowe dają niższe, ale stabilniejsze zwroty — polskie 10-letnie obligacje skarbowe oferowały w 2025 roku oprocentowanie na poziomie 5-6% rocznie. ETF-y (fundusze indeksowe) pozwalają tanim kosztem uzyskać ekspozycję na cały rynek lub sektor. Gotówka i lokaty bankowe oferują najniższy zwrot, ale zapewniają pełną płynność i bezpieczeństwo kapitału."
+      "text": "Każda klasa aktywów ma inny profil ryzyka i oczekiwanego zwrotu. Akcje oferują najwyższy potencjał wzrostu, ale wiążą się z największą zmiennością — na GPW indeks [WIG20](/indeksy/wig20) potrafił spaść o 50% w ciągu roku, ale również wzrosnąć o 80% w dwa lata. Obligacje skarbowe dają niższe, ale stabilniejsze zwroty — polskie 10-letnie obligacje skarbowe oferowały w 2025 roku oprocentowanie na poziomie 5-6% rocznie. ETF-y (fundusze indeksowe) pozwalają tanim kosztem uzyskać ekspozycję na cały rynek lub sektor. Gotówka i lokaty bankowe oferują najniższy zwrot, ale zapewniają pełną płynność i bezpieczeństwo kapitału."
     },
     {
       "type": "paragraph",
@@ -82,7 +93,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Przykładowa alokacja portfela konserwatywnego na GPW w 2026 roku: 10% akcje blue chipów z WIG20 (np. PKO BP, PZU, PKN Orlen), 10% ETF na indeks szerokiego rynku (np. ETF na WIG), 40% obligacje skarbowe (detaliczne 4-letnie lub 10-letnie indeksowane inflacją), 20% obligacje krótkoterminowe lub fundusz obligacji, 20% lokaty bankowe i gotówka. Taki portfel nie przyniesie spektakularnych zysków, ale zapewni spokojny sen i ochronę kapitału przed inflacją. Jest idealny dla osób, które potrzebują dostępu do środków w ciągu kilku lat, na przykład na zakup mieszkania lub jako poduszka finansowa na emeryturze."
+      "text": "Przykładowa alokacja portfela konserwatywnego na GPW w 2026 roku: 10% akcje blue chipów z WIG20 (np. PKO BP, PZU, PKN Orlen), 10% ETF na indeks szerokiego rynku (np. ETF na WIG), 40% [obligacje skarbowe](/obligacje) (detaliczne 4-letnie lub 10-letnie indeksowane inflacją), 20% obligacje krótkoterminowe lub fundusz obligacji, 20% lokaty bankowe i gotówka. Taki portfel nie przyniesie spektakularnych zysków, ale zapewni spokojny sen i ochronę kapitału przed inflacją. Jest idealny dla osób, które potrzebują dostępu do środków w ciągu kilku lat, na przykład na zakup mieszkania lub jako poduszka finansowa na emeryturze."
     },
     {
       "type": "heading",
@@ -95,7 +106,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Przykładowa alokacja portfela zrównoważonego: 20% akcje dużych spółek z WIG20, 15% akcje średnich spółek z mWIG40, 5% akcje małych spółek z sWIG80, 10% ETF na rynki zagraniczne (np. S&P 500 lub MSCI World), 25% obligacje skarbowe (mix krótko- i długoterminowych), 15% obligacje korporacyjne lub fundusz obligacji, 10% gotówka i lokaty. Kluczowa jest tu dywersyfikacja zarówno w ramach akcji (duże, średnie i małe spółki), jak i w ramach obligacji (różne terminy zapadalności). Portfel zrównoważony wymaga rebalansowania co najmniej raz w roku, aby przywrócić pierwotne proporcje po ruchach rynkowych."
+      "text": "Przykładowa alokacja portfela zrównoważonego: 20% akcje dużych spółek z WIG20, 15% akcje średnich spółek z [mWIG40](/indeksy/mwig40), 5% akcje małych spółek z sWIG80, 10% ETF na rynki zagraniczne (np. S&P 500 lub MSCI World), 25% obligacje skarbowe (mix krótko- i długoterminowych), 15% obligacje korporacyjne lub fundusz obligacji, 10% gotówka i lokaty. Kluczowa jest tu dywersyfikacja zarówno w ramach akcji (duże, średnie i małe spółki), jak i w ramach obligacji (różne terminy zapadalności). Portfel zrównoważony wymaga rebalansowania co najmniej raz w roku, aby przywrócić pierwotne proporcje po ruchach rynkowych."
     },
     {
       "type": "heading",
@@ -108,7 +119,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Przykładowa alokacja portfela agresywnego: 25% akcje dużych spółek z WIG20 (PKO BP, KGHM, CD Projekt, Dino), 20% akcje średnich spółek z mWIG40 (sektory wzrostowe: IT, e-commerce, zdrowie), 10% akcje małych spółek z sWIG80 (spekulacyjny komponent z potencjałem), 15% ETF na rynki zagraniczne (S&P 500, Nasdaq, MSCI Emerging Markets), 10% ETF na rynki europejskie lub sektorowe, 10% obligacje skarbowe (jako bufor na rebalansowanie i okazje), 10% gotówka (na wykorzystanie okazji rynkowych). Ten portfel wymaga aktywnego zarządzania — regularnego monitorowania spółek, śledzenia wyników kwartalnych i reagowania na istotne zmiany fundamentalne."
+      "text": "Przykładowa alokacja portfela agresywnego: 25% akcje dużych spółek z WIG20 (PKO BP, KGHM, CD Projekt, Dino), 20% akcje średnich spółek z mWIG40 (sektory wzrostowe: IT, e-commerce, zdrowie), 10% akcje małych spółek z [sWIG80](/indeksy/swig80) (spekulacyjny komponent z potencjałem), 15% ETF na rynki zagraniczne (S&P 500, Nasdaq, MSCI Emerging Markets), 10% ETF na rynki europejskie lub sektorowe, 10% obligacje skarbowe (jako bufor na rebalansowanie i okazje), 10% gotówka (na wykorzystanie okazji rynkowych). Ten portfel wymaga aktywnego zarządzania — regularnego monitorowania spółek, śledzenia wyników kwartalnych i reagowania na istotne zmiany fundamentalne."
     },
     {
       "type": "warning",
@@ -137,7 +148,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Rebalansowanie ma jeszcze jedną ważną zaletę: wymusza na inwestorze dyscyplinę sprzedawania aktywów, które drożeją (sprzedajesz drogo) i kupowania tych, które taniały (kupujesz tanio). To w pewnym sensie mechaniczna realizacja zasady 'kupuj tanio, sprzedawaj drogo', która jest trudna do wdrożenia emocjonalnie, ale łatwa do zrealizowania w ramach systematycznego procesu rebalansowania. Przy rebalansowaniu warto uwzględnić koszty transakcyjne i implikacje podatkowe — jeśli prowadzisz portfel na koncie IKE lub IKZE, sprzedaż nie generuje obowiązku podatkowego, co czyni rebalansowanie tańszym i prostszym."
+      "text": "Rebalansowanie ma jeszcze jedną ważną zaletę: wymusza na inwestorze dyscyplinę sprzedawania aktywów, które drożeją (sprzedajesz drogo) i kupowania tych, które taniały (kupujesz tanio). To w pewnym sensie mechaniczna realizacja zasady 'kupuj tanio, sprzedawaj drogo', która jest trudna do wdrożenia emocjonalnie, ale łatwa do zrealizowania w ramach systematycznego procesu rebalansowania. Przy rebalansowaniu warto uwzględnić koszty transakcyjne i implikacje podatkowe — jeśli prowadzisz portfel na koncie [IKE lub IKZE](/kalkulator-ike-ikze-oki), sprzedaż nie generuje obowiązku podatkowego, co czyni rebalansowanie tańszym i prostszym."
     },
     {
       "type": "info",

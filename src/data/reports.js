@@ -35,7 +35,7 @@ export function getReports() {
       title: "Raport Dywidendowy GPW 2026: liderzy stopy wypłaty i arystokraci dywidendowi",
       summary: `Analiza ${div.count} wypłat dywidend na GPW: średnia stopa dywidendy wynosi ${div.avgYield.toFixed(2)}%, a najdłuższe nieprzerwane serie wypłat przekraczają 15–20 lat.`,
       publishedAt: "2026-12-10",
-      authorSlug: "anna-zielinska",
+      authorSlug: "zespol-analiz-fundamentalnych",
       highlights: [
         `Przeanalizowano ${div.count} ogłoszonych i wypłaconych dywidend spółek z GPW.`,
         `Średnia stopa dywidendy w zestawieniu: ${div.avgYield.toFixed(2)}%.`,
@@ -56,7 +56,7 @@ export function getReports() {
       title: "Barometr nastrojów GPW: roczna analiza GPW Fear & Greed Index",
       summary: `Przegląd rocznych wahań autorskiego indeksu sentymentu GPW Fear & Greed: średni odczyt ${fgAvg.toFixed(1)} pkt w przedziale od ${fgMin} do ${fgMax} pkt.`,
       publishedAt: "2026-12-08",
-      authorSlug: "marek-kowalczyk",
+      authorSlug: "redakcja-gpw",
       highlights: [
         `Średni poziom sentymentu na GPW w badanym okresie: ${fgAvg.toFixed(1)} / 100 pkt.`,
         `Ekstremum strachu wyniosło ${fgMin} pkt, a szczyt chciwości osiągnął ${fgMax} pkt.`,
@@ -75,7 +75,7 @@ export function getReports() {
       title: `Mapa sektorowa GPW 2026: struktura ${GPW_COMPANIES.length} spółek głównego rynku`,
       summary: `Zestawienie liczebności i koncentracji branżowej ${GPW_COMPANIES.length} spółek notowanych na Giełdzie Papierów Wartościowych w Warszawie.`,
       publishedAt: "2026-12-05",
-      authorSlug: "marek-kowalczyk",
+      authorSlug: "redakcja-gpw",
       highlights: [
         `Monitorowana baza obejmuje ${GPW_COMPANIES.length} aktywnych spółek z WIG20, mWIG40, sWIG80 oraz szerokiego WIG.`,
         `Najliczniej reprezentowanym sektorem pod względem liczby emitentów jest ${sectors[0]?.[0]} (${sectors[0]?.[1]} spółek).`,

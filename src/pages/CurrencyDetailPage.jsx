@@ -1,10 +1,11 @@
 import { useEffect, useState, useMemo } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useSEO, SITE_URL } from "../lib/seo.js";
 import { getCurrencyBySlug, getConversionBySlug, CURRENCY_PAGES } from "../data/currencies-meta.js";
 import { fetchNbpRates, fetchStooq } from "../lib/api.js";
 import { fmt, changeFmt, changeColor } from "../lib/formatters.js";
 import InteractiveChartCard from "../components/InteractiveChartCard.jsx";
+import NotFoundPage from "./NotFoundPage.jsx";
 
 export default function CurrencyDetailPage({ theme, isConversion = false }) {
   const { slug, amountSlug } = useParams();
@@ -52,7 +53,7 @@ export default function CurrencyDetailPage({ theme, isConversion = false }) {
 
   useSEO(currency ? { path: pagePath, title: pageTitle, description: pageDesc } : null);
 
-  if (!currency) return <Navigate to="/waluty" replace />;
+  if (!currency) return <NotFoundPage theme={theme} />;
 
   const liveRate = quote?.close ?? nbpEntry?.mid ?? null;
 

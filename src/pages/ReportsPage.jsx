@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useSEO, SITE_URL } from "../lib/seo.js";
 import { getReports, getReportBySlug } from "../data/reports.js";
-import { getAuthorBySlug } from "../config/editorial.js";
+import { getAuthorBySlug, buildAuthorJsonLd, buildPublisherJsonLd } from "../config/editorial.js";
+import NotFoundPage from "./NotFoundPage.jsx";
 
 export default function ReportsPage({ theme }) {
   const { slug } = useParams();
@@ -17,17 +18,19 @@ export default function ReportsPage({ theme }) {
             title: `${report.title} | WIGmarkets.pl`,
             description: report.summary,
             type: "article",
+            publishedTime: report.publishedAt,
+            modifiedTime: report.publishedAt,
           }
         : null)
       : {
           path: "/raporty",
-          title: "Raporty rynkowe GPW — dane, statystyki i opracowania | WIGmarkets.pl",
+          title: "Raporty rynkowe GPW — dane i statystyki | WIGmarkets.pl",
           description: "Autorskie raporty danych z polskiego rynku akcji: raport dywidendowy GPW, barometr nastrojów Fear & Greed oraz mapa sektorowa 391 spółek.",
         }
   );
 
   if (slug) {
-    if (!report) return <Navigate to="/raporty" replace />;
+    if (!report) return <NotFoundPage theme={theme} />;
     const author = getAuthorBySlug(report.authorSlug);
     const pageUrl = `${SITE_URL}/raporty/${report.slug}`;
     const citationHtml = `<p>Źródło: <a href="${pageUrl}">${report.title} — WIGmarkets.pl</a></p>`;
@@ -39,8 +42,8 @@ export default function ReportsPage({ theme }) {
       description: report.summary,
       datePublished: report.publishedAt,
       url: pageUrl,
-      author: { "@type": "Person", name: author.name, url: `${SITE_URL}/autor/${author.slug}` },
-      publisher: { "@type": "Organization", name: "WIGmarkets.pl", url: SITE_URL },
+      author: buildAuthorJsonLd(author),
+      publisher: buildPublisherJsonLd(),
     };
 
     return (

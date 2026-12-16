@@ -1,8 +1,8 @@
 {
   "slug": "ryzyko-inwestycyjne",
   "title": "Ryzyko inwestycyjne — rodzaje, pomiar i zarządzanie ryzykiem na giełdzie",
-  "metaTitle": "Ryzyko inwestycyjne — rodzaje ryzyka i jak nim zarządzać | 2026",
-  "metaDescription": "Czym jest ryzyko inwestycyjne? Poznaj rodzaje ryzyka systematycznego i specyficznego, metody pomiaru (beta, VaR, max drawdown) oraz strategie zarządzania ryzykiem na GPW.",
+  "metaTitle": "Ryzyko inwestycyjne — rodzaje i kontrola",
+  "metaDescription": "Czym jest ryzyko inwestycyjne? Poznaj rodzaje ryzyka systematycznego i specyficznego, metody pomiaru (beta, VaR, max drawdown) oraz strategie.",
   "category": "podstawy",
   "author": "Redakcja WIGmarkets",
   "publishDate": "2026-02-26",
@@ -10,8 +10,21 @@
   "readingTime": 14,
   "featuredImage": "/images/edukacja/ryzyko-inwestycyjne.webp",
   "featuredImageAlt": "Ryzyko inwestycyjne — rodzaje ryzyka i zarządzanie ryzykiem na giełdzie",
-  "tags": ["ryzyko inwestycyjne", "zarządzanie ryzykiem", "dywersyfikacja", "beta", "VaR", "GPW", "psychologia inwestowania"],
-  "relatedSlugs": ["jak-budowac-portfel-inwestycyjny", "stop-loss-take-profit", "jak-zaczac-inwestowac-na-gpw", "etf-na-gpw"],
+  "tags": [
+    "ryzyko inwestycyjne",
+    "zarządzanie ryzykiem",
+    "dywersyfikacja",
+    "beta",
+    "VaR",
+    "GPW",
+    "psychologia inwestowania"
+  ],
+  "relatedSlugs": [
+    "jak-budowac-portfel-inwestycyjny",
+    "stop-loss-take-profit",
+    "jak-zaczac-inwestowac-na-gpw",
+    "etf-na-gpw"
+  ],
   "ctaType": "screener",
   "ctaText": "Sprawdź wskaźniki ryzyka spółek GPW w screenerze",
   "ctaLink": "/screener",
@@ -27,7 +40,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Ryzyko inwestycyjne to prawdopodobieństwo, że rzeczywisty zwrot z inwestycji będzie różnił się od oczekiwanego — zarówno na korzyść (zysk wyższy niż oczekiwany), jak i na niekorzyść (strata lub zysk niższy niż zakładany). W praktyce inwestorzy najczęściej utożsamiają ryzyko z możliwością poniesienia straty, choć z perspektywy finansowej ryzyko to przede wszystkim zmienność — im bardziej nieprzewidywalne są przyszłe stopy zwrotu, tym wyższe ryzyko. Akcje spółki technologicznej, której kurs potrafi wahać się o 5% dziennie, niosą ze sobą wyższe ryzyko niż obligacje skarbowe, których wartość zmienia się o ułamki procenta."
+      "text": "Ryzyko inwestycyjne to prawdopodobieństwo, że rzeczywisty zwrot z inwestycji będzie różnił się od oczekiwanego — zarówno na korzyść (zysk wyższy niż oczekiwany), jak i na niekorzyść (strata lub zysk niższy niż zakładany). W praktyce inwestorzy najczęściej utożsamiają ryzyko z możliwością poniesienia straty, choć z perspektywy finansowej ryzyko to przede wszystkim zmienność — im bardziej nieprzewidywalne są przyszłe stopy zwrotu, tym wyższe ryzyko. Akcje spółki technologicznej, której kurs potrafi wahać się o 5% dziennie, niosą ze sobą wyższe ryzyko niż [obligacje skarbowe](/obligacje), których wartość zmienia się o ułamki procenta."
     },
     {
       "type": "paragraph",
@@ -80,7 +93,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Ryzyko walutowe (kursowe) dotyczy inwestycji denominowanych w walutach obcych. Jeśli kupujesz ETF na S&P 500 wyceniany w dolarach amerykańskich, Twoja stopa zwrotu w złotówkach zależy nie tylko od wyników indeksu, ale również od kursu USD/PLN. Nawet jeśli S&P 500 wzrośnie o 10%, ale jednocześnie dolar osłabi się wobec złotego o 12%, Twoja inwestycja przyniesie realną stratę w przeliczeniu na złote. Z drugiej strony, osłabienie złotego wobec dolara działa na Twoją korzyść — wzmacnia zwroty z zagranicznych inwestycji. Na GPW ryzyko walutowe jest istotne również dla spółek eksportowych (np. KGHM, który sprzedaje miedź w dolarach) — wzmocnienie złotego obniża ich przychody i kursy akcji, nawet jeśli biznesowo radzą sobie dobrze."
+      "text": "Ryzyko walutowe (kursowe) dotyczy inwestycji denominowanych w walutach obcych. Jeśli kupujesz ETF na S&P 500 wyceniany w dolarach amerykańskich, Twoja stopa zwrotu w złotówkach zależy nie tylko od wyników indeksu, ale również od kursu USD/PLN. Nawet jeśli S&P 500 wzrośnie o 10%, ale jednocześnie dolar osłabi się wobec złotego o 12%, Twoja inwestycja przyniesie realną stratę w przeliczeniu na złote. Z drugiej strony, osłabienie złotego wobec dolara działa na Twoją korzyść — wzmacnia zwroty z zagranicznych inwestycji. Na GPW ryzyko walutowe jest istotne również dla spółek eksportowych (np. [KGHM](/spolka/KGH), który sprzedaje miedź w dolarach) — wzmocnienie złotego obniża ich przychody i kursy akcji, nawet jeśli biznesowo radzą sobie dobrze."
     },
     {
       "type": "heading",
@@ -116,7 +129,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Ryzyko płynności to możliwość, że nie będziesz w stanie sprzedać swoich akcji po oczekiwanej cenie, ponieważ na rynku brakuje kupujących. Na GPW dotyczy to przede wszystkim małych spółek z niskim obrotem — na NewConnect zdarzają się spółki, na których dzienne obroty wynoszą zaledwie kilka tysięcy złotych. Próba sprzedaży pakietu o wartości 50 000 zł na takim rynku może potrwać dni lub tygodnie i wymagać akceptacji ceny znacznie niższej od rynkowej. Nawet na głównym rynku GPW część spółek z sWIG80 ma na tyle niski obrót, że realizacja większego zlecenia wymaga cierpliwości. Dlatego przy budowaniu portfela warto zwracać uwagę na średni dzienny obrót — im wyższy, tym łatwiej wejść i wyjść z pozycji bez negatywnego wpływu na cenę."
+      "text": "Ryzyko płynności to możliwość, że nie będziesz w stanie sprzedać swoich akcji po oczekiwanej cenie, ponieważ na rynku brakuje kupujących. Na GPW dotyczy to przede wszystkim małych spółek z niskim obrotem — na NewConnect zdarzają się spółki, na których dzienne obroty wynoszą zaledwie kilka tysięcy złotych. Próba sprzedaży pakietu o wartości 50 000 zł na takim rynku może potrwać dni lub tygodnie i wymagać akceptacji ceny znacznie niższej od rynkowej. Nawet na głównym rynku GPW część spółek z [sWIG80](/indeksy/swig80) ma na tyle niski obrót, że realizacja większego zlecenia wymaga cierpliwości. Dlatego przy budowaniu portfela warto zwracać uwagę na średni dzienny obrót — im wyższy, tym łatwiej wejść i wyjść z pozycji bez negatywnego wpływu na cenę."
     },
     {
       "type": "warning",
@@ -133,7 +146,7 @@
     },
     {
       "type": "paragraph",
-      "text": "W praktyce na polskim rynku ta hierarchia wygląda następująco: obligacje skarbowe krótkoterminowe oferują najniższy zwrot (3-5% rocznie) przy minimalnym ryzyku. Obligacje długoterminowe i korporacyjne dają nieco więcej (5-8%), ale ich wartość podlega wahaniom przy zmianach stóp procentowych. Akcje dużych spółek z WIG20 historycznie przynoszą średnio 7-10% rocznie (z dywidendami), ale z obsunięciami sięgającymi 50-70%. Akcje małych spółek z sWIG80 mogą dawać wyższe zwroty, ale z jeszcze większą zmiennością i ryzykiem płynności. Na samym końcu spektrum znajdują się instrumenty lewarowane (kontrakty terminowe, opcje), które mogą przynieść ponadprzeciętne zyski, ale również doprowadzić do straty większej niż zainwestowany kapitał."
+      "text": "W praktyce na polskim rynku ta hierarchia wygląda następująco: obligacje skarbowe krótkoterminowe oferują najniższy zwrot (3-5% rocznie) przy minimalnym ryzyku. Obligacje długoterminowe i korporacyjne dają nieco więcej (5-8%), ale ich wartość podlega wahaniom przy zmianach stóp procentowych. Akcje dużych spółek z [WIG20](/indeksy/wig20) historycznie przynoszą średnio 7-10% rocznie (z dywidendami), ale z obsunięciami sięgającymi 50-70%. Akcje małych spółek z sWIG80 mogą dawać wyższe zwroty, ale z jeszcze większą zmiennością i ryzykiem płynności. Na samym końcu spektrum znajdują się instrumenty lewarowane (kontrakty terminowe, opcje), które mogą przynieść ponadprzeciętne zyski, ale również doprowadzić do straty większej niż zainwestowany kapitał."
     },
     {
       "type": "tip",
@@ -213,7 +226,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Nadmierna pewność siebie to tendencja do przeceniania własnych zdolności prognozowania i analizy. Po kilku udanych transakcjach inwestor zaczyna wierzyć, że 'czuje rynek' i potrafi przewidywać ruchy cen. To prowadzi do podejmowania nadmiernego ryzyka: zbyt duże pozycje, brak stop lossów, koncentracja portfela w kilku spółkach, handel z dźwignią bez odpowiedniego doświadczenia. Badania pokazują, że im częściej inwestorzy handlują (co jest objawem nadmiernej pewności siebie), tym gorsze osiągają wyniki. Na GPW problem ten jest szczególnie widoczny wśród inwestorów, którzy zaczęli inwestować w czasie hossy — sukces w trakcie wzrostów nie wynika z umiejętności, lecz z faktu, że w hossie rosną prawie wszystkie akcje."
+      "text": "Nadmierna pewność siebie to tendencja do przeceniania własnych zdolności prognozowania i analizy. Po kilku udanych transakcjach inwestor zaczyna wierzyć, że 'czuje rynek' i potrafi przewidywać ruchy cen. To prowadzi do podejmowania nadmiernego ryzyka: zbyt duże pozycje, brak [stop loss](/edukacja/stop-loss-take-profit)ów, koncentracja portfela w kilku spółkach, handel z dźwignią bez odpowiedniego doświadczenia. Badania pokazują, że im częściej inwestorzy handlują (co jest objawem nadmiernej pewności siebie), tym gorsze osiągają wyniki. Na GPW problem ten jest szczególnie widoczny wśród inwestorów, którzy zaczęli inwestować w czasie hossy — sukces w trakcie wzrostów nie wynika z umiejętności, lecz z faktu, że w hossie rosną prawie wszystkie akcje."
     },
     {
       "type": "heading",

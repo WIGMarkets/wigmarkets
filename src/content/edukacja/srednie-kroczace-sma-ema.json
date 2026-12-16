@@ -1,7 +1,7 @@
 {
   "slug": "srednie-kroczace-sma-ema",
   "title": "Średnie kroczące SMA i EMA — praktyczny poradnik",
-  "metaTitle": "Średnie kroczące SMA i EMA — poradnik dla inwestorów",
+  "metaTitle": "Średnie kroczące SMA i EMA — poradnik",
   "metaDescription": "Czym są średnie kroczące SMA i EMA? Poznaj wzory, praktyczne obliczenia, sygnały Golden Cross i Death Cross oraz strategie inwestycyjne na giełdzie GPW.",
   "category": "analiza",
   "author": "Redakcja WIGmarkets",
@@ -10,11 +10,22 @@
   "readingTime": 17,
   "featuredImage": "/images/edukacja/srednie-kroczace-sma-ema.webp",
   "featuredImageAlt": "Średnie kroczące SMA i EMA na wykresie giełdowym GPW",
-  "tags": ["SMA", "EMA", "średnie kroczące", "analiza techniczna", "GPW"],
-  "relatedSlugs": ["wskazniki-fundamentalne-gpw", "analiza-techniczna-podstawy", "wskaznik-rsi", "wskaznik-macd"],
+  "tags": [
+    "SMA",
+    "EMA",
+    "średnie kroczące",
+    "analiza techniczna",
+    "GPW"
+  ],
+  "relatedSlugs": [
+    "wskazniki-fundamentalne-gpw",
+    "analiza-techniczna-podstawy",
+    "wskaznik-rsi",
+    "wskaznik-macd"
+  ],
   "ctaType": "screener",
   "ctaText": "Sprawdź sygnały średnich kroczących na GPW",
-  "ctaLink": "/",
+  "ctaLink": "/screener",
   "sections": [
     {
       "type": "heading",
@@ -23,7 +34,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Średnie kroczące (Moving Averages) to jedne z najstarszych, a zarazem najpopularniejszych narzędzi analizy technicznej stosowanych przez inwestorów na całym świecie — również na Giełdzie Papierów Wartościowych w Warszawie. Ich głównym zadaniem jest wygładzanie krótkoterminowych wahań cenowych i ukazywanie kierunku panującego trendu w sposób czytelny i jednoznaczny. Zamiast analizować chaotyczne ruchy ceny z sesji na sesję, średnia krocząca pozwala zobaczyć szerszy obraz: czy kurs spółki generalnie rośnie, spada, czy porusza się w trendzie bocznym. Średnie kroczące są narzędziem opóźnionym (lagging indicator) — nie przewidują przyszłych ruchów, lecz potwierdzają istniejące trendy. To pozornie wada, ale w praktyce ogromna zaleta: filtrują szum rynkowy i pomagają inwestorowi unikać impulsywnych decyzji opartych na jednodniowych wahaniach kursu. Na GPW średnie kroczące są szczególnie przydatne dla spółek z WIG20 i mWIG40, gdzie wystarczająca płynność zapewnia, że sygnały generowane przez te wskaźniki mają realne znaczenie rynkowe."
+      "text": "Średnie kroczące (Moving Averages) to jedne z najstarszych, a zarazem najpopularniejszych narzędzi analizy technicznej stosowanych przez inwestorów na całym świecie — również na Giełdzie Papierów Wartościowych w Warszawie. Ich głównym zadaniem jest wygładzanie krótkoterminowych wahań cenowych i ukazywanie kierunku panującego trendu w sposób czytelny i jednoznaczny. Zamiast analizować chaotyczne ruchy ceny z sesji na sesję, średnia krocząca pozwala zobaczyć szerszy obraz: czy kurs spółki generalnie rośnie, spada, czy porusza się w trendzie bocznym. Średnie kroczące są narzędziem opóźnionym (lagging indicator) — nie przewidują przyszłych ruchów, lecz potwierdzają istniejące trendy. To pozornie wada, ale w praktyce ogromna zaleta: filtrują szum rynkowy i pomagają inwestorowi unikać impulsywnych decyzji opartych na jednodniowych wahaniach kursu. Na GPW średnie kroczące są szczególnie przydatne dla spółek z [WIG20](/indeksy/wig20) i mWIG40, gdzie wystarczająca płynność zapewnia, że sygnały generowane przez te wskaźniki mają realne znaczenie rynkowe."
     },
     {
       "type": "heading",
@@ -32,7 +43,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Prosta średnia krocząca (Simple Moving Average, SMA) to najbardziej podstawowa i intuicyjna forma średniej ruchomej. Oblicza się ją jako średnią arytmetyczną cen zamknięcia z określonej liczby ostatnich sesji giełdowych. Wzór jest prosty: sumujemy ceny zamknięcia z N ostatnich sesji, a następnie dzielimy przez N. Na przykład SMA 20 to suma cen zamknięcia z ostatnich 20 sesji podzielona przez 20. Każdego nowego dnia handlowego najstarsza wartość wypada z obliczeń, a najnowsza jest dodawana — stąd nazwa 'krocząca'. Kluczową cechą SMA jest to, że każda sesja w oknie obliczeniowym ma identyczną wagę. Cena sprzed 20 dni wpływa na wartość SMA 20 dokładnie w takim samym stopniu jak cena z ostatniej sesji. To czyni SMA stabilną i mniej podatną na jednorazowe skoki cenowe, ale jednocześnie wolniej reagującą na nagłe zmiany trendu. Dla inwestora na GPW SMA jest doskonałym punktem wyjścia — łatwa do zrozumienia, prosta do obliczenia ręcznie i szeroko dostępna w każdym narzędziu do analizy technicznej, od TradingView po platformy maklerskie mBanku czy BOSSA."
+      "text": "Prosta średnia krocząca (Simple Moving Average, SMA) to najbardziej podstawowa i intuicyjna forma średniej ruchomej. Oblicza się ją jako średnią arytmetyczną cen zamknięcia z określonej liczby ostatnich sesji giełdowych. Wzór jest prosty: sumujemy ceny zamknięcia z N ostatnich sesji, a następnie dzielimy przez N. Na przykład SMA 20 to suma cen zamknięcia z ostatnich 20 sesji podzielona przez 20. Każdego nowego dnia handlowego najstarsza wartość wypada z obliczeń, a najnowsza jest dodawana — stąd nazwa 'krocząca'. Kluczową cechą SMA jest to, że każda sesja w oknie obliczeniowym ma identyczną wagę. Cena sprzed 20 dni wpływa na wartość SMA 20 dokładnie w takim samym stopniu jak cena z ostatniej sesji. To czyni SMA stabilną i mniej podatną na jednorazowe skoki cenowe, ale jednocześnie wolniej reagującą na nagłe zmiany trendu. Dla inwestora na GPW SMA jest doskonałym punktem wyjścia — łatwa do zrozumienia, prosta do obliczenia ręcznie i szeroko dostępna w każdym narzędziu do [analizy technicznej](/edukacja/analiza-techniczna-podstawy), od TradingView po platformy maklerskie mBanku czy BOSSA."
     },
     {
       "type": "info",
@@ -45,7 +56,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Wykładnicza średnia krocząca (Exponential Moving Average, EMA) to bardziej zaawansowana wersja średniej ruchomej, która przypisuje większą wagę najnowszym danym cenowym. Dzięki temu EMA szybciej reaguje na ostatnie zmiany ceny niż SMA o tym samym okresie. Obliczenie EMA wymaga dwóch kroków: najpierw wyznaczamy mnożnik wygładzający (multiplier) według wzoru 2 / (N + 1), gdzie N to liczba okresów, a następnie stosujemy formułę rekurencyjną — EMA dzisiejsze = (cena zamknięcia dzisiejsze - EMA wczorajsze) * mnożnik + EMA wczorajsze. Dla EMA 20 mnożnik wynosi 2 / (20 + 1) = 0,0952, co oznacza, że ostatnia cena zamknięcia ma wagę ok. 9,5%, podczas gdy w SMA 20 każda sesja ma wagę dokładnie 5%. Ta różnica sprawia, że EMA jest bardziej 'czuła' na bieżące warunki rynkowe. W praktyce EMA lepiej radzi sobie z szybko zmieniającymi się trendami i dlatego jest preferowana przez krótkoterminowych traderów oraz używana jako składnik wielu popularnych wskaźników technicznych, takich jak MACD. Na GPW EMA jest szczególnie przydatna dla aktywnych inwestorów śledzących spółki o dużej zmienności, takie jak CD Projekt czy Allegro, gdzie szybka reakcja na zmianę sentymentu rynkowego ma kluczowe znaczenie."
+      "text": "Wykładnicza średnia krocząca (Exponential Moving Average, EMA) to bardziej zaawansowana wersja średniej ruchomej, która przypisuje większą wagę najnowszym danym cenowym. Dzięki temu EMA szybciej reaguje na ostatnie zmiany ceny niż SMA o tym samym okresie. Obliczenie EMA wymaga dwóch kroków: najpierw wyznaczamy mnożnik wygładzający (multiplier) według wzoru 2 / (N + 1), gdzie N to liczba okresów, a następnie stosujemy formułę rekurencyjną — EMA dzisiejsze = (cena zamknięcia dzisiejsze - EMA wczorajsze) * mnożnik + EMA wczorajsze. Dla EMA 20 mnożnik wynosi 2 / (20 + 1) = 0,0952, co oznacza, że ostatnia cena zamknięcia ma wagę ok. 9,5%, podczas gdy w SMA 20 każda sesja ma wagę dokładnie 5%. Ta różnica sprawia, że EMA jest bardziej 'czuła' na bieżące warunki rynkowe. W praktyce EMA lepiej radzi sobie z szybko zmieniającymi się trendami i dlatego jest preferowana przez krótkoterminowych traderów oraz używana jako składnik wielu popularnych wskaźników technicznych, takich jak MACD. Na GPW EMA jest szczególnie przydatna dla aktywnych inwestorów śledzących spółki o dużej zmienności, takie jak [CD Projekt](/spolka/CDR) czy Allegro, gdzie szybka reakcja na zmianę sentymentu rynkowego ma kluczowe znaczenie."
     },
     {
       "type": "tip",
@@ -78,7 +89,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Golden Cross (złoty krzyż) to jeden z najbardziej rozpoznawalnych sygnałów w analizie technicznej. Pojawia się, gdy krótsza średnia krocząca (najczęściej SMA 50) przebija od dołu dłuższą średnią kroczącą (najczęściej SMA 200). Sygnał ten jest interpretowany jako potwierdzenie zmiany trendu ze spadkowego na wzrostowy i jest uważany za silny sygnał kupna przez wielu inwestorów instytucjonalnych i indywidualnych. Golden Cross składa się z trzech faz: najpierw trend spadkowy słabnie i cena zaczyna stabilizować się, następnie SMA 50 zaczyna rosnąć i zbliżać się do SMA 200, a wreszcie następuje przecięcie — SMA 50 przebija SMA 200 od dołu, generując właściwy sygnał. Historycznie Golden Cross na indeksie WIG20 wielokrotnie poprzedzał kilkumiesięczne fale wzrostowe, choć nie zawsze — zdarzały się też fałszywe sygnały, zwłaszcza w okresach konsolidacji. Na GPW Golden Cross na spółkach takich jak PKO BP czy KGHM jest śledzony przez szerokie grono inwestorów, co sprawia, że sam sygnał może generować dodatkowy popyt i częściowo stawać się samospełniającą się przepowiednią. Warto jednak pamiętać, że Golden Cross jest sygnałem opóźnionym — potwierdza trend, który już się rozpoczął, a nie przewiduje go z wyprzedzeniem."
+      "text": "Golden Cross (złoty krzyż) to jeden z najbardziej rozpoznawalnych sygnałów w analizie technicznej. Pojawia się, gdy krótsza średnia krocząca (najczęściej SMA 50) przebija od dołu dłuższą średnią kroczącą (najczęściej SMA 200). Sygnał ten jest interpretowany jako potwierdzenie zmiany trendu ze spadkowego na wzrostowy i jest uważany za silny sygnał kupna przez wielu inwestorów instytucjonalnych i indywidualnych. Golden Cross składa się z trzech faz: najpierw trend spadkowy słabnie i cena zaczyna stabilizować się, następnie SMA 50 zaczyna rosnąć i zbliżać się do SMA 200, a wreszcie następuje przecięcie — SMA 50 przebija SMA 200 od dołu, generując właściwy sygnał. Historycznie Golden Cross na indeksie WIG20 wielokrotnie poprzedzał kilkumiesięczne fale wzrostowe, choć nie zawsze — zdarzały się też fałszywe sygnały, zwłaszcza w okresach konsolidacji. Na GPW Golden Cross na spółkach takich jak [PKO BP](/spolka/PKO) czy KGHM jest śledzony przez szerokie grono inwestorów, co sprawia, że sam sygnał może generować dodatkowy popyt i częściowo stawać się samospełniającą się przepowiednią. Warto jednak pamiętać, że Golden Cross jest sygnałem opóźnionym — potwierdza trend, który już się rozpoczął, a nie przewiduje go z wyprzedzeniem."
     },
     {
       "type": "heading",
@@ -87,7 +98,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Death Cross (krzyż śmierci) to dokładne przeciwieństwo Golden Cross — pojawia się, gdy SMA 50 przebija SMA 200 od góry, czyli krótsza średnia spada poniżej dłuższej. Jest to interpretowane jako silny sygnał niedźwiedzi, sugerujący zmianę trendu ze wzrostowego na spadkowy. Death Cross wywołuje niepokój wśród inwestorów, ponieważ historycznie poprzedzał wiele znaczących spadków na rynkach światowych — pojawił się m.in. przed krachem w 2008 roku na głównych indeksach giełdowych. Na GPW Death Cross na indeksie WIG20 lub na poszczególnych blue chipach jest traktowany jako poważne ostrzeżenie. Gdy np. na wykresie CD Projekt pojawia się Death Cross, wielu inwestorów decyduje się na redukcję pozycji lub ustawienie ciaśniejszych zleceń stop-loss. Trzeba jednak podchodzić do tego sygnału z rozwagą — na rynkach o niskiej zmienności lub w trendach bocznych Death Cross może generować fałszywe alarmy. Statystycznie nie każdy Death Cross prowadzi do głębokiej bessy; czasem po kilku tygodniach spadków rynek odzyskuje równowagę. Dlatego doświadczeni inwestorzy traktują Death Cross nie jako automatyczny sygnał sprzedaży, lecz jako powód do zwiększonej czujności i weryfikacji pozycji."
+      "text": "Death Cross (krzyż śmierci) to dokładne przeciwieństwo Golden Cross — pojawia się, gdy SMA 50 przebija SMA 200 od góry, czyli krótsza średnia spada poniżej dłuższej. Jest to interpretowane jako silny sygnał niedźwiedzi, sugerujący zmianę trendu ze wzrostowego na spadkowy. Death Cross wywołuje niepokój wśród inwestorów, ponieważ historycznie poprzedzał wiele znaczących spadków na rynkach światowych — pojawił się m.in. przed krachem w 2008 roku na głównych indeksach giełdowych. Na GPW Death Cross na indeksie WIG20 lub na poszczególnych blue chipach jest traktowany jako poważne ostrzeżenie. Gdy np. na wykresie CD Projekt pojawia się Death Cross, wielu inwestorów decyduje się na redukcję pozycji lub ustawienie ciaśniejszych zleceń [stop-loss](/edukacja/stop-loss-take-profit). Trzeba jednak podchodzić do tego sygnału z rozwagą — na rynkach o niskiej zmienności lub w trendach bocznych Death Cross może generować fałszywe alarmy. Statystycznie nie każdy Death Cross prowadzi do głębokiej bessy; czasem po kilku tygodniach spadków rynek odzyskuje równowagę. Dlatego doświadczeni inwestorzy traktują Death Cross nie jako automatyczny sygnał sprzedaży, lecz jako powód do zwiększonej czujności i weryfikacji pozycji."
     },
     {
       "type": "warning",

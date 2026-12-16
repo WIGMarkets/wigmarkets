@@ -73,8 +73,8 @@ export default function HomePage({
   // Set home page title/meta
   useSEO({
     path: "/",
-    title: "WIGmarkets - Notowania GPW",
-    description: `Kompleksowy portal giełdowy z notowaniami ${liveStocks.length} spółek GPW, screenerem, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.`,
+    title: "WIGmarkets.pl — Notowania GPW na żywo, kursy akcji i WIG20",
+    description: `Kompleksowy portal giełdowy z notowaniami ${liveStocks.length} spółek GPW, walutami NBP, ETF-ami, analizą fundamentalną i techniczną oraz GPW Fear & Greed Index.`,
   });
 
   // Fetch Fear & Greed data
@@ -617,7 +617,14 @@ export default function HomePage({
               </table>
             </div>
             <div style={{ padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: `1px solid ${theme.border}`, flexWrap: "wrap", gap: 8 }}>
-              <div style={{ fontSize: 11, color: theme.textMuted, fontFamily: "var(--font-ui)" }}>{(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, filtered.length)} z {filtered.length}</div>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", fontSize: 11, color: theme.textMuted, fontFamily: "var(--font-ui)" }}>
+                <span>{(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, filtered.length)} z {filtered.length}</span>
+                {tab === "akcje" && (
+                  <Link to="/spolki" style={{ color: theme.accent, textDecoration: "none", fontWeight: 600 }}>
+                    Pełna lista spółek A–Z →
+                  </Link>
+                )}
+              </div>
               <Pagination page={page} totalPages={totalPages} onPageChange={setPage} theme={theme} />
             </div>
           </div>

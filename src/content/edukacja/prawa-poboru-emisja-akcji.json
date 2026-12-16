@@ -1,8 +1,8 @@
 {
   "slug": "prawa-poboru-emisja-akcji",
   "title": "Prawa poboru i emisja akcji na GPW — jak działają i co oznaczają dla inwestora?",
-  "metaTitle": "Prawa poboru i emisja akcji na GPW — przewodnik dla inwestora | WIGmarkets.pl",
-  "metaDescription": "Dowiedz się czym są prawa poboru, jak przebiega emisja nowych akcji na GPW, jak uniknąć rozwodnienia i jak handlować prawami poboru na giełdzie. Praktyczne przykłady i kalkulacje.",
+  "metaTitle": "Prawa poboru i emisja akcji na GPW",
+  "metaDescription": "Dowiedz się czym są prawa poboru, jak przebiega emisja nowych akcji na GPW, jak uniknąć rozwodnienia i jak handlować prawami poboru na giełdzie.",
   "category": "podstawy",
   "author": "Redakcja WIGmarkets",
   "publishDate": "2026-02-26",
@@ -10,8 +10,23 @@
   "readingTime": 11,
   "featuredImage": "/images/edukacja/prawa-poboru-emisja-akcji.webp",
   "featuredImageAlt": "Schemat emisji nowych akcji i praw poboru na Giełdzie Papierów Wartościowych w Warszawie",
-  "tags": ["prawa poboru", "emisja akcji", "GPW", "rozwodnienie", "nowa emisja", "akcjonariusz", "podwyższenie kapitału", "WZA"],
-  "relatedSlugs": ["co-to-jest-gpw", "jak-kupic-akcje-krok-po-kroku", "rodzaje-zlecen-gieldowych", "jak-zaczac-inwestowac-na-gpw", "ipo-debiuty-gieldowe"],
+  "tags": [
+    "prawa poboru",
+    "emisja akcji",
+    "GPW",
+    "rozwodnienie",
+    "nowa emisja",
+    "akcjonariusz",
+    "podwyższenie kapitału",
+    "WZA"
+  ],
+  "relatedSlugs": [
+    "co-to-jest-gpw",
+    "jak-kupic-akcje-krok-po-kroku",
+    "rodzaje-zlecen-gieldowych",
+    "jak-zaczac-inwestowac-na-gpw",
+    "ipo-debiuty-gieldowe"
+  ],
   "ctaType": "screener",
   "ctaText": "Sprawdź spółki GPW w screenerze WIGmarkets",
   "ctaLink": "/screener",
@@ -27,7 +42,7 @@
     },
     {
       "type": "info",
-      "text": "Emisja akcji to nie to samo co IPO (debiut giełdowy). IPO to pierwsza oferta publiczna — moment, w którym prywatna spółka po raz pierwszy sprzedaje akcje na giełdzie. Emisja nowych akcji dotyczy spółek już notowanych na GPW, które chcą pozyskać dodatkowy kapitał przez zwiększenie liczby akcji."
+      "text": "Emisja akcji to nie to samo co [IPO (debiut giełdowy)](/edukacja/ipo-debiuty-gieldowe). IPO to pierwsza oferta publiczna — moment, w którym prywatna spółka po raz pierwszy sprzedaje akcje na giełdzie. Emisja nowych akcji dotyczy spółek już notowanych na GPW, które chcą pozyskać dodatkowy kapitał przez zwiększenie liczby akcji."
     },
     {
       "type": "heading",
@@ -76,7 +91,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Rozwodnienie (dilution) to spadek procentowego udziału dotychczasowego akcjonariusza w spółce, wynikający z emisji nowych akcji. Rozwodnienie ma kilka wymiarów, które każdy inwestor powinien rozumieć. Rozwodnienie własności oznacza, że akcjonariusz posiada mniejszy procent spółki — np. jeśli miał 1000 z 10 000 akcji (10%), a spółka wyemitowała 5000 nowych, to po emisji jego 1000 akcji stanowi już tylko 6,67% z 15 000 akcji (o ile nie objął nowych). Rozwodnienie zysku na akcję (EPS) zachodzi, gdy zysk netto spółki dzieli się na większą liczbę akcji — nawet jeśli zysk nominalnie się nie zmienił, EPS spada. Na przykład zysk 100 mln zł przy 10 mln akcji daje EPS 10 zł, ale po emisji 5 mln nowych akcji ten sam zysk daje EPS tylko 6,67 zł. To z kolei wpływa na wskaźnik P/E i wycenę rynkową. Rozwodnienie wartości księgowej na akcję zachodzi, gdy nowe akcje są emitowane po cenie niższej niż aktualna wartość księgowa na akcję — w takim przypadku spada wartość księgowa przypadająca na każdą dotychczasową akcję. Rozwodnienie głosu oznacza mniejszą siłę głosu na WZA — co jest szczególnie istotne dla akcjonariuszy mniejszościowych, którzy mogą stracić możliwość blokowania kluczowych uchwał. Warto pamiętać, że rozwodnienie nie jest bezwzględnie negatywne. Jeśli spółka efektywnie wykorzysta pozyskany kapitał i wygeneruje wyższe zyski, to wzrost EPS w przyszłości może więcej niż zrekompensować początkowe rozwodnienie. Kluczowe jest to, na co spółka przeznaczy pieniądze z emisji."
+      "text": "Rozwodnienie (dilution) to spadek procentowego udziału dotychczasowego akcjonariusza w spółce, wynikający z emisji nowych akcji. Rozwodnienie ma kilka wymiarów, które każdy inwestor powinien rozumieć. Rozwodnienie własności oznacza, że akcjonariusz posiada mniejszy procent spółki — np. jeśli miał 1000 z 10 000 akcji (10%), a spółka wyemitowała 5000 nowych, to po emisji jego 1000 akcji stanowi już tylko 6,67% z 15 000 akcji (o ile nie objął nowych). Rozwodnienie zysku na akcję (EPS) zachodzi, gdy zysk netto spółki dzieli się na większą liczbę akcji — nawet jeśli zysk nominalnie się nie zmienił, EPS spada. Na przykład zysk 100 mln zł przy 10 mln akcji daje EPS 10 zł, ale po emisji 5 mln nowych akcji ten sam zysk daje EPS tylko 6,67 zł. To z kolei wpływa na [wskaźnik P/E](/edukacja/wskaznik-pe) i wycenę rynkową. Rozwodnienie wartości księgowej na akcję zachodzi, gdy nowe akcje są emitowane po cenie niższej niż aktualna wartość księgowa na akcję — w takim przypadku spada wartość księgowa przypadająca na każdą dotychczasową akcję. Rozwodnienie głosu oznacza mniejszą siłę głosu na WZA — co jest szczególnie istotne dla akcjonariuszy mniejszościowych, którzy mogą stracić możliwość blokowania kluczowych uchwał. Warto pamiętać, że rozwodnienie nie jest bezwzględnie negatywne. Jeśli spółka efektywnie wykorzysta pozyskany kapitał i wygeneruje wyższe zyski, to wzrost EPS w przyszłości może więcej niż zrekompensować początkowe rozwodnienie. Kluczowe jest to, na co spółka przeznaczy pieniądze z emisji."
     },
     {
       "type": "heading",
@@ -174,7 +189,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Informacje o planowanych i trwających emisjach akcji spółek notowanych na GPW można znaleźć w kilku źródłach. Raporty bieżące ESPI — każda istotna decyzja dotycząca emisji (uchwała WZA, ustalenie ceny emisyjnej, harmonogram, wyniki zapisów) jest publikowana jako raport bieżący w systemie ESPI, dostępnym na stronie gpw.pl oraz w serwisach takich jak Bankier.pl, StockWatch.pl czy Biznesradar.pl. Komunikaty KDPW — Krajowy Depozyt publikuje informacje o dniach prawa poboru, terminach notowań praw poboru i terminach rejestracji nowych akcji. Kalendarz korporacyjny spółki — większość notowanych spółek prowadzi na swojej stronie relacji inwestorskich kalendarz nadchodzących wydarzeń korporacyjnych, w tym terminów WZA i emisji. Warto regularnie przeglądać te źródła, szczególnie jeśli posiadasz akcje spółek, które historycznie korzystały z emisji nowych akcji jako narzędzia finansowania."
+      "text": "Informacje o planowanych i trwających emisjach akcji spółek notowanych na GPW można znaleźć w kilku źródłach. [Raporty bieżące ESPI](/espi) — każda istotna decyzja dotycząca emisji (uchwała WZA, ustalenie ceny emisyjnej, harmonogram, wyniki zapisów) jest publikowana jako raport bieżący w systemie ESPI, dostępnym również w sekcji ESPI na WIGmarkets.pl oraz na stronie gpw.pl. Komunikaty KDPW — Krajowy Depozyt publikuje informacje o dniach prawa poboru, terminach notowań praw poboru i terminach rejestracji nowych akcji. Kalendarz korporacyjny spółki — większość notowanych spółek prowadzi na swojej stronie relacji inwestorskich kalendarz nadchodzących wydarzeń korporacyjnych, w tym terminów WZA i emisji. Warto regularnie przeglądać te źródła, szczególnie jeśli posiadasz akcje spółek, które historycznie korzystały z emisji nowych akcji jako narzędzia finansowania."
     },
     {
       "type": "tip",
