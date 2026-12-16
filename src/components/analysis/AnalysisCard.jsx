@@ -21,7 +21,7 @@ export default function AnalysisCard({ analysis, theme }) {
         style={{
           background: theme.bgCard,
           border: `1px solid ${theme.border}`,
-          borderRadius: 14,
+          borderRadius: 4,
           padding: 20,
           transition: "all 0.2s ease",
           cursor: "pointer",

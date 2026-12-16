@@ -8,7 +8,7 @@ const POPULAR_ARTICLES = [
   { title: "IKE vs IKZE — co wybrać?", slug: "ike-vs-ikze" },
 ];
 
-export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setTab, navigate, watchlistSize, showAlerts, setShowAlerts, alerts, setViewMode }) {
+export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setTab, navigate, watchlistSize, showAlerts, setShowAlerts, alerts, setViewMode, onOpenSearch }) {
   const location = useLocation();
   const [openDropdown, setOpenDropdown] = useState(null);
   const closeTimer = useRef(null);
@@ -312,7 +312,31 @@ export default function DesktopNavMenu({ theme, darkMode, setDarkMode, tab, setT
       {navButton("Wiadomości", "wiadomosci", false, "/wiadomosci")}
 
       {/* Right side controls */}
-      <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
+      <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+        {onOpenSearch && (
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            title="Szukaj ( / lub Cmd+K )"
+            style={{
+              display: "inline-flex", alignItems: "center", gap: 8,
+              padding: "5px 10px", borderRadius: 4,
+              border: `1px solid ${theme.borderInput}`,
+              background: theme.bgCardAlt,
+              color: theme.textSecondary,
+              fontSize: 12.5, cursor: "pointer", fontFamily: "var(--font-ui)",
+              minWidth: 165, justifyContent: "space-between",
+            }}
+          >
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <Icon name="search" size={14} />
+              <span>Szukaj…</span>
+            </span>
+            <kbd style={{ fontSize: 10, fontFamily: "var(--font-mono)", color: theme.textMuted, background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 3, padding: "1px 5px" }}>
+              /
+            </kbd>
+          </button>
+        )}
         <button
           className="wm-icon-btn"
           onClick={() => handleNavClick({ tab: "watchlist" })}

@@ -148,16 +148,16 @@ export default function ArticlePage({ theme }) {
 
           <article style={{ minWidth: 0, overflowX: "hidden" }}>
             {/* Article illustration */}
-            <div style={{ marginBottom: 20, borderRadius: 12, overflow: "hidden", border: `1px solid ${theme.border}` }}>
+            <div style={{ marginBottom: 20, borderRadius: 4, overflow: "hidden", border: `1px solid ${theme.border}` }}>
               <ArticleIllustration slug={slug} style={{ width: "100%", height: "auto", display: "block" }} />
             </div>
 
             {/* Category badge */}
             <div style={{ marginBottom: 12 }}>
               <span style={{
-                background: `${catColor}20`, color: catColor,
-                fontSize: 12, fontWeight: 700, padding: "4px 12px",
-                borderRadius: 20, textTransform: "uppercase", letterSpacing: "0.5px",
+                background: theme.bgCardAlt, color: theme.accent, border: `1px solid ${theme.border}`,
+                fontSize: 11.5, fontWeight: 700, padding: "4px 10px",
+                borderRadius: 4, textTransform: "uppercase", letterSpacing: "0.05em",
               }}>{catLabel}</span>
             </div>
 
@@ -180,8 +180,8 @@ export default function ArticlePage({ theme }) {
             {!fullArticle ? (
               <div style={{ display: "flex", justifyContent: "center", padding: "48px 0", opacity: 0.5 }}>
                 <div style={{
-                  width: 28, height: 28, border: "3px solid rgba(255,255,255,0.1)",
-                  borderTopColor: "#3b82f6", borderRadius: "50%",
+                  width: 28, height: 28, border: `3px solid ${theme.border}`,
+                  borderTopColor: theme.accent, borderRadius: "50%",
                   animation: "spin 0.7s linear infinite",
                 }} />
               </div>

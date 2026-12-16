@@ -14,6 +14,7 @@ import Footer from "./components/layout/Footer.jsx";
 import Breadcrumbs from "./components/layout/Breadcrumbs.jsx";
 import MobileBottomNav from "./components/layout/MobileBottomNav.jsx";
 import MobileSearchModal from "./components/MobileSearchModal.jsx";
+import GlobalSearchModal from "./components/GlobalSearchModal.jsx";
 import MarqueeTicker from "./components/MarqueeTicker.jsx";
 
 const GPW_BY_TICKER = Object.fromEntries(GPW_COMPANIES.map(c => [c.ticker, c]));
@@ -173,11 +174,52 @@ export default function App() {
   const [viewMode, setViewMode] = useState("table");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [globalSearchOpen, setGlobalSearchOpen] = useState(false);
 
   const theme = darkMode ? DARK_THEME : LIGHT_THEME;
   const bgGradient = theme.bgPage;
 
   usePriceAlerts(prices, setAlerts);
+
+  // Global search shortcuts (Cmd+K / Ctrl+K / '/')
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const tag = document.activeElement?.tagName;
+      const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setGlobalSearchOpen(o => !o);
+      } else if (e.key === "/" && !inInput && !isMobile) {
+        e.preventDefault();
+        setGlobalSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMobile]);
+
+  // Fetch key macro anchors (EURPLN, USDPLN, Gold) once for top market tape
+  useEffect(() => {
+    let cancelled = false;
+    fetchBulk(["eurpln", "usdpln", "xau"]).then((bulk) => {
+      if (cancelled || !bulk) return;
+      const map = { eurpln: "EURPLN", usdpln: "USDPLN", xau: "XAU" };
+      const np = {};
+      const nc = {};
+      for (const [sym, ticker] of Object.entries(map)) {
+        const d = bulk[sym];
+        if (d?.close) {
+          np[ticker] = d.close;
+          nc[ticker] = { change24h: d.change24h ?? 0, change7d: d.change7d ?? 0 };
+        }
+      }
+      if (Object.keys(np).length) {
+        setPrices(prev => ({ ...np, ...prev }));
+        setChanges(prev => ({ ...nc, ...prev }));
+      }
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   // Theme persistence
   useEffect(() => {
@@ -332,11 +374,14 @@ export default function App() {
         prices={prices} allInstruments={allInstruments}
         drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen}
         onOpenMobileSearch={() => setMobileSearchOpen(true)}
+        onOpenGlobalSearch={() => setGlobalSearchOpen(true)}
       />
       <MarqueeTicker
-        stocks={[...liveStocks, ...COMMODITIES, ...FOREX]}
-        prices={prices} changes={changes} theme={theme}
-        onSelect={navigateToStock}
+        indices={indices}
+        worldIndices={worldIndices}
+        prices={prices}
+        changes={changes}
+        theme={theme}
       />
       <Breadcrumbs theme={theme} allInstruments={allInstruments} />
       <div style={{ flex: 1 }}>
@@ -452,6 +497,14 @@ export default function App() {
           onSelectTab={setTab}
         />
       )}
+      <GlobalSearchModal
+        open={globalSearchOpen}
+        onClose={() => setGlobalSearchOpen(false)}
+        allInstruments={allInstruments}
+        prices={prices}
+        changes={changes}
+        theme={theme}
+      />
       <Analytics />
     </div>
   );

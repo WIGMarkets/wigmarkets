@@ -1,253 +1,307 @@
-import { memo, useRef, useState, useCallback, useMemo } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { createChart, ColorType, CrosshairMode, LineStyle, PriceScaleMode } from "lightweight-charts";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 
-function fmtY(v) {
-  return v >= 1000 ? v.toFixed(0) : v >= 100 ? v.toFixed(1) : v.toFixed(2);
+function fmtPrice(v, isPctMode = false) {
+  if (v == null || Number.isNaN(Number(v))) return "b.d.";
+  const n = Number(v);
+  if (isPctMode) return `${n >= 0 ? "+" : ""}${n.toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+  const digits = Math.abs(n) >= 1000 ? 0 : Math.abs(n) >= 100 ? 1 : 2;
+  return n.toLocaleString("pl-PL", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
 function fmtVol(v) {
   if (!v) return "—";
-  if (v >= 1e6) return `${(v / 1e6).toFixed(1)}M`;
-  if (v >= 1e3) return `${(v / 1e3).toFixed(0)}K`;
-  return `${v}`;
+  if (v >= 1e6) return `${(v / 1e6).toLocaleString("pl-PL", { maximumFractionDigits: 1 })} mln`;
+  if (v >= 1e3) return `${(v / 1e3).toLocaleString("pl-PL", { maximumFractionDigits: 0 })} tys.`;
+  return `${Math.round(v)}`;
 }
 
-function fmtLabel(d, isIntraday) {
-  if (isIntraday) return d.time || "";
-  if (!d.date) return "";
-  return new Date(d.date).toLocaleDateString("pl-PL", { day: "numeric", month: "short", year: "numeric" });
+function parseTimePoint(d, isIntraday, idx) {
+  if (isIntraday && d.time) {
+    const baseDate = (d.date && /^\d{4}-\d{2}-\d{2}/.test(d.date))
+      ? d.date.slice(0, 10)
+      : new Date().toISOString().slice(0, 10);
+    const timeStr = /^\d{2}:\d{2}$/.test(d.time) ? `${d.time}:00` : d.time;
+    const ms = Date.parse(`${baseDate}T${timeStr}Z`);
+    if (!Number.isNaN(ms)) return Math.floor(ms / 1000);
+    return Math.floor(Date.now() / 1000) - (1000 - idx) * 300;
+  }
+  if (d.date) {
+    const iso = String(d.date).slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+    const ms = Date.parse(d.date);
+    if (!Number.isNaN(ms)) return new Date(ms).toISOString().slice(0, 10);
+  }
+  return null;
 }
 
-export default memo(function LargeChart({ data, color, theme, type = "line", isIntraday = false, unit = "zł" }) {
-  const isMobile = useIsMobile();
-  const svgRef = useRef(null);
-  const [hover, setHover] = useState(null);
-
-  const hasVolume = useMemo(() => data?.some(d => d.volume > 0), [data]);
-
-  const updateHoverFromClientX = useCallback((clientX) => {
-    if (!svgRef.current || !data?.length) return;
-    const rect  = svgRef.current.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    const idx   = Math.round(ratio * (data.length - 1));
-    setHover({ index: idx, ratio });
-  }, [data]);
-
-  const handleMouseMove = useCallback((e) => {
-    updateHoverFromClientX(e.clientX);
-  }, [updateHoverFromClientX]);
-
-  const handleTouchMove = useCallback((e) => {
-    if (e.touches?.[0]) updateHoverFromClientX(e.touches[0].clientX);
-  }, [updateHoverFromClientX]);
-
-  const handleMouseLeave = useCallback(() => setHover(null), []);
-
-  if (!data || data.length < 2) return (
-    <div style={{ color: theme.textSecondary, fontSize: 12, textAlign: "center", padding: "60px 0" }}>
-      Ładowanie wykresu...
-    </div>
-  );
-
-  const gradId = `lg-${color.replace("#", "")}`;
-  const w = isMobile ? 420 : 800;
-  const baseH = isMobile ? 220 : 280;
-  const volH = hasVolume ? (isMobile ? 54 : 80) : 0;
-  const volGap = hasVolume ? (isMobile ? 8 : 10) : 0;
-  const h = baseH + volH + volGap;
-  const padTop = 18, padBot = 28, padLeft = isMobile ? 46 : 60, padRight = isMobile ? 10 : 20;
-  const chartW = w - padLeft - padRight;
-  const chartH = baseH - padTop - padBot;
-
-  const closes = data.map(d => d.close);
-  const highs  = data.map(d => (d.high  != null && !isNaN(d.high))  ? d.high  : d.close);
-  const lows   = data.map(d => (d.low   != null && !isNaN(d.low))   ? d.low   : d.close);
-
-  const min = Math.min(...(type === "candle" ? lows  : closes));
-  const max = Math.max(...(type === "candle" ? highs : closes));
-  const priceRange = max - min || 1;
-
-  const toY = v => padTop + chartH - ((v - min) / priceRange) * chartH;
-  const toX = i => padLeft + (i / Math.max(data.length - 1, 1)) * chartW;
-
-  // Volume
-  const volumes = hasVolume ? data.map(d => d.volume || 0) : [];
-  const maxVol = hasVolume ? Math.max(...volumes, 1) : 1;
-  const volTop = baseH + volGap;
-  const volBottom = volTop + volH - 6;
-
-  // Y-axis grid labels
-  const gridLines = isMobile ? 4 : 5;
-  const yLabels = Array.from({ length: gridLines + 1 }, (_, i) => {
-    const val = min + (priceRange * i) / gridLines;
-    const y = padTop + chartH - (i / gridLines) * chartH;
-    return { val, y };
+function normalizeSeries(raw, isIntraday) {
+  if (!Array.isArray(raw)) return [];
+  const map = new Map();
+  raw.forEach((d, idx) => {
+    if (d?.close == null || Number.isNaN(Number(d.close))) return;
+    const t = parseTimePoint(d, isIntraday, idx);
+    if (t == null) return;
+    const close = Number(d.close);
+    const open = d.open != null && !Number.isNaN(Number(d.open)) ? Number(d.open) : close;
+    const high = d.high != null && !Number.isNaN(Number(d.high)) ? Number(d.high) : Math.max(open, close);
+    const low = d.low != null && !Number.isNaN(Number(d.low)) ? Number(d.low) : Math.min(open, close);
+    map.set(t, {
+      time: t,
+      open,
+      high,
+      low,
+      close,
+      volume: Number(d.volume) || 0,
+      label: isIntraday ? (d.time || "") : (d.date ? new Date(d.date).toLocaleDateString("pl-PL", { day: "numeric", month: "short", year: "numeric" }) : ""),
+    });
   });
+  return [...map.values()].sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0));
+}
 
-  // X-axis labels
-  const dateStep = Math.max(1, Math.floor(data.length / (isMobile ? 4 : 6)));
-  const xLabels = data
-    .filter((_, i) => i % dateStep === 0 || i === data.length - 1)
-    .map(d => {
-      const idx = data.indexOf(d);
-      const x = toX(idx);
-      const label = isIntraday
-        ? d.time
-        : new Date(d.date).toLocaleDateString("pl-PL", { day: "numeric", month: "short" });
-      return { label, x };
+function normalizeOverlay(raw, isIntraday) {
+  if (!Array.isArray(raw)) return [];
+  const map = new Map();
+  raw.forEach((d, idx) => {
+    const val = d?.value ?? d?.close;
+    if (val == null || Number.isNaN(Number(val))) return;
+    const t = parseTimePoint(d, isIntraday, idx);
+    if (t == null) return;
+    map.set(t, { time: t, value: Number(val) });
+  });
+  return [...map.values()].sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0));
+}
+
+export default memo(function LargeChart({
+  data,
+  color,
+  theme,
+  type = "line",
+  isIntraday = false,
+  unit = "zł",
+  sma50Series = null,
+  sma200Series = null,
+  benchmarkData = null,
+  benchmarkLabel = "WIG20",
+  baselinePrice = null,
+  height = null,
+}) {
+  const isMobile = useIsMobile();
+  const containerRef = useRef(null);
+  const [hoverPoint, setHoverPoint] = useState(null);
+
+  const normalized = useMemo(() => normalizeSeries(data, isIntraday), [data, isIntraday]);
+  const normSma50 = useMemo(() => normalizeOverlay(sma50Series, isIntraday), [sma50Series, isIntraday]);
+  const normSma200 = useMemo(() => normalizeOverlay(sma200Series, isIntraday), [sma200Series, isIntraday]);
+  const normBench = useMemo(() => normalizeOverlay(benchmarkData, isIntraday), [benchmarkData, isIntraday]);
+
+  const hasBenchmark = normBench.length >= 2;
+  const chartHeight = height || (isMobile ? 270 : 350);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || normalized.length < 2) return;
+
+    const chart = createChart(el, {
+      width: el.clientWidth || 600,
+      height: chartHeight,
+      layout: {
+        background: { type: ColorType.Solid, color: theme.bgCard },
+        textColor: theme.textMuted,
+        fontFamily: "'Noto Sans Mono', 'SF Mono', monospace",
+        fontSize: 11,
+      },
+      grid: {
+        vertLines: { color: theme.isDark ? "rgba(255,255,255,0.04)" : "rgba(15,23,42,0.05)" },
+        horzLines: { color: theme.isDark ? "rgba(255,255,255,0.05)" : "rgba(15,23,42,0.06)" },
+      },
+      rightPriceScale: {
+        visible: true,
+        borderColor: theme.border,
+        mode: hasBenchmark ? PriceScaleMode.Percentage : PriceScaleMode.Normal,
+        scaleMargins: { top: 0.12, bottom: normalized.some(d => d.volume > 0) && !hasBenchmark ? 0.24 : 0.08 },
+      },
+      leftPriceScale: { visible: false },
+      timeScale: {
+        borderColor: theme.border,
+        timeVisible: isIntraday,
+        secondsVisible: false,
+      },
+      crosshair: {
+        mode: CrosshairMode.Normal,
+        vertLine: { color: theme.textMuted, width: 1, style: LineStyle.Dashed, labelBackgroundColor: theme.accentSolid },
+        horzLine: { color: theme.textMuted, width: 1, style: LineStyle.Dashed, labelBackgroundColor: theme.accentSolid },
+      },
+      handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+      handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true },
     });
 
-  // Crosshair
-  const crosshairEndY = hasVolume ? volBottom : padTop + chartH;
-  const crosshair = hover && (
-    <>
-      <line
-        x1={toX(hover.index)} y1={padTop}
-        x2={toX(hover.index)} y2={crosshairEndY}
-        stroke={theme.textSecondary} strokeWidth="1"
-        strokeDasharray="4 3" opacity="0.5"
-      />
-      <circle
-        cx={toX(hover.index)} cy={toY(data[hover.index].close)}
-        r="4" fill={color}
-        stroke={theme.bgCard || "#0d1117"} strokeWidth="2"
-      />
-    </>
-  );
+    const lineColor = color || theme.green;
+    let mainSeries;
 
-  const tooltip = hover && (() => {
-    const d = data[hover.index];
-    const open  = d.open  != null && !isNaN(d.open)  ? d.open  : d.close;
-    const high  = d.high  != null && !isNaN(d.high)  ? d.high  : d.close;
-    const low   = d.low   != null && !isNaN(d.low)   ? d.low   : d.close;
+    if (type === "candle" && !hasBenchmark) {
+      mainSeries = chart.addCandlestickSeries({
+        upColor: theme.green,
+        downColor: theme.red,
+        borderUpColor: theme.green,
+        borderDownColor: theme.red,
+        wickUpColor: theme.green,
+        wickDownColor: theme.red,
+      });
+      mainSeries.setData(normalized.map(d => ({ time: d.time, open: d.open, high: d.high, low: d.low, close: d.close })));
+    } else {
+      mainSeries = chart.addAreaSeries({
+        lineColor,
+        topColor: theme.isDark ? `${lineColor}2E` : `${lineColor}24`,
+        bottomColor: `${lineColor}00`,
+        lineWidth: 2,
+        priceLineVisible: true,
+        lastValueVisible: true,
+      });
+      mainSeries.setData(normalized.map(d => ({ time: d.time, value: d.close })));
+    }
+
+    if (!hasBenchmark) {
+      const refPrice = baselinePrice ?? normalized[0]?.close;
+      if (refPrice != null) {
+        mainSeries.createPriceLine({
+          price: refPrice,
+          color: theme.textMuted,
+          lineWidth: 1,
+          lineStyle: LineStyle.Dotted,
+          axisLabelVisible: false,
+          title: "",
+        });
+      }
+    }
+
+    if (hasBenchmark) {
+      const benchSeries = chart.addLineSeries({
+        color: theme.isDark ? "#8BAAD0" : "#64748B",
+        lineWidth: 1.5,
+        lineStyle: LineStyle.Dashed,
+        priceLineVisible: false,
+        lastValueVisible: true,
+        title: benchmarkLabel,
+      });
+      benchSeries.setData(normBench);
+    }
+
+    if (!hasBenchmark && normSma50.length > 0) {
+      const s50 = chart.addLineSeries({
+        color: "#D97706",
+        lineWidth: 1.5,
+        priceLineVisible: false,
+        lastValueVisible: false,
+      });
+      s50.setData(normSma50);
+    }
+
+    if (!hasBenchmark && normSma200.length > 0) {
+      const s200 = chart.addLineSeries({
+        color: "#6366F1",
+        lineWidth: 1.5,
+        priceLineVisible: false,
+        lastValueVisible: false,
+      });
+      s200.setData(normSma200);
+    }
+
+    const hasVol = normalized.some(d => d.volume > 0) && !hasBenchmark;
+    if (hasVol) {
+      const volSeries = chart.addHistogramSeries({
+        priceFormat: { type: "volume" },
+        priceScaleId: "volume",
+      });
+      chart.priceScale("volume").applyOptions({
+        scaleMargins: { top: 0.80, bottom: 0 },
+      });
+      volSeries.setData(normalized.map(d => ({
+        time: d.time,
+        value: d.volume,
+        color: d.close >= d.open
+          ? (theme.isDark ? "rgba(34,197,94,0.35)" : "rgba(5,150,105,0.28)")
+          : (theme.isDark ? "rgba(239,68,68,0.35)" : "rgba(220,38,38,0.28)"),
+      })));
+    }
+
+    const byTime = new Map(normalized.map(d => [d.time, d]));
+    chart.subscribeCrosshairMove((param) => {
+      if (!param?.time || !param.point || param.point.x < 0 || param.point.y < 0) {
+        setHoverPoint(null);
+        return;
+      }
+      const match = byTime.get(param.time);
+      if (match) setHoverPoint(match);
+    });
+
+    chart.timeScale().fitContent();
+
+    const ro = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect;
+      if (rect && rect.width > 0) {
+        chart.applyOptions({ width: Math.floor(rect.width) });
+      }
+    });
+    ro.observe(el);
+
+    return () => {
+      ro.disconnect();
+      chart.remove();
+    };
+  }, [normalized, normSma50, normSma200, normBench, hasBenchmark, benchmarkLabel, baselinePrice, color, theme, type, isIntraday, chartHeight]);
+
+  if (!data || normalized.length < 2) {
     return (
-      <div style={{
-        position: "absolute",
-        left: `clamp(0px, calc(${(hover.ratio * 100).toFixed(1)}% - 75px), calc(100% - 165px))`,
-        top: 4,
-        background: theme.bgCard,
-        border: `1px solid ${theme.border}`,
-        borderRadius: 6,
-        padding: "7px 12px",
-        pointerEvents: "none",
-        zIndex: 10,
-        minWidth: 150,
-        boxShadow: theme.isDark ? "0 4px 16px rgba(0,0,0,0.4)" : "0 4px 12px rgba(15,23,42,0.08)",
-      }}>
-        <div style={{ fontSize: 11, color: theme.textSecondary, marginBottom: 3 }}>
-          {fmtLabel(d, isIntraday)}
-        </div>
-        <div style={{ fontSize: 15, fontWeight: 700, color: theme.textBright, fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>
-          {fmtY(d.close)} {unit}
-        </div>
-        <div style={{ fontSize: 10, color: theme.textSecondary, marginTop: 4, lineHeight: 1.6 }}>
-          O: {fmtY(open)}{"  "}H: {fmtY(high)}{"  "}L: {fmtY(low)}
-        </div>
-        {d.volume > 0 && (
-          <div style={{ fontSize: 10, color: theme.textSecondary, lineHeight: 1.6 }}>
-            Vol: {fmtVol(d.volume)}
-          </div>
-        )}
-      </div>
-    );
-  })();
-
-  // Volume bars renderer
-  const volumeBars = hasVolume && data.map((d, i) => {
-    const vol = d.volume || 0;
-    const barH = Math.max(1, (vol / maxVol) * (volBottom - volTop));
-    const open = d.open != null && !isNaN(d.open) ? d.open : d.close;
-    const barColor = d.close >= open
-      ? (theme.isDark ? "rgba(34,197,94,0.45)" : "rgba(5,150,105,0.35)")
-      : (theme.isDark ? "rgba(239,68,68,0.45)" : "rgba(220,38,38,0.35)");
-    const barW = Math.max(1, (chartW / data.length) * 0.65);
-    return (
-      <rect key={i} x={toX(i) - barW / 2} y={volBottom - barH} width={barW} height={barH} fill={barColor} rx="0.5" />
-    );
-  });
-
-  if (type === "candle") {
-    const rawCW = (chartW / data.length) * 0.72;
-    const candleW = Math.min(22, Math.max(1.5, rawCW));
-
-    return (
-      <div style={{ position: "relative", touchAction: "pan-y" }} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} onTouchStart={handleTouchMove} onTouchMove={handleTouchMove} onTouchEnd={handleMouseLeave}>
-        <svg ref={svgRef} width="100%" viewBox={`0 0 ${w} ${h}`} style={{ display: "block", cursor: "crosshair" }}>
-          {yLabels.map((l, i) => (
-            <g key={i}>
-              <line x1={padLeft} y1={l.y} x2={w - padRight} y2={l.y} stroke={theme.border} strokeWidth="0.5" strokeDasharray="4,3" />
-              <text x={padLeft - 6} y={l.y + 3} textAnchor="end" fill={theme.textSecondary} fontSize={isMobile ? "10" : "9"} fontFamily="var(--font-mono)">{fmtY(l.val)}</text>
-            </g>
-          ))}
-          {xLabels.map((l, i) => (
-            <text key={i} x={l.x} y={baseH - 6} textAnchor="middle" fill={theme.textSecondary} fontSize={isMobile ? "9" : "8"} fontFamily="var(--font-mono)">{l.label}</text>
-          ))}
-          {data.map((d, i) => {
-            const open  = d.open  != null && !isNaN(d.open)  ? d.open  : d.close;
-            const high  = d.high  != null && !isNaN(d.high)  ? d.high  : d.close;
-            const low   = d.low   != null && !isNaN(d.low)   ? d.low   : d.close;
-            const close = d.close;
-            const x = toX(i);
-            const c = close >= open ? theme.green : theme.red;
-            const bodyY1 = toY(Math.max(open, close));
-            const bodyY2 = toY(Math.min(open, close));
-            const bodyH  = Math.max(1, bodyY2 - bodyY1);
-            return (
-              <g key={i}>
-                <line x1={x} y1={toY(high)} x2={x} y2={toY(low)} stroke={c} strokeWidth="1" />
-                <rect x={x - candleW / 2} y={bodyY1} width={candleW} height={bodyH} fill={c} />
-              </g>
-            );
-          })}
-          {hasVolume && (
-            <>
-              <line x1={padLeft} y1={volTop - 2} x2={w - padRight} y2={volTop - 2} stroke={theme.border} strokeWidth="0.5" />
-              <text x={padLeft - 8} y={volTop + 10} textAnchor="end" fill={theme.textSecondary} fontSize="7" fontFamily="var(--font-mono)">Vol</text>
-              {volumeBars}
-            </>
-          )}
-          {crosshair}
-        </svg>
-        {tooltip}
+      <div style={{ color: theme.textSecondary, fontSize: 12, textAlign: "center", padding: "70px 0", fontFamily: "var(--font-ui)" }}>
+        Ładowanie wykresu...
       </div>
     );
   }
 
-  // — line / area chart —
-  const pts = closes.map((p, i) => `${toX(i)},${toY(p)}`).join(" ");
-  const first = `${padLeft},${padTop + chartH}`;
-  const last  = `${toX(data.length - 1)},${padTop + chartH}`;
+  const active = hoverPoint || normalized[normalized.length - 1];
 
   return (
-    <div style={{ position: "relative", touchAction: "pan-y" }} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} onTouchStart={handleTouchMove} onTouchMove={handleTouchMove} onTouchEnd={handleMouseLeave}>
-      <svg ref={svgRef} width="100%" viewBox={`0 0 ${w} ${h}`} style={{ display: "block", cursor: "crosshair" }}>
-        <defs>
-          <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={color} stopOpacity="0.16" />
-            <stop offset="100%" stopColor={color} stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        {yLabels.map((l, i) => (
-          <g key={i}>
-            <line x1={padLeft} y1={l.y} x2={w - padRight} y2={l.y} stroke={theme.border} strokeWidth="0.5" strokeDasharray="4,3" />
-            <text x={padLeft - 6} y={l.y + 3} textAnchor="end" fill={theme.textSecondary} fontSize={isMobile ? "10" : "9"} fontFamily="var(--font-mono)">{fmtY(l.val)}</text>
-          </g>
-        ))}
-        {xLabels.map((l, i) => (
-          <text key={i} x={l.x} y={baseH - 6} textAnchor="middle" fill={theme.textSecondary} fontSize={isMobile ? "9" : "8"} fontFamily="var(--font-mono)">{l.label}</text>
-        ))}
-        <polyline points={`${first} ${pts} ${last}`} fill={`url(#${gradId})`} stroke="none" />
-        <polyline points={pts} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-        {hasVolume && (
-          <>
-            <line x1={padLeft} y1={volTop - 2} x2={w - padRight} y2={volTop - 2} stroke={theme.border} strokeWidth="0.5" />
-            <text x={padLeft - 8} y={volTop + 10} textAnchor="end" fill={theme.textSecondary} fontSize="7" fontFamily="var(--font-mono)">Vol</text>
-            {volumeBars}
-          </>
+    <div style={{ position: "relative", width: "100%" }}>
+      {/* TradingView-style OHLCV Legend bar */}
+      <div style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: isMobile ? 8 : 14,
+        fontSize: 11,
+        fontFamily: "var(--font-mono)",
+        color: theme.textSecondary,
+        padding: "2px 4px 8px",
+        fontVariantNumeric: "tabular-nums",
+      }}>
+        <span style={{ color: theme.textMuted }}>{active.label}</span>
+        <span>
+          O <strong style={{ color: theme.textBright }}>{fmtPrice(active.open)}</strong>
+        </span>
+        <span>
+          H <strong style={{ color: theme.textBright }}>{fmtPrice(active.high)}</strong>
+        </span>
+        <span>
+          L <strong style={{ color: theme.textBright }}>{fmtPrice(active.low)}</strong>
+        </span>
+        <span>
+          C <strong style={{ color: theme.textBright }}>{fmtPrice(active.close)} {unit}</strong>
+        </span>
+        {active.volume > 0 && (
+          <span>
+            Vol <strong style={{ color: theme.textBright }}>{fmtVol(active.volume)}</strong>
+          </span>
         )}
-        {crosshair}
-      </svg>
-      {tooltip}
+        {hasBenchmark && (
+          <span style={{ color: theme.accent, marginLeft: "auto" }}>
+            Tryb % · vs {benchmarkLabel}
+          </span>
+        )}
+      </div>
+
+      <div ref={containerRef} style={{ width: "100%", height: chartHeight }} />
     </div>
   );
 })

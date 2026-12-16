@@ -240,7 +240,7 @@ export default function StockSubPage({ theme, prices = {}, changes = {}, liveSto
           ) : fundamentals?.annual?.length > 0 ? (
             <>
               <div style={{ marginBottom: 20 }}>
-                <FinancialBarChart data={fundamentals.annual} theme={theme} />
+                <FinancialBarChart annual={fundamentals.annual} theme={theme} />
               </div>
               <div style={{ overflowX: "auto" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>

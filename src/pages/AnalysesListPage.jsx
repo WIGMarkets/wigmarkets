@@ -13,7 +13,7 @@ function ListSkeleton({ theme, count = 6 }) {
         <div key={i} style={{
           background: theme.bgCard,
           border: `1px solid ${theme.border}`,
-          borderRadius: 14,
+          borderRadius: 4,
           padding: 20,
           height: 220,
           animation: "pulse 1.5s ease-in-out infinite",
@@ -107,7 +107,7 @@ function StatChip({ label, value, color, theme }) {
   return (
     <div style={{
       display: "flex", alignItems: "center", gap: 6,
-      padding: "4px 12px", borderRadius: 8,
+      padding: "4px 12px", borderRadius: 4,
       background: theme.bgElevated,
       border: `1px solid ${theme.border}`,
     }}>

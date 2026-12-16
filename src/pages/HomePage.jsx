@@ -6,6 +6,8 @@ import { fmt, changeFmt, changeColor } from "../lib/formatters.js";
 import { fetchBulk, fetchRedditTrends, fetchFearGreed } from "../lib/api.js";
 import { COMMODITIES, FOREX } from "../data/stocks.js";
 import { FEAR_HISTORY_YEAR } from "../data/constants.js";
+import { EDITORIAL_NEWS } from "../data/editorial-news.js";
+import { ESPI_SEED } from "../data/espi-seed.js";
 import StockTableRow from "../components/market/StockTableRow.jsx";
 
 import Heatmap from "../components/Heatmap.jsx";
@@ -60,6 +62,7 @@ export default function HomePage({
   const [showPE, setShowPE] = useState(false);
   const [showDiv, setShowDiv] = useState(false);
   const [fgData, setFgData] = useState(null);
+  const [moversTab, setMoversTab] = useState("gainers");
   const searchRef = useRef(null);
   const PER_PAGE = 20;
 
@@ -321,6 +324,32 @@ export default function HomePage({
                 >{label}</button>
               );
             })}
+            {!isMobile && (
+              <>
+                <span style={{ width: 1, height: 14, background: theme.border, margin: "0 2px" }} />
+                {[
+                  { to: "/etf", label: "ETF-y" },
+                  { to: "/akcje-usa", label: "Akcje USA" },
+                  { to: "/waluty", label: "Waluty NBP" },
+                ].map(ext => (
+                  <Link
+                    key={ext.to}
+                    to={ext.to}
+                    style={{
+                      padding: "10px 2px",
+                      fontSize: 13,
+                      fontWeight: 500,
+                      color: theme.textSecondary,
+                      textDecoration: "none",
+                      whiteSpace: "nowrap",
+                      flexShrink: 0,
+                    }}
+                  >
+                    {ext.label}
+                  </Link>
+                ))}
+              </>
+            )}
           </div>
 
           {/* View mode toggle (table/heatmap) */}
@@ -362,7 +391,7 @@ export default function HomePage({
         </div>
       </div>
 
-      <div style={{ maxWidth: 1400, margin: "0 auto", display: isMobile ? "block" : "grid", gridTemplateColumns: (tab === "screener" || tab === "forex" || tab === "indeksy" || tab === "swiatowe") ? "1fr" : "minmax(0, 1fr) 300px", gap: 20, padding: isMobile ? "0 12px" : "0 24px", marginBottom: 32 }}>
+      <div style={{ maxWidth: 1400, margin: "0 auto", display: isMobile ? "block" : "grid", gridTemplateColumns: (tab === "screener" || tab === "forex" || tab === "indeksy" || tab === "swiatowe") ? "1fr" : "minmax(0, 1fr) 320px", gap: 20, padding: isMobile ? "0 12px" : "0 24px", marginBottom: 32 }}>
         {tab === "screener" ? (
           <ScreenerView stocks={liveStocks} prices={prices} changes={changes} theme={theme} onSelect={navigateToStock} />
         ) : tab === "indeksy" ? (
@@ -593,12 +622,149 @@ export default function HomePage({
             </div>
           </div>
           </>)}
+
+          {/* Puls dnia: Depesze + ESPI */}
+          {tab === "akcje" && (
+            <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 16, marginTop: 20 }}>
+              <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 16 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, marginBottom: 10, borderBottom: `1px solid ${theme.border}` }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: theme.textSecondary }}>Depesze rynkowe</span>
+                  <Link to="/wiadomosci" style={{ fontSize: 12, fontWeight: 600, color: theme.accent, textDecoration: "none" }}>Wszystkie →</Link>
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  {EDITORIAL_NEWS.slice(0, 4).map(art => (
+                    <Link key={art.slug} to={`/wiadomosci/${art.slug}`} style={{ textDecoration: "none", color: "inherit", borderBottom: `1px solid ${theme.border}`, paddingBottom: 8 }}>
+                      <div style={{ fontSize: 10.5, color: theme.accent, fontWeight: 700, textTransform: "uppercase", marginBottom: 2 }}>{art.category}</div>
+                      <div style={{ fontSize: 13, fontWeight: 600, color: theme.textBright, lineHeight: 1.35 }}>{art.title}</div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 16 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, marginBottom: 10, borderBottom: `1px solid ${theme.border}` }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: theme.textSecondary }}>Komunikaty ESPI / EBI</span>
+                  <Link to="/espi" style={{ fontSize: 12, fontWeight: 600, color: theme.accent, textDecoration: "none" }}>Strumień ESPI →</Link>
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  {ESPI_SEED.slice(0, 4).map(item => (
+                    <Link key={item.id} to={`/espi/${item.slug}`} style={{ textDecoration: "none", color: "inherit", borderBottom: `1px solid ${theme.border}`, paddingBottom: 8 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10.5, color: theme.textMuted, marginBottom: 2 }}>
+                        <span style={{ fontFamily: "var(--font-mono)", fontWeight: 700, color: theme.textBright }}>{item.ticker || "GPW"}</span>
+                        <span>{item.dateFormatted}</span>
+                      </div>
+                      <div style={{ fontSize: 13, fontWeight: 600, color: theme.textBright, lineHeight: 1.35 }}>{item.title}</div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Desktop sidebar / Mobile below-table section */}
         {!isMobile && tab !== "forex" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {/* 1. Moja Watchlista */}
+            <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 16 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10, paddingBottom: 8, borderBottom: `1px solid ${theme.border}` }}>
+                <span style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: theme.textSecondary }}>
+                  Moja Watchlista ({watchlist.size})
+                </span>
+                <button type="button" onClick={() => setTab("watchlist")} style={{ background: "none", border: "none", padding: 0, fontSize: 12, fontWeight: 600, color: theme.accent, cursor: "pointer" }}>
+                  Pokaż →
+                </button>
+              </div>
+              {watchlist.size > 0 ? (
+                <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                  {[...watchlist].slice(0, 5).map(t => {
+                    const p = prices[t];
+                    const ch = changes[t]?.change24h ?? 0;
+                    return (
+                      <Link key={t} to={`/spolka/${t}`} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", textDecoration: "none", fontSize: 13 }}>
+                        <span style={{ fontFamily: "var(--font-mono)", fontWeight: 700, color: theme.textBright }}>{t}</span>
+                        <span style={{ fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums", display: "flex", gap: 8 }}>
+                          <span style={{ color: theme.textBright }}>{p != null ? `${fmt(p)} zł` : "—"}</span>
+                          <span style={{ color: changeColor(ch, theme), fontWeight: 600 }}>{changeFmt(ch)}</span>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div style={{ fontSize: 12.5, color: theme.textMuted, lineHeight: 1.5 }}>
+                  Kliknij gwiazdkę przy wybranej spółce, aby śledzić jej kurs w tym miejscu.
+                </div>
+              )}
+            </div>
+
+            {/* 2. Liderzy sesji (24h) */}
+            <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 16 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                <span style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: theme.textSecondary }}>Liderzy 24h</span>
+                <div style={{ display: "inline-flex", background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
+                  {[["gainers", "Wzrosty"], ["losers", "Spadki"]].map(([k, lbl]) => (
+                    <button
+                      key={k}
+                      type="button"
+                      onClick={() => setMoversTab(k)}
+                      style={{
+                        padding: "3px 8px", border: "none", borderRadius: 3, fontSize: 11, fontWeight: 600, cursor: "pointer",
+                        background: moversTab === k ? theme.accentSolid : "transparent",
+                        color: moversTab === k ? theme.accentText : theme.textSecondary,
+                      }}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                {(moversTab === "gainers" ? topGainers : topLosers).slice(0, 5).map(s => {
+                  const ch = changes[s.ticker]?.change24h ?? 0;
+                  return (
+                    <Link key={s.ticker} to={`/spolka/${s.ticker}`} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", textDecoration: "none", fontSize: 13 }}>
+                      <span style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
+                        <span style={{ fontFamily: "var(--font-mono)", fontWeight: 700, color: theme.textBright }}>{s.ticker}</span>
+                        <span style={{ fontSize: 11.5, color: theme.textMuted, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: 120 }}>{s.name}</span>
+                      </span>
+                      <span style={{ fontFamily: "var(--font-mono)", fontWeight: 700, color: changeColor(ch, theme), fontVariantNumeric: "tabular-nums" }}>
+                        {changeFmt(ch)}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+
             <FearGauge value={fgValue} history={fgHistory} components={fgComponents} historical={fgHistorical} isMobile={false} theme={theme} />
+
+            {/* 4. Szybkie narzędzia */}
+            <div style={{ background: theme.bgCard, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 16 }}>
+              <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: theme.textSecondary, marginBottom: 10 }}>
+                Szybkie narzędzia
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                {[
+                  { to: "/kalkulator-ike-ikze-oki", label: "IKE / IKZE / OKI" },
+                  { to: "/waluty", label: "Kursy NBP" },
+                  { to: "/dywidendy", label: "Dywidendy" },
+                  { to: "/obligacje", label: "Obligacje" },
+                ].map(tl => (
+                  <Link
+                    key={tl.to}
+                    to={tl.to}
+                    style={{
+                      padding: "8px 10px", background: theme.bgCardAlt, border: `1px solid ${theme.border}`,
+                      borderRadius: 4, fontSize: 12, fontWeight: 600, color: theme.textBright, textDecoration: "none", textAlign: "center",
+                    }}
+                  >
+                    {tl.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
             <SessionStats liveStocks={liveStocks} prices={prices} changes={changes} theme={theme} onSelect={navigateToStock} />
           </div>
         )}

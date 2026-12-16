@@ -105,7 +105,27 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
   const [fullscreen, setFullscreen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [showCalc, setShowCalc] = useState(false);
+  const [showSma50, setShowSma50] = useState(false);
+  const [showSma200, setShowSma200] = useState(false);
+  const [showWig20, setShowWig20] = useState(false);
+  const [wig20History, setWig20History] = useState(null);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const isMobile = useIsMobile();
+
+  useEffect(() => {
+    const onScroll = () => setScrolledPastHero(window.scrollY > 220);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!showWig20 || wig20History) return;
+    let cancelled = false;
+    fetchHistory("wig20").then(d => {
+      if (!cancelled && d?.prices) setWig20History(d.prices);
+    });
+    return () => { cancelled = true; };
+  }, [showWig20, wig20History]);
 
   const currentPrice = prices[stock.ticker];
   const c24h = changes[stock.ticker]?.change24h ?? 0;
@@ -212,6 +232,39 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
 
   const chartData = range === "1D" ? (intraday ?? []) : range === "1W" ? (hourly ?? filteredHistory) : filteredHistory;
   const isIntraday = range === "1D" || range === "1W";
+
+  const periodReturnPct = useMemo(() => {
+    if (!chartData || chartData.length < 2) return null;
+    const first = chartData[0]?.close;
+    const last = chartData[chartData.length - 1]?.close;
+    if (!first || !last) return null;
+    return parseFloat((((last - first) / first) * 100).toFixed(2));
+  }, [chartData]);
+
+  const chartColor = (periodReturnPct != null ? periodReturnPct >= 0 : c24h >= 0) ? theme.green : theme.red;
+
+  const computeSmaSeries = useCallback((period) => {
+    if (!history || history.length < period || isIntraday || !filteredHistory.length) return null;
+    const startDate = filteredHistory[0]?.date;
+    const out = [];
+    let sum = 0;
+    for (let i = 0; i < history.length; i++) {
+      sum += Number(history[i].close) || 0;
+      if (i >= period) sum -= Number(history[i - period].close) || 0;
+      if (i >= period - 1 && history[i].date >= startDate) {
+        out.push({ date: history[i].date, value: sum / period });
+      }
+    }
+    return out;
+  }, [history, isIntraday, filteredHistory]);
+
+  const sma50Series = useMemo(() => (showSma50 ? computeSmaSeries(50) : null), [showSma50, computeSmaSeries]);
+  const sma200Series = useMemo(() => (showSma200 ? computeSmaSeries(200) : null), [showSma200, computeSmaSeries]);
+  const wig20Benchmark = useMemo(() => {
+    if (!showWig20 || !wig20History || isIntraday || !filteredHistory.length) return null;
+    const startDate = filteredHistory[0]?.date;
+    return wig20History.filter(d => d.date >= startDate);
+  }, [showWig20, wig20History, isIntraday, filteredHistory]);
 
   // ─── Technical indicators ────────────────────────────
   const rsi = useMemo(() => calculateRSI(history), [history]);
@@ -407,6 +460,51 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
 
   return (
     <div style={{ color: theme.text, fontFamily: "var(--font-ui)" }}>
+      {/* Sticky Stock Header Bar */}
+      {scrolledPastHero && !fullscreen && (
+        <div style={{
+          position: "fixed",
+          top: isMobile ? 52 : 56,
+          left: 0,
+          right: 0,
+          zIndex: 45,
+          background: theme.bgCard,
+          borderBottom: `1px solid ${theme.border}`,
+          padding: isMobile ? "8px 12px" : "8px 24px",
+        }}>
+          <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
+              <span style={{ fontFamily: "var(--font-mono)", fontWeight: 700, fontSize: 13.5, color: theme.textBright }}>{stock.ticker}</span>
+              {!isMobile && (
+                <span style={{ fontSize: 13, color: theme.textSecondary, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{stockName}</span>
+              )}
+              <span style={{ fontFamily: "var(--font-mono)", fontWeight: 700, fontSize: 14, color: theme.textBright, fontVariantNumeric: "tabular-nums" }}>
+                {currentPrice ? `${fmt(currentPrice)} ${stock.unit || "zł"}` : "b.d."}
+              </span>
+              <span style={{ fontFamily: "var(--font-mono)", fontWeight: 600, fontSize: 12.5, color: changeColor(c24h, theme), fontVariantNumeric: "tabular-nums" }}>
+                {changeFmt(c24h)}
+              </span>
+            </div>
+            {watchlist && toggleWatch && (
+              <button
+                onClick={() => toggleWatch(stock.ticker)}
+                style={{
+                  display: "inline-flex", alignItems: "center", gap: 5,
+                  padding: "4px 10px", borderRadius: 4,
+                  border: `1px solid ${watchlist.has(stock.ticker) ? theme.warning : theme.borderInput}`,
+                  background: watchlist.has(stock.ticker) ? theme.warningBg : theme.bgCardAlt,
+                  color: watchlist.has(stock.ticker) ? theme.warning : theme.textSecondary,
+                  fontSize: 11.5, fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
+                }}
+              >
+                <WatchStar active={watchlist.has(stock.ticker)} theme={theme} />
+                {watchlist.has(stock.ticker) ? "Obserwujesz" : "Obserwuj"}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       <div style={{ maxWidth: 1280, margin: "0 auto", padding: isMobile ? "14px 12px 16px" : "18px 24px 24px" }}>
 
         {/* ═══ SECTION 2: Compact Institutional Hero ═══ */}
@@ -541,10 +639,33 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                 </div>
               ) : (
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, marginBottom: 12, borderBottom: `1px solid ${theme.border}`, flexWrap: "wrap", gap: 8 }}>
-                  <div style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, fontFamily: "var(--font-ui)" }}>
-                    Wykres notowań
+                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <span style={{ fontSize: 11, color: theme.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, fontFamily: "var(--font-ui)" }}>
+                      Wykres notowań
+                    </span>
+                    {periodReturnPct != null && (
+                      <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 700, color: chartColor, fontVariantNumeric: "tabular-nums" }}>
+                        {range}: {changeFmt(periodReturnPct)}
+                      </span>
+                    )}
                   </div>
                   <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                    {!isIntraday && (
+                      <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
+                        {[
+                          { key: "sma50", label: "SMA 50", active: showSma50, toggle: () => setShowSma50(v => !v) },
+                          { key: "sma200", label: "SMA 200", active: showSma200, toggle: () => setShowSma200(v => !v) },
+                          ...(isStock ? [{ key: "wig20", label: "vs WIG20", active: showWig20, toggle: () => setShowWig20(v => !v) }] : []),
+                        ].map(ov => (
+                          <button key={ov.key} type="button" onClick={ov.toggle} style={{
+                            padding: "4px 8px", borderRadius: 3, border: "none",
+                            background: ov.active ? theme.accentSolid : "transparent",
+                            color: ov.active ? theme.accentText : theme.textSecondary,
+                            fontSize: 11, cursor: "pointer", fontFamily: "var(--font-mono)", fontWeight: ov.active ? 700 : 500,
+                          }}>{ov.label}</button>
+                        ))}
+                      </div>
+                    )}
                     <div style={{ display: "flex", gap: 2, background: theme.bgCardAlt, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 2 }}>
                       {["1D", "1W", "1M", "3M", "1R", "YTD", "MAX"].map(r => (
                         <button key={r} onClick={() => setRange(r)} style={{
@@ -574,9 +695,19 @@ export default function StockPage({ stock, prices, changes, theme, watchlist, to
                   </div>
                 </div>
               )}
-              <div style={{ background: theme.bgPage, border: `1px solid ${theme.border}`, borderRadius: 4, padding: "8px 8px 4px" }}>
-                <LargeChart data={chartData} color={color} theme={theme} type={chartType} isIntraday={isIntraday} unit={stock.unit || "zł"} />
-              </div>
+              <LargeChart
+                data={chartData}
+                color={chartColor}
+                theme={theme}
+                type={chartType}
+                isIntraday={isIntraday}
+                unit={stock.unit || "zł"}
+                sma50Series={sma50Series}
+                sma200Series={sma200Series}
+                benchmarkData={wig20Benchmark}
+                benchmarkLabel="WIG20"
+                height={fullscreen ? 520 : undefined}
+              />
             </>,
             fullscreen ? { position: "fixed", inset: 0, zIndex: 5000, borderRadius: 0, overflow: "auto", marginBottom: 0 } : {}
           )}

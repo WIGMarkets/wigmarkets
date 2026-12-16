@@ -10,7 +10,7 @@ import Icon from "../edukacja/Icon.jsx";
 export default function Navbar({
   theme, darkMode, setDarkMode, watchlist, alerts, setAlerts,
   tab, setTab, setViewMode, prices, allInstruments,
-  drawerOpen: drawerOpenProp, setDrawerOpen: setDrawerOpenProp, onOpenMobileSearch,
+  drawerOpen: drawerOpenProp, setDrawerOpen: setDrawerOpenProp, onOpenMobileSearch, onOpenGlobalSearch,
 }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -80,6 +80,7 @@ export default function Navbar({
               navigate={navigate} watchlistSize={watchlist?.size ?? 0}
               showAlerts={showAlerts} setShowAlerts={setShowAlerts} alerts={alerts || []}
               setViewMode={handleSetViewMode}
+              onOpenSearch={onOpenGlobalSearch}
             />
           )}
 

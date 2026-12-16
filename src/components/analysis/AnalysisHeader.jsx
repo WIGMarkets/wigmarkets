@@ -24,7 +24,7 @@ export default function AnalysisHeader({ analysis, theme }) {
             fontSize: 12, color: theme.textMuted, textDecoration: "none",
             fontFamily: "var(--font-ui)", display: "inline-flex", alignItems: "center", gap: 4,
           }}
-          onMouseEnter={e => e.currentTarget.style.color = "#3b82f6"}
+          onMouseEnter={e => e.currentTarget.style.color = theme.accent}
           onMouseLeave={e => e.currentTarget.style.color = theme.textMuted}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
@@ -86,7 +86,7 @@ export default function AnalysisHeader({ analysis, theme }) {
         fontSize: 15, lineHeight: 1.65, color: theme.textSecondary,
         fontFamily: "var(--font-ui)", margin: "0 0 24px",
         padding: 16, background: theme.bgCardAlt || theme.bgElevated,
-        borderRadius: 10, borderLeft: "3px solid #3b82f6",
+        borderRadius: 4, borderLeft: `3px solid ${theme.accent}`,
       }}>
         {summary}
       </p>

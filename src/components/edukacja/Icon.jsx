@@ -442,6 +442,12 @@ const ICONS = {
       <line x1="5" y1="12" x2="19" y2="12" />
     </>
   ),
+  "line-chart": (
+    <>
+      <path d="M3 3v18h18" />
+      <path d="m19 9-5 5-4-4-3 3" />
+    </>
+  ),
 };
 
 export default function Icon({ name, size = 20, color, style, className }) {
