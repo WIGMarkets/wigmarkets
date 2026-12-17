@@ -1,6 +1,30 @@
 {
   "articles": [
     {
+      "title": "Bitcoin stabilny poniżej 45 tys. $ przed posiedzeniami banków centralnych",
+      "link": "https://pl.investing.com/news/cryptocurrency-news/bitcoin-stabilny-ponizej-45-tys--przed-posiedzeniami-bankow-centralnych-1691143",
+      "description": "",
+      "pubDate": "2026-12-17 03:46:26",
+      "source": "Investing.com PL",
+      "sourceColor": "#e67e22",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-17T03:46:26.000Z",
+      "dateFormatted": "17 grudnia 2026"
+    },
+    {
+      "title": "Develia ma warunkową umowę kupna terenów Stoczni Cesarskiej w Gdańsku",
+      "link": "https://www.bankier.pl/wiadomosc/Develia-ma-warunkowa-umowe-kupna-terenow-Stoczni-Cesarskiej-w-Gdansku-9246276.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
+      "description": "",
+      "pubDate": "Wed, 16 Dec 2026 23:08:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-16T22:08:00.000Z",
+      "dateFormatted": "16 grudnia 2026"
+    },
+    {
       "title": "\"Obniżyliśmy koszty poznawania ludzi\". Ekonomiści o pułapkach aplikacji randkowych",
       "link": "https://businessinsider.com.pl/technologie/tinder-odslania-nasze-slabosci-paraliz-decyzyjny/8bjjp0r",
       "description": "",
@@ -190,18 +214,6 @@
       "category": "finanse",
       "image": null,
       "dateISO": "2026-12-16T15:51:35.000Z",
-      "dateFormatted": "16 grudnia 2026"
-    },
-    {
-      "title": "Oferta Diagnostyki najkorzystniejsza w konkursie ofert na świadczenie usług laboratoryjnych",
-      "link": "https://www.bankier.pl/wiadomosc/Oferta-Diagnostyki-najkorzystniejsza-w-konkursie-ofert-na-swiadczenie-uslug-laboratoryjnych-9246065.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
-      "description": "",
-      "pubDate": "Wed, 16 Dec 2026 16:34:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "gielda",
-      "image": null,
-      "dateISO": "2026-12-16T15:34:00.000Z",
       "dateFormatted": "16 grudnia 2026"
     },
     {
@@ -769,18 +781,6 @@
       "dateFormatted": "9 grudnia 2026"
     },
     {
-      "title": "Bitcoin ogranicza wzrosty po tym, jak Fed zapowiada dwie podwyżki stóp w 2027 r.",
-      "link": "https://pl.investing.com/news/cryptocurrency-news/bitcoin-stabilizuje-sie-przy-47-tys--gamestop-sprzedal-wszystkie-swoje-btc-1681606",
-      "description": "",
-      "pubDate": "2026-12-09 03:14:37",
-      "source": "Investing.com PL",
-      "sourceColor": "#e67e22",
-      "category": "gielda",
-      "image": null,
-      "dateISO": "2026-12-09T03:14:37.000Z",
-      "dateFormatted": "9 grudnia 2026"
-    },
-    {
       "title": "Finlandia/ Prezydent: Ukraina nie powinna atakować rosyjskich statków na wodach międzynarodowych Bałtyku",
       "link": "https://www.bankier.pl/wiadomosc/Finlandia-Prezydent-Ukraina-nie-powinna-atakowac-rosyjskich-statkow-na-wodach-miedzynarodowych-Baltyku-9242068.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
@@ -1021,5 +1021,5 @@
       "dateFormatted": "7 grudnia 2026"
     }
   ],
-  "updatedAt": "2026-12-16T22:04:22.970Z"
+  "updatedAt": "2026-12-17T04:55:14.107Z"
 }
