@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-17",
+    "title": "Podsumowanie sesji GPW — 17 grudnia 2026",
+    "summary": "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 17 grudnia 2026 przyniosła przewagę popytu wśród największych spółek. Indeks WIG20 zanotował silny wzrost o +2,29% i zamknął notowania na poziomie 4010,28 pkt (+89,90 pkt). Szeroki indeks WIG osiągnął 153 577,05 pkt (+1,98%), mWIG40 wyniósł 10 713,98 pkt (+1,20%), a sWIG80 zamknął się na poziomie 29 883,82 pkt (+0,99%).",
+    "wig20": {
+      "value": 4010.28,
+      "changePct": 2.29
+    },
+    "wig": {
+      "value": 153577.05,
+      "changePct": 1.98
+    },
+    "mwig40": {
+      "value": 10713.98,
+      "changePct": 1.2
+    },
+    "swig80": {
+      "value": 29883.82,
+      "changePct": 0.99
+    },
+    "breadth": {
+      "advancing": 200,
+      "declining": 136,
+      "unchanged": 40,
+      "total": 376
+    },
+    "topGainer": {
+      "ticker": "LGL",
+      "name": "Luna Global SA",
+      "changePct": 44.21
+    },
+    "topLoser": {
+      "ticker": "GMT",
+      "name": "Genomtec SA",
+      "changePct": -9.27
+    }
+  },
+  {
     "date": "2026-12-16",
     "title": "Podsumowanie sesji GPW — 16 grudnia 2026",
     "summary": "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 16 grudnia 2026 przyniosła zrównoważony układ sił na głównym parkiecie. Indeks WIG20 zniżkował o 0,35% i notowany był (stan na 10:10 CET) na poziomie 3957,00 pkt (-13,86 pkt). Szeroki indeks WIG osiągnął 151 979,22 pkt (-0,51%), mWIG40 wyniósł 10 690,02 pkt (-1,18%), a sWIG80 wynosił (stan na 10:10 CET) 29 623,70 pkt (-0,37%).",

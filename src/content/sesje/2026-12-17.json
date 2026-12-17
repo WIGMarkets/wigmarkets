@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T20:38:54.999Z",
+  "title": "Podsumowanie sesji GPW — 17 grudnia 2026",
+  "metaTitle": "Podsumowanie sesji GPW 17.12.2026: WIG20 +2,29%, liderzy i obroty — WIGmarkets.pl",
+  "metaDescription": "Sesja GPW 17 grudnia 2026: WIG20 +2,29% (4010,28 pkt), mWIG40 +1,20%, sWIG80 +0,99%. Wzrosło 200 z 376 spółek.",
+  "indices": {
+    "WIG20": {
+      "value": 4010.28,
+      "changePct": 2.29,
+      "changePts": 89.9,
+      "prevClose": 3920.38,
+      "date": "2026-12-17"
+    },
+    "WIG": {
+      "value": 153577.05,
+      "changePct": 1.98,
+      "changePts": 2983.57,
+      "prevClose": 150593.48,
+      "date": "2026-12-17"
+    },
+    "mWIG40": {
+      "value": 10713.98,
+      "changePct": 1.2,
+      "changePts": 127.18,
+      "prevClose": 10586.8,
+      "date": "2026-12-17"
+    },
+    "sWIG80": {
+      "value": 29883.82,
+      "changePct": 0.99,
+      "changePts": 291.88,
+      "prevClose": 29591.94,
+      "date": "2026-12-17"
+    }
+  },
+  "breadth": {
+    "advancing": 200,
+    "declining": 136,
+    "unchanged": 40,
+    "total": 376,
+    "advancingPct": 53.2,
+    "decliningPct": 36.2
+  },
+  "sectors": {
+    "strongest": {
+      "name": "Motoryzacja",
+      "avgChangePct": 9.01,
+      "count": 5
+    },
+    "weakest": {
+      "name": "Rolnictwo",
+      "avgChangePct": -2.3,
+      "count": 6
+    },
+    "all": [
+      {
+        "name": "Motoryzacja",
+        "avgChangePct": 9.01,
+        "count": 5
+      },
+      {
+        "name": "E-commerce",
+        "avgChangePct": 2.98,
+        "count": 4
+      },
+      {
+        "name": "Ubezpieczenia",
+        "avgChangePct": 2,
+        "count": 1
+      },
+      {
+        "name": "Technologia",
+        "avgChangePct": 1.96,
+        "count": 44
+      },
+      {
+        "name": "Surowce",
+        "avgChangePct": 1.83,
+        "count": 7
+      },
+      {
+        "name": "Banki",
+        "avgChangePct": 1.65,
+        "count": 12
+      },
+      {
+        "name": "Energetyka",
+        "avgChangePct": 1.63,
+        "count": 19
+      },
+      {
+        "name": "Budownictwo",
+        "avgChangePct": 1.49,
+        "count": 27
+      },
+      {
+        "name": "Usługi",
+        "avgChangePct": 1.41,
+        "count": 3
+      },
+      {
+        "name": "Ekologia",
+        "avgChangePct": 1.06,
+        "count": 1
+      },
+      {
+        "name": "HR/Benefity",
+        "avgChangePct": 0.98,
+        "count": 2
+      },
+      {
+        "name": "Finanse",
+        "avgChangePct": 0.93,
+        "count": 39
+      },
+      {
+        "name": "Media",
+        "avgChangePct": 0.71,
+        "count": 12
+      },
+      {
+        "name": "Restauracje",
+        "avgChangePct": 0.62,
+        "count": 4
+      },
+      {
+        "name": "Turystyka",
+        "avgChangePct": 0.52,
+        "count": 3
+      },
+      {
+        "name": "Nieruchomości",
+        "avgChangePct": 0.5,
+        "count": 28
+      },
+      {
+        "name": "Przemysł",
+        "avgChangePct": 0.42,
+        "count": 48
+      },
+      {
+        "name": "Handel",
+        "avgChangePct": 0.23,
+        "count": 18
+      },
+      {
+        "name": "Obronność",
+        "avgChangePct": 0.13,
+        "count": 4
+      },
+      {
+        "name": "Transport",
+        "avgChangePct": 0.06,
+        "count": 5
+      },
+      {
+        "name": "Biotechnologia",
+        "avgChangePct": -0.04,
+        "count": 14
+      },
+      {
+        "name": "Chemia",
+        "avgChangePct": -0.06,
+        "count": 10
+      },
+      {
+        "name": "Telekomunikacja",
+        "avgChangePct": -0.18,
+        "count": 2
+      },
+      {
+        "name": "Gry",
+        "avgChangePct": -0.24,
+        "count": 23
+      },
+      {
+        "name": "Farmacja",
+        "avgChangePct": -0.36,
+        "count": 4
+      },
+      {
+        "name": "Medycyna",
+        "avgChangePct": -0.72,
+        "count": 12
+      },
+      {
+        "name": "Spożywczy",
+        "avgChangePct": -1.18,
+        "count": 14
+      },
+      {
+        "name": "FMCG",
+        "avgChangePct": -1.27,
+        "count": 4
+      },
+      {
+        "name": "AGD",
+        "avgChangePct": -1.81,
+        "count": 1
+      },
+      {
+        "name": "Rolnictwo",
+        "avgChangePct": -2.3,
+        "count": 6
+      }
+    ]
+  },
+  "topGainers": [
+    {
+      "ticker": "LGL",
+      "name": "Luna Global SA",
+      "sector": "Motoryzacja",
+      "index": "WIG",
+      "close": 0.14,
+      "changePct": 44.21,
+      "volume": 2092905,
+      "turnoverPln": 286728
+    },
+    {
+      "ticker": "WAS",
+      "name": "Wasko SA",
+      "sector": "Technologia",
+      "index": "WIG",
+      "close": 12.7,
+      "changePct": 15.45,
+      "volume": 725346,
+      "turnoverPln": 9211894
+    },
+    {
+      "ticker": "NTT",
+      "name": "NTT System",
+      "sector": "Technologia",
+      "index": "WIG",
+      "close": 21.8,
+      "changePct": 15.34,
+      "volume": 166104,
+      "turnoverPln": 3621067
+    },
+    {
+      "ticker": "ASM",
+      "name": "ASM Group SA",
+      "sector": "Przemysł",
+      "index": "WIG",
+      "close": 0.07,
+      "changePct": 9.35,
+      "volume": 713074,
+      "turnoverPln": 48346
+    },
+    {
+      "ticker": "COG",
+      "name": "Cognor Holding",
+      "sector": "Przemysł",
+      "index": "sWIG80",
+      "close": 4.52,
+      "changePct": 8.34,
+      "volume": 1605526,
+      "turnoverPln": 7256978
+    }
+  ],
+  "topLosers": [
+    {
+      "ticker": "GMT",
+      "name": "Genomtec SA",
+      "sector": "Medycyna",
+      "index": "WIG",
+      "close": 2.74,
+      "changePct": -9.27,
+      "volume": 293344,
+      "turnoverPln": 803763
+    },
+    {
+      "ticker": "VVD",
+      "name": "Vivid Games SA",
+      "sector": "Gry",
+      "index": "WIG",
+      "close": 0.28,
+      "changePct": -9.03,
+      "volume": 93988,
+      "turnoverPln": 26505
+    },
+    {
+      "ticker": "NVG",
+      "name": "Novavis Group SA",
+      "sector": "Finanse",
+      "index": "WIG",
+      "close": 0.45,
+      "changePct": -6.91,
+      "volume": 239387,
+      "turnoverPln": 108083
+    },
+    {
+      "ticker": "ASE",
+      "name": "Asseco South Eastern Europe",
+      "sector": "Technologia",
+      "index": "mWIG40",
+      "close": 72.1,
+      "changePct": -6.36,
+      "volume": 5962,
+      "turnoverPln": 429860
+    },
+    {
+      "ticker": "KSG",
+      "name": "KSG Agro SA",
+      "sector": "Rolnictwo",
+      "index": "WIG",
+      "close": 2.36,
+      "changePct": -5.22,
+      "volume": 26263,
+      "turnoverPln": 61981
+    }
+  ],
+  "topTurnover": [
+    {
+      "ticker": "ALE",
+      "name": "Allegro.eu",
+      "sector": "E-commerce",
+      "index": "WIG20",
+      "close": 71.74,
+      "changePct": 2.02,
+      "volume": 6462698,
+      "turnoverPln": 463633955
+    },
+    {
+      "ticker": "PKO",
+      "name": "PKO Bank Polski",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 102.5,
+      "changePct": 1.93,
+      "volume": 4314509,
+      "turnoverPln": 442237173
+    },
+    {
+      "ticker": "PKN",
+      "name": "PKN ORLEN",
+      "sector": "Energetyka",
+      "index": "WIG20",
+      "close": 121.74,
+      "changePct": 4.89,
+      "volume": 2758505,
+      "turnoverPln": 335820399
+    },
+    {
+      "ticker": "ZAB",
+      "name": "Żabka Group",
+      "sector": "Handel",
+      "index": "WIG20",
+      "close": 31.45,
+      "changePct": 0.1,
+      "volume": 8069521,
+      "turnoverPln": 253786435
+    },
+    {
+      "ticker": "PEO",
+      "name": "Bank Pekao",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 229.2,
+      "changePct": 2.23,
+      "volume": 1085648,
+      "turnoverPln": 248830522
+    }
+  ],
+  "totalTurnoverPln": 3422606131,
+  "commentary": [
+    "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 17 grudnia 2026 przyniosła przewagę popytu wśród największych spółek. Indeks WIG20 zanotował silny wzrost o +2,29% i zamknął notowania na poziomie 4010,28 pkt (+89,90 pkt). Szeroki indeks WIG osiągnął 153 577,05 pkt (+1,98%), mWIG40 wyniósł 10 713,98 pkt (+1,20%), a sWIG80 zamknął się na poziomie 29 883,82 pkt (+0,99%).",
+    "Szerokość rynku wśród 376 aktywnych spółek GPW wyniosła 200 spółek rosnących (53,2%) wobec 136 spółek spadkowych (36,2%) oraz 40 bez zmian kursu. W ujęciu branżowym najlepiej poradził sobie sektor Motoryzacja ze średnią zmianą +9,01%, natomiast najsłabiej wypadł sektor Rolnictwo (-2,30%). Łączna wartość obrotów na monitorowanych spółkach wyniosła 3,42 mld zł.",
+    "Liderem wzrostów wśród analizowanych walorów był Luna Global SA (LGL), którego kurs wzrósł o +44,21% do 0,14 zł. Na przeciwnym biegunie znalazł się Genomtec SA (GMT), tracąc 9,27% przy zamknięciu na 2,74 zł. Największą aktywność inwestorów przyciągnął Allegro.eu (ALE) z obrotem 463,6 mln zł i zmianą +2,02%."
+  ],
+  "faq": [
+    {
+      "question": "Jak zakończyła się sesja GPW w dniu 17 grudnia 2026?",
+      "answer": "W dniu 17 grudnia 2026 indeks WIG20 zamknął się na poziomie 4010,28 pkt (+2,29%), szeroki WIG osiągnął 153 577,05 pkt (+1,98%), mWIG40 wyniósł 10 713,98 pkt (+1,20%), a sWIG80 29 883,82 pkt (+0,99%)."
+    },
+    {
+      "question": "Które spółki GPW najbardziej wzrosły i spadły na dzisiejszej sesji?",
+      "answer": "Największe wzrosty zanotowały: Luna Global SA (LGL: +44,21%), Wasko SA (WAS: +15,45%), NTT System (NTT: +15,34%). Najmocniej spadły: Genomtec SA (GMT: -9,27%), Vivid Games SA (VVD: -9,03%), Novavis Group SA (NVG: -6,91%)."
+    },
+    {
+      "question": "Jakie spółki miały najwyższe obroty na GPW?",
+      "answer": "Liderami obrotów na sesji 17.12.2026 były: Allegro.eu (ALE: 463,6 mln zł), PKO Bank Polski (PKO: 442,2 mln zł), PKN ORLEN (PKN: 335,8 mln zł). Łączny obrót monitorowanych spółek wyniósł 3,42 mld zł."
+    },
+    {
+      "question": "Jaka była szerokość rynku na warszawskiej giełdzie?",
+      "answer": "Spośród 376 aktywnych spółek GPW na plusie zakończyło 200 (53,2%), spadło 136 (36,2%), a 40 nie zmieniło kursu. Najsilniejszym sektorem był Motoryzacja (+9,01%), a najsłabszym Rolnictwo (-2,30%)."
+    }
+  ],
+  "socialPost": "GPW 17.12.2026: WIG20 +2,29% (4010 pkt), mWIG40 +1,20%, sWIG80 +0,99%. Szerokość: 200↑ / 136↓. Lider: $LGL +44,21%, spadek: $GMT -9,27%. Obrót: $ALE (463,6 mln zł). Pełny raport: https://wigmarkets.pl/podsumowanie-sesji/2026-12-17"
+}
