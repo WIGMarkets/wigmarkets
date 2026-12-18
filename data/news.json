@@ -1,6 +1,18 @@
 {
   "articles": [
     {
+      "title": "Bitcoin poniżej 45 tys. $, kryptowaluty notują tygodniowe straty",
+      "link": "https://pl.investing.com/news/cryptocurrency-news/bitcoin-ponizej-45-tys--kryptowaluty-notuja-tygodniowe-straty-1692416",
+      "description": "",
+      "pubDate": "2026-12-18 02:53:52",
+      "source": "Investing.com PL",
+      "sourceColor": "#e67e22",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-18T02:53:52.000Z",
+      "dateFormatted": "18 grudnia 2026"
+    },
+    {
       "title": "URE zatwierdził nową taryfę na dystrybucję dla PSG; od '27 spadek stawek o ok. 3,3 proc.",
       "link": "https://www.bankier.pl/wiadomosc/URE-zatwierdzil-nowa-taryfe-na-dystrybucje-dla-PSG-od-27-spadek-stawek-o-ok-3-3-proc-9247054.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
       "description": "",
@@ -25,8 +37,8 @@
       "dateFormatted": "17 grudnia 2026"
     },
     {
-      "title": "Syn2bio spodziewa się wyników analizy pośredniej badania kardioznacznika w Europie na przełomie '26 i '27",
-      "link": "https://www.bankier.pl/wiadomosc/Syn2bio-spodziewa-sie-wynikow-analizy-posredniej-badania-kardioznacznika-w-Europie-na-przelomie-26-i-27-9247046.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
+      "title": "Captor Therapeutics zawarł umowę o współpracy badawczej z Isomorphic Labs; otrzyma 12 mln USD opłaty wstępnej",
+      "link": "https://www.bankier.pl/wiadomosc/Captor-Therapeutics-zawarl-umowe-o-wspolpracy-badawczej-z-Isomorphic-Labs-otrzyma-12-mln-USD-oplaty-wstepnej-9247045.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
       "description": "",
       "pubDate": "Thu, 17 Dec 2026 23:26:00 +0100",
       "source": "Bankier.pl",
@@ -37,8 +49,8 @@
       "dateFormatted": "17 grudnia 2026"
     },
     {
-      "title": "Captor Therapeutics zawarł umowę o współpracy badawczej z Isomorphic Labs; otrzyma 12 mln USD opłaty wstępnej",
-      "link": "https://www.bankier.pl/wiadomosc/Captor-Therapeutics-zawarl-umowe-o-wspolpracy-badawczej-z-Isomorphic-Labs-otrzyma-12-mln-USD-oplaty-wstepnej-9247045.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
+      "title": "Syn2bio spodziewa się wyników analizy pośredniej badania kardioznacznika w Europie na przełomie '26 i '27",
+      "link": "https://www.bankier.pl/wiadomosc/Syn2bio-spodziewa-sie-wynikow-analizy-posredniej-badania-kardioznacznika-w-Europie-na-przelomie-26-i-27-9247046.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
       "description": "",
       "pubDate": "Thu, 17 Dec 2026 23:26:00 +0100",
       "source": "Bankier.pl",
@@ -466,18 +478,6 @@
       "category": "gielda",
       "image": null,
       "dateISO": "2026-12-11T17:11:10.000Z",
-      "dateFormatted": "11 grudnia 2026"
-    },
-    {
-      "title": "Kurs EOS traci 11%, w bessie",
-      "link": "https://pl.investing.com/news/cryptocurrency-news/kurs-eos-traci-11-w-bessie-1685099",
-      "description": "",
-      "pubDate": "2026-12-11 07:03:08",
-      "source": "Investing.com PL",
-      "sourceColor": "#e67e22",
-      "category": "gielda",
-      "image": null,
-      "dateISO": "2026-12-11T07:03:08.000Z",
       "dateFormatted": "11 grudnia 2026"
     },
     {
@@ -937,5 +937,5 @@
       "dateFormatted": "4 grudnia 2026"
     }
   ],
-  "updatedAt": "2026-12-17T23:22:22.965Z"
+  "updatedAt": "2026-12-18T04:16:44.628Z"
 }
