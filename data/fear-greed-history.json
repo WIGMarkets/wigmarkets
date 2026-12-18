@@ -25576,5 +25576,103 @@
     ],
     "indicatorsUsed": 7,
     "updatedAt": "2026-12-17T21:53:55.725Z"
+  },
+  {
+    "date": "2026-12-18",
+    "value": 52,
+    "label": "Neutralny",
+    "color": "#ca8a04",
+    "indicators": [
+      {
+        "name": "Momentum rynku",
+        "value": 52,
+        "label": "Neutralny",
+        "description": "Porównuje kurs indeksu WIG20TR (ETFBW20TR) do średniej 125-sesyjnej. Odchylenie: +0.62%.",
+        "weight": 0.2,
+        "details": {
+          "wig20": 84,
+          "sma125": 83.49,
+          "deviation": 0.62,
+          "benchmark": "WIG20TR"
+        }
+      },
+      {
+        "name": "Szerokość rynku",
+        "value": 47,
+        "label": "Neutralny",
+        "description": "Odsetek spółek WIG140 notowanych powyżej średniej 50-sesyjnej. Obecnie 65 z 138 spółek (47.1%).",
+        "weight": 0.2,
+        "details": {
+          "above": 65,
+          "total": 138,
+          "pct": 47.1
+        }
+      },
+      {
+        "name": "Zmienność rynku",
+        "value": 38,
+        "label": "Strach",
+        "description": "Zmienność 20-sesyjna WIG20TR względem średniej rocznej (z korektą kierunku trendu). Bieżąca: 27.6%, roczna: 19.8%.",
+        "weight": 0.15,
+        "details": {
+          "vol20d": 27.63,
+          "volYear": 19.8,
+          "ratio": 1.4
+        }
+      },
+      {
+        "name": "Nowe szczyty vs dołki",
+        "value": 54,
+        "label": "Neutralny",
+        "description": "Relacja spółek WIG140 blisko 52-tygodniowych maksimów do tych blisko minimów (±5%). Obecnie 17 blisko szczytów i 14 blisko dołków.",
+        "weight": 0.15,
+        "details": {
+          "highs": 17,
+          "lows": 14,
+          "total": 138
+        }
+      },
+      {
+        "name": "Siła wolumenu",
+        "value": 61,
+        "label": "Chciwość",
+        "description": "Udział wartości obrotu (PLN) w sesjach wzrostowych względem łącznego obrotu WIG140 (30 sesji). Udział popytu: 53.4%.",
+        "weight": 0.1,
+        "details": {
+          "upTurnover": 43167862095,
+          "downTurnover": 37663724205,
+          "upShare": 53.4,
+          "ratio": 1.15
+        }
+      },
+      {
+        "name": "Małe vs duże spółki",
+        "value": 80,
+        "label": "Skrajna chciwość",
+        "description": "Relatywna siła małych spółek (sWIG80TR) względem blue chipów (WIG20TR) w ostatnich 20 sesjach. sWIG80TR: +6.9%, WIG20TR: +0.9%.",
+        "weight": 0.1,
+        "details": {
+          "swig": 6.89,
+          "wig20": 0.91,
+          "diff": 5.98
+        }
+      },
+      {
+        "name": "Popyt na bezpieczne aktywa",
+        "value": 44,
+        "label": "Strach",
+        "description": "Porównanie stopy zwrotu WIG20TR (20 sesji) do koszyka bezpiecznych przystani w PLN (50% obligacje skarbowe TBSP + 50% złoto w PLN). WIG20TR: +0.9%, Safe Haven: +2.2%.",
+        "weight": 0.1,
+        "details": {
+          "wig20": 0.91,
+          "safe": 2.16,
+          "bonds": 1.38,
+          "goldPln": 2.93,
+          "diff": -1.25
+        }
+      }
+    ],
+    "indicatorsUsed": 7,
+    "updatedAt": "2026-12-18T21:43:18.673Z"
   }
 ]
