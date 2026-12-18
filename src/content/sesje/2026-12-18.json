@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T20:38:12.563Z",
+  "title": "Podsumowanie sesji GPW — 18 grudnia 2026",
+  "metaTitle": "Podsumowanie sesji GPW 18.12.2026: WIG20 +0,78%, liderzy i obroty — WIGmarkets.pl",
+  "metaDescription": "Sesja GPW 18 grudnia 2026: WIG20 +0,78% (4041,70 pkt), mWIG40 +0,29%, sWIG80 -0,14%. Wzrosło 151 z 370 spółek.",
+  "indices": {
+    "WIG20": {
+      "value": 4041.7,
+      "changePct": 0.78,
+      "changePts": 31.42,
+      "prevClose": 4010.28,
+      "date": "2026-12-18"
+    },
+    "WIG": {
+      "value": 154537.84,
+      "changePct": 0.63,
+      "changePts": 960.79,
+      "prevClose": 153577.05,
+      "date": "2026-12-18"
+    },
+    "mWIG40": {
+      "value": 10745.57,
+      "changePct": 0.29,
+      "changePts": 31.59,
+      "prevClose": 10713.98,
+      "date": "2026-12-18"
+    },
+    "sWIG80": {
+      "value": 29840.87,
+      "changePct": -0.14,
+      "changePts": -42.95,
+      "prevClose": 29883.82,
+      "date": "2026-12-18"
+    }
+  },
+  "breadth": {
+    "advancing": 151,
+    "declining": 187,
+    "unchanged": 32,
+    "total": 370,
+    "advancingPct": 40.8,
+    "decliningPct": 50.5
+  },
+  "sectors": {
+    "strongest": {
+      "name": "Surowce",
+      "avgChangePct": 5.22,
+      "count": 6
+    },
+    "weakest": {
+      "name": "Turystyka",
+      "avgChangePct": -4.59,
+      "count": 3
+    },
+    "all": [
+      {
+        "name": "Surowce",
+        "avgChangePct": 5.22,
+        "count": 6
+      },
+      {
+        "name": "Usługi",
+        "avgChangePct": 1.59,
+        "count": 3
+      },
+      {
+        "name": "Obronność",
+        "avgChangePct": 1.51,
+        "count": 4
+      },
+      {
+        "name": "Biotechnologia",
+        "avgChangePct": 0.79,
+        "count": 14
+      },
+      {
+        "name": "Banki",
+        "avgChangePct": 0.77,
+        "count": 11
+      },
+      {
+        "name": "Telekomunikacja",
+        "avgChangePct": 0.46,
+        "count": 2
+      },
+      {
+        "name": "Budownictwo",
+        "avgChangePct": 0.45,
+        "count": 28
+      },
+      {
+        "name": "Nieruchomości",
+        "avgChangePct": 0.41,
+        "count": 26
+      },
+      {
+        "name": "Ubezpieczenia",
+        "avgChangePct": 0.4,
+        "count": 1
+      },
+      {
+        "name": "Transport",
+        "avgChangePct": 0.35,
+        "count": 5
+      },
+      {
+        "name": "Chemia",
+        "avgChangePct": 0.31,
+        "count": 10
+      },
+      {
+        "name": "FMCG",
+        "avgChangePct": 0.3,
+        "count": 4
+      },
+      {
+        "name": "Technologia",
+        "avgChangePct": 0.22,
+        "count": 43
+      },
+      {
+        "name": "HR/Benefity",
+        "avgChangePct": 0.18,
+        "count": 2
+      },
+      {
+        "name": "Przemysł",
+        "avgChangePct": -0.1,
+        "count": 46
+      },
+      {
+        "name": "Media",
+        "avgChangePct": -0.14,
+        "count": 11
+      },
+      {
+        "name": "Handel",
+        "avgChangePct": -0.19,
+        "count": 18
+      },
+      {
+        "name": "Ekologia",
+        "avgChangePct": -0.42,
+        "count": 1
+      },
+      {
+        "name": "E-commerce",
+        "avgChangePct": -0.54,
+        "count": 4
+      },
+      {
+        "name": "Finanse",
+        "avgChangePct": -0.6,
+        "count": 39
+      },
+      {
+        "name": "Farmacja",
+        "avgChangePct": -0.6,
+        "count": 4
+      },
+      {
+        "name": "AGD",
+        "avgChangePct": -0.61,
+        "count": 1
+      },
+      {
+        "name": "Gry",
+        "avgChangePct": -0.72,
+        "count": 24
+      },
+      {
+        "name": "Medycyna",
+        "avgChangePct": -0.73,
+        "count": 12
+      },
+      {
+        "name": "Energetyka",
+        "avgChangePct": -0.83,
+        "count": 19
+      },
+      {
+        "name": "Rolnictwo",
+        "avgChangePct": -1.02,
+        "count": 6
+      },
+      {
+        "name": "Spożywczy",
+        "avgChangePct": -1.29,
+        "count": 14
+      },
+      {
+        "name": "Restauracje",
+        "avgChangePct": -2.72,
+        "count": 4
+      },
+      {
+        "name": "Motoryzacja",
+        "avgChangePct": -4.2,
+        "count": 5
+      },
+      {
+        "name": "Turystyka",
+        "avgChangePct": -4.59,
+        "count": 3
+      }
+    ]
+  },
+  "topGainers": [
+    {
+      "ticker": "BMC",
+      "name": "Bumech SA",
+      "sector": "Surowce",
+      "index": "WIG",
+      "close": 6.87,
+      "changePct": 24.8,
+      "volume": 1171291,
+      "turnoverPln": 8046769
+    },
+    {
+      "ticker": "CTX",
+      "name": "Captor Therapeutics",
+      "sector": "Biotechnologia",
+      "index": "sWIG80",
+      "close": 54,
+      "changePct": 16.38,
+      "volume": 54827,
+      "turnoverPln": 2960658
+    },
+    {
+      "ticker": "BDF",
+      "name": "Bumech Defense Partners",
+      "sector": "Obronność",
+      "index": "WIG",
+      "close": 3.8,
+      "changePct": 11.11,
+      "volume": 551027,
+      "turnoverPln": 2093903
+    },
+    {
+      "ticker": "LBT",
+      "name": "Libet SA",
+      "sector": "Budownictwo",
+      "index": "WIG",
+      "close": 1.72,
+      "changePct": 9.55,
+      "volume": 720876,
+      "turnoverPln": 1239907
+    },
+    {
+      "ticker": "ATD",
+      "name": "Atende SA",
+      "sector": "Technologia",
+      "index": "WIG",
+      "close": 4.86,
+      "changePct": 8.24,
+      "volume": 99829,
+      "turnoverPln": 485169
+    }
+  ],
+  "topLosers": [
+    {
+      "ticker": "LGL",
+      "name": "Luna Global SA",
+      "sector": "Motoryzacja",
+      "index": "WIG",
+      "close": 0.1,
+      "changePct": -24.09,
+      "volume": 899666,
+      "turnoverPln": 93565
+    },
+    {
+      "ticker": "MCR",
+      "name": "Mercor SA",
+      "sector": "Przemysł",
+      "index": "WIG",
+      "close": 11.4,
+      "changePct": -11.63,
+      "volume": 23625,
+      "turnoverPln": 269325
+    },
+    {
+      "ticker": "PGM",
+      "name": "PMPG Polskie Media SA",
+      "sector": "Media",
+      "index": "WIG",
+      "close": 1.8,
+      "changePct": -8.16,
+      "volume": 14842,
+      "turnoverPln": 26716
+    },
+    {
+      "ticker": "WEN",
+      "name": "Wise Energy SA",
+      "sector": "Finanse",
+      "index": "WIG",
+      "close": 37,
+      "changePct": -6.8,
+      "volume": 458,
+      "turnoverPln": 16946
+    },
+    {
+      "ticker": "TAR",
+      "name": "Tarczynski SA",
+      "sector": "Spożywczy",
+      "index": "sWIG80",
+      "close": 93,
+      "changePct": -6.06,
+      "volume": 2545,
+      "turnoverPln": 236685
+    }
+  ],
+  "topTurnover": [
+    {
+      "ticker": "PKO",
+      "name": "PKO Bank Polski",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 103.76,
+      "changePct": 1.23,
+      "volume": 7472998,
+      "turnoverPln": 775398272
+    },
+    {
+      "ticker": "PKN",
+      "name": "PKN ORLEN",
+      "sector": "Energetyka",
+      "index": "WIG20",
+      "close": 123.64,
+      "changePct": 1.56,
+      "volume": 5486293,
+      "turnoverPln": 678325267
+    },
+    {
+      "ticker": "ALE",
+      "name": "Allegro.eu",
+      "sector": "E-commerce",
+      "index": "WIG20",
+      "close": 72.66,
+      "changePct": 1.28,
+      "volume": 8410811,
+      "turnoverPln": 611129527
+    },
+    {
+      "ticker": "PEO",
+      "name": "Bank Pekao",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 231.8,
+      "changePct": 1.13,
+      "volume": 1900061,
+      "turnoverPln": 440434140
+    },
+    {
+      "ticker": "PZU",
+      "name": "PZU SA",
+      "sector": "Ubezpieczenia",
+      "index": "WIG20",
+      "close": 65.5,
+      "changePct": 0.4,
+      "volume": 5038240,
+      "turnoverPln": 330004720
+    }
+  ],
+  "totalTurnoverPln": 5660242537,
+  "commentary": [
+    "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 18 grudnia 2026 przyniosła przewagę popytu wśród największych spółek. Indeks WIG20 zakończył dzień wyraźnym wzrostem o +0,78% i zamknął notowania na poziomie 4041,70 pkt (+31,42 pkt). Szeroki indeks WIG osiągnął 154 537,84 pkt (+0,63%), mWIG40 wyniósł 10 745,57 pkt (+0,29%), a sWIG80 zamknął się na poziomie 29 840,87 pkt (-0,14%).",
+    "Szerokość rynku wśród 370 aktywnych spółek GPW wyniosła 151 spółek rosnących (40,8%) wobec 187 spółek spadkowych (50,5%) oraz 32 bez zmian kursu. W ujęciu branżowym najlepiej poradził sobie sektor Surowce ze średnią zmianą +5,22%, natomiast najsłabiej wypadł sektor Turystyka (-4,59%). Łączna wartość obrotów na monitorowanych spółkach wyniosła 5,66 mld zł.",
+    "Liderem wzrostów wśród analizowanych walorów był Bumech SA (BMC), którego kurs wzrósł o +24,80% do 6,87 zł. Na przeciwnym biegunie znalazł się Luna Global SA (LGL), tracąc 24,09% przy zamknięciu na 0,10 zł. Największą aktywność inwestorów przyciągnął PKO Bank Polski (PKO) z obrotem 775,4 mln zł i zmianą +1,23%."
+  ],
+  "faq": [
+    {
+      "question": "Jak zakończyła się sesja GPW w dniu 18 grudnia 2026?",
+      "answer": "W dniu 18 grudnia 2026 indeks WIG20 zamknął się na poziomie 4041,70 pkt (+0,78%), szeroki WIG osiągnął 154 537,84 pkt (+0,63%), mWIG40 wyniósł 10 745,57 pkt (+0,29%), a sWIG80 29 840,87 pkt (-0,14%)."
+    },
+    {
+      "question": "Które spółki GPW najbardziej wzrosły i spadły na dzisiejszej sesji?",
+      "answer": "Największe wzrosty zanotowały: Bumech SA (BMC: +24,80%), Captor Therapeutics (CTX: +16,38%), Bumech Defense Partners (BDF: +11,11%). Najmocniej spadły: Luna Global SA (LGL: -24,09%), Mercor SA (MCR: -11,63%), PMPG Polskie Media SA (PGM: -8,16%)."
+    },
+    {
+      "question": "Jakie spółki miały najwyższe obroty na GPW?",
+      "answer": "Liderami obrotów na sesji 18.12.2026 były: PKO Bank Polski (PKO: 775,4 mln zł), PKN ORLEN (PKN: 678,3 mln zł), Allegro.eu (ALE: 611,1 mln zł). Łączny obrót monitorowanych spółek wyniósł 5,66 mld zł."
+    },
+    {
+      "question": "Jaka była szerokość rynku na warszawskiej giełdzie?",
+      "answer": "Spośród 370 aktywnych spółek GPW na plusie zakończyło 151 (40,8%), spadło 187 (50,5%), a 32 nie zmieniło kursu. Najsilniejszym sektorem był Surowce (+5,22%), a najsłabszym Turystyka (-4,59%)."
+    }
+  ],
+  "socialPost": "GPW 18.12.2026: WIG20 +0,78% (4042 pkt), mWIG40 +0,29%, sWIG80 -0,14%. Szerokość: 151↑ / 187↓. Lider: $BMC +24,80%, spadek: $LGL -24,09%. Obrót: $PKO (775,4 mln zł). Pełny raport: https://wigmarkets.pl/podsumowanie-sesji/2026-12-18"
+}
