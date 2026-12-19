@@ -1,6 +1,18 @@
 {
   "articles": [
     {
+      "title": "Ethereum 10% w górę, podczas hossy",
+      "link": "https://pl.investing.com/news/cryptocurrency-news/ethereum-10-w-gore-podczas-hossy-1693445",
+      "description": "",
+      "pubDate": "2026-12-19 02:05:08",
+      "source": "Investing.com PL",
+      "sourceColor": "#e67e22",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-19T02:05:08.000Z",
+      "dateFormatted": "19 grudnia 2026"
+    },
+    {
       "title": "Wysłał 115 CV bez rezultatu. \"Teraz zarabiam 27 tys. euro miesięcznie\"",
       "link": "https://businessinsider.com.pl/praca/wyslal-115-cv-bez-rezultatu-teraz-zarabiam-27-tys-euro-miesiecznie/kw8kt61",
       "description": "",
@@ -467,18 +479,6 @@
       "image": null,
       "dateISO": "2026-12-13T05:59:43.000Z",
       "dateFormatted": "13 grudnia 2026"
-    },
-    {
-      "title": "Litecoin 10% w górę, na rynku byka",
-      "link": "https://pl.investing.com/news/cryptocurrency-news/litecoin-10-w-gore-na-rynku-byka-1686082",
-      "description": "",
-      "pubDate": "2026-12-11 17:11:10",
-      "source": "Investing.com PL",
-      "sourceColor": "#e67e22",
-      "category": "gielda",
-      "image": null,
-      "dateISO": "2026-12-11T17:11:10.000Z",
-      "dateFormatted": "11 grudnia 2026"
     },
     {
       "title": "Wiceszef MON o „wojskowym Schengen”: to jedna z największych zmian dla bezpieczeństwa Polski od lat",
@@ -961,5 +961,5 @@
       "dateFormatted": "7 grudnia 2026"
     }
   ],
-  "updatedAt": "2026-12-18T23:23:35.276Z"
+  "updatedAt": "2026-12-19T04:12:00.795Z"
 }
