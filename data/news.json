@@ -1,6 +1,30 @@
 {
   "articles": [
     {
+      "title": "Bitcoin utrzymuje się powyżej 46 tys. $, odpływy z ETF ciążą rynkowi",
+      "link": "https://pl.investing.com/news/cryptocurrency-news/bitcoin-utrzymuje-sie-powyzej-46-tys--etf-pod-presja-1693628",
+      "description": "",
+      "pubDate": "2026-12-20 05:48:01",
+      "source": "Investing.com PL",
+      "sourceColor": "#e67e22",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-20T05:48:01.000Z",
+      "dateFormatted": "20 grudnia 2026"
+    },
+    {
+      "title": "Świąteczna gorączka i włoski strajk. Zakupy w sklepach dużych sieci mogą być utrudnione",
+      "link": "https://businessinsider.com.pl/finanse/handel/strajk-wloski-w-handlu-przed-bozym-narodzeniem-co-czeka-kupujacych/rzbp9ry",
+      "description": "",
+      "pubDate": "Sun, 20 Dec 2026 05:45:00 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-20T05:45:00.000Z",
+      "dateFormatted": "20 grudnia 2026"
+    },
+    {
       "title": "Pacjenci mogą mieć problem z zakupem leków na receptę. Jest awaria",
       "link": "https://businessinsider.com.pl/technologie/nowe-technologie/awaria-e-recept-pacjenci-maja-problemy-z-wykupieniem-lekow/w076lg4",
       "description": "",
@@ -277,18 +301,6 @@
       "dateFormatted": "18 grudnia 2026"
     },
     {
-      "title": "Światowe rezerwy złota. Jest ranking za 2026 rok. Oto miejsce Polski",
-      "link": "https://businessinsider.com.pl/gielda/surowce/swiatowe-rezerwy-zlota-jest-ranking-za-2026-rok-oto-miejsce-polski/0yy6st5",
-      "description": "",
-      "pubDate": "Fri, 18 Dec 2026 18:25:59 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-18T18:25:59.000Z",
-      "dateFormatted": "18 grudnia 2026"
-    },
-    {
       "title": "Synthaverse sfinalizowało główne działania w ramach procesu refinansowania zadłużenia",
       "link": "https://www.bankier.pl/wiadomosc/Synthaverse-sfinalizowalo-glowne-dzialania-w-ramach-procesu-refinansowania-zadluzenia-9247684.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
       "description": "",
@@ -469,16 +481,52 @@
       "dateFormatted": "15 grudnia 2026"
     },
     {
-      "title": "Bitcoin spada ponad 4%, poniżej 46 tys. $, obawy o stopy i bezpieczeństwo",
-      "link": "https://pl.investing.com/news/cryptocurrency-news/bitcoin-zatrzymuje-sie-przy-47-tys--w-obliczu-obaw-o-stopy-i-bezpieczenstwo-1686611",
+      "title": "Kraków/ Państwo sfinansuje kampus Akademii Muzycznej im. Krzysztofa Pendereckiego",
+      "link": "https://www.bankier.pl/wiadomosc/Krakow-Panstwo-sfinansuje-kampus-Akademii-Muzycznej-im-Krzysztofa-Pendereckiego-9242923.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
-      "pubDate": "2026-12-14 03:04:41",
-      "source": "Investing.com PL",
-      "sourceColor": "#e67e22",
-      "category": "gielda",
+      "pubDate": "Thu, 10 Dec 2026 12:41:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
       "image": null,
-      "dateISO": "2026-12-14T03:04:41.000Z",
-      "dateFormatted": "14 grudnia 2026"
+      "dateISO": "2026-12-10T11:41:00.000Z",
+      "dateFormatted": "10 grudnia 2026"
+    },
+    {
+      "title": "Krajewski: Polska podpisała z Chinami umowę ws. eksportu pasz drobiowych",
+      "link": "https://www.bankier.pl/wiadomosc/Krajewski-Polska-podpisala-z-Chinami-umowe-ws-eksportu-pasz-drobiowych-9242924.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 10 Dec 2026 12:41:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-10T11:41:00.000Z",
+      "dateFormatted": "10 grudnia 2026"
+    },
+    {
+      "title": "Policja zatrzymała kolejnego nastoletniego obywatela Ukrainy podejrzewanego o dywersję",
+      "link": "https://www.bankier.pl/wiadomosc/Policja-zatrzymala-kolejnego-nastoletniego-obywatela-Ukrainy-podejrzewanego-o-dywersje-9242922.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 10 Dec 2026 12:35:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-10T11:35:00.000Z",
+      "dateFormatted": "10 grudnia 2026"
+    },
+    {
+      "title": "Lubuskie/ 29- i 50-latek aresztowani pod zarzutem rozboju na seniorce ze Słubic",
+      "link": "https://www.bankier.pl/wiadomosc/Lubuskie-29-i-50-latek-aresztowani-pod-zarzutem-rozboju-na-seniorce-ze-Slubic-9242917.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 10 Dec 2026 12:32:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-10T11:32:00.000Z",
+      "dateFormatted": "10 grudnia 2026"
     },
     {
       "title": "Noble Securities podniósł rekomendacje CD Projektu do \"kupuj\"",
@@ -517,15 +565,15 @@
       "dateFormatted": "10 grudnia 2026"
     },
     {
-      "title": "Minister Energii: w piątek litr benzyny 95 ma kosztować nie więcej niż 5,94 zł, benzyny 98 – 6,53 zł, a diesla - 6,99 zł. (PAP)",
-      "link": "https://www.bankier.pl/wiadomosc/Minister-Energii-w-piatek-litr-benzyny-95-ma-kosztowac-nie-wiecej-niz-5-94-zl-benzyny-98-6-53-zl-a-diesla-6-99-zl-PAP-9242913.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "title": "HYDROTOR: Uchwały Nadzwyczajnego Walnego Zgromadzenia Akcjonariuszy PHS Hydrotor SA z dnia 10 grudnia 2026 r.",
+      "link": "https://www.bankier.pl/wiadomosc/HYDROTOR-Uchwaly-Nadzwyczajnego-Walnego-Zgromadzenia-Akcjonariuszy-PHS-Hydrotor-SA-z-dnia-10-grudnia-2026-r-9242919.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
-      "pubDate": "Thu, 10 Dec 2026 12:27:00 +0100",
+      "pubDate": "Thu, 10 Dec 2026 12:28:00 +0100",
       "source": "Bankier.pl",
       "sourceColor": "#e74c3c",
       "category": "wiadomosci",
       "image": null,
-      "dateISO": "2026-12-10T11:27:00.000Z",
+      "dateISO": "2026-12-10T11:28:00.000Z",
       "dateFormatted": "10 grudnia 2026"
     },
     {
@@ -538,30 +586,6 @@
       "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-10T11:24:00.000Z",
-      "dateFormatted": "10 grudnia 2026"
-    },
-    {
-      "title": "Katowice/ Robbie Williams gwiazdą sylwestra pod Spodkiem, wystąpią też m.in. Vondráčková i Rodowicz",
-      "link": "https://www.bankier.pl/wiadomosc/Katowice-Robbie-Williams-gwiazda-sylwestra-pod-Spodkiem-wystapia-tez-m-in-Vondrackova-i-Rodowicz-9242911.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 10 Dec 2026 12:22:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-10T11:22:00.000Z",
-      "dateFormatted": "10 grudnia 2026"
-    },
-    {
-      "title": "PKO BP BANKOWY OFE wartość jednostki rozrachunkowej",
-      "link": "https://www.bankier.pl/wiadomosc/PKO-BP-BANKOWY-OFE-wartosc-jednostki-rozrachunkowej-9242910.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 10 Dec 2026 12:20:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-10T11:20:00.000Z",
       "dateFormatted": "10 grudnia 2026"
     },
     {
@@ -601,18 +625,6 @@
       "dateFormatted": "10 grudnia 2026"
     },
     {
-      "title": "VIENNA OFE wartość jednostki rozrachunkowej",
-      "link": "https://www.bankier.pl/wiadomosc/VIENNA-OFE-wartosc-jednostki-rozrachunkowej-9242900.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 10 Dec 2026 12:13:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-10T11:13:00.000Z",
-      "dateFormatted": "10 grudnia 2026"
-    },
-    {
       "title": "SOPHARMA AD (329/2026) Notification from \"Industrial Holding - Doverie\" EAD in accordance with Regulation 596/2014 for transactions with shares of \"Sopharma\" AD on 09.12.2026",
       "link": "https://www.bankier.pl/wiadomosc/SOPHARMA-AD-329-2026-Notification-from-Industrial-Holding-Doverie-EAD-in-accordance-with-Regulation-596-2014-for-transactions-with-shares-of-Sopharma-AD-on-09-12-2026-9242898.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
@@ -637,18 +649,6 @@
       "dateFormatted": "10 grudnia 2026"
     },
     {
-      "title": "KGL S.A.: Powołanie osób nadzorujących na nową kadencję",
-      "link": "https://www.bankier.pl/wiadomosc/KGL-S-A-Powolanie-osob-nadzorujacych-na-nowa-kadencje-9242902.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 10 Dec 2026 12:10:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-10T11:10:00.000Z",
-      "dateFormatted": "10 grudnia 2026"
-    },
-    {
       "title": "NOVINA S.A.: Nawiązanie współpracy z Expander Advisors sp. z o.o. w zakresie dystrybucji pożyczek hipotecznych NOVINA POZYCZKIHIPOTECZNE.EU S.A.",
       "link": "https://www.bankier.pl/wiadomosc/NOVINA-S-A-Nawiazanie-wspolpracy-z-Expander-Advisors-sp-z-o-o-w-zakresie-dystrybucji-pozyczek-hipotecznych-NOVINA-POZYCZKIHIPOTECZNE-EU-S-A-9242895.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
@@ -658,18 +658,6 @@
       "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-10T11:08:00.000Z",
-      "dateFormatted": "10 grudnia 2026"
-    },
-    {
-      "title": "Scenariusz podwyżki stóp w I kw. ’27, nawet w styczniu, bardzo prawdopodobny – Masłowska, RPP (wywiad)",
-      "link": "https://www.bankier.pl/wiadomosc/Scenariusz-podwyzki-stop-w-I-kw-27-nawet-w-styczniu-bardzo-prawdopodobny-Maslowska-RPP-wywiad-9242890.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 10 Dec 2026 12:06:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-10T11:06:00.000Z",
       "dateFormatted": "10 grudnia 2026"
     },
     {
@@ -793,30 +781,6 @@
       "dateFormatted": "10 grudnia 2026"
     },
     {
-      "title": "Rada Europy: Polska wciąż nie spełniła wszystkich zaleceń grupy Rady Europy ds. walki z korupcją",
-      "link": "https://www.bankier.pl/wiadomosc/Rada-Europy-Polska-wciaz-nie-spelnila-wszystkich-zalecen-grupy-Rady-Europy-ds-walki-z-korupcja-9242868.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 10 Dec 2026 11:41:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-10T10:41:00.000Z",
-      "dateFormatted": "10 grudnia 2026"
-    },
-    {
-      "title": "29 mld zł nakładów inwestycyjnych do 2035 r. - strategia PSG",
-      "link": "https://www.bankier.pl/wiadomosc/29-mld-zl-nakladow-inwestycyjnych-do-2035-r-strategia-PSG-9242866.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 10 Dec 2026 11:30:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-10T10:30:00.000Z",
-      "dateFormatted": "10 grudnia 2026"
-    },
-    {
       "title": "Wiceszef MON o „wojskowym Schengen”: to jedna z największych zmian dla bezpieczeństwa Polski od lat",
       "link": "https://www.bankier.pl/wiadomosc/Wiceszef-MON-o-wojskowym-Schengen-to-jedna-z-najwiekszych-zmian-dla-bezpieczenstwa-Polski-od-lat-9242864.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
@@ -889,6 +853,18 @@
       "dateFormatted": "10 grudnia 2026"
     },
     {
+      "title": "PPWR: komisja ENVI za zawieszeniem obowiązku wyznaczania upoważnionego przedstawiciela ds. ROP.",
+      "link": "https://www.bankier.pl/wiadomosc/PPWR-komisja-ENVI-za-zawieszeniem-obowiazku-wyznaczania-upowaznionego-przedstawiciela-ds-ROP-9242921.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 10 Dec 2026 10:37:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-10T09:37:00.000Z",
+      "dateFormatted": "10 grudnia 2026"
+    },
+    {
       "title": "RELPOL SA (13/2026) Informacja o transakcji nabycia akcji Spółki przez Członka Rady Nadzorczej",
       "link": "https://www.bankier.pl/wiadomosc/RELPOL-SA-13-2026-Informacja-o-transakcji-nabycia-akcji-Spolki-przez-Czlonka-Rady-Nadzorczej-9242819.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
@@ -913,6 +889,18 @@
       "dateFormatted": "10 grudnia 2026"
     },
     {
+      "title": "Praca pogarsza zdrowie aż 65 proc. zatrudnionych w UE. Parlament Europejski chce nowych przepisów chroniących psychikę pracowników",
+      "link": "https://www.bankier.pl/wiadomosc/Praca-pogarsza-zdrowie-az-65-proc-zatrudnionych-w-UE-Parlament-Europejski-chce-nowych-przepisow-chroniacych-psychike-pracownikow-9242716.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 10 Dec 2026 07:00:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-10T06:00:00.000Z",
+      "dateFormatted": "10 grudnia 2026"
+    },
+    {
       "title": "Tunezja / Naukowcy potwierdzili istnienie świątyni Trójcy Kapitolińskiej w starożytnym mieście Musti",
       "link": "https://www.bankier.pl/wiadomosc/Tunezja-Naukowcy-potwierdzili-istnienie-swiatyni-Trojcy-Kapitolinskiej-w-starozytnym-miescie-Musti-9242701.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
@@ -923,6 +911,18 @@
       "image": null,
       "dateISO": "2026-12-10T05:18:00.000Z",
       "dateFormatted": "10 grudnia 2026"
+    },
+    {
+      "title": "DĘBICA SA (20/2026) Umowa pożyczki z Goodyear S.A.",
+      "link": "https://www.bankier.pl/wiadomosc/DEBICA-SA-20-2026-Umowa-pozyczki-z-Goodyear-S-A-9242479.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Wed, 9 Dec 2026 15:57:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-09T14:57:00.000Z",
+      "dateFormatted": "9 grudnia 2026"
     },
     {
       "title": "Za kilka tygodni część niespłaconych faktur ulegnie przedawnieniu. Jak zabezpieczyć firmę przed stratami?",
@@ -937,17 +937,29 @@
       "dateFormatted": "7 grudnia 2026"
     },
     {
-      "title": "PKP CARGO SA W RESTRUKTURYZACJI (94/2026) Informacja Zarządcy o przejęciu bieżącego zarządzania PKP CARGO S.A. w restrukturyzacji i działaniach sanacyjnych",
-      "link": "https://www.bankier.pl/wiadomosc/PKP-CARGO-SA-W-RESTRUKTURYZACJI-94-2026-Informacja-Zarzadcy-o-przejeciu-biezacego-zarzadzania-PKP-CARGO-S-A-w-restrukturyzacji-i-dzialaniach-sanacyjnych-9240430.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "title": "Powrót do czasów Barclays Premier League w EA SPORTS FC",
+      "link": "https://www.bankier.pl/wiadomosc/Powrot-do-czasow-Barclays-Premier-League-w-EA-SPORTS-FC-9240453.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
-      "pubDate": "Fri, 4 Dec 2026 17:40:00 +0100",
+      "pubDate": "Fri, 4 Dec 2026 16:33:00 +0100",
       "source": "Bankier.pl",
       "sourceColor": "#e74c3c",
       "category": "wiadomosci",
       "image": null,
-      "dateISO": "2026-12-04T16:40:00.000Z",
+      "dateISO": "2026-12-04T15:33:00.000Z",
       "dateFormatted": "4 grudnia 2026"
+    },
+    {
+      "title": "3500 zł w 3 miesiące za banalne warunki. Tyle płaci Bankier.pl za konto firmowe w mBanku – a do wzięcia jest jeszcze 1000 zł",
+      "link": "https://www.bankier.pl/wiadomosc/Tylko-u-nas-3500-zl-od-Bankier-pl-w-3-miesiace-i-do-1000-zl-od-mBanku-Proste-zasady-promocji-mBiznes-Konta-Standard-9238160.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Wed, 2 Dec 2026 14:02:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-02T13:02:00.000Z",
+      "dateFormatted": "2 grudnia 2026"
     }
   ],
-  "updatedAt": "2026-12-20T00:31:05.104Z"
+  "updatedAt": "2026-12-20T07:41:13.871Z"
 }
