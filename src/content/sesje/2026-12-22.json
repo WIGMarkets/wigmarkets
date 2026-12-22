@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T21:34:55.214Z",
+  "title": "Podsumowanie sesji GPW — 22 grudnia 2026",
+  "metaTitle": "Podsumowanie sesji GPW 22.12.2026: WIG20 +0,08%, liderzy i obroty — WIGmarkets.pl",
+  "metaDescription": "Sesja GPW 22 grudnia 2026: WIG20 +0,08% (4076,05 pkt), mWIG40 +0,48%, sWIG80 +0,53%. Wzrosło 153 z 377 spółek.",
+  "indices": {
+    "WIG20": {
+      "value": 4076.05,
+      "changePct": 0.08,
+      "changePts": 3.09,
+      "prevClose": 4072.96,
+      "date": "2026-12-22"
+    },
+    "WIG": {
+      "value": 156071.8,
+      "changePct": 0.18,
+      "changePts": 273.18,
+      "prevClose": 155798.62,
+      "date": "2026-12-22"
+    },
+    "mWIG40": {
+      "value": 10924.41,
+      "changePct": 0.48,
+      "changePts": 52.66,
+      "prevClose": 10871.75,
+      "date": "2026-12-22"
+    },
+    "sWIG80": {
+      "value": 29875.98,
+      "changePct": 0.53,
+      "changePts": 157.59,
+      "prevClose": 29718.39,
+      "date": "2026-12-22"
+    }
+  },
+  "breadth": {
+    "advancing": 153,
+    "declining": 177,
+    "unchanged": 47,
+    "total": 377,
+    "advancingPct": 40.6,
+    "decliningPct": 46.9
+  },
+  "sectors": {
+    "strongest": {
+      "name": "Rolnictwo",
+      "avgChangePct": 0.94,
+      "count": 6
+    },
+    "weakest": {
+      "name": "Obronność",
+      "avgChangePct": -3.21,
+      "count": 4
+    },
+    "all": [
+      {
+        "name": "Ekologia",
+        "avgChangePct": 1.88,
+        "count": 1
+      },
+      {
+        "name": "Ubezpieczenia",
+        "avgChangePct": 1.06,
+        "count": 1
+      },
+      {
+        "name": "Rolnictwo",
+        "avgChangePct": 0.94,
+        "count": 6
+      },
+      {
+        "name": "Biotechnologia",
+        "avgChangePct": 0.86,
+        "count": 14
+      },
+      {
+        "name": "Gry",
+        "avgChangePct": 0.84,
+        "count": 24
+      },
+      {
+        "name": "Handel",
+        "avgChangePct": 0.67,
+        "count": 18
+      },
+      {
+        "name": "AGD",
+        "avgChangePct": 0.63,
+        "count": 1
+      },
+      {
+        "name": "Medycyna",
+        "avgChangePct": 0.59,
+        "count": 12
+      },
+      {
+        "name": "Farmacja",
+        "avgChangePct": 0.4,
+        "count": 5
+      },
+      {
+        "name": "Energetyka",
+        "avgChangePct": 0.35,
+        "count": 19
+      },
+      {
+        "name": "Transport",
+        "avgChangePct": 0.35,
+        "count": 5
+      },
+      {
+        "name": "Nieruchomości",
+        "avgChangePct": 0.27,
+        "count": 27
+      },
+      {
+        "name": "Banki",
+        "avgChangePct": 0.26,
+        "count": 12
+      },
+      {
+        "name": "Surowce",
+        "avgChangePct": 0.23,
+        "count": 6
+      },
+      {
+        "name": "Budownictwo",
+        "avgChangePct": 0.21,
+        "count": 28
+      },
+      {
+        "name": "HR/Benefity",
+        "avgChangePct": 0.17,
+        "count": 2
+      },
+      {
+        "name": "FMCG",
+        "avgChangePct": 0.15,
+        "count": 4
+      },
+      {
+        "name": "Media",
+        "avgChangePct": 0.03,
+        "count": 12
+      },
+      {
+        "name": "Technologia",
+        "avgChangePct": 0.02,
+        "count": 43
+      },
+      {
+        "name": "E-commerce",
+        "avgChangePct": -0.08,
+        "count": 4
+      },
+      {
+        "name": "Telekomunikacja",
+        "avgChangePct": -0.26,
+        "count": 2
+      },
+      {
+        "name": "Przemysł",
+        "avgChangePct": -0.3,
+        "count": 48
+      },
+      {
+        "name": "Spożywczy",
+        "avgChangePct": -0.52,
+        "count": 15
+      },
+      {
+        "name": "Motoryzacja",
+        "avgChangePct": -0.72,
+        "count": 5
+      },
+      {
+        "name": "Finanse",
+        "avgChangePct": -0.87,
+        "count": 38
+      },
+      {
+        "name": "Chemia",
+        "avgChangePct": -0.95,
+        "count": 11
+      },
+      {
+        "name": "Turystyka",
+        "avgChangePct": -1.22,
+        "count": 3
+      },
+      {
+        "name": "Restauracje",
+        "avgChangePct": -1.53,
+        "count": 4
+      },
+      {
+        "name": "Usługi",
+        "avgChangePct": -2.72,
+        "count": 3
+      },
+      {
+        "name": "Obronność",
+        "avgChangePct": -3.21,
+        "count": 4
+      }
+    ]
+  },
+  "topGainers": [
+    {
+      "ticker": "MQR",
+      "name": "MultiQure SA",
+      "sector": "Biotechnologia",
+      "index": "WIG",
+      "close": 1.26,
+      "changePct": 25.25,
+      "volume": 2092414,
+      "turnoverPln": 2636442
+    },
+    {
+      "ticker": "CLC",
+      "name": "Columbus Energy",
+      "sector": "Energetyka",
+      "index": "WIG",
+      "close": 2.15,
+      "changePct": 12.45,
+      "volume": 445170,
+      "turnoverPln": 957116
+    },
+    {
+      "ticker": "BMX",
+      "name": "BioMaxima SA",
+      "sector": "Medycyna",
+      "index": "WIG",
+      "close": 12.14,
+      "changePct": 10.36,
+      "volume": 25689,
+      "turnoverPln": 311864
+    },
+    {
+      "ticker": "ZRE",
+      "name": "ZREMB-Chojnice",
+      "sector": "Przemysł",
+      "index": "sWIG80",
+      "close": 8.58,
+      "changePct": 6.72,
+      "volume": 85555,
+      "turnoverPln": 734062
+    },
+    {
+      "ticker": "ATD",
+      "name": "Atende SA",
+      "sector": "Technologia",
+      "index": "WIG",
+      "close": 5.68,
+      "changePct": 5.97,
+      "volume": 179053,
+      "turnoverPln": 1017021
+    }
+  ],
+  "topLosers": [
+    {
+      "ticker": "SHD",
+      "name": "Soho Development SA",
+      "sector": "Finanse",
+      "index": "WIG",
+      "close": 0.11,
+      "changePct": -17.83,
+      "volume": 250458,
+      "turnoverPln": 26549
+    },
+    {
+      "ticker": "LGL",
+      "name": "Luna Global SA",
+      "sector": "Motoryzacja",
+      "index": "WIG",
+      "close": 0.1,
+      "changePct": -8.68,
+      "volume": 378095,
+      "turnoverPln": 37810
+    },
+    {
+      "ticker": "KCH",
+      "name": "Krakchemia SA",
+      "sector": "Chemia",
+      "index": "WIG",
+      "close": 0.07,
+      "changePct": -7.36,
+      "volume": 320143,
+      "turnoverPln": 23370
+    },
+    {
+      "ticker": "BDF",
+      "name": "Bumech Defense Partners",
+      "sector": "Obronność",
+      "index": "WIG",
+      "close": 3.94,
+      "changePct": -7.08,
+      "volume": 698258,
+      "turnoverPln": 2751137
+    },
+    {
+      "ticker": "ASB",
+      "name": "ASBISc Enterprises",
+      "sector": "Technologia",
+      "index": "mWIG40",
+      "close": 154.1,
+      "changePct": -6.32,
+      "volume": 336590,
+      "turnoverPln": 51868519
+    }
+  ],
+  "topTurnover": [
+    {
+      "ticker": "PKN",
+      "name": "PKN ORLEN",
+      "sector": "Energetyka",
+      "index": "WIG20",
+      "close": 124.5,
+      "changePct": 0.58,
+      "volume": 1554412,
+      "turnoverPln": 193524294
+    },
+    {
+      "ticker": "ALE",
+      "name": "Allegro.eu",
+      "sector": "E-commerce",
+      "index": "WIG20",
+      "close": 72.85,
+      "changePct": -0.75,
+      "volume": 2626235,
+      "turnoverPln": 191321220
+    },
+    {
+      "ticker": "PKO",
+      "name": "PKO Bank Polski",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 103.96,
+      "changePct": 0.21,
+      "volume": 1548238,
+      "turnoverPln": 160954822
+    },
+    {
+      "ticker": "KGH",
+      "name": "KGHM Polska Miedź",
+      "sector": "Surowce",
+      "index": "WIG20",
+      "close": 236.7,
+      "changePct": -1.38,
+      "volume": 506240,
+      "turnoverPln": 119827008
+    },
+    {
+      "ticker": "PZU",
+      "name": "PZU SA",
+      "sector": "Ubezpieczenia",
+      "index": "WIG20",
+      "close": 67.02,
+      "changePct": 1.06,
+      "volume": 1456097,
+      "turnoverPln": 97587621
+    }
+  ],
+  "totalTurnoverPln": 1874229395,
+  "commentary": [
+    "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 22 grudnia 2026 przyniosła zrównoważony układ sił na głównym parkiecie. Indeks WIG20 zakończył sesję blisko poziomu odniesienia (+0,08%) i zamknął notowania na poziomie 4076,05 pkt (+3,09 pkt). Szeroki indeks WIG osiągnął 156 071,80 pkt (+0,18%), mWIG40 wyniósł 10 924,41 pkt (+0,48%), a sWIG80 zamknął się na poziomie 29 875,98 pkt (+0,53%).",
+    "Szerokość rynku wśród 377 aktywnych spółek GPW wyniosła 153 spółek rosnących (40,6%) wobec 177 spółek spadkowych (46,9%) oraz 47 bez zmian kursu. W ujęciu branżowym najlepiej poradził sobie sektor Rolnictwo ze średnią zmianą +0,94%, natomiast najsłabiej wypadł sektor Obronność (-3,21%). Łączna wartość obrotów na monitorowanych spółkach wyniosła 1,87 mld zł.",
+    "Liderem wzrostów wśród analizowanych walorów był MultiQure SA (MQR), którego kurs wzrósł o +25,25% do 1,26 zł. Na przeciwnym biegunie znalazł się Soho Development SA (SHD), tracąc 17,83% przy zamknięciu na 0,11 zł. Największą aktywność inwestorów przyciągnął PKN ORLEN (PKN) z obrotem 193,5 mln zł i zmianą +0,58%."
+  ],
+  "faq": [
+    {
+      "question": "Jak zakończyła się sesja GPW w dniu 22 grudnia 2026?",
+      "answer": "W dniu 22 grudnia 2026 indeks WIG20 zamknął się na poziomie 4076,05 pkt (+0,08%), szeroki WIG osiągnął 156 071,80 pkt (+0,18%), mWIG40 wyniósł 10 924,41 pkt (+0,48%), a sWIG80 29 875,98 pkt (+0,53%)."
+    },
+    {
+      "question": "Które spółki GPW najbardziej wzrosły i spadły na dzisiejszej sesji?",
+      "answer": "Największe wzrosty zanotowały: MultiQure SA (MQR: +25,25%), Columbus Energy (CLC: +12,45%), BioMaxima SA (BMX: +10,36%). Najmocniej spadły: Soho Development SA (SHD: -17,83%), Luna Global SA (LGL: -8,68%), Krakchemia SA (KCH: -7,36%)."
+    },
+    {
+      "question": "Jakie spółki miały najwyższe obroty na GPW?",
+      "answer": "Liderami obrotów na sesji 22.12.2026 były: PKN ORLEN (PKN: 193,5 mln zł), Allegro.eu (ALE: 191,3 mln zł), PKO Bank Polski (PKO: 161,0 mln zł). Łączny obrót monitorowanych spółek wyniósł 1,87 mld zł."
+    },
+    {
+      "question": "Jaka była szerokość rynku na warszawskiej giełdzie?",
+      "answer": "Spośród 377 aktywnych spółek GPW na plusie zakończyło 153 (40,6%), spadło 177 (46,9%), a 47 nie zmieniło kursu. Najsilniejszym sektorem był Rolnictwo (+0,94%), a najsłabszym Obronność (-3,21%)."
+    }
+  ],
+  "socialPost": "GPW 22.12.2026: WIG20 +0,08% (4076 pkt), mWIG40 +0,48%, sWIG80 +0,53%. Szerokość: 153↑ / 177↓. Lider: $MQR +25,25%, spadek: $SHD -17,83%. Obrót: $PKN (193,5 mln zł). Pełny raport: https://wigmarkets.pl/podsumowanie-sesji/2026-12-22"
+}
