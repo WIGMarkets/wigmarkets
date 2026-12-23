@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T21:24:24.273Z",
+  "title": "Podsumowanie sesji GPW — 23 grudnia 2026",
+  "metaTitle": "Podsumowanie sesji GPW 23.12.2026: WIG20 +1,00%, liderzy i obroty — WIGmarkets.pl",
+  "metaDescription": "Sesja GPW 23 grudnia 2026: WIG20 +1,00% (4116,81 pkt), mWIG40 +0,97%, sWIG80 +1,16%. Wzrosło 211 z 384 spółek.",
+  "indices": {
+    "WIG20": {
+      "value": 4116.81,
+      "changePct": 1,
+      "changePts": 40.76,
+      "prevClose": 4076.05,
+      "date": "2026-12-23"
+    },
+    "WIG": {
+      "value": 157630.48,
+      "changePct": 1,
+      "changePts": 1558.68,
+      "prevClose": 156071.8,
+      "date": "2026-12-23"
+    },
+    "mWIG40": {
+      "value": 11029.84,
+      "changePct": 0.97,
+      "changePts": 105.43,
+      "prevClose": 10924.41,
+      "date": "2026-12-23"
+    },
+    "sWIG80": {
+      "value": 30223.59,
+      "changePct": 1.16,
+      "changePts": 347.61,
+      "prevClose": 29875.98,
+      "date": "2026-12-23"
+    }
+  },
+  "breadth": {
+    "advancing": 211,
+    "declining": 127,
+    "unchanged": 46,
+    "total": 384,
+    "advancingPct": 54.9,
+    "decliningPct": 33.1
+  },
+  "sectors": {
+    "strongest": {
+      "name": "Restauracje",
+      "avgChangePct": 3.54,
+      "count": 4
+    },
+    "weakest": {
+      "name": "Telekomunikacja",
+      "avgChangePct": -1.28,
+      "count": 2
+    },
+    "all": [
+      {
+        "name": "Restauracje",
+        "avgChangePct": 3.54,
+        "count": 4
+      },
+      {
+        "name": "E-commerce",
+        "avgChangePct": 2.62,
+        "count": 4
+      },
+      {
+        "name": "Usługi",
+        "avgChangePct": 2.5,
+        "count": 4
+      },
+      {
+        "name": "HR/Benefity",
+        "avgChangePct": 2.2,
+        "count": 2
+      },
+      {
+        "name": "Gry",
+        "avgChangePct": 1.57,
+        "count": 24
+      },
+      {
+        "name": "Farmacja",
+        "avgChangePct": 1.43,
+        "count": 5
+      },
+      {
+        "name": "Motoryzacja",
+        "avgChangePct": 1.3,
+        "count": 5
+      },
+      {
+        "name": "Energetyka",
+        "avgChangePct": 1.09,
+        "count": 18
+      },
+      {
+        "name": "Handel",
+        "avgChangePct": 0.98,
+        "count": 19
+      },
+      {
+        "name": "Przemysł",
+        "avgChangePct": 0.88,
+        "count": 49
+      },
+      {
+        "name": "Rolnictwo",
+        "avgChangePct": 0.87,
+        "count": 6
+      },
+      {
+        "name": "Ubezpieczenia",
+        "avgChangePct": 0.81,
+        "count": 1
+      },
+      {
+        "name": "Budownictwo",
+        "avgChangePct": 0.8,
+        "count": 28
+      },
+      {
+        "name": "Media",
+        "avgChangePct": 0.75,
+        "count": 12
+      },
+      {
+        "name": "Banki",
+        "avgChangePct": 0.67,
+        "count": 12
+      },
+      {
+        "name": "Biotechnologia",
+        "avgChangePct": 0.6,
+        "count": 14
+      },
+      {
+        "name": "Transport",
+        "avgChangePct": 0.43,
+        "count": 5
+      },
+      {
+        "name": "Spożywczy",
+        "avgChangePct": 0.42,
+        "count": 15
+      },
+      {
+        "name": "Technologia",
+        "avgChangePct": 0.32,
+        "count": 44
+      },
+      {
+        "name": "Medycyna",
+        "avgChangePct": 0.21,
+        "count": 12
+      },
+      {
+        "name": "Turystyka",
+        "avgChangePct": 0.04,
+        "count": 3
+      },
+      {
+        "name": "Nieruchomości",
+        "avgChangePct": 0.03,
+        "count": 30
+      },
+      {
+        "name": "Finanse",
+        "avgChangePct": -0.01,
+        "count": 39
+      },
+      {
+        "name": "FMCG",
+        "avgChangePct": -0.02,
+        "count": 4
+      },
+      {
+        "name": "Surowce",
+        "avgChangePct": -0.41,
+        "count": 7
+      },
+      {
+        "name": "Chemia",
+        "avgChangePct": -0.47,
+        "count": 10
+      },
+      {
+        "name": "AGD",
+        "avgChangePct": -0.87,
+        "count": 1
+      },
+      {
+        "name": "Obronność",
+        "avgChangePct": -0.92,
+        "count": 4
+      },
+      {
+        "name": "Ekologia",
+        "avgChangePct": -1.02,
+        "count": 1
+      },
+      {
+        "name": "Telekomunikacja",
+        "avgChangePct": -1.28,
+        "count": 2
+      }
+    ]
+  },
+  "topGainers": [
+    {
+      "ticker": "TLX",
+      "name": "Talex SA",
+      "sector": "Technologia",
+      "index": "WIG",
+      "close": 19.8,
+      "changePct": 20,
+      "volume": 5155,
+      "turnoverPln": 102069
+    },
+    {
+      "ticker": "WEN",
+      "name": "Wise Energy SA",
+      "sector": "Finanse",
+      "index": "WIG",
+      "close": 40.1,
+      "changePct": 18.29,
+      "volume": 1698,
+      "turnoverPln": 68090
+    },
+    {
+      "ticker": "SIM",
+      "name": "SimFabric SA",
+      "sector": "Gry",
+      "index": "WIG",
+      "close": 1.1,
+      "changePct": 15.79,
+      "volume": 238967,
+      "turnoverPln": 262864
+    },
+    {
+      "ticker": "REX",
+      "name": "Rex Concepts SA",
+      "sector": "Restauracje",
+      "index": "sWIG80",
+      "close": 8.22,
+      "changePct": 11.99,
+      "volume": 35987,
+      "turnoverPln": 295813
+    },
+    {
+      "ticker": "DGE",
+      "name": "DRAGO entertainment SA",
+      "sector": "Gry",
+      "index": "WIG",
+      "close": 15.15,
+      "changePct": 9.39,
+      "volume": 6025,
+      "turnoverPln": 91279
+    }
+  ],
+  "topLosers": [
+    {
+      "ticker": "KCH",
+      "name": "Krakchemia SA",
+      "sector": "Chemia",
+      "index": "WIG",
+      "close": 0.07,
+      "changePct": -9.04,
+      "volume": 213502,
+      "turnoverPln": 14177
+    },
+    {
+      "ticker": "MXC",
+      "name": "Maxcom SA",
+      "sector": "Technologia",
+      "index": "WIG",
+      "close": 4.8,
+      "changePct": -7.34,
+      "volume": 3171,
+      "turnoverPln": 15221
+    },
+    {
+      "ticker": "MQR",
+      "name": "MultiQure SA",
+      "sector": "Biotechnologia",
+      "index": "WIG",
+      "close": 1.19,
+      "changePct": -5.56,
+      "volume": 1379604,
+      "turnoverPln": 1641729
+    },
+    {
+      "ticker": "GMT",
+      "name": "Genomtec SA",
+      "sector": "Medycyna",
+      "index": "WIG",
+      "close": 2.67,
+      "changePct": -4.13,
+      "volume": 88202,
+      "turnoverPln": 235499
+    },
+    {
+      "ticker": "CPD",
+      "name": "CPD SA",
+      "sector": "Nieruchomości",
+      "index": "WIG",
+      "close": 0.48,
+      "changePct": -3.81,
+      "volume": 81422,
+      "turnoverPln": 39083
+    }
+  ],
+  "topTurnover": [
+    {
+      "ticker": "ALE",
+      "name": "Allegro.eu",
+      "sector": "E-commerce",
+      "index": "WIG20",
+      "close": 75.5,
+      "changePct": 3.64,
+      "volume": 3220307,
+      "turnoverPln": 243133179
+    },
+    {
+      "ticker": "PEO",
+      "name": "Bank Pekao",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 232.4,
+      "changePct": -0.39,
+      "volume": 489582,
+      "turnoverPln": 113778857
+    },
+    {
+      "ticker": "PKO",
+      "name": "PKO Bank Polski",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 104.7,
+      "changePct": 0.71,
+      "volume": 1025044,
+      "turnoverPln": 107322107
+    },
+    {
+      "ticker": "PKN",
+      "name": "PKN ORLEN",
+      "sector": "Energetyka",
+      "index": "WIG20",
+      "close": 124.62,
+      "changePct": 0.1,
+      "volume": 761427,
+      "turnoverPln": 94889033
+    },
+    {
+      "ticker": "KGH",
+      "name": "KGHM Polska Miedź",
+      "sector": "Surowce",
+      "index": "WIG20",
+      "close": 236,
+      "changePct": -0.3,
+      "volume": 389759,
+      "turnoverPln": 91983124
+    }
+  ],
+  "totalTurnoverPln": 1595478183,
+  "commentary": [
+    "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 23 grudnia 2026 przyniosła przewagę popytu wśród największych spółek. Indeks WIG20 zakończył dzień wyraźnym wzrostem o +1,00% i zamknął notowania na poziomie 4116,81 pkt (+40,76 pkt). Szeroki indeks WIG osiągnął 157 630,48 pkt (+1,00%), mWIG40 wyniósł 11 029,84 pkt (+0,97%), a sWIG80 zamknął się na poziomie 30 223,59 pkt (+1,16%).",
+    "Szerokość rynku wśród 384 aktywnych spółek GPW wyniosła 211 spółek rosnących (54,9%) wobec 127 spółek spadkowych (33,1%) oraz 46 bez zmian kursu. W ujęciu branżowym najlepiej poradził sobie sektor Restauracje ze średnią zmianą +3,54%, natomiast najsłabiej wypadł sektor Telekomunikacja (-1,28%). Łączna wartość obrotów na monitorowanych spółkach wyniosła 1,60 mld zł.",
+    "Liderem wzrostów wśród analizowanych walorów był Talex SA (TLX), którego kurs wzrósł o +20,00% do 19,80 zł. Na przeciwnym biegunie znalazł się Krakchemia SA (KCH), tracąc 9,04% przy zamknięciu na 0,07 zł. Największą aktywność inwestorów przyciągnął Allegro.eu (ALE) z obrotem 243,1 mln zł i zmianą +3,64%."
+  ],
+  "faq": [
+    {
+      "question": "Jak zakończyła się sesja GPW w dniu 23 grudnia 2026?",
+      "answer": "W dniu 23 grudnia 2026 indeks WIG20 zamknął się na poziomie 4116,81 pkt (+1,00%), szeroki WIG osiągnął 157 630,48 pkt (+1,00%), mWIG40 wyniósł 11 029,84 pkt (+0,97%), a sWIG80 30 223,59 pkt (+1,16%)."
+    },
+    {
+      "question": "Które spółki GPW najbardziej wzrosły i spadły na dzisiejszej sesji?",
+      "answer": "Największe wzrosty zanotowały: Talex SA (TLX: +20,00%), Wise Energy SA (WEN: +18,29%), SimFabric SA (SIM: +15,79%). Najmocniej spadły: Krakchemia SA (KCH: -9,04%), Maxcom SA (MXC: -7,34%), MultiQure SA (MQR: -5,56%)."
+    },
+    {
+      "question": "Jakie spółki miały najwyższe obroty na GPW?",
+      "answer": "Liderami obrotów na sesji 23.12.2026 były: Allegro.eu (ALE: 243,1 mln zł), Bank Pekao (PEO: 113,8 mln zł), PKO Bank Polski (PKO: 107,3 mln zł). Łączny obrót monitorowanych spółek wyniósł 1,60 mld zł."
+    },
+    {
+      "question": "Jaka była szerokość rynku na warszawskiej giełdzie?",
+      "answer": "Spośród 384 aktywnych spółek GPW na plusie zakończyło 211 (54,9%), spadło 127 (33,1%), a 46 nie zmieniło kursu. Najsilniejszym sektorem był Restauracje (+3,54%), a najsłabszym Telekomunikacja (-1,28%)."
+    }
+  ],
+  "socialPost": "GPW 23.12.2026: WIG20 +1,00% (4117 pkt), mWIG40 +0,97%, sWIG80 +1,16%. Szerokość: 211↑ / 127↓. Lider: $TLX +20,00%, spadek: $KCH -9,04%. Obrót: $ALE (243,1 mln zł). Pełny raport: https://wigmarkets.pl/podsumowanie-sesji/2026-12-23"
+}
