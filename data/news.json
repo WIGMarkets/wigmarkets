@@ -1,6 +1,102 @@
 {
   "articles": [
     {
+      "title": "Bitcoin rośnie powyżej 49 000 $, badania Anthropic łagodzą obawy",
+      "link": "https://pl.investing.com/news/cryptocurrency-news/bitcoin-rosnie-powyzej-49-000--badania-anthropic-lagodza-obawy-1695958",
+      "description": "",
+      "pubDate": "2026-12-23 01:08:22",
+      "source": "Investing.com PL",
+      "sourceColor": "#e67e22",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-23T01:08:22.000Z",
+      "dateFormatted": "23 grudnia 2026"
+    },
+    {
+      "title": "Zcash zyskuje 31% dzięki badaniom Anthropic nad krypto odpornym na kwanty",
+      "link": "https://pl.investing.com/news/cryptocurrency-news/zcash-rosnie-o-15-dzieki-badaniom-anthropic-nad-krypto-1695868",
+      "description": "",
+      "pubDate": "2026-12-22 22:43:29",
+      "source": "Investing.com PL",
+      "sourceColor": "#e67e22",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-22T22:43:29.000Z",
+      "dateFormatted": "22 grudnia 2026"
+    },
+    {
+      "title": "Przełomowy lot Starshipa. SpaceX po raz pierwszy odzyskało pełen system rakietowy",
+      "link": "https://www.bankier.pl/wiadomosc/przelomowy-lot-starshipa-spacex-po-raz-pierwszy-odzyskalo-pelen-system-rakietowy-9243527.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Tue, 22 Dec 2026 21:44:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-22T20:44:00.000Z",
+      "dateFormatted": "22 grudnia 2026"
+    },
+    {
+      "title": "Świąteczny luksus słono kosztuje. Tyle zapłacisz w hotelu Gołębiewski",
+      "link": "https://businessinsider.com.pl/finanse/tyle-kosztuje-boze-narodzenie-w-hotelu-golebiewskim-w-pobierowie/errkb2d",
+      "description": "",
+      "pubDate": "Tue, 22 Dec 2026 20:29:41 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-22T20:29:41.000Z",
+      "dateFormatted": "22 grudnia 2026"
+    },
+    {
+      "title": "Urzędnicy wskazują na GRU. Serbska fabryka trotylu była celem",
+      "link": "https://www.bankier.pl/wiadomosc/urzednicy-wskazuja-na-gru-serbska-fabryka-trotylu-byla-celem-9243528.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Tue, 22 Dec 2026 21:20:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-22T20:20:00.000Z",
+      "dateFormatted": "22 grudnia 2026"
+    },
+    {
+      "title": "Trump: Kupiłem Grenlandię za zero dolarów. Warta jest 10 bilionów dolarów",
+      "link": "https://www.bankier.pl/wiadomosc/trump-kupilem-grenlandie-za-zero-dolarow-warta-jest-10-bilionow-dolarow-9243530.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Tue, 22 Dec 2026 20:52:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-22T19:52:00.000Z",
+      "dateFormatted": "22 grudnia 2026"
+    },
+    {
+      "title": "Włoch zadał AI pytanie o atak na sędziów. Anthropic powiadomił FBI",
+      "link": "https://www.bankier.pl/wiadomosc/wloch-zadal-ai-pytanie-o-atak-na-sedziow-anthropic-powiadomil-fbi-9243531.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Tue, 22 Dec 2026 20:40:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-22T19:40:00.000Z",
+      "dateFormatted": "22 grudnia 2026"
+    },
+    {
+      "title": "Trump kupił budynek Czerwonego Krzyża. Cena cztery razy niższa od rynkowej",
+      "link": "https://www.bankier.pl/wiadomosc/trump-kupil-budynek-czerwonego-krzyza-cena-cztery-razy-nizsza-od-rynkowej-9243533.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Tue, 22 Dec 2026 20:38:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-22T19:38:00.000Z",
+      "dateFormatted": "22 grudnia 2026"
+    },
+    {
       "title": "Ukraina nie będzie walczyć o rosyjskie aktywa. Rząd uznał to za ryzykowne",
       "link": "https://businessinsider.com.pl/gospodarka/kijow-wstrzymuje-zabiegi-o-aktywa-rosji-nie-chce-byc-ciezarem-dla-ue/f7x5zb6",
       "description": "",
@@ -142,18 +238,6 @@
       "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-22T18:23:00.000Z",
-      "dateFormatted": "22 grudnia 2026"
-    },
-    {
-      "title": "Litwa ujawnia budżet obronny. Blisko miliard euro trafi na zbrojenia i bazę dla NATO",
-      "link": "https://www.bankier.pl/wiadomosc/litwa-ujawnia-budzet-obronny-blisko-miliard-euro-trafi-na-zbrojenia-i-baze-dla-nato-9243510.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Tue, 22 Dec 2026 19:22:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-22T18:22:00.000Z",
       "dateFormatted": "22 grudnia 2026"
     },
     {
@@ -397,18 +481,6 @@
       "dateFormatted": "22 grudnia 2026"
     },
     {
-      "title": "Wielkie zmiany w ZUS. 43 dyrektorów oddziałów straci kluczowe uprawnienie",
-      "link": "https://www.bankier.pl/wiadomosc/wielkie-zmiany-w-zus-43-dyrektorow-oddzialow-straci-kluczowe-uprawnienie-9243443.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Tue, 22 Dec 2026 15:55:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-22T14:55:00.000Z",
-      "dateFormatted": "22 grudnia 2026"
-    },
-    {
       "title": "Orlen Paczka zmieni właściciela. Sześć kluczowych faktów o nabytku Poczty Polskiej",
       "link": "https://businessinsider.com.pl/biznes/poczta-polska-przejmuje-orlen-paczke-oto-szesc-faktow-o-paczkowej-spolce/k363fj9",
       "description": "",
@@ -466,18 +538,6 @@
       "category": "finanse",
       "image": null,
       "dateISO": "2026-12-22T14:01:38.000Z",
-      "dateFormatted": "22 grudnia 2026"
-    },
-    {
-      "title": "Stopy bez zmian, ale w tle dwa skrajne scenariusze. Nowa prognoza ekonomistów",
-      "link": "https://www.bankier.pl/wiadomosc/stopy-bez-zmian-ale-w-tle-dwa-skrajne-scenariusze-nowa-prognoza-ekonomistow-9243429.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Tue, 22 Dec 2026 15:00:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-22T14:00:00.000Z",
       "dateFormatted": "22 grudnia 2026"
     },
     {
@@ -625,30 +685,6 @@
       "dateFormatted": "22 grudnia 2026"
     },
     {
-      "title": "Samodoskonaląca się AI już w 2027? Wyciekły wewnętrzne plany Anthropic",
-      "link": "https://www.bankier.pl/wiadomosc/samodoskonalaca-sie-ai-juz-w-2027-wyciekly-wewnetrzne-plany-anthropic-9243332.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Tue, 22 Dec 2026 13:00:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-22T12:00:00.000Z",
-      "dateFormatted": "22 grudnia 2026"
-    },
-    {
-      "title": "\"Perlage\" wygrywa. Jest wyrok w konflikcie o wodę",
-      "link": "https://businessinsider.com.pl/gospodarka/jest-wyrok-w-konflikcie-o-wode-perlage-wygrywa-w-pierwszej-instancji/g15vmyy",
-      "description": "",
-      "pubDate": "Tue, 22 Dec 2026 11:47:53 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-22T11:47:53.000Z",
-      "dateFormatted": "22 grudnia 2026"
-    },
-    {
       "title": "Najgorszy kryzys z Ukrainą za nami. Paweł Kowal ujawnia kulisy przełomu",
       "link": "https://www.bankier.pl/wiadomosc/najgorszy-kryzys-z-ukraina-za-nami-pawel-kowal-ujawnia-kulisy-przelomu-9243333.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
@@ -673,18 +709,6 @@
       "dateFormatted": "22 grudnia 2026"
     },
     {
-      "title": "\"Sposób na nabijanie kieszeni\". Szykują się do przejęcia 150 tys. mieszkań",
-      "link": "https://www.bankier.pl/wiadomosc/sposob-na-nabijanie-kieszeni-szykuja-sie-do-przejecia-150-tys-mieszkan-9243281.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Tue, 22 Dec 2026 12:00:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-22T11:00:00.000Z",
-      "dateFormatted": "22 grudnia 2026"
-    },
-    {
       "title": "Bank Millennium daje rodzicom do 1000 zł. Poznaj szczegóły akcji",
       "link": "https://www.bankier.pl/wiadomosc/bank-millennium-daje-rodzicom-do-1000-zl-poznaj-szczegoly-akcji-9243271.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
@@ -694,30 +718,6 @@
       "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-22T11:00:00.000Z",
-      "dateFormatted": "22 grudnia 2026"
-    },
-    {
-      "title": "Tesla szuka pracowników. Można zarobić nawet 27,5 tys. zł miesięcznie",
-      "link": "https://www.bankier.pl/wiadomosc/tesla-szuka-pracownikow-mozna-zarobic-nawet-275-tys-zl-miesiecznie-9243262.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Tue, 22 Dec 2026 10:00:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-22T09:00:00.000Z",
-      "dateFormatted": "22 grudnia 2026"
-    },
-    {
-      "title": "Do 2060 roku ubędzie Polaków. Seniorzy będą stanowić ponad 38% społeczeństwa",
-      "link": "https://www.bankier.pl/wiadomosc/do-2060-roku-ubedzie-polakow-seniorzy-beda-stanowic-ponad-38-spoleczenstwa-9243258.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Tue, 22 Dec 2026 09:10:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-22T08:10:00.000Z",
       "dateFormatted": "22 grudnia 2026"
     },
     {
@@ -733,7 +733,7 @@
       "dateFormatted": "22 grudnia 2026"
     },
     {
-      "title": "Bitcoin stabilny powyżej 45 tys. $ przy utrzymujących się odpływach z ETF",
+      "title": "Bitcoin gwałtownie rośnie, zbliżając się do 49 tys. $",
       "link": "https://pl.investing.com/news/cryptocurrency-news/bitcoin-spada-ponizej-45-000--odplywy-z-etf-trwaja-1694900",
       "description": "",
       "pubDate": "2026-12-22 06:15:34",
@@ -827,31 +827,7 @@
       "image": null,
       "dateISO": "2026-12-18T02:53:52.000Z",
       "dateFormatted": "18 grudnia 2026"
-    },
-    {
-      "title": "EOS 12% w górę, na rynku byka",
-      "link": "https://pl.investing.com/news/cryptocurrency-news/eos-12-w-gore-na-rynku-byka-1692079",
-      "description": "",
-      "pubDate": "2026-12-17 17:07:03",
-      "source": "Investing.com PL",
-      "sourceColor": "#e67e22",
-      "category": "gielda",
-      "image": null,
-      "dateISO": "2026-12-17T17:07:03.000Z",
-      "dateFormatted": "17 grudnia 2026"
-    },
-    {
-      "title": "Cardano 10% w górę, podczas hossy",
-      "link": "https://pl.investing.com/news/cryptocurrency-news/cardano-10-w-gore-podczas-hossy-1691973",
-      "description": "",
-      "pubDate": "2026-12-17 15:02:01",
-      "source": "Investing.com PL",
-      "sourceColor": "#e67e22",
-      "category": "gielda",
-      "image": null,
-      "dateISO": "2026-12-17T15:02:01.000Z",
-      "dateFormatted": "17 grudnia 2026"
     }
   ],
-  "updatedAt": "2026-12-22T20:14:16.493Z"
+  "updatedAt": "2026-12-23T01:58:25.825Z"
 }
