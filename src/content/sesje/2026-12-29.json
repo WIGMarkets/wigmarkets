@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T22:16:17.355Z",
+  "title": "Podsumowanie sesji GPW — 29 grudnia 2026",
+  "metaTitle": "Podsumowanie sesji GPW 29.12.2026: WIG20 +1,60%, liderzy i obroty — WIGmarkets.pl",
+  "metaDescription": "Sesja GPW 29 grudnia 2026: WIG20 +1,60% (4234,61 pkt), mWIG40 +1,79%, sWIG80 +1,72%. Wzrosło 291 z 378 spółek.",
+  "indices": {
+    "WIG20": {
+      "value": 4234.61,
+      "changePct": 1.6,
+      "changePts": 66.73,
+      "prevClose": 4167.88,
+      "date": "2026-12-29"
+    },
+    "WIG": {
+      "value": 162041.72,
+      "changePct": 1.64,
+      "changePts": 2616.28,
+      "prevClose": 159425.44,
+      "date": "2026-12-29"
+    },
+    "mWIG40": {
+      "value": 11313.63,
+      "changePct": 1.79,
+      "changePts": 198.84,
+      "prevClose": 11114.79,
+      "date": "2026-12-29"
+    },
+    "sWIG80": {
+      "value": 31215.83,
+      "changePct": 1.72,
+      "changePts": 528.46,
+      "prevClose": 30687.37,
+      "date": "2026-12-29"
+    }
+  },
+  "breadth": {
+    "advancing": 291,
+    "declining": 59,
+    "unchanged": 28,
+    "total": 378,
+    "advancingPct": 77,
+    "decliningPct": 15.6
+  },
+  "sectors": {
+    "strongest": {
+      "name": "Obronność",
+      "avgChangePct": 9.75,
+      "count": 4
+    },
+    "weakest": {
+      "name": "Transport",
+      "avgChangePct": 0.46,
+      "count": 5
+    },
+    "all": [
+      {
+        "name": "Obronność",
+        "avgChangePct": 9.75,
+        "count": 4
+      },
+      {
+        "name": "Chemia",
+        "avgChangePct": 8.26,
+        "count": 10
+      },
+      {
+        "name": "Usługi",
+        "avgChangePct": 4.79,
+        "count": 3
+      },
+      {
+        "name": "AGD",
+        "avgChangePct": 4.25,
+        "count": 1
+      },
+      {
+        "name": "Biotechnologia",
+        "avgChangePct": 3.97,
+        "count": 14
+      },
+      {
+        "name": "Handel",
+        "avgChangePct": 3,
+        "count": 19
+      },
+      {
+        "name": "Technologia",
+        "avgChangePct": 2.99,
+        "count": 44
+      },
+      {
+        "name": "Gry",
+        "avgChangePct": 2.86,
+        "count": 24
+      },
+      {
+        "name": "Restauracje",
+        "avgChangePct": 2.51,
+        "count": 4
+      },
+      {
+        "name": "Energetyka",
+        "avgChangePct": 2.5,
+        "count": 18
+      },
+      {
+        "name": "Turystyka",
+        "avgChangePct": 2.42,
+        "count": 2
+      },
+      {
+        "name": "Surowce",
+        "avgChangePct": 2.4,
+        "count": 7
+      },
+      {
+        "name": "Budownictwo",
+        "avgChangePct": 2.37,
+        "count": 28
+      },
+      {
+        "name": "Przemysł",
+        "avgChangePct": 2.13,
+        "count": 49
+      },
+      {
+        "name": "FMCG",
+        "avgChangePct": 2.11,
+        "count": 4
+      },
+      {
+        "name": "Banki",
+        "avgChangePct": 2.05,
+        "count": 12
+      },
+      {
+        "name": "Spożywczy",
+        "avgChangePct": 1.93,
+        "count": 14
+      },
+      {
+        "name": "Rolnictwo",
+        "avgChangePct": 1.84,
+        "count": 6
+      },
+      {
+        "name": "Nieruchomości",
+        "avgChangePct": 1.79,
+        "count": 29
+      },
+      {
+        "name": "Motoryzacja",
+        "avgChangePct": 1.56,
+        "count": 5
+      },
+      {
+        "name": "Finanse",
+        "avgChangePct": 1.44,
+        "count": 38
+      },
+      {
+        "name": "Telekomunikacja",
+        "avgChangePct": 1.21,
+        "count": 2
+      },
+      {
+        "name": "Farmacja",
+        "avgChangePct": 1.05,
+        "count": 4
+      },
+      {
+        "name": "Media",
+        "avgChangePct": 0.93,
+        "count": 12
+      },
+      {
+        "name": "HR/Benefity",
+        "avgChangePct": 0.78,
+        "count": 2
+      },
+      {
+        "name": "Ubezpieczenia",
+        "avgChangePct": 0.73,
+        "count": 1
+      },
+      {
+        "name": "Medycyna",
+        "avgChangePct": 0.7,
+        "count": 12
+      },
+      {
+        "name": "E-commerce",
+        "avgChangePct": 0.55,
+        "count": 4
+      },
+      {
+        "name": "Transport",
+        "avgChangePct": 0.46,
+        "count": 5
+      },
+      {
+        "name": "Ekologia",
+        "avgChangePct": 0.41,
+        "count": 1
+      }
+    ]
+  },
+  "topGainers": [
+    {
+      "ticker": "KCH",
+      "name": "Krakchemia SA",
+      "sector": "Chemia",
+      "index": "WIG",
+      "close": 0.11,
+      "changePct": 69.23,
+      "volume": 1295896,
+      "turnoverPln": 142549
+    },
+    {
+      "ticker": "BDF",
+      "name": "Bumech Defense Partners",
+      "sector": "Obronność",
+      "index": "WIG",
+      "close": 5.4,
+      "changePct": 31.71,
+      "volume": 996643,
+      "turnoverPln": 5381872
+    },
+    {
+      "ticker": "IPO",
+      "name": "Intersport Polska SA",
+      "sector": "Handel",
+      "index": "WIG",
+      "close": 0.27,
+      "changePct": 16.41,
+      "volume": 152103,
+      "turnoverPln": 40992
+    },
+    {
+      "ticker": "SIM",
+      "name": "SimFabric SA",
+      "sector": "Gry",
+      "index": "WIG",
+      "close": 1.17,
+      "changePct": 13.37,
+      "volume": 246766,
+      "turnoverPln": 288716
+    },
+    {
+      "ticker": "CRQ",
+      "name": "Creotech Quantum",
+      "sector": "Technologia",
+      "index": "sWIG80",
+      "close": 240,
+      "changePct": 11.68,
+      "volume": 53311,
+      "turnoverPln": 12794640
+    }
+  ],
+  "topLosers": [
+    {
+      "ticker": "IMP",
+      "name": "Imperio ASI SA",
+      "sector": "Finanse",
+      "index": "WIG",
+      "close": 2.2,
+      "changePct": -8.33,
+      "volume": 33398,
+      "turnoverPln": 73476
+    },
+    {
+      "ticker": "PLZ",
+      "name": "Plaza Centers N.V.",
+      "sector": "Nieruchomości",
+      "index": "WIG",
+      "close": 1.15,
+      "changePct": -5.74,
+      "volume": 82539,
+      "turnoverPln": 94920
+    },
+    {
+      "ticker": "ADV",
+      "name": "Adiuvo Investments SA",
+      "sector": "Medycyna",
+      "index": "WIG",
+      "close": 0.42,
+      "changePct": -5.19,
+      "volume": 78877,
+      "turnoverPln": 33128
+    },
+    {
+      "ticker": "WAS",
+      "name": "Wasko SA",
+      "sector": "Technologia",
+      "index": "WIG",
+      "close": 12.35,
+      "changePct": -5,
+      "volume": 398782,
+      "turnoverPln": 4924958
+    },
+    {
+      "ticker": "YAN",
+      "name": "Yanosik SA",
+      "sector": "Technologia",
+      "index": "WIG",
+      "close": 26.8,
+      "changePct": -3.6,
+      "volume": 1759,
+      "turnoverPln": 47141
+    }
+  ],
+  "topTurnover": [
+    {
+      "ticker": "ALE",
+      "name": "Allegro.eu",
+      "sector": "E-commerce",
+      "index": "WIG20",
+      "close": 74.48,
+      "changePct": -0.55,
+      "volume": 3038100,
+      "turnoverPln": 226277688
+    },
+    {
+      "ticker": "PKN",
+      "name": "PKN ORLEN",
+      "sector": "Energetyka",
+      "index": "WIG20",
+      "close": 132.82,
+      "changePct": 3.46,
+      "volume": 1592430,
+      "turnoverPln": 211506553
+    },
+    {
+      "ticker": "PEO",
+      "name": "Bank Pekao",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 244.1,
+      "changePct": 3.08,
+      "volume": 783719,
+      "turnoverPln": 191305808
+    },
+    {
+      "ticker": "PKO",
+      "name": "PKO Bank Polski",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 108.84,
+      "changePct": 2.06,
+      "volume": 1656192,
+      "turnoverPln": 180259937
+    },
+    {
+      "ticker": "KGH",
+      "name": "KGHM Polska Miedź",
+      "sector": "Surowce",
+      "index": "WIG20",
+      "close": 241.65,
+      "changePct": 1.53,
+      "volume": 488192,
+      "turnoverPln": 117971597
+    }
+  ],
+  "totalTurnoverPln": 2127791868,
+  "commentary": [
+    "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 29 grudnia 2026 przyniosła przewagę popytu wśród największych spółek. Indeks WIG20 zakończył dzień wyraźnym wzrostem o +1,60% i zamknął notowania na poziomie 4234,61 pkt (+66,73 pkt). Szeroki indeks WIG osiągnął 162 041,72 pkt (+1,64%), mWIG40 wyniósł 11 313,63 pkt (+1,79%), a sWIG80 zamknął się na poziomie 31 215,83 pkt (+1,72%).",
+    "Szerokość rynku wśród 378 aktywnych spółek GPW wyniosła 291 spółek rosnących (77,0%) wobec 59 spółek spadkowych (15,6%) oraz 28 bez zmian kursu. W ujęciu branżowym najlepiej poradził sobie sektor Obronność ze średnią zmianą +9,75%, natomiast najsłabiej wypadł sektor Transport (+0,46%). Łączna wartość obrotów na monitorowanych spółkach wyniosła 2,13 mld zł.",
+    "Liderem wzrostów wśród analizowanych walorów był Krakchemia SA (KCH), którego kurs wzrósł o +69,23% do 0,11 zł. Na przeciwnym biegunie znalazł się Imperio ASI SA (IMP), tracąc 8,33% przy zamknięciu na 2,20 zł. Największą aktywność inwestorów przyciągnął Allegro.eu (ALE) z obrotem 226,3 mln zł i zmianą -0,55%."
+  ],
+  "faq": [
+    {
+      "question": "Jak zakończyła się sesja GPW w dniu 29 grudnia 2026?",
+      "answer": "W dniu 29 grudnia 2026 indeks WIG20 zamknął się na poziomie 4234,61 pkt (+1,60%), szeroki WIG osiągnął 162 041,72 pkt (+1,64%), mWIG40 wyniósł 11 313,63 pkt (+1,79%), a sWIG80 31 215,83 pkt (+1,72%)."
+    },
+    {
+      "question": "Które spółki GPW najbardziej wzrosły i spadły na dzisiejszej sesji?",
+      "answer": "Największe wzrosty zanotowały: Krakchemia SA (KCH: +69,23%), Bumech Defense Partners (BDF: +31,71%), Intersport Polska SA (IPO: +16,41%). Najmocniej spadły: Imperio ASI SA (IMP: -8,33%), Plaza Centers N.V. (PLZ: -5,74%), Adiuvo Investments SA (ADV: -5,19%)."
+    },
+    {
+      "question": "Jakie spółki miały najwyższe obroty na GPW?",
+      "answer": "Liderami obrotów na sesji 29.12.2026 były: Allegro.eu (ALE: 226,3 mln zł), PKN ORLEN (PKN: 211,5 mln zł), Bank Pekao (PEO: 191,3 mln zł). Łączny obrót monitorowanych spółek wyniósł 2,13 mld zł."
+    },
+    {
+      "question": "Jaka była szerokość rynku na warszawskiej giełdzie?",
+      "answer": "Spośród 378 aktywnych spółek GPW na plusie zakończyło 291 (77,0%), spadło 59 (15,6%), a 28 nie zmieniło kursu. Najsilniejszym sektorem był Obronność (+9,75%), a najsłabszym Transport (+0,46%)."
+    }
+  ],
+  "socialPost": "GPW 29.12.2026: WIG20 +1,60% (4235 pkt), mWIG40 +1,79%, sWIG80 +1,72%. Szerokość: 291↑ / 59↓. Lider: $KCH +69,23%, spadek: $IMP -8,33%. Obrót: $ALE (226,3 mln zł). Pełny raport: https://wigmarkets.pl/podsumowanie-sesji/2026-12-29"
+}
