@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T22:14:28.699Z",
+  "title": "Podsumowanie sesji GPW — 30 grudnia 2026",
+  "metaTitle": "Podsumowanie sesji GPW 30.12.2026: WIG20 -0,26%, liderzy i obroty — WIGmarkets.pl",
+  "metaDescription": "Sesja GPW 30 grudnia 2026: WIG20 -0,26% (4223,68 pkt), mWIG40 -0,38%, sWIG80 +0,60%. Wzrosło 179 z 380 spółek.",
+  "indices": {
+    "WIG20": {
+      "value": 4223.68,
+      "changePct": -0.26,
+      "changePts": -10.93,
+      "prevClose": 4234.61,
+      "date": "2026-12-30"
+    },
+    "WIG": {
+      "value": 161660.73,
+      "changePct": -0.24,
+      "changePts": -380.99,
+      "prevClose": 162041.72,
+      "date": "2026-12-30"
+    },
+    "mWIG40": {
+      "value": 11270.36,
+      "changePct": -0.38,
+      "changePts": -43.27,
+      "prevClose": 11313.63,
+      "date": "2026-12-30"
+    },
+    "sWIG80": {
+      "value": 31404.66,
+      "changePct": 0.6,
+      "changePts": 188.83,
+      "prevClose": 31215.83,
+      "date": "2026-12-30"
+    }
+  },
+  "breadth": {
+    "advancing": 179,
+    "declining": 151,
+    "unchanged": 50,
+    "total": 380,
+    "advancingPct": 47.1,
+    "decliningPct": 39.7
+  },
+  "sectors": {
+    "strongest": {
+      "name": "Chemia",
+      "avgChangePct": 4.59,
+      "count": 11
+    },
+    "weakest": {
+      "name": "Medycyna",
+      "avgChangePct": -0.96,
+      "count": 12
+    },
+    "all": [
+      {
+        "name": "Chemia",
+        "avgChangePct": 4.59,
+        "count": 11
+      },
+      {
+        "name": "Motoryzacja",
+        "avgChangePct": 2.18,
+        "count": 5
+      },
+      {
+        "name": "Media",
+        "avgChangePct": 1.95,
+        "count": 11
+      },
+      {
+        "name": "Finanse",
+        "avgChangePct": 1.75,
+        "count": 38
+      },
+      {
+        "name": "Farmacja",
+        "avgChangePct": 1.62,
+        "count": 5
+      },
+      {
+        "name": "Spożywczy",
+        "avgChangePct": 1.24,
+        "count": 15
+      },
+      {
+        "name": "Przemysł",
+        "avgChangePct": 1.14,
+        "count": 48
+      },
+      {
+        "name": "Biotechnologia",
+        "avgChangePct": 0.89,
+        "count": 14
+      },
+      {
+        "name": "Usługi",
+        "avgChangePct": 0.81,
+        "count": 3
+      },
+      {
+        "name": "E-commerce",
+        "avgChangePct": 0.79,
+        "count": 4
+      },
+      {
+        "name": "Gry",
+        "avgChangePct": 0.51,
+        "count": 24
+      },
+      {
+        "name": "Technologia",
+        "avgChangePct": 0.48,
+        "count": 44
+      },
+      {
+        "name": "Obronność",
+        "avgChangePct": 0.42,
+        "count": 4
+      },
+      {
+        "name": "Restauracje",
+        "avgChangePct": 0.37,
+        "count": 4
+      },
+      {
+        "name": "Telekomunikacja",
+        "avgChangePct": 0.35,
+        "count": 2
+      },
+      {
+        "name": "FMCG",
+        "avgChangePct": 0.19,
+        "count": 4
+      },
+      {
+        "name": "Budownictwo",
+        "avgChangePct": 0.1,
+        "count": 27
+      },
+      {
+        "name": "Transport",
+        "avgChangePct": 0.06,
+        "count": 5
+      },
+      {
+        "name": "Nieruchomości",
+        "avgChangePct": 0.04,
+        "count": 30
+      },
+      {
+        "name": "AGD",
+        "avgChangePct": 0,
+        "count": 1
+      },
+      {
+        "name": "Energetyka",
+        "avgChangePct": -0.01,
+        "count": 18
+      },
+      {
+        "name": "Rolnictwo",
+        "avgChangePct": -0.12,
+        "count": 6
+      },
+      {
+        "name": "HR/Benefity",
+        "avgChangePct": -0.21,
+        "count": 2
+      },
+      {
+        "name": "Banki",
+        "avgChangePct": -0.46,
+        "count": 12
+      },
+      {
+        "name": "Handel",
+        "avgChangePct": -0.46,
+        "count": 19
+      },
+      {
+        "name": "Ubezpieczenia",
+        "avgChangePct": -0.49,
+        "count": 1
+      },
+      {
+        "name": "Turystyka",
+        "avgChangePct": -0.56,
+        "count": 3
+      },
+      {
+        "name": "Ekologia",
+        "avgChangePct": -0.62,
+        "count": 1
+      },
+      {
+        "name": "Surowce",
+        "avgChangePct": -0.89,
+        "count": 7
+      },
+      {
+        "name": "Medycyna",
+        "avgChangePct": -0.96,
+        "count": 12
+      }
+    ]
+  },
+  "topGainers": [
+    {
+      "ticker": "KCH",
+      "name": "Krakchemia SA",
+      "sector": "Chemia",
+      "index": "WIG",
+      "close": 0.15,
+      "changePct": 40,
+      "volume": 912028,
+      "turnoverPln": 140452
+    },
+    {
+      "ticker": "ASM",
+      "name": "ASM Group SA",
+      "sector": "Przemysł",
+      "index": "WIG",
+      "close": 0.1,
+      "changePct": 30.14,
+      "volume": 6167135,
+      "turnoverPln": 585878
+    },
+    {
+      "ticker": "VVD",
+      "name": "Vivid Games SA",
+      "sector": "Gry",
+      "index": "WIG",
+      "close": 0.3,
+      "changePct": 13.04,
+      "volume": 49913,
+      "turnoverPln": 14924
+    },
+    {
+      "ticker": "FTE",
+      "name": "Fabryki Mebli Forte",
+      "sector": "Przemysł",
+      "index": "sWIG80",
+      "close": 12.9,
+      "changePct": 10.73,
+      "volume": 39880,
+      "turnoverPln": 514452
+    },
+    {
+      "ticker": "LGL",
+      "name": "Luna Global SA",
+      "sector": "Motoryzacja",
+      "index": "WIG",
+      "close": 0.12,
+      "changePct": 10.05,
+      "volume": 533936,
+      "turnoverPln": 61403
+    }
+  ],
+  "topLosers": [
+    {
+      "ticker": "BMC",
+      "name": "Bumech SA",
+      "sector": "Surowce",
+      "index": "WIG",
+      "close": 8.78,
+      "changePct": -5.29,
+      "volume": 724644,
+      "turnoverPln": 6362374
+    },
+    {
+      "ticker": "WPR",
+      "name": "Woodpecker.co SA",
+      "sector": "Technologia",
+      "index": "WIG",
+      "close": 2.14,
+      "changePct": -4.89,
+      "volume": 7255,
+      "turnoverPln": 15526
+    },
+    {
+      "ticker": "ICE",
+      "name": "Medinice SA",
+      "sector": "Medycyna",
+      "index": "sWIG80",
+      "close": 53.5,
+      "changePct": -4.46,
+      "volume": 35722,
+      "turnoverPln": 1911127
+    },
+    {
+      "ticker": "IZO",
+      "name": "Izolacja Jarocin",
+      "sector": "Budownictwo",
+      "index": "WIG",
+      "close": 3.31,
+      "changePct": -4.06,
+      "volume": 3318,
+      "turnoverPln": 10983
+    },
+    {
+      "ticker": "BCM",
+      "name": "Betacom SA",
+      "sector": "Technologia",
+      "index": "WIG",
+      "close": 4.57,
+      "changePct": -3.99,
+      "volume": 14329,
+      "turnoverPln": 65484
+    }
+  ],
+  "topTurnover": [
+    {
+      "ticker": "ALE",
+      "name": "Allegro.eu",
+      "sector": "E-commerce",
+      "index": "WIG20",
+      "close": 75.65,
+      "changePct": 1.57,
+      "volume": 2686841,
+      "turnoverPln": 203259522
+    },
+    {
+      "ticker": "PKO",
+      "name": "PKO Bank Polski",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 108.3,
+      "changePct": -0.5,
+      "volume": 1528201,
+      "turnoverPln": 165504168
+    },
+    {
+      "ticker": "PKN",
+      "name": "PKN ORLEN",
+      "sector": "Energetyka",
+      "index": "WIG20",
+      "close": 131.42,
+      "changePct": -1.05,
+      "volume": 1034517,
+      "turnoverPln": 135956224
+    },
+    {
+      "ticker": "KGH",
+      "name": "KGHM Polska Miedź",
+      "sector": "Surowce",
+      "index": "WIG20",
+      "close": 241.1,
+      "changePct": -0.23,
+      "volume": 475649,
+      "turnoverPln": 114678974
+    },
+    {
+      "ticker": "PEO",
+      "name": "Bank Pekao",
+      "sector": "Banki",
+      "index": "WIG20",
+      "close": 242.3,
+      "changePct": -0.74,
+      "volume": 307648,
+      "turnoverPln": 74543110
+    }
+  ],
+  "totalTurnoverPln": 1632134116,
+  "commentary": [
+    "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 30 grudnia 2026 przyniosła zrównoważony układ sił na głównym parkiecie. Indeks WIG20 zniżkował o 0,26% i zamknął notowania na poziomie 4223,68 pkt (-10,93 pkt). Szeroki indeks WIG osiągnął 161 660,73 pkt (-0,24%), mWIG40 wyniósł 11 270,36 pkt (-0,38%), a sWIG80 zamknął się na poziomie 31 404,66 pkt (+0,60%).",
+    "Szerokość rynku wśród 380 aktywnych spółek GPW wyniosła 179 spółek rosnących (47,1%) wobec 151 spółek spadkowych (39,7%) oraz 50 bez zmian kursu. W ujęciu branżowym najlepiej poradził sobie sektor Chemia ze średnią zmianą +4,59%, natomiast najsłabiej wypadł sektor Medycyna (-0,96%). Łączna wartość obrotów na monitorowanych spółkach wyniosła 1,63 mld zł.",
+    "Liderem wzrostów wśród analizowanych walorów był Krakchemia SA (KCH), którego kurs wzrósł o +40,00% do 0,15 zł. Na przeciwnym biegunie znalazł się Bumech SA (BMC), tracąc 5,29% przy zamknięciu na 8,78 zł. Największą aktywność inwestorów przyciągnął Allegro.eu (ALE) z obrotem 203,3 mln zł i zmianą +1,57%."
+  ],
+  "faq": [
+    {
+      "question": "Jak zakończyła się sesja GPW w dniu 30 grudnia 2026?",
+      "answer": "W dniu 30 grudnia 2026 indeks WIG20 zamknął się na poziomie 4223,68 pkt (-0,26%), szeroki WIG osiągnął 161 660,73 pkt (-0,24%), mWIG40 wyniósł 11 270,36 pkt (-0,38%), a sWIG80 31 404,66 pkt (+0,60%)."
+    },
+    {
+      "question": "Które spółki GPW najbardziej wzrosły i spadły na dzisiejszej sesji?",
+      "answer": "Największe wzrosty zanotowały: Krakchemia SA (KCH: +40,00%), ASM Group SA (ASM: +30,14%), Vivid Games SA (VVD: +13,04%). Najmocniej spadły: Bumech SA (BMC: -5,29%), Woodpecker.co SA (WPR: -4,89%), Medinice SA (ICE: -4,46%)."
+    },
+    {
+      "question": "Jakie spółki miały najwyższe obroty na GPW?",
+      "answer": "Liderami obrotów na sesji 30.12.2026 były: Allegro.eu (ALE: 203,3 mln zł), PKO Bank Polski (PKO: 165,5 mln zł), PKN ORLEN (PKN: 136,0 mln zł). Łączny obrót monitorowanych spółek wyniósł 1,63 mld zł."
+    },
+    {
+      "question": "Jaka była szerokość rynku na warszawskiej giełdzie?",
+      "answer": "Spośród 380 aktywnych spółek GPW na plusie zakończyło 179 (47,1%), spadło 151 (39,7%), a 50 nie zmieniło kursu. Najsilniejszym sektorem był Chemia (+4,59%), a najsłabszym Medycyna (-0,96%)."
+    }
+  ],
+  "socialPost": "GPW 30.12.2026: WIG20 -0,26% (4224 pkt), mWIG40 -0,38%, sWIG80 +0,60%. Szerokość: 179↑ / 151↓. Lider: $KCH +40,00%, spadek: $BMC -5,29%. Obrót: $ALE (203,3 mln zł). Pełny raport: https://wigmarkets.pl/podsumowanie-sesji/2026-12-30"
+}

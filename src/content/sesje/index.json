@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-30",
+    "title": "Podsumowanie sesji GPW — 30 grudnia 2026",
+    "summary": "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 30 grudnia 2026 przyniosła zrównoważony układ sił na głównym parkiecie. Indeks WIG20 zniżkował o 0,26% i zamknął notowania na poziomie 4223,68 pkt (-10,93 pkt). Szeroki indeks WIG osiągnął 161 660,73 pkt (-0,24%), mWIG40 wyniósł 11 270,36 pkt (-0,38%), a sWIG80 zamknął się na poziomie 31 404,66 pkt (+0,60%).",
+    "wig20": {
+      "value": 4223.68,
+      "changePct": -0.26
+    },
+    "wig": {
+      "value": 161660.73,
+      "changePct": -0.24
+    },
+    "mwig40": {
+      "value": 11270.36,
+      "changePct": -0.38
+    },
+    "swig80": {
+      "value": 31404.66,
+      "changePct": 0.6
+    },
+    "breadth": {
+      "advancing": 179,
+      "declining": 151,
+      "unchanged": 50,
+      "total": 380
+    },
+    "topGainer": {
+      "ticker": "KCH",
+      "name": "Krakchemia SA",
+      "changePct": 40
+    },
+    "topLoser": {
+      "ticker": "BMC",
+      "name": "Bumech SA",
+      "changePct": -5.29
+    }
+  },
+  {
     "date": "2026-12-29",
     "title": "Podsumowanie sesji GPW — 29 grudnia 2026",
     "summary": "Sesja na Giełdzie Papierów Wartościowych w Warszawie w dniu 29 grudnia 2026 przyniosła przewagę popytu wśród największych spółek. Indeks WIG20 zakończył dzień wyraźnym wzrostem o +1,60% i zamknął notowania na poziomie 4234,61 pkt (+66,73 pkt). Szeroki indeks WIG osiągnął 162 041,72 pkt (+1,64%), mWIG40 wyniósł 11 313,63 pkt (+1,79%), a sWIG80 zamknął się na poziomie 31 215,83 pkt (+1,72%).",
