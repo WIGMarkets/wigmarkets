@@ -26167,7 +26167,7 @@
   },
   {
     "date": "2026-12-30",
-    "value": 69,
+    "value": 70,
     "label": "Chciwość",
     "color": "#16a34a",
     "indicators": [
@@ -26186,14 +26186,14 @@
       },
       {
         "name": "Szerokość rynku",
-        "value": 74,
-        "label": "Chciwość",
-        "description": "Odsetek spółek WIG140 notowanych powyżej średniej 50-sesyjnej. Obecnie 102 z 138 spółek (73.9%).",
+        "value": 78,
+        "label": "Skrajna chciwość",
+        "description": "Odsetek spółek WIG140 notowanych powyżej średniej 50-sesyjnej. Obecnie 108 z 138 spółek (78.3%).",
         "weight": 0.2,
         "details": {
-          "above": 102,
+          "above": 108,
           "total": 138,
-          "pct": 73.91
+          "pct": 78.26
         }
       },
       {
@@ -26210,27 +26210,27 @@
       },
       {
         "name": "Nowe szczyty vs dołki",
-        "value": 84,
+        "value": 83,
         "label": "Skrajna chciwość",
-        "description": "Relacja spółek WIG140 blisko 52-tygodniowych maksimów do tych blisko minimów (±5%). Obecnie 30 blisko szczytów i 4 blisko dołków.",
+        "description": "Relacja spółek WIG140 blisko 52-tygodniowych maksimów do tych blisko minimów (±5%). Obecnie 31 blisko szczytów i 5 blisko dołków.",
         "weight": 0.15,
         "details": {
-          "highs": 30,
-          "lows": 4,
+          "highs": 31,
+          "lows": 5,
           "total": 138
         }
       },
       {
         "name": "Siła wolumenu",
-        "value": 64,
+        "value": 62,
         "label": "Chciwość",
-        "description": "Udział wartości obrotu (PLN) w sesjach wzrostowych względem łącznego obrotu WIG140 (30 sesji). Udział popytu: 54.2%.",
+        "description": "Udział wartości obrotu (PLN) w sesjach wzrostowych względem łącznego obrotu WIG140 (30 sesji). Udział popytu: 53.5%.",
         "weight": 0.1,
         "details": {
-          "upTurnover": 41524252575,
-          "downTurnover": 35023544572,
-          "upShare": 54.25,
-          "ratio": 1.19
+          "upTurnover": 40848528855,
+          "downTurnover": 35524171494,
+          "upShare": 53.49,
+          "ratio": 1.15
         }
       },
       {
@@ -26247,20 +26247,20 @@
       },
       {
         "name": "Popyt na bezpieczne aktywa",
-        "value": 65,
+        "value": 66,
         "label": "Chciwość",
-        "description": "Porównanie stopy zwrotu WIG20TR (20 sesji) do koszyka bezpiecznych przystani w PLN (50% obligacje skarbowe TBSP + 50% złoto w PLN). WIG20TR: +3.0%, Safe Haven: +0.1%.",
+        "description": "Porównanie stopy zwrotu WIG20TR (20 sesji) do koszyka bezpiecznych przystani w PLN (50% obligacje skarbowe TBSP + 50% złoto w PLN). WIG20TR: +3.0%, Safe Haven: -0.2%.",
         "weight": 0.1,
         "details": {
           "wig20": 3,
-          "safe": 0.07,
+          "safe": -0.2,
           "bonds": 0.57,
-          "goldPln": -0.42,
-          "diff": 2.93
+          "goldPln": -0.97,
+          "diff": 3.2
         }
       }
     ],
     "indicatorsUsed": 7,
-    "updatedAt": "2026-12-30T23:24:58.316Z"
+    "updatedAt": "2026-12-31T23:17:16.652Z"
   }
 ]
