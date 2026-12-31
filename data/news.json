@@ -1,7 +1,403 @@
 {
   "articles": [
     {
-      "title": "Oferty pracy w branży technologicznej rosną. AI nie zatrzymało zatrudnienia w 2026 r.",
+      "title": "W co inwestować w 2027 r.? Bank wskazuje dziewięć spółek technologicznych, które warto rozważyć",
+      "link": "https://businessinsider.com.pl/gielda/w-co-inwestowac-w-2027-r-bank-wskazuje-dziewiec-spolek-wartych-uwagi/dfty1xq",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 19:00:00 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T19:00:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Nowości na 2027 r. od Tesli, Porsche, BMW i innych. Te dziewięć samochodów może zmienić rynek",
+      "link": "https://businessinsider.com.pl/technologie/motoryzacja/dziewiec-aut-ktore-moga-zmienic-rynek-rok-2027-bedzie-dla-nich-sprawdzianem/erh3lks",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 18:30:00 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T18:30:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Amerykanie przejmują setki mlionów kryptowalut. Środki trafią do rodzin ofiar",
+      "link": "https://businessinsider.com.pl/wiadomosci/stany-zjednoczone-przejely-iranskie-kryptowaluty-setki-milionow-dla-ofiar/m7nrwft",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 17:23:23 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T17:23:23.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Polska wysłała Rosji notę protestacyjną ze zdjęciami drona. „Zastrzegamy prawo do wszelkich niezbędnych kroków”",
+      "link": "https://www.bankier.pl/wiadomosc/polska-wyslala-rosji-note-protestacyjna-ze-zdjeciami-drona-zastrzegamy-prawo-do-wszelkich-niezbednych-krokow-9244919.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 17:56:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-31T16:56:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Cios w portfel Teheranu. USA przejęły 475 mln dolarów w kryptowalutach",
+      "link": "https://www.bankier.pl/wiadomosc/cios-w-portfel-teheranu-usa-przejely-475-mln-dolarow-w-kryptowalutach-9244918.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 17:44:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-31T16:44:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Ukraina podsumowuje 2026 r. Wspomina udane ataki na rafinerie",
+      "link": "https://businessinsider.com.pl/wiadomosci/ukraina-podsumowuje-2026-r-wspomina-udane-ataki-na-rafinerie/rgd14cv",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 16:27:56 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T16:27:56.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Giełdowe rekordy na wyrost. Zyski nie dogonią wzrostu akcji",
+      "link": "https://businessinsider.com.pl/gielda/polska-gielda-siodma-na-swiecie-wig-rosnie-jednak-szybciej-niz-zyski-spolek/zwejl03",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 16:14:01 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T16:14:01.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Cztery odsłony CPN. Ile za ulgę dla kierowców płaci każdy podatnik",
+      "link": "https://businessinsider.com.pl/gospodarka/koszt-programu-cpn-rosnie-policzylismy-ile-przypada-na-jednego-podatnika/6hbdy6r",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 16:04:06 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T16:04:06.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Banki szykują aneksy dla kredytobiorców. Zapłacą za to miliardy złotych",
+      "link": "https://businessinsider.com.pl/finanse/kredyt-z-wibor-do-zmiany-na-polstr-bedzie-to-kosztowac-banki-miliardy-zlotych/nt741s1",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 15:49:40 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T15:49:40.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "PKP Cargo ma umowę z PGE Energetyka Kolejowa o wartości 1,06 mld zł netto",
+      "link": "https://www.bankier.pl/wiadomosc/pkp-cargo-ma-umowe-z-pge-energetyka-kolejowa-o-wartosci-106-mld-zl-netto-9244893.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 16:10:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-31T15:10:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Ile się czeka na kredyt hipoteczny? Etapy, które wydłużają proces",
+      "link": "https://businessinsider.com.pl/porownywarka/baza-wiedzy/ile-sie-czeka-na-kredyt-hipoteczny-od-zlozenia-wniosku-do-wyplaty-pieniedzy/nbwngzh",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 15:07:04 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T15:07:04.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Najlepsi z najlepszych na giełdzie w 2026 r. Rozdaliśmy \"złote byki\" w 21 kategoriach",
+      "link": "https://businessinsider.com.pl/gielda/najlepsze-spolki-z-gpw-w-21-kategoriach-lider-zyskal-600-proc-w-2026-r/bdyegz1",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 15:04:01 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T15:04:01.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Kiedy najlepiej nadpłacać kredyt hipoteczny? Różnica może być ogromna",
+      "link": "https://businessinsider.com.pl/porownywarka/baza-wiedzy/kiedy-nadplacac-kredyt-hipoteczny-najlepszy-moment-i-oszczednosci/ptvqybn",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 14:48:32 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T14:48:32.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Euvic chce przejąć kontrolę nad spółką yarrl, ogłosi wezwanie",
+      "link": "https://www.bankier.pl/wiadomosc/euvic-chce-przejac-kontrole-nad-spolka-yarrl-oglosi-wezwanie-9244885.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 15:45:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-31T14:45:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Wszystkie pięć największych rafinerii i samolot A-50. Tak Ukraina uderzała w rosyjską machinę wojenną",
+      "link": "https://www.bankier.pl/wiadomosc/wszystkie-piec-najwiekszych-rafinerii-i-samolot-a-50-tak-ukraina-uderzala-w-rosyjska-machine-wojenna-9244904.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 15:45:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-31T14:45:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "KNF zgodziła się na zakwalifikowanie obligacji Pekao jako instrumentów dodatkowych w kapitale Tier I",
+      "link": "https://www.bankier.pl/wiadomosc/knf-zgodzila-sie-na-zakwalifikowanie-obligacji-pekao-jako-instrumentow-dodatkowych-w-kapitale-tier-i-9244884.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 15:40:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-31T14:40:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Analitycy wskazują, kiedy wzrosną ceny paliw. \"Pakiet CPN będzie wyzwaniem\"",
+      "link": "https://businessinsider.com.pl/gospodarka/analitycy-wskazuja-kiedy-wzrosna-ceny-paliw-pakiet-cpn-bedzie-wyzwaniem/s3nfwqb",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 14:39:02 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T14:39:02.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Polscy żołnierze zostają na Bliskim Wschodzie. Prezydent przedłużył misje w Libanie i Iraku",
+      "link": "https://www.bankier.pl/wiadomosc/polscy-zolnierze-zostaja-na-bliskim-wschodzie-prezydent-przedluzyl-misje-w-libanie-i-iraku-9244887.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 15:27:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-31T14:27:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Ile trzeba zarabiać, żeby dostać kredyt hipoteczny? Sprawdzamy konkretne kwoty",
+      "link": "https://businessinsider.com.pl/porownywarka/baza-wiedzy/kredyt-hipoteczny-a-zarobki-wymagany-dochod-przy-kredycie-na-300-600-tys-zl/b1jvefq",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 14:17:15 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T14:17:15.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Meksykański kartel na Podlasiu. Szykowali 800 kg metamfetaminy",
+      "link": "https://www.bankier.pl/wiadomosc/meksykanski-kartel-na-podlasiu-szykowali-800-kg-metamfetaminy-9244879.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 15:00:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-31T14:00:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Trump znów waży opcję ataku na Iran? Aragczi: Armia jest w pełnej gotowości",
+      "link": "https://www.bankier.pl/wiadomosc/trump-znow-wazy-opcje-ataku-na-iran-aragczi-armia-jest-w-pelnej-gotowosci-9244880.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 14:37:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-31T13:37:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Bezprecedensowa fala cyberataków. Klienci powinni przypomnieć sobie o gotówce",
+      "link": "https://businessinsider.com.pl/finanse/banki-pod-ostrzalem-hakerow-ai-knf-uspokaja-ale-zaleca-zapas-pieniedzy/2zmp91w",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 13:32:38 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T13:32:38.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Ten kraj zarabia setki milionów na Sylwestrze. Pomagają w tym tradycje",
+      "link": "https://businessinsider.com.pl/gospodarka/setki-milionow-zarobione-w-sylwestra-ten-kraj-spodziewa-sie-tlumow-na-ulicach/teh8q0g",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 13:27:33 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T13:27:33.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Eurotel chce nabyć do 1,2 mln akcji własnych za maks. 38 mln zł",
+      "link": "https://www.bankier.pl/wiadomosc/eurotel-chce-nabyc-do-12-mln-akcji-wlasnych-za-maks-38-mln-zl-9244870.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 14:10:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-31T13:10:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Fabryka miała zwiększać produkcję, dziś znika z Polski. \"Budynek jest niemal opuszczony\"",
+      "link": "https://businessinsider.com.pl/biznes/firma-znika-z-polski-po-30-latach-trzy-lata-temu-otwierali-nowa-fabryke-w-szczecinie/dsvl6j4",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 13:05:57 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T13:05:57.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Musk kpi z gigantów AI. Chodzi o popularny termin",
+      "link": "https://businessinsider.com.pl/technologie/nowe-technologie/elon-musk-ostro-o-firmach-ai-krytykuje-modne-okreslenia-i-zargon/tn0l0fm",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 12:59:34 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T12:59:34.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "MF idzie na zwarcie z bankami. Zamiana WIBOR-u może kosztować nawet 6 mld zł",
+      "link": "https://www.bankier.pl/wiadomosc/mf-idzie-na-zwarcie-z-bankami-zamiana-wibor-u-moze-kosztowac-nawet-6-mld-zl-9244868.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 13:48:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-31T12:48:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "mBank szacuje koszty ryzyka prawnego zw. z kredytami walutowymi w IV kw. na 133,7 mln zł",
+      "link": "https://www.bankier.pl/wiadomosc/mbank-szacuje-koszty-ryzyka-prawnego-zw-z-kredytami-walutowymi-w-iv-kw-na-1337-mln-zl-9244853.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 13:30:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-31T12:30:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Taka będzie inflacja w 2027 r. To ma znaczenie dla kredytobiorców i oszczędzających",
+      "link": "https://businessinsider.com.pl/gospodarka/taka-bedzie-inflacja-w-polsce-w-2027-r-kredytobiorcy-i-oszczedzajacy-zyskuja-czas/3ey99s2",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 12:22:03 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T12:22:03.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Poza Unią coraz trudniej? Norwegia w „kleszczach” między UE, USA i Chinami",
+      "link": "https://www.bankier.pl/wiadomosc/poza-unia-coraz-trudniej-norwegia-w-kleszczach-miedzy-ue-usa-i-chinami-9244852.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 13:14:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-31T12:14:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Ceny kluczowego metalu wystrzeliły po decyzji Donalda Trumpa. USA są od niego uzależnione",
+      "link": "https://businessinsider.com.pl/gospodarka/notowania-miedzi-wystrzelily-po-decyzji-donalda-trumpa-usa-sa-od-niej-uzaleznione/wpxl548",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 12:12:09 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T12:12:09.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Internity chce wypłacić 0,26 zł dywidendy na akcję",
+      "link": "https://www.bankier.pl/wiadomosc/internity-chce-wyplacic-026-zl-dywidendy-na-akcje-9244850.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 13:10:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "gielda",
+      "image": null,
+      "dateISO": "2026-12-31T12:10:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Rosjanie wracają \"do kultury\". Burza wokół słynnego koncertu noworocznego w Wiedniu",
+      "link": "https://www.bankier.pl/wiadomosc/rosjanie-wracaja-do-kultury-burza-wokol-slynnego-koncertu-noworocznego-w-wiedniu-9244847.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 13:00:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "wiadomosci",
+      "image": null,
+      "dateISO": "2026-12-31T12:00:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "Oferty pracy w branży tech coraz więcej. AI nie zatrzymało zatrudnienia w 2026 r.",
       "link": "https://businessinsider.com.pl/technologie/nowe-technologie/ai-napedza-rynek-pracy-w-technologii-ofert-w-2026-roku-przybywa/240ljxz",
       "description": "",
       "pubDate": "Thu, 31 Dec 2026 11:38:31 GMT",
@@ -73,15 +469,15 @@
       "dateFormatted": "31 grudnia 2026"
     },
     {
-      "title": "Ceny maksymalne paliw na pierwszy weekend nowego roku. Ostatnia szansa na tańsze tankowanie",
-      "link": "https://businessinsider.com.pl/wiadomosci/ceny-maksymalne-paliw-w-pierwszy-weekend-2027-r-ostatnia-szansa-na-wieksze-znizki/sbtxkyq",
+      "title": "Medicalgorithmics pozyskało 16,8 mln zł od inwestorów z nowej emisji akcji",
+      "link": "https://www.bankier.pl/wiadomosc/medicalgorithmics-zebral-zapisy-na-ponad-80-proc-akcji-serii-r-o-wartosci-1687-mln-zl-9244829.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
       "description": "",
-      "pubDate": "Thu, 31 Dec 2026 11:07:56 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
+      "pubDate": "Thu, 31 Dec 2026 12:15:00 +0100",
+      "source": "Bankier.pl",
+      "sourceColor": "#e74c3c",
+      "category": "gielda",
       "image": null,
-      "dateISO": "2026-12-31T11:07:56.000Z",
+      "dateISO": "2026-12-31T11:15:00.000Z",
       "dateFormatted": "31 grudnia 2026"
     },
     {
@@ -94,18 +490,6 @@
       "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-31T10:56:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Polka wśród kandydatów na wysokie stanowisko w Unii Europejskiej. Jedna rzecz może w tym przeszkodzić",
-      "link": "https://businessinsider.com.pl/gospodarka/polka-w-grze-o-wazne-stanowisko-w-ue-decyzja-nalezy-do-jednego-czlowieka/29z34ss",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 10:45:21 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T10:45:21.000Z",
       "dateFormatted": "31 grudnia 2026"
     },
     {
@@ -145,54 +529,6 @@
       "dateFormatted": "31 grudnia 2026"
     },
     {
-      "title": "Nie każdy powerbank poleci z tobą na wakacje. Zmiany już od stycznia",
-      "link": "https://businessinsider.com.pl/wiadomosci/linie-lotnicze-zaostrzaja-zasady-ten-sprzet-nie-poleci-juz-z-pasazerami/p3m7mrg",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 10:13:30 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T10:13:30.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Niszczyciel min ORP Mewa zakończył półroczną misję sojuszniczą w NATO",
-      "link": "https://www.bankier.pl/wiadomosc/niszczyciel-min-orp-mewa-zakonczyl-polroczna-misje-sojusznicza-w-nato-9244806.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 11:10:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-31T10:10:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Śmierć rodzeństwa w Gliwicach. Prokuratura podała prawdopodobną przyczynę",
-      "link": "https://www.bankier.pl/wiadomosc/smierc-rodzenstwa-w-gliwicach-prokuratura-podala-prawdopodobna-przyczyne-9244802.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 11:04:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-31T10:04:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Ciążyły na nim cztery listy gończe. Lider kiboli już w polskim więzieniu",
-      "link": "https://www.bankier.pl/wiadomosc/ciazyly-na-nim-cztery-listy-goncze-lider-kiboli-juz-w-polskim-wiezieniu-9244801.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 11:02:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-31T10:02:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
       "title": "Tragedia w Himalajach. Lawina przysypała wieś, pod śniegiem może być 60 osób",
       "link": "https://www.bankier.pl/wiadomosc/tragedia-w-himalajach-lawina-przysypala-wies-pod-sniegiem-moze-byc-60-osob-9244795.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
@@ -202,18 +538,6 @@
       "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-31T09:55:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Nowe doniesienia armii Iranu. Tankowce miały wpłynąć na miny i \"stanąć w płomieniach\"",
-      "link": "https://businessinsider.com.pl/gospodarka/siedem-tankowcow-mialo-wplynac-na-miny-eksperci-podwazaja-doniesienia-iranu/jfw24r1",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 09:23:42 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T09:23:42.000Z",
       "dateFormatted": "31 grudnia 2026"
     },
     {
@@ -253,30 +577,6 @@
       "dateFormatted": "31 grudnia 2026"
     },
     {
-      "title": "Drogi dolar uderza w złotego. Ostatnio trzeba było tyle zapłacić ponad trzy lata temu",
-      "link": "https://businessinsider.com.pl/gielda/kursy-walut/dolar-mocno-w-gore-kurs-najwyzej-od-listopada-2023-r/67zq34n",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 08:59:37 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T08:59:37.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Tajemnicze spotkanie u Donalda Trumpa na Florydzie. Może chodzić o atak na Iran",
-      "link": "https://businessinsider.com.pl/gospodarka/tajemnicze-spotkanie-u-donalda-trumpa-na-florydzie-moze-chodzic-o-atak-na-iran/5s5rnw1",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 08:55:53 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T08:55:53.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
       "title": "Nowe przywileje przyciągają do policji. Liczba wakatów gwałtownie spada",
       "link": "https://www.bankier.pl/wiadomosc/nowe-przywileje-przyciagaja-do-policji-liczba-wakatow-gwaltownie-spada-9244785.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
@@ -313,18 +613,6 @@
       "dateFormatted": "31 grudnia 2026"
     },
     {
-      "title": "Tak kończymy rok 2026 pod względem inflacji. GUS publikuje dane o wzroście cen",
-      "link": "https://businessinsider.com.pl/gospodarka/tyle-wyniosla-inflacja-w-polsce-w-grudniu-i-calym-2026-r-najnowsze-dane-gus/zk27tkd",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 08:30:53 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T08:30:53.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
       "title": "Szósty rok z inflacją powyżej celu NBP. Inflacja nie spada poniżej 3%",
       "link": "https://www.bankier.pl/wiadomosc/szosty-rok-z-inflacja-powyzej-celu-nbp-inflacja-nie-spada-ponizej-3-9244782.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
@@ -346,30 +634,6 @@
       "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-31T08:23:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Inwestorzy boją się 2027 r. Wskazują długą listę zagrożeń",
-      "link": "https://businessinsider.com.pl/gospodarka/inwestorzy-prognozuja-najwieksze-zagrozenia-w-2027-r-narasta-realna-presja/c0ezkht",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 08:01:38 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T08:01:38.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Jest wydajny jak kombajn, działa kilka dni na jednym ładowaniu. Klienci pokochali ten tablet",
-      "link": "https://businessinsider.com.pl/technologie/jest-wydajny-jak-kombajn-dziala-kilka-dni-na-jednym-ladowaniu-klienci-pokochali-ten/tws0vvg",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 08:01:00 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T08:01:00.000Z",
       "dateFormatted": "31 grudnia 2026"
     },
     {
@@ -409,18 +673,6 @@
       "dateFormatted": "31 grudnia 2026"
     },
     {
-      "title": "Ostatni dzień tańszego tankowania. Od jutra kierowcy zapłacą więcej",
-      "link": "https://businessinsider.com.pl/wiadomosci/ostatni-dzien-tanszego-tankowania-od-jutra-kierowcy-zaplaca-wiecej/0v16b6w",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 07:40:18 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T07:40:18.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
       "title": "LOT pod lupą PIP. Oferta pracy na B2B wywołała reakcję ministerstwa",
       "link": "https://www.bankier.pl/wiadomosc/lot-pod-lupa-pip-oferta-pracy-na-b2b-wywolala-reakcje-ministerstwa-9244775.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
@@ -430,30 +682,6 @@
       "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-31T07:20:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "2027: Rok przemysłowego pragmatyzmu. Polska musi grać o więcej [FELIETON]",
-      "link": "https://businessinsider.com.pl/gospodarka/wojciech-balczun-o-planach-map-na-2027-r-spolki-skarbu-panstwa-i-polski-przemysl/9xdk6s9",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 06:58:13 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T06:58:13.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Pięć spraw, do których przyzwyczaił nas 2026 r. Rok temu szokowałyby Polskę i świat",
-      "link": "https://businessinsider.com.pl/gospodarka/rosyjskie-drony-nad-polska-i-kryzys-paliwowy-5-spraw-ktore-zmienil-2026/tql5lxm",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 06:44:55 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T06:44:55.000Z",
       "dateFormatted": "31 grudnia 2026"
     },
     {
@@ -469,19 +697,7 @@
       "dateFormatted": "31 grudnia 2026"
     },
     {
-      "title": "Leasing w 2027 r. czeka rewolucja. Zmiany w podatkach, rejestracjach i umowach dotkną klientów",
-      "link": "https://businessinsider.com.pl/finanse/monika-constant-o-przyszlosci-leasingu-branze-czeka-rewolucja-w-2027-r/th0yxty",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 06:38:38 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T06:38:38.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Bitcoin przekracza 51 000 $, wspierany przez postęp w kwantowym zabezpieczeniu",
+      "title": "Bitcoin skacze powyżej 50 tys. $, napędzając rajd końca roku",
       "link": "https://pl.investing.com/news/cryptocurrency-news/bitcoin-przekracza-51-000--wspierany-przez-postep-w-kwantowym-zabezpieczeniu-1699120",
       "description": "",
       "pubDate": "2026-12-31 06:32:59",
@@ -490,66 +706,6 @@
       "category": "gielda",
       "image": null,
       "dateISO": "2026-12-31T06:32:59.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Trump zamyka USA na chińskie samochody. Zakaz może obowiązywać do 2042 r.",
-      "link": "https://businessinsider.com.pl/technologie/motoryzacja/trump-blokuje-chinskie-samochody-w-usa-zakaz-do-2042-r/wd4rpl5",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 06:11:00 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T06:11:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Kurs JPY/PLN 31 grudnia 2026 r.",
-      "link": "https://businessinsider.com.pl/gielda/kursy-walut/kurs-jena-dzisiaj-po-ile-jest-jen-japonski-31-grudnia-2026-r/q5r44h4",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 06:03:32 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T06:03:32.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Kurs EUR/PLN 31 grudnia 2026 r.",
-      "link": "https://businessinsider.com.pl/gielda/kursy-walut/kurs-euro-dzisiaj-po-ile-jest-euro-31-grudnia-2026-r/6mm8sw8",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 06:03:31 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T06:03:31.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Kurs CHF/PLN 31 grudnia 2026 r.",
-      "link": "https://businessinsider.com.pl/gielda/kursy-walut/kurs-franka-dzisiaj-po-ile-jest-frank-szwajcarski-31-grudnia-2026-r/czpps1k",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 06:03:27 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T06:03:27.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Kurs USD/PLN 31 grudnia 2026 r.",
-      "link": "https://businessinsider.com.pl/gielda/kursy-walut/kurs-dolara-dzisiaj-po-ile-jest-dolar-amerykanski-31-grudnia-2026-r/wfhv168",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 06:03:27 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T06:03:27.000Z",
       "dateFormatted": "31 grudnia 2026"
     },
     {
@@ -562,30 +718,6 @@
       "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-31T06:00:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Od memów Tuska do list wyborczych. Marek Woch idzie do Sejmu zlikwidować NFZ i ZUS",
-      "link": "https://www.bankier.pl/wiadomosc/od-memow-tuska-do-list-wyborczych-marek-woch-idzie-do-sejmu-zlikwidowac-nfz-i-zus-9244772.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 07:00:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-31T06:00:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Komisja Europejska ostrzega Niemcy. Chodzi o uderzenie w polskie firmy",
-      "link": "https://www.bankier.pl/wiadomosc/komisja-europejska-ostrzega-niemcy-chodzi-o-uderzenie-w-polskie-firmy-9244767.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 06:55:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-31T05:55:00.000Z",
       "dateFormatted": "31 grudnia 2026"
     },
     {
@@ -613,30 +745,6 @@
       "dateFormatted": "31 grudnia 2026"
     },
     {
-      "title": "Anthropic uniknął kradzieży kodu. Szef firmy zapowiada zmianę priorytetów",
-      "link": "https://www.bankier.pl/wiadomosc/anthropic-uniknal-kradziezy-kodu-szef-firmy-zapowiada-zmiane-priorytetow-9244763.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 06:30:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-31T05:30:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Odkrycie badaczy AI zagraża zabezpieczeniom sieci. Kluczowe algorytmy do pilnej wymiany",
-      "link": "https://www.bankier.pl/wiadomosc/odkrycie-badaczy-ai-zagraza-zabezpieczeniom-sieci-kluczowe-algorytmy-do-pilnej-wymiany-9244765.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 06:19:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-31T05:19:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
       "title": "Grupa Azoty przedłużyła kontrakty gazowe z Orlenem do 2030 r.",
       "link": "https://www.bankier.pl/wiadomosc/grupa-azoty-przedluzyla-kontrakty-gazowe-z-orlenem-do-2030-r-9244749.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
       "description": "",
@@ -650,123 +758,15 @@
     },
     {
       "title": "12 najważniejszych wydarzeń w świecie pieniądza w 2026 roku",
-      "link": "https://www.bankier.pl/wiadomosc/12-najwazniejszych-wydarzen-w-swiecie-pieniadza-w-2026-roku_67c6dvni-9244722.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
+      "link": "https://www.bankier.pl/wiadomosc/12-najwazniejszych-wydarzen-w-swiecie-pieniadza-w-2026-roku_67c6dvni-9244722.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
       "pubDate": "Thu, 31 Dec 2026 06:10:00 +0100",
       "source": "Bankier.pl",
       "sourceColor": "#e74c3c",
-      "category": "gielda",
+      "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-31T05:10:00.000Z",
       "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Węgry wskazują możliwy termin przyjęcia euro. Deklaracja ministra",
-      "link": "https://www.bankier.pl/wiadomosc/wegry-wskazuja-mozliwy-termin-przyjecia-euro-deklaracja-ministra-9244761.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 06:00:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-31T05:00:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Na Wall Street spadki trzeci dzień z rzędu, w centrum uwagi sektor big tech",
-      "link": "https://www.bankier.pl/wiadomosc/na-wall-street-spadki-trzeci-dzien-z-rzedu-w-centrum-uwagi-sektor-big-tech-9244755.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
-      "description": "",
-      "pubDate": "Wed, 30 Dec 2026 22:49:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "gielda",
-      "image": null,
-      "dateISO": "2026-12-30T21:49:00.000Z",
-      "dateFormatted": "30 grudnia 2026"
-    },
-    {
-      "title": "Wóz z 16 turystami spadł do potoku. Poszkodowani trafili do szpitala",
-      "link": "https://www.bankier.pl/wiadomosc/woz-z-16-turystami-spadl-do-potoku-poszkodowani-trafili-do-szpitala-9244751.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Wed, 30 Dec 2026 21:14:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-30T20:14:00.000Z",
-      "dateFormatted": "30 grudnia 2026"
-    },
-    {
-      "title": "Diagnostyka pozyskała 51,3 mln zł dofinansowania na proj. platformy danych medycznych i AI",
-      "link": "https://www.bankier.pl/wiadomosc/diagnostyka-pozyskala-513-mln-zl-dofinansowania-na-proj-platformy-danych-medycznych-i-ai-9244724.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
-      "description": "",
-      "pubDate": "Wed, 30 Dec 2026 19:05:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "gielda",
-      "image": null,
-      "dateISO": "2026-12-30T18:05:00.000Z",
-      "dateFormatted": "30 grudnia 2026"
-    },
-    {
-      "title": "Jurasz Fundacja Rodzinna zwiększyła udział w Mangata Holding powyżej 5 proc.",
-      "link": "https://www.bankier.pl/wiadomosc/jurasz-fundacja-rodzinna-zwiekszyla-udzial-w-mangata-holding-powyzej-5-proc-9244721.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
-      "description": "",
-      "pubDate": "Wed, 30 Dec 2026 18:55:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "gielda",
-      "image": null,
-      "dateISO": "2026-12-30T17:55:00.000Z",
-      "dateFormatted": "30 grudnia 2026"
-    },
-    {
-      "title": "PolTREG planuje emisję nowych akcji i program motywacyjny na lata 2027-2029",
-      "link": "https://www.bankier.pl/wiadomosc/poltreg-planuje-emisje-nowych-akcji-i-program-motywacyjny-na-lata-2027-2029-9244718.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
-      "description": "",
-      "pubDate": "Wed, 30 Dec 2026 18:35:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "gielda",
-      "image": null,
-      "dateISO": "2026-12-30T17:35:00.000Z",
-      "dateFormatted": "30 grudnia 2026"
-    },
-    {
-      "title": "Diagnostyka zawiąże na koniec '26 rezerwę w wys. ok. 133,96 mln zł na poczet zobowiązań podatkowych",
-      "link": "https://www.bankier.pl/wiadomosc/diagnostyka-zawiaze-na-koniec-26-rezerwe-w-wys-ok-13396-mln-zl-na-poczet-zobowiazan-podatkowych-9244715.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
-      "description": "",
-      "pubDate": "Wed, 30 Dec 2026 18:20:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "gielda",
-      "image": null,
-      "dateISO": "2026-12-30T17:20:00.000Z",
-      "dateFormatted": "30 grudnia 2026"
-    },
-    {
-      "title": "TFI PZU zmniejszyło udział w Stalexport Autostrady poniżej 5 proc.",
-      "link": "https://www.bankier.pl/wiadomosc/tfi-pzu-zmniejszylo-udzial-w-stalexport-autostrady-ponizej-5-proc-9244703.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Gielda",
-      "description": "",
-      "pubDate": "Wed, 30 Dec 2026 17:50:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "gielda",
-      "image": null,
-      "dateISO": "2026-12-30T16:50:00.000Z",
-      "dateFormatted": "30 grudnia 2026"
-    },
-    {
-      "title": "„Jednoosobowe mocarstwo”. Tak Rosja wymusiła na Elonie Musku blokadę Starlinka",
-      "link": "https://www.bankier.pl/wiadomosc/jednoosobowe-mocarstwo-tak-rosja-wymusila-na-elonie-musku-blokade-starlinka-9244693.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "description": "",
-      "pubDate": "Wed, 30 Dec 2026 17:01:00 +0100",
-      "source": "Bankier.pl",
-      "sourceColor": "#e74c3c",
-      "category": "wiadomosci",
-      "image": null,
-      "dateISO": "2026-12-30T16:01:00.000Z",
-      "dateFormatted": "30 grudnia 2026"
     },
     {
       "title": "Ponad 20 mln klientów bez dostępu do kont. Jest jasny sygnał z KNF",
@@ -937,5 +937,5 @@
       "dateFormatted": "2 grudnia 2026"
     }
   ],
-  "updatedAt": "2026-12-31T11:57:51.982Z"
+  "updatedAt": "2026-12-31T19:43:50.632Z"
 }
