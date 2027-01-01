@@ -1,6 +1,30 @@
 {
   "articles": [
     {
+      "title": "Dane demograficzne z USA niepokoją ekonomistów. Są najgorsze od 80 lat",
+      "link": "https://businessinsider.com.pl/gospodarka/fatalne-dane-demograficzne-z-usa-najgorsze-od-80-lat/08qlv3h",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 21:00:00 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T21:00:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
+      "title": "15 krajów z najwyższym wskaźnikiem urodzeń na świecie i 15 z najniższym. Tak wypada Polska [RANKING]",
+      "link": "https://businessinsider.com.pl/lifestyle/ile-dzieci-rodzi-sie-na-swiecie-tak-wypada-polska-ranking/nhfw2qp",
+      "description": "",
+      "pubDate": "Thu, 31 Dec 2026 20:00:00 GMT",
+      "source": "Business Insider Polska",
+      "sourceColor": "#2c3e50",
+      "category": "finanse",
+      "image": null,
+      "dateISO": "2026-12-31T20:00:00.000Z",
+      "dateFormatted": "31 grudnia 2026"
+    },
+    {
       "title": "W co inwestować w 2027 r.? Bank wskazuje dziewięć spółek technologicznych, które warto rozważyć",
       "link": "https://businessinsider.com.pl/gielda/w-co-inwestowac-w-2027-r-bank-wskazuje-dziewiec-spolek-wartych-uwagi/dfty1xq",
       "description": "",
@@ -397,18 +421,6 @@
       "dateFormatted": "31 grudnia 2026"
     },
     {
-      "title": "Oferty pracy w branży tech coraz więcej. AI nie zatrzymało zatrudnienia w 2026 r.",
-      "link": "https://businessinsider.com.pl/technologie/nowe-technologie/ai-napedza-rynek-pracy-w-technologii-ofert-w-2026-roku-przybywa/240ljxz",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 11:38:31 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T11:38:31.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
       "title": "Budżet z potężną poduszką finansową. Na kontach znajdzie się 235 mld zł",
       "link": "https://www.bankier.pl/wiadomosc/budzet-z-potezna-poduszka-finansowa-na-kontach-znajdzie-sie-235-mld-zl-9244835.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "description": "",
@@ -454,18 +466,6 @@
       "category": "wiadomosci",
       "image": null,
       "dateISO": "2026-12-31T11:19:00.000Z",
-      "dateFormatted": "31 grudnia 2026"
-    },
-    {
-      "title": "Claude zdobywa firmy. Anthropic staje się realnym rywalem Microsoftu na rynku AI",
-      "link": "https://businessinsider.com.pl/technologie/nowe-technologie/anthropic-podbija-rynek-sztucznej-inteligencji-claude-w-centrum-rewolucji-t-mobile/25l4gne",
-      "description": "",
-      "pubDate": "Thu, 31 Dec 2026 11:17:13 GMT",
-      "source": "Business Insider Polska",
-      "sourceColor": "#2c3e50",
-      "category": "finanse",
-      "image": null,
-      "dateISO": "2026-12-31T11:17:13.000Z",
       "dateFormatted": "31 grudnia 2026"
     },
     {
@@ -697,7 +697,7 @@
       "dateFormatted": "31 grudnia 2026"
     },
     {
-      "title": "Bitcoin skacze powyżej 50 tys. $, napędzając rajd końca roku",
+      "title": "Bitcoin oddaje wcześniejsze zyski – najgorszy rok od 2022 z 43% stratą",
       "link": "https://pl.investing.com/news/cryptocurrency-news/bitcoin-przekracza-51-000--wspierany-przez-postep-w-kwantowym-zabezpieczeniu-1699120",
       "description": "",
       "pubDate": "2026-12-31 06:32:59",
@@ -937,5 +937,5 @@
       "dateFormatted": "2 grudnia 2026"
     }
   ],
-  "updatedAt": "2026-12-31T19:43:50.632Z"
+  "updatedAt": "2027-01-01T01:13:52.508Z"
 }
